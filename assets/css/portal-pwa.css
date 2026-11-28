@@ -203,7 +203,6 @@ body.rmm-portal-body {
 
 .rmm-toast {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     box-shadow: var(--rmm-glass-shadow-lg);
     border-radius: 12px;
@@ -254,7 +253,6 @@ body.rmm-portal-body {
     top: 24px;
     left: 24px;
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 50%;
     width: 46px;
@@ -275,7 +273,6 @@ body.rmm-portal-body {
 
 .rmm-login-card {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     box-shadow: var(--rmm-glass-shadow-lg);
     border-radius: 24px;
@@ -447,7 +444,6 @@ body.rmm-portal-body {
 
 .rmm-portal-header {
     background: var(--rmm-glass-bg);
-    -webkit-
     border-bottom: 1px solid var(--rmm-glass-border);
     box-shadow: var(--rmm-glass-shadow);
     padding: 12px 24px;
@@ -743,7 +739,6 @@ body.rmm-portal-body {
 
 .rmm-stat-card {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 18px;
     padding: 18px 20px;
@@ -839,7 +834,6 @@ body.rmm-portal-body {
     width: 100%;
     padding: 10px 40px 10px 36px;
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 12px;
     font-size: 13px;
@@ -915,7 +909,6 @@ body.rmm-portal-body {
 
 .rmm-cat-chip {
     background: var(--rmm-glass-bg-subtle);
-    -webkit-
     border: 1px solid var(--rmm-glass-border-subtle);
     color: var(--rmm-text-secondary);
     padding: 7px 16px;
@@ -963,7 +956,6 @@ body.rmm-portal-body {
 
 .rmm-menu-table-wrap {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 18px;
     box-shadow: var(--rmm-glass-shadow);
@@ -1258,7 +1250,6 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
 
 .rmm-order-card {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 18px;
     padding: 20px;
@@ -1381,7 +1372,6 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
 .rmm-qr-builder-wrap,
 .rmm-shift-card {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 20px;
     padding: 28px;
@@ -1492,7 +1482,6 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
     inset: 0;
     z-index: 9999;
     background: rgba(9, 13, 22, 0.65);
-    -webkit-
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1502,7 +1491,6 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
 
 .rmm-modal-box {
     background: var(--rmm-glass-bg);
-    -webkit-
     border: 1px solid var(--rmm-glass-border);
     border-radius: 24px;
     padding: 32px 28px;
@@ -1859,7 +1847,6 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
     justify-content: center;
     gap: 10px;
     background: rgba(15, 23, 42, 0.7);
-    -webkit-
     padding: 8px;
     border-radius: 8px;
 }
@@ -2590,7 +2577,6 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
     border-radius: 20px;
     padding: 24px 28px;
     margin-top: 20px;
-    -webkit-
     box-shadow: var(--rmm-glass-shadow);
 }
 
@@ -3131,5 +3117,461 @@ html.rmm-portal-html[data-theme="dark"] .rmm-stock-status-pill.is-out {
 
     .rmm-portal-style-06 {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ==========================================================================
+   15. RESTAURANT PORTAL UX REFINEMENT
+   Focus: full-width desktop layout, compact mobile menu cards and clear actions.
+   ========================================================================== */
+
+/* Consistent teal accent for the standalone restaurant workspace. */
+html.rmm-portal-html,
+html.rmm-portal-html[data-theme="light"] {
+    --rmm-primary: #0f766e;
+    --rmm-primary-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    --rmm-primary-hover: #115e59;
+    --rmm-primary-glow: rgba(15, 118, 110, 0.18);
+    --rmm-secondary: #0e7490;
+    --rmm-secondary-gradient: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
+    --rmm-input-focus-border: #0d9488;
+    --rmm-input-focus-ring: rgba(13, 148, 136, 0.16);
+}
+
+html.rmm-portal-html[data-theme="dark"] {
+    --rmm-primary: #2dd4bf;
+    --rmm-primary-gradient: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+    --rmm-primary-hover: #5eead4;
+    --rmm-primary-glow: rgba(45, 212, 191, 0.22);
+    --rmm-secondary: #22d3ee;
+    --rmm-secondary-gradient: linear-gradient(135deg, #0e7490 0%, #0891b2 100%);
+    --rmm-input-focus-border: #2dd4bf;
+    --rmm-input-focus-ring: rgba(45, 212, 191, 0.2);
+}
+
+/* Let the workspace use the available viewport instead of leaving a large
+   unused area on wide desktop screens. */
+html.rmm-portal-html,
+body.rmm-portal-body,
+body.rmm-portal-body .rmm-portal-layout {
+    width: 100%;
+    max-width: none;
+}
+
+.rmm-portal-layout {
+    min-width: 0;
+}
+
+.rmm-portal-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px clamp(16px, 2.2vw, 36px);
+}
+
+.rmm-menu-table-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.rmm-table {
+    width: 100%;
+    table-layout: auto;
+}
+
+.rmm-table th,
+.rmm-table td {
+    padding-inline: clamp(10px, 1.15vw, 18px);
+}
+
+.rmm-food-thumb {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.rmm-row-title-wrap {
+    min-width: 0;
+}
+
+.rmm-row-title {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.rmm-row-title-en {
+    line-height: 1.4;
+}
+
+.rmm-price-input {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.rmm-table-btn,
+.rmm-icon-btn,
+.rmm-tab-btn,
+.rmm-nav-fab-btn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.rmm-table-btn:focus-visible,
+.rmm-icon-btn:focus-visible,
+.rmm-tab-btn:focus-visible,
+.rmm-nav-fab-btn:focus-visible,
+.rmm-portal-body input:focus-visible,
+.rmm-portal-body select:focus-visible,
+.rmm-portal-body textarea:focus-visible {
+    outline: 2px solid var(--rmm-primary);
+    outline-offset: 2px;
+}
+
+/* Mid-size screens: keep the header calm and the KPI cards balanced. */
+@media (min-width: 901px) {
+    .rmm-portal-main {
+        padding-inline: clamp(20px, 2.4vw, 40px);
+    }
+
+    .rmm-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile and tablet menu experience. */
+@media (max-width: 900px) {
+    .rmm-portal-main {
+        padding: 18px 14px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .rmm-portal-header {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .rmm-header-left,
+    .rmm-header-right {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .rmm-user-chip {
+        max-width: min(42vw, 190px);
+        padding: 5px 8px;
+    }
+
+    .rmm-user-name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .rmm-icon-btn {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+
+    .rmm-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-bottom: 18px;
+    }
+
+    .rmm-stat-card {
+        min-width: 0;
+        padding: 11px 12px;
+        gap: 9px;
+        border-radius: 14px;
+    }
+
+    .rmm-stat-icon {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        border-radius: 11px;
+        font-size: 19px;
+    }
+
+    .rmm-stat-value {
+        font-size: clamp(17px, 4.5vw, 21px);
+        overflow-wrap: anywhere;
+    }
+
+    .rmm-stat-label {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .rmm-menu-header {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .rmm-menu-header h2 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .rmm-menu-header p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .rmm-menu-actions-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+
+    .rmm-search-box-wrap {
+        grid-column: 1 / -1;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .rmm-menu-actions-bar .rmm-btn-add-food,
+    .rmm-menu-actions-bar .rmm-btn-manage-cats {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+        padding-inline: 8px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .rmm-category-filter-wrap {
+        margin-bottom: 12px;
+    }
+
+    .rmm-cat-chips-scroll {
+        gap: 7px;
+        padding: 2px 1px 7px;
+        scrollbar-width: thin;
+        overscroll-behavior-inline: contain;
+    }
+
+    .rmm-cat-chip {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 11px;
+    }
+
+    #rmm-products-table tbody {
+        gap: 10px;
+    }
+
+    .rmm-food-row-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "thumb info"
+            "cat cat"
+            "regprice saleprice"
+            "stock stock"
+            "actions actions";
+        grid-auto-rows: min-content;
+        align-content: start;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 12px;
+        border-radius: 16px;
+    }
+
+    .rmm-food-row-card td {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+        align-self: start;
+        box-sizing: border-box;
+    }
+
+    .rmm-cell-thumb {
+        grid-area: thumb;
+        width: 58px;
+        height: 58px;
+    }
+
+    .rmm-food-thumb {
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+    }
+
+    .rmm-cell-info {
+        grid-area: info;
+        min-width: 0;
+    }
+
+    .rmm-cell-info .rmm-row-title {
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    .rmm-cell-info .rmm-row-title-en {
+        font-size: 10px;
+        margin-top: 2px;
+    }
+
+    .rmm-cell-cat {
+        grid-area: cat;
+        min-height: 0;
+    }
+
+    .rmm-row-cat-pill,
+    .rmm-cat-badge {
+        padding: 3px 8px;
+        font-size: 10px;
+    }
+
+    .rmm-cell-reg-price,
+    .rmm-cell-sale-price {
+        width: 100%;
+        min-width: 0;
+        padding: 8px;
+        border-radius: 11px;
+        background: var(--rmm-bg-tertiary);
+        border: 1px solid var(--rmm-glass-border-subtle);
+    }
+
+    .rmm-cell-reg-price {
+        grid-area: regprice;
+    }
+
+    .rmm-cell-sale-price {
+        grid-area: saleprice;
+    }
+
+    .rmm-price-control-group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+        width: 100%;
+    }
+
+    .rmm-mobile-cell-label {
+        display: block;
+        margin: 0;
+        font-size: 10px;
+        line-height: 1.4;
+        white-space: normal;
+    }
+
+    .rmm-input-unit-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: stretch;
+        gap: 4px;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .rmm-cell-reg-price .rmm-price-input,
+    .rmm-cell-sale-price .rmm-price-input {
+        width: 100%;
+        min-width: 0;
+        height: 36px;
+        padding: 5px 6px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .rmm-cell-unit {
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .rmm-cell-stock {
+        grid-area: stock;
+        padding: 8px 10px;
+        border-radius: 11px;
+    }
+
+    .rmm-stock-control-group {
+        min-height: 30px;
+    }
+
+    .rmm-stock-control-group .rmm-mobile-cell-label {
+        font-size: 11px;
+    }
+
+    .rmm-stock-toggle-box {
+        gap: 8px;
+    }
+
+    .rmm-stock-status-pill {
+        font-size: 10px;
+        padding: 3px 7px;
+    }
+
+    .rmm-cell-actions {
+        grid-area: actions;
+        padding-top: 7px;
+        border-top: 1px solid var(--rmm-glass-border-subtle);
+    }
+
+    .rmm-action-btn-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 7px;
+        width: 100%;
+    }
+
+    .rmm-table-btn {
+        min-width: 0;
+        height: 38px;
+        padding: 0 8px;
+        border-radius: 10px;
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .rmm-table-btn.btn-save,
+    .rmm-table-btn.btn-edit,
+    .rmm-table-btn.btn-delete {
+        flex: initial;
+    }
+
+    .rmm-table-btn.btn-delete {
+        width: 42px;
+        font-size: 14px;
+    }
+
+    .rmm-portal-nav {
+        bottom: max(10px, env(safe-area-inset-bottom));
+        left: 12px;
+        right: 12px;
+    }
+}
+
+/* Very narrow phones: preserve readable price controls without overflow. */
+@media (max-width: 380px) {
+    .rmm-portal-main {
+        padding-inline: 10px;
+    }
+
+    .rmm-food-row-card {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .rmm-cell-reg-price,
+    .rmm-cell-sale-price {
+        padding: 7px 6px;
+    }
+
+    .rmm-table-btn {
+        font-size: 10px;
+        padding-inline: 5px;
     }
 }
