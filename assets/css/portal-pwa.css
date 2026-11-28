@@ -3575,3 +3575,495 @@ body.rmm-portal-body .rmm-portal-layout {
         padding-inline: 5px;
     }
 }
+
+
+/* ==========================================================================
+   16. GLOBAL PORTAL LAYOUT & TYPOGRAPHY NORMALIZATION
+   A consistent sizing, spacing and text rhythm for the standalone dashboard.
+   Scoped to the frontend restaurant portal only.
+   ========================================================================== */
+
+html.rmm-portal-html {
+    --rmm-space-1: 4px;
+    --rmm-space-2: 8px;
+    --rmm-space-3: 12px;
+    --rmm-space-4: 16px;
+    --rmm-space-5: 20px;
+    --rmm-space-6: 24px;
+    --rmm-control-height: 44px;
+    --rmm-radius-sm: 8px;
+    --rmm-radius-md: 12px;
+    --rmm-radius-lg: 16px;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body.rmm-portal-body {
+    font-family: var(--rmm-font);
+    font-size: 14px;
+    line-height: 1.65;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-rendering: optimizeLegibility;
+}
+
+body.rmm-portal-body *,
+body.rmm-portal-body *::before,
+body.rmm-portal-body *::after {
+    box-sizing: border-box;
+}
+
+body.rmm-portal-body .rmm-portal-layout,
+body.rmm-portal-body .rmm-portal-layout :where(div, section, article, header, footer, main, nav, form, fieldset) {
+    min-width: 0;
+}
+
+body.rmm-portal-body :where(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-family: var(--rmm-font);
+    line-height: 1.45;
+    font-weight: 700;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+}
+
+body.rmm-portal-body :where(p) {
+    margin: 0;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+body.rmm-portal-body :where(label, small, strong, span, a, button, input, select, textarea) {
+    font-family: var(--rmm-font);
+    letter-spacing: 0;
+}
+
+body.rmm-portal-body :where(button, input, select, textarea) {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+body.rmm-portal-body button {
+    max-width: 100%;
+    min-width: 0;
+    font-weight: 600;
+}
+
+body.rmm-portal-body img,
+body.rmm-portal-body svg {
+    max-width: 100%;
+}
+
+body.rmm-portal-body .rmm-portal-header {
+    min-height: 64px;
+    padding: 10px clamp(14px, 2vw, 28px);
+    gap: 12px 18px;
+}
+
+body.rmm-portal-body .rmm-header-left,
+body.rmm-portal-body .rmm-header-right {
+    min-width: 0;
+    gap: 8px 12px;
+}
+
+body.rmm-portal-body .rmm-portal-nav {
+    min-height: 56px;
+    padding: 7px clamp(14px, 2vw, 28px);
+    gap: 8px;
+}
+
+body.rmm-portal-body .rmm-tab-btn {
+    min-height: 40px;
+    padding: 8px 14px;
+    line-height: 1.4;
+}
+
+body.rmm-portal-body .rmm-portal-main {
+    padding: clamp(18px, 2vw, 28px) clamp(14px, 2.2vw, 36px);
+}
+
+body.rmm-portal-body .rmm-stats-grid {
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+body.rmm-portal-body .rmm-stat-card {
+    min-width: 0;
+    padding: 16px;
+    gap: 12px;
+    border-radius: var(--rmm-radius-lg);
+}
+
+body.rmm-portal-body .rmm-menu-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 0 0 18px;
+}
+
+body.rmm-portal-body .rmm-menu-header h2 {
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.5;
+    margin: 0 0 4px;
+}
+
+body.rmm-portal-body .rmm-menu-header p {
+    max-width: 72ch;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--rmm-text-secondary);
+}
+
+body.rmm-portal-body .rmm-menu-actions-bar {
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+body.rmm-portal-body .rmm-search-box-wrap {
+    min-width: 180px;
+}
+
+body.rmm-portal-body .rmm-cat-chips-scroll {
+    gap: 8px;
+    padding-block: 3px 8px;
+}
+
+body.rmm-portal-body .rmm-cat-chip {
+    min-height: 38px;
+    padding: 7px 12px;
+    line-height: 1.4;
+}
+
+body.rmm-portal-body .rmm-menu-table-wrap {
+    border-radius: var(--rmm-radius-lg);
+    overflow-x: auto;
+}
+
+body.rmm-portal-body .rmm-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+body.rmm-portal-body .rmm-table th,
+body.rmm-portal-body .rmm-table td {
+    vertical-align: middle;
+    line-height: 1.55;
+    padding-block: 12px;
+}
+
+body.rmm-portal-body .rmm-row-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+body.rmm-portal-body .rmm-row-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+body.rmm-portal-body .rmm-row-title-en {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--rmm-text-muted);
+    overflow-wrap: anywhere;
+}
+
+body.rmm-portal-body .rmm-modal-backdrop {
+    padding: clamp(10px, 2.5vw, 28px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+body.rmm-portal-body .rmm-modal-box {
+    width: min(100%, 860px);
+    max-width: 860px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    padding: clamp(18px, 2.4vw, 28px);
+    border-radius: var(--rmm-radius-lg);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+body.rmm-portal-body .rmm-modal-box.rmm-modal-box-sm {
+    width: min(100%, 640px);
+    max-width: 640px;
+}
+
+body.rmm-portal-body .rmm-modal-header {
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 18px;
+    padding: 0 0 14px;
+}
+
+body.rmm-portal-body .rmm-modal-title {
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.5;
+    margin: 0 0 3px;
+}
+
+body.rmm-portal-body .rmm-modal-desc {
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+body.rmm-portal-body .rmm-modal-close-btn {
+    top: 14px;
+    left: 14px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+}
+
+body.rmm-portal-body .rmm-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+body.rmm-portal-body .rmm-form-card {
+    padding: clamp(12px, 1.8vw, 18px);
+    margin: 0;
+    border-radius: var(--rmm-radius-md);
+}
+
+body.rmm-portal-body .rmm-form-card-title {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+body.rmm-portal-body .rmm-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+
+body.rmm-portal-body .rmm-form-group:last-child {
+    margin-bottom: 0;
+}
+
+body.rmm-portal-body .rmm-form-group label {
+    display: block;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    font-weight: 700;
+}
+
+body.rmm-portal-body .rmm-modal-box input[type="text"],
+body.rmm-portal-body .rmm-modal-box input[type="number"],
+body.rmm-portal-body .rmm-modal-box input[type="tel"],
+body.rmm-portal-body .rmm-modal-box select,
+body.rmm-portal-body .rmm-modal-box textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--rmm-control-height);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+body.rmm-portal-body .rmm-modal-box textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+body.rmm-portal-body .rmm-grid-2,
+body.rmm-portal-body .rmm-grid-3 {
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+body.rmm-portal-body .rmm-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 4px;
+}
+
+body.rmm-portal-body .rmm-modal-actions > button {
+    min-height: 42px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    line-height: 1.45;
+}
+
+body.rmm-portal-body .rmm-ai-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+body.rmm-portal-body .rmm-ai-header > div {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+body.rmm-portal-body .rmm-translations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body.rmm-portal-body .rmm-lang-box {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+body.rmm-portal-body .rmm-lang-box-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+body.rmm-portal-body .rmm-lang-box .rmm-form-group {
+    margin-bottom: 10px;
+}
+
+body.rmm-portal-body .rmm-lang-box .rmm-form-group:last-child {
+    margin-bottom: 0;
+}
+
+body.rmm-portal-body .rmm-image-dropzone {
+    min-width: 0;
+    padding: 16px;
+}
+
+body.rmm-portal-body .rmm-image-dropzone :where(p, span) {
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+body.rmm-portal-body .rmm-btn-primary,
+body.rmm-portal-body .rmm-btn-secondary,
+body.rmm-portal-body .rmm-btn-ai,
+body.rmm-portal-body .rmm-btn-mini {
+    min-height: 38px;
+    line-height: 1.45;
+    padding: 8px 12px;
+    border-radius: 9px;
+}
+
+@media (max-width: 900px) {
+    body.rmm-portal-body .rmm-portal-main {
+        padding: 16px 12px calc(88px + env(safe-area-inset-bottom));
+    }
+
+    body.rmm-portal-body .rmm-portal-header {
+        min-height: 56px;
+        padding: 8px 10px;
+    }
+
+    body.rmm-portal-body .rmm-portal-nav {
+        min-height: 52px;
+        padding: 6px 10px;
+    }
+
+    body.rmm-portal-body .rmm-modal-backdrop {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    body.rmm-portal-body .rmm-modal-box,
+    body.rmm-portal-body .rmm-modal-box.rmm-modal-box-sm {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+        padding: 16px 14px;
+        border-radius: 14px;
+    }
+
+    body.rmm-portal-body .rmm-modal-header {
+        padding-inline-end: 40px;
+        gap: 9px;
+    }
+
+    body.rmm-portal-body .rmm-modal-title {
+        font-size: 16px;
+    }
+
+    body.rmm-portal-body .rmm-modal-desc {
+        font-size: 11px;
+    }
+
+    body.rmm-portal-body .rmm-grid-2,
+    body.rmm-portal-body .rmm-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    body.rmm-portal-body .rmm-translations-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.rmm-portal-body .rmm-modal-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.rmm-portal-body .rmm-modal-actions > button {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body.rmm-portal-body {
+        font-size: 13px;
+    }
+
+    body.rmm-portal-body .rmm-stats-grid {
+        gap: 8px;
+    }
+
+    body.rmm-portal-body .rmm-stat-card {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    body.rmm-portal-body .rmm-menu-header {
+        margin-bottom: 12px;
+    }
+
+    body.rmm-portal-body .rmm-menu-actions-bar {
+        gap: 7px;
+    }
+
+    body.rmm-portal-body .rmm-modal-backdrop {
+        padding: 6px;
+    }
+
+    body.rmm-portal-body .rmm-modal-box,
+    body.rmm-portal-body .rmm-modal-box.rmm-modal-box-sm {
+        max-height: calc(100vh - 12px);
+        max-height: calc(100dvh - 12px);
+        padding: 14px 12px;
+    }
+
+    body.rmm-portal-body .rmm-form-card {
+        padding: 11px;
+    }
+
+    body.rmm-portal-body .rmm-modal-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
