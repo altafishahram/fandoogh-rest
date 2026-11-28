@@ -80,7 +80,7 @@
         activeCategory: 'all',
         searchQuery: '',
         orders: [],
-        activeTab: 'orders'
+        activeTab: 'menu'
     };
 
     // Ignore stale responses when the operator switches branches quickly.
@@ -2098,6 +2098,7 @@
 
     // Initial Load
     fetchCategories();
+    fetchProducts();
     fetchOrders();
     fetchStats();
     fetchCurrentBranchDetails();
