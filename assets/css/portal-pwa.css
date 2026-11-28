@@ -4426,8 +4426,8 @@ html.rmm-portal-html[data-theme="dark"] {
     }
 
     body.rmm-portal-body .rmm-table th {
-        background: #f8fafc;
-        color: #475569;
+        background: var(--rmm-bg-tertiary);
+        color: var(--rmm-text-secondary);
         font-size: 11px;
         font-weight: 800;
         white-space: nowrap;
@@ -4435,7 +4435,7 @@ html.rmm-portal-html[data-theme="dark"] {
 
     body.rmm-portal-body .rmm-table td {
         background: var(--rmm-card-bg);
-        border-bottom: 1px solid #eef2f6;
+        border-bottom: 1px solid var(--rmm-card-border);
         font-size: 12px;
     }
 
@@ -4537,6 +4537,7 @@ body.rmm-portal-body .rmm-modal-header {
     gap: 14px;
     margin: 0 0 18px;
     padding: 0 0 16px;
+    padding-inline-end: 56px;
     border-bottom: 1px solid var(--rmm-card-border);
 }
 
@@ -4570,8 +4571,8 @@ body.rmm-portal-body .rmm-modal-close-btn {
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: #f1f5f9;
-    color: #64748b;
+    background: var(--rmm-glass-bg-subtle);
+    color: var(--rmm-text-secondary);
 }
 
 body.rmm-portal-body .rmm-modal-form {
@@ -4640,10 +4641,10 @@ body.rmm-portal-body .rmm-modal-box textarea {
     min-width: 0;
     min-height: 42px;
     padding: 9px 12px;
-    border: 1px solid #dce4ec;
+    border: 1px solid var(--rmm-input-border);
     border-radius: 9px;
-    background: #ffffff;
-    color: #1e293b;
+    background: var(--rmm-input-bg);
+    color: var(--rmm-text);
     font-size: 12px;
     line-height: 1.6;
 }
@@ -4678,7 +4679,7 @@ body.rmm-portal-body .rmm-gallery-image-block {
     padding: 12px;
     border: 1px solid #e8edf3;
     border-radius: 12px;
-    background: #fbfcfe;
+    background: var(--rmm-glass-bg-subtle);
 }
 
 body.rmm-portal-body .rmm-image-drop-area {
@@ -4706,7 +4707,7 @@ body.rmm-portal-body .rmm-lang-box {
     min-width: 0;
     border: 1px solid #e7edf3;
     border-radius: 11px;
-    background: #ffffff;
+    background: var(--rmm-card-bg);
 }
 
 body.rmm-portal-body .rmm-translations-grid {
