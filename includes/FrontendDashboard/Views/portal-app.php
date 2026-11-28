@@ -65,7 +65,7 @@ $login_error = isset($_GET['login_error']) ? wp_strip_all_tags(urldecode($_GET['
 
     <!-- PWA Meta -->
     <link rel="manifest" href="<?php echo esc_url(home_url('/' . $slug . '/manifest.json')); ?>">
-    <meta name="theme-color" content="#dc2626">
+    <meta name="theme-color" content="#0f766e">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="منو فندق">
@@ -208,6 +208,13 @@ $login_error = isset($_GET['login_error']) ? wp_strip_all_tags(urldecode($_GET['
 
         <!-- NAVIGATION TABS -->
         <nav class="rmm-portal-nav" id="rmm-portal-nav">
+            <div class="rmm-sidebar-brand">
+                <span class="rmm-sidebar-brand-mark" aria-hidden="true">🍜</span>
+                <span class="rmm-sidebar-brand-copy">
+                    <strong><?php echo esc_html(get_bloginfo('name')); ?></strong>
+                    <small><?php _e('پیشخوان مدیریت رستوران', 'fondogh-online-menu'); ?></small>
+                </span>
+            </div>
             <!-- Tab 1: Orders -->
             <button class="rmm-tab-btn active" data-tab="orders">
                 <span class="tab-icon-wrap">
@@ -250,6 +257,9 @@ $login_error = isset($_GET['login_error']) ? wp_strip_all_tags(urldecode($_GET['
                 </span>
                 <span class="tab-label-text"><?php _e('شعبه', 'fondogh-online-menu'); ?></span>
             </button>
+            <div class="rmm-sidebar-footer">
+                <span class="rmm-sidebar-version"><?php printf(esc_html__('نسخه %s', 'fondogh-online-menu'), esc_html(RMM_VERSION)); ?></span>
+            </div>
         </nav>
 
         <!-- MAIN CONTENT AREA -->
