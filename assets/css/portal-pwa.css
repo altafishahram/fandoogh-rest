@@ -4067,3 +4067,65 @@ body.rmm-portal-body .rmm-btn-mini {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* ==========================================================================
+   17. KDS HEADING, STICKY NAVIGATION & FILTER GUTTER FIXES
+   Based on live visual inspection at desktop and mobile viewports.
+   ========================================================================== */
+
+body.rmm-portal-body .rmm-portal-nav {
+    z-index: 40;
+}
+
+body.rmm-portal-body .rmm-filter-bar {
+    margin-inline: 8px;
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+}
+
+body.rmm-portal-body .rmm-portal-main :where(h1) {
+    max-width: 100%;
+    margin-block: 0 16px;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.45;
+    font-weight: 700;
+    text-wrap: balance;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+@media (min-width: 901px) {
+    body.rmm-portal-body .rmm-portal-main {
+        padding-top: clamp(40px, 3vw, 48px);
+    }
+
+    body.rmm-portal-body .rmm-portal-nav {
+        top: 64px;
+    }
+}
+
+@media (max-width: 900px) {
+    body.rmm-portal-body .rmm-portal-main {
+        padding-top: 24px;
+    }
+
+    body.rmm-portal-body .rmm-portal-main :where(h1) {
+        font-size: clamp(18px, 4.8vw, 22px);
+        line-height: 1.5;
+        text-wrap: balance;
+    }
+
+    body.rmm-portal-body .rmm-filter-bar {
+        margin-inline: 6px;
+        max-width: calc(100% - 12px);
+    }
+}
+
+@media (max-width: 480px) {
+    body.rmm-portal-body .rmm-portal-main :where(h1) {
+        font-size: 19px;
+        line-height: 1.5;
+        letter-spacing: 0;
+    }
+}
