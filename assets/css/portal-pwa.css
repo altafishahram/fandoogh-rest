@@ -135,7 +135,7 @@ html.rmm-portal-html {
 
 body.rmm-portal-body {
     font-family: var(--rmm-font);
-    background-color: var(--rmm-bg);
+    background-color: var(--rmm-bg, #f8fafc);
     color: var(--rmm-text);
     direction: rtl;
     line-height: 1.6;
@@ -210,7 +210,7 @@ body.rmm-portal-body {
 }
 
 .rmm-toast.success { border-right: 4px solid var(--rmm-success); }
-.rmm-toast.error   { border-right: 4px solid var(--rmm-danger); }
+.rmm-toast.error   { border-right: 4px solid var(--rmm-danger, #ef4444); }
 .rmm-toast.info    { border-right: 4px solid var(--rmm-primary); }
 
 @keyframes rmmToastIn {
@@ -299,8 +299,8 @@ body.rmm-portal-body {
 
 .rmm-login-alert {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
-    border: 1px solid var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
+    border: 1px solid var(--rmm-danger, #ef4444);
     padding: 11px 14px;
     border-radius: 10px;
     font-size: 13px;
@@ -327,7 +327,7 @@ body.rmm-portal-body {
 }
 
 .rmm-input-with-icon input {
-    padding-right: 42px !important;
+    padding-right: 42px;
 }
 
 .rmm-checkbox-label {
@@ -336,12 +336,12 @@ body.rmm-portal-body {
     gap: 8px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     cursor: pointer;
 }
 
 .rmm-checkbox-label input {
-    width: auto !important;
+    width: auto;
     accent-color: var(--rmm-primary);
 }
 
@@ -393,7 +393,7 @@ body.rmm-portal-body {
     display: flex;
     min-height: 100vh;
     width: 100%;
-    background: var(--rmm-bg);
+    background: var(--rmm-bg, #f8fafc);
 }
 
 /* Right Sidebar Rail (RTL) */
@@ -657,12 +657,12 @@ body.rmm-portal-body {
 }
 
 .rmm-branch-select-wrap select {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 2px !important;
-    width: auto !important;
-    font-size: 12.5px !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0 2px;
+    width: auto;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--rmm-text);
     cursor: pointer;
@@ -681,7 +681,7 @@ body.rmm-portal-body {
     border-radius: 10px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -709,7 +709,7 @@ body.rmm-portal-body {
     border-radius: 10px;
     background: var(--rmm-bg-tertiary);
     border: 1px solid var(--rmm-card-border);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -770,7 +770,7 @@ body.rmm-portal-body {
 }
 
 .rmm-btn-logout {
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -898,7 +898,7 @@ body.rmm-portal-body {
 
 .rmm-stat-icon.stat-rose {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
 }
 
 .rmm-stat-details {
@@ -937,7 +937,7 @@ body.rmm-portal-body {
 
 .rmm-stat-trend.neutral {
     background: var(--rmm-badge-bg);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
 }
 
 .rmm-mobile-kpi-card {
@@ -979,7 +979,7 @@ body.rmm-portal-body {
 .rmm-cat-chip {
     background: var(--rmm-card-bg);
     border: 1px solid var(--rmm-card-border);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     padding: 7px 14px;
     border-radius: 999px;
     font-size: 12.5px;
@@ -1008,7 +1008,7 @@ body.rmm-portal-body {
 
 .rmm-chip-count {
     background: var(--rmm-badge-bg);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     padding: 1px 7px;
     border-radius: 999px;
     font-size: 11px;
@@ -1060,11 +1060,11 @@ body.rmm-portal-body {
 
 .rmm-search-box-wrap input {
     width: 100%;
-    padding: 9px 38px 9px 32px !important;
-    background: var(--rmm-card-bg) !important;
-    border: 1px solid var(--rmm-card-border) !important;
-    border-radius: 10px !important;
-    font-size: 13px !important;
+    padding: 9px 38px 9px 32px;
+    background: var(--rmm-card-bg);
+    border: 1px solid var(--rmm-card-border);
+    border-radius: 10px;
+    font-size: 13px;
     box-shadow: var(--rmm-shadow-sm);
 }
 
@@ -1162,7 +1162,7 @@ body.rmm-portal-body {
     padding: 13px 16px;
     font-size: 12px;
     font-weight: 700;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     border-bottom: 1px solid var(--rmm-card-border);
     white-space: nowrap;
 }
@@ -1239,7 +1239,7 @@ body.rmm-portal-body {
     font-size: 10.5px;
     font-weight: 700;
     background: var(--rmm-badge-bg);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     border: 1px solid var(--rmm-card-border);
     padding: 1px 7px;
     border-radius: 999px;
@@ -1256,7 +1256,7 @@ body.rmm-portal-body {
     border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
 }
 
 /* Clickable Price Cell */
@@ -1321,7 +1321,7 @@ body.rmm-portal-body {
 
 .rmm-stock-pill.is-out {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
 }
 
 /* Status Switch + Pill */
@@ -1391,7 +1391,7 @@ body.rmm-portal-body {
 
 .rmm-status-text-pill.is-out {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
 }
 
 /* Action Icon Buttons */
@@ -1428,18 +1428,18 @@ body.rmm-portal-body {
 
 .rmm-table-btn.btn-delete {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
 }
 
 .rmm-table-btn.btn-delete:hover {
-    background: var(--rmm-danger);
+    background: var(--rmm-danger, #ef4444);
     color: #ffffff;
 }
 
 .rmm-table-btn.btn-more {
     background: var(--rmm-bg-tertiary);
     border-color: var(--rmm-card-border);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
 }
 
 .rmm-table-btn.btn-more:hover {
@@ -1491,7 +1491,7 @@ body.rmm-portal-body {
 }
 
 .rmm-row-dropdown-item.danger {
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
 }
 
 .rmm-row-dropdown-item.danger:hover {
@@ -1513,7 +1513,7 @@ body.rmm-portal-body {
     background: var(--rmm-bg-tertiary);
     border-top: 1px solid var(--rmm-card-border-subtle);
     font-size: 12.5px;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
 }
 
 .rmm-page-size-wrap {
@@ -1524,11 +1524,11 @@ body.rmm-portal-body {
 }
 
 .rmm-page-size-wrap select {
-    width: auto !important;
-    padding: 5px 10px !important;
-    font-size: 12.5px !important;
+    width: auto;
+    padding: 5px 10px;
+    font-size: 12.5px;
     font-weight: 700;
-    border-radius: 8px !important;
+    border-radius: 8px;
 }
 
 .rmm-pagination-buttons {
@@ -1544,7 +1544,7 @@ body.rmm-portal-body {
     border-radius: 999px;
     border: 1px solid var(--rmm-card-border);
     background: var(--rmm-card-bg);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     font-family: var(--rmm-font);
     font-size: 12.5px;
     font-weight: 700;
@@ -1773,7 +1773,7 @@ body.rmm-portal-body {
 }
 
 .rmm-input-row input {
-    width: 110px !important;
+    width: 110px;
     font-weight: 800;
     text-align: center;
 }
@@ -1803,8 +1803,8 @@ body.rmm-portal-body {
 
 .rmm-btn-status.closed {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
-    border: 1.5px solid var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
+    border: 1.5px solid var(--rmm-danger, #ef4444);
 }
 
 .rmm-branch-card-header {
@@ -1944,8 +1944,8 @@ body.rmm-portal-body {
 
 .rmm-modal-close-btn:hover {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
-    border-color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
+    border-color: var(--rmm-danger, #ef4444);
 }
 
 .rmm-modal-header {
@@ -2030,7 +2030,7 @@ body.rmm-portal-body {
     font-weight: 700;
     display: block;
     margin-bottom: 5px;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
 }
 
 .rmm-field-hint {
@@ -2053,7 +2053,7 @@ body.rmm-portal-body {
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     margin-bottom: 10px;
 }
 
@@ -2082,7 +2082,7 @@ body.rmm-portal-body {
 .rmm-badge-img-remove {
     background: var(--rmm-danger-bg);
     border: none;
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
     width: 22px;
     height: 22px;
     border-radius: 6px;
@@ -2158,7 +2158,7 @@ body.rmm-portal-body {
 .rmm-lang-box-header {
     font-size: 12px;
     font-weight: 700;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     margin-bottom: 8px;
     display: flex;
     align-items: center;
@@ -2186,7 +2186,7 @@ body.rmm-portal-body {
 }
 
 .rmm-branch-pill-checkbox input {
-    width: auto !important;
+    width: auto;
     accent-color: var(--rmm-primary);
 }
 
@@ -2480,7 +2480,7 @@ body.rmm-portal-body {
     height: 22px;
     cursor: pointer;
     font-size: 10px;
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2554,7 +2554,7 @@ body.rmm-portal-body {
 .rmm-cat-item-count {
     background: var(--rmm-card-bg);
     border: 1px solid var(--rmm-card-border);
-    color: var(--rmm-text-secondary);
+    color: var(--rmm-text-secondary, #334155);
     font-size: 11px;
     font-weight: 700;
     padding: 3px 9px;
@@ -2583,8 +2583,8 @@ body.rmm-portal-body {
 
 .rmm-btn-cat-action.delete:hover {
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
-    border-color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
+    border-color: var(--rmm-danger, #ef4444);
 }
 
 /* Mobile Slide-over Drawer */
@@ -2706,7 +2706,7 @@ body.rmm-portal-body {
     padding: 10px;
     border-radius: 10px;
     background: var(--rmm-danger-bg);
-    color: var(--rmm-danger);
+    color: var(--rmm-danger, #ef4444);
     text-decoration: none;
     font-weight: 700;
     font-size: 13px;
@@ -2725,7 +2725,7 @@ body.rmm-portal-body {
     .rmm-portal-sidebar,
     .rmm-desktop-only,
     .rmm-clock-pill {
-        display: none !important;
+        display: none;
     }
 
     .rmm-mobile-only {
@@ -2859,25 +2859,25 @@ body.rmm-portal-body {
     }
 
     .rmm-food-row-card {
-        display: grid !important;
-        grid-template-columns: 60px 1fr auto !important;
+        display: grid;
+        grid-template-columns: 60px 1fr auto;
         grid-template-areas:
             "thumb info status"
-            "thumb price actions" !important;
-        gap: 6px 12px !important;
-        align-items: center !important;
-        background: var(--rmm-card-bg) !important;
-        border: 1px solid var(--rmm-card-border) !important;
-        border-radius: 16px !important;
-        padding: 12px !important;
-        box-shadow: var(--rmm-glass-shadow) !important;
-        width: 100% !important;
+            "thumb price actions";
+        gap: 6px 12px;
+        align-items: center;
+        background: var(--rmm-card-bg);
+        border: 1px solid var(--rmm-card-border);
+        border-radius: 16px;
+        padding: 12px;
+        box-shadow: var(--rmm-glass-shadow);
+        width: 100%;
     }
 
     .rmm-food-row-card td {
-        padding: 0 !important;
-        border: none !important;
-        background: transparent !important;
+        padding: 0;
+        border: none;
+        background: transparent;
         display: block;
     }
 
@@ -2912,7 +2912,7 @@ body.rmm-portal-body {
     .rmm-cell-cat,
     .rmm-cell-sale-price,
     .rmm-cell-stock {
-        display: none !important;
+        display: none;
     }
 
     .rmm-cell-reg-price {
@@ -3067,17 +3067,17 @@ body.rmm-portal-body {
         top: -22px;
         width: 56px;
         height: 56px;
-        border-radius: 50% !important;
-        background: var(--rmm-primary-gradient) !important;
-        border: 4px solid var(--rmm-card-bg) !important;
-        box-shadow: 0 8px 20px var(--rmm-primary-glow) !important;
-        color: #ffffff !important;
-        display: flex !important;
+        border-radius: 50%;
+        background: var(--rmm-primary-gradient);
+        border: 4px solid var(--rmm-card-bg);
+        box-shadow: 0 8px 20px var(--rmm-primary-glow);
+        color: #ffffff;
+        display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 1px !important;
-        padding: 0 !important;
+        gap: 1px;
+        padding: 0;
     }
 
     .rmm-fab-label {
@@ -3086,4 +3086,47 @@ body.rmm-portal-body {
         line-height: 1;
         color: #ffffff;
     }
+}
+
+
+/* Standardized utility rules extracted from portal markup. */
+.rmm-no-margin { margin: 0; }
+.rmm-mt-14 { margin-top: 14px; }
+.rmm-mt-10 { margin-top: 10px; }
+.rmm-mt-8 { margin-top: 8px; }
+.rmm-mt-6 { margin-top: 6px; }
+.rmm-receipt-print-frame {
+    display: none;
+    width: 0;
+    height: 0;
+    border: 0;
+}
+
+/* Keep shared navigation and modal icon contracts explicit and component-scoped. */
+.rmm-tab-btn .tab-icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.rmm-modal-backdrop .modal-header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+/* Tablet and compact mobile breakpoints required by the portal design system. */
+@media (max-width: 900px) {
+    .rmm-portal-sidebar { display: none; }
+    .rmm-portal-main { width: 100%; max-width: 100%; }
+}
+@media (max-width: 600px) {
+    .rmm-portal-main { padding-inline: 12px; }
+    .rmm-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rmm-menu-actions-bar { min-width: 0; }
+}
+@media (max-width: 480px) {
+    .rmm-modal-box { width: 100%; max-width: 100%; padding-inline: 14px; }
+    .rmm-page-intro-text h2 { font-size: 15px; }
 }
