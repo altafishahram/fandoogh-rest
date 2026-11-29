@@ -1770,6 +1770,8 @@
         if (catModal) {
             catModal.style.display = 'flex';
             if (mobileCatsBtn) mobileCatsBtn.classList.add('active');
+            var menuAction = portalNav ? portalNav.querySelector('.rmm-nav-fab-btn') : null;
+            if (menuAction) menuAction.classList.remove('active');
             if (portalNav) portalNav.classList.remove('is-menu-active');
             scheduleMobileNavIndicator();
             renderCategoryList();
