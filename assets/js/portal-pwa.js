@@ -1,11 +1,10 @@
 /**
- * TastyMenu Pro - Standalone PWA Dashboard JavaScript (Fondogh Online Menu)
- * Enhanced with: Modern Glassmorphism, Theme Switcher (Light & Dark),
- * Dynamic Category Filter Chips, Real-time KPI Stats, Instant Search & Glass Toasts
+ * Fondogh Online Menu - Standalone PWA Dashboard JavaScript
+ * Emerald Teal SaaS Desktop + Mobile Shell, Pagination, Quick Price Modal & KDS
  */
 
 (function () {
-        'use strict';
+    'use strict';
 
     // Helper: Escape HTML to prevent DOM-based XSS
     function escapeHtml(unsafe) {
@@ -28,30 +27,11 @@
     }
 
     // 0. Theme Manager (Works on both Login & Dashboard Screens)
-    function initTheme() {
-        var themeToggleBtn = document.getElementById('rmm-theme-toggle-btn') || document.getElementById('rmm-login-theme-btn');
-        var savedTheme = localStorage.getItem('rmm_portal_theme');
-        if (!savedTheme) {
-            savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-        }
-        applyTheme(savedTheme);
-
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', function () {
-                var current = document.documentElement.getAttribute('data-theme') || 'light';
-                var next = (current === 'dark') ? 'light' : 'dark';
-                applyTheme(next);
-                localStorage.setItem('rmm_portal_theme', next);
-                showToast('تم به حالت ' + (next === 'dark' ? 'تیره (Dark)' : 'روشن (Light)') + ' تغییر یافت.', 'info');
-            });
-        }
-    }
-
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         var metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-            metaTheme.setAttribute('content', theme === 'dark' ? '#090d16' : '#dc2626');
+            metaTheme.setAttribute('content', theme === 'dark' ? '#0b1118' : '#0d9488');
         }
 
         var sunIcons = document.querySelectorAll('.theme-icon.sun');
@@ -65,6 +45,34 @@
         }
     }
 
+    function togglePortalTheme() {
+        var current = document.documentElement.getAttribute('data-theme') || 'light';
+        var next = (current === 'dark') ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+            localStorage.setItem('rmm_portal_theme', next);
+        } catch (e) {}
+        if (typeof window.rmmShowToast === 'function') {
+            window.rmmShowToast('تم به حالت ' + (next === 'dark' ? 'تیره (Dark)' : 'روشن (Light)') + ' تغییر یافت.', 'info');
+        }
+    }
+
+    function initTheme() {
+        var themeToggleBtn = document.getElementById('rmm-theme-toggle-btn') || document.getElementById('rmm-login-theme-btn');
+        var savedTheme = null;
+        try {
+            savedTheme = localStorage.getItem('rmm_portal_theme');
+        } catch (e) {}
+        if (!savedTheme) {
+            savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+        }
+        applyTheme(savedTheme);
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', togglePortalTheme);
+        }
+    }
+
     initTheme();
 
     if (!window.rmmPortalConfig) return;
@@ -73,46 +81,40 @@
     var state = {
         branchId: config.active_branch_id || 0,
         branches: config.branches || [],
-        audioEnabled: config.enable_sound,
+        audioEnabled: !!config.enable_sound,
         lastKnownOrderIds: [],
         products: [],
+        filteredProducts: [],
         categories: [],
         activeCategory: 'all',
         searchQuery: '',
+        currentPage: 1,
+        pageSize: 10,
         orders: [],
-        activeTab: 'orders'
+        activeTab: config.default_tab || 'menu'
     };
 
     // DOM Elements
     var clockEl = document.getElementById('rmm-live-clock');
     var branchSelect = document.getElementById('rmm-portal-branch-select');
     var audioBtn = document.getElementById('rmm-audio-toggle-btn');
-    var quickSettingsBtn = document.getElementById('rmm-quick-settings-btn');
-    var tabBtns = document.querySelectorAll('.rmm-tab-btn');
     var tabContents = document.querySelectorAll('.rmm-tab-content');
 
-    // Ensure branchId is resolved immediately
-    if (!state.branchId && branchSelect && branchSelect.value) {
-        state.branchId = parseInt(branchSelect.value, 10);
-    }
-    if (!state.branchId && state.branches && state.branches.length) {
-        state.branchId = state.branches[0].id;
-    }
-
-    if (quickSettingsBtn) {
-        quickSettingsBtn.addEventListener('click', function () {
-            var settingsBtn = document.querySelector('.rmm-tab-btn[data-tab="settings"]');
-            if (settingsBtn) {
-                settingsBtn.click();
-            }
-        });
-    }
     var ordersGrid = document.getElementById('rmm-orders-grid');
     var pendingBadge = document.getElementById('rmm-pending-badge');
+    var mobilePendingBadge = document.getElementById('rmm-mobile-pending-badge');
+    var headerPendingBadge = document.getElementById('rmm-header-pending-badge');
+
     var productsBody = document.getElementById('rmm-products-body');
     var searchInput = document.getElementById('rmm-menu-search-input');
     var clearSearchBtn = document.getElementById('rmm-clear-search-btn');
     var categoryChipsWrap = document.getElementById('rmm-category-chips');
+    var categorySelectFilter = document.getElementById('rmm-category-select-filter');
+    var pageSizeSelect = document.getElementById('rmm-page-size-select');
+    var paginationButtonsEl = document.getElementById('rmm-pagination-buttons');
+    var paginationInfoEl = document.getElementById('rmm-pagination-info');
+    var tablePaginationEl = document.getElementById('rmm-table-pagination');
+
     var printFrame = document.getElementById('rmm-receipt-print-frame');
     var toggleBranchBtn = document.getElementById('rmm-toggle-branch-btn');
     var toastContainer = document.getElementById('rmm-toast-container');
@@ -121,7 +123,19 @@
     var statTotalFoods = document.getElementById('rmm-stat-total-foods');
     var statInstockFoods = document.getElementById('rmm-stat-instock-foods');
     var statOutofstockFoods = document.getElementById('rmm-stat-outofstock-foods');
+    var statTotalOrders = document.getElementById('rmm-stat-total-orders');
+    var statPendingOrders = document.getElementById('rmm-stat-pending-orders');
+    var statTotalSales = document.getElementById('rmm-stat-total-sales');
+    var statSalesCurrency = document.getElementById('rmm-stat-sales-currency');
     var allCountBadge = document.getElementById('rmm-all-count');
+
+    // Resolve branchId immediately
+    if (!state.branchId && branchSelect && branchSelect.value) {
+        state.branchId = parseInt(branchSelect.value, 10);
+    }
+    if (!state.branchId && state.branches && state.branches.length) {
+        state.branchId = state.branches[0].id;
+    }
 
     // 1. Toast Notification Helper
     function showToast(message, type) {
@@ -142,14 +156,13 @@
         var toast = document.createElement('div');
         toast.className = 'rmm-toast ' + type;
         toast.innerHTML = '<span>' + (icons[type] || '🔔') + '</span><span>' + escapeHtml(message) + '</span>';
-
         toastContainer.appendChild(toast);
 
         setTimeout(function () {
             toast.classList.add('fade-out');
             setTimeout(function () {
                 if (toast.parentNode) toast.parentNode.removeChild(toast);
-            }, 300);
+            }, 280);
         }, 3200);
     }
     window.rmmShowToast = showToast;
@@ -180,8 +193,8 @@
             var gain = audioCtx.createGain();
 
             osc1.type = 'sine';
-            osc1.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
-            osc1.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3); // A5
+            osc1.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+            osc1.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.3);
 
             osc2.type = 'triangle';
             osc2.frequency.setValueAtTime(440, audioCtx.currentTime);
@@ -202,49 +215,104 @@
         }
     }
 
-    if (audioBtn) {
-        audioBtn.addEventListener('click', function () {
-            state.audioEnabled = !state.audioEnabled;
+    function toggleAudioAlert() {
+        state.audioEnabled = !state.audioEnabled;
+        if (audioBtn) {
             audioBtn.classList.toggle('active', state.audioEnabled);
-            if (state.audioEnabled) {
-                playChime();
-                showToast('صدای زنگ سفارش فعال شد.', 'info');
-            } else {
-                showToast('صدای زنگ سفارش غیرفعال شد.', 'info');
-            }
-        });
+        }
+        if (state.audioEnabled) {
+            playChime();
+            showToast('صدای زنگ سفارش فعال شد.', 'info');
+        } else {
+            showToast('صدای زنگ سفارش غیرفعال شد.', 'info');
+        }
     }
 
-    // 4. Tab Navigation
-    tabBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var tab = btn.getAttribute('data-tab');
-            state.activeTab = tab;
+    if (audioBtn) {
+        audioBtn.addEventListener('click', toggleAudioAlert);
+    }
 
-            tabBtns.forEach(function (b) { b.classList.remove('active'); });
-            tabContents.forEach(function (c) { c.classList.remove('active'); });
+    // 4. Unified Tab Navigation (Desktop Sidebar + Mobile Bottom Nav + Mobile Drawer)
+    function switchTab(tab) {
+        if (!tab) return;
+        var target = document.getElementById('tab-' + tab);
+        if (!target) return;
 
-            btn.classList.add('active');
-            var target = document.getElementById('tab-' + tab);
-            if (target) target.classList.add('active');
+        state.activeTab = tab;
 
-            if (tab === 'menu') {
-                fetchProducts();
-            } else if (tab === 'orders') {
-                fetchOrders();
-            }
+        document.querySelectorAll('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab]').forEach(function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
         });
+
+        tabContents.forEach(function (c) {
+            c.classList.remove('active');
+        });
+        target.classList.add('active');
+
+        if (tab === 'menu' && config.can_view_catalog) {
+            fetchProducts();
+        } else if (tab === 'orders') {
+            fetchOrders();
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab]');
+        if (tabTrigger) {
+            e.preventDefault();
+            var tab = tabTrigger.getAttribute('data-tab');
+            switchTab(tab);
+            closeMobileDrawer();
+        }
     });
+
+    // Mobile Drawer Handlers
+    var mobileMenuBtn = document.getElementById('rmm-mobile-menu-btn');
+    var mobileDrawerBackdrop = document.getElementById('rmm-mobile-drawer-backdrop');
+    var closeDrawerBtn = document.getElementById('rmm-close-drawer-btn');
+    var drawerThemeBtn = document.getElementById('rmm-drawer-theme-btn');
+    var drawerAudioBtn = document.getElementById('rmm-drawer-audio-btn');
+
+    function openMobileDrawer() {
+        if (mobileDrawerBackdrop) mobileDrawerBackdrop.style.display = 'flex';
+    }
+
+    function closeMobileDrawer() {
+        if (mobileDrawerBackdrop) mobileDrawerBackdrop.style.display = 'none';
+    }
+
+    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileDrawer);
+    if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeMobileDrawer);
+    if (mobileDrawerBackdrop) {
+        mobileDrawerBackdrop.addEventListener('click', function (e) {
+            if (e.target === mobileDrawerBackdrop) closeMobileDrawer();
+        });
+    }
+    if (drawerThemeBtn) {
+        drawerThemeBtn.addEventListener('click', function () {
+            togglePortalTheme();
+            closeMobileDrawer();
+        });
+    }
+    if (drawerAudioBtn) {
+        drawerAudioBtn.addEventListener('click', function () {
+            toggleAudioAlert();
+            closeMobileDrawer();
+        });
+    }
 
     // 5. Branch Selection
     if (branchSelect) {
         branchSelect.addEventListener('change', function () {
             state.branchId = parseInt(this.value, 10);
+            state.currentPage = 1;
             showToast('در حال جابجایی به شعبه جدید...', 'info');
-            fetchProducts();
             fetchOrders();
-            fetchStats();
-            fetchCurrentBranchDetails();
+            if (config.can_view_catalog) {
+                fetchProducts();
+                fetchStats();
+                fetchCurrentBranchDetails();
+            }
         });
     }
 
@@ -292,18 +360,23 @@
             });
     }
 
+    function updateBadgeCount(el, count) {
+        if (!el) return;
+        if (count > 0) {
+            el.textContent = count;
+            el.style.display = 'inline-block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
     function processNewOrdersNotification(orders) {
         var processing = orders.filter(function (o) { return o.status === 'processing'; });
         var count = processing.length;
 
-        if (pendingBadge) {
-            if (count > 0) {
-                pendingBadge.textContent = count;
-                pendingBadge.style.display = 'inline-block';
-            } else {
-                pendingBadge.style.display = 'none';
-            }
-        }
+        updateBadgeCount(pendingBadge, count);
+        updateBadgeCount(mobilePendingBadge, count);
+        updateBadgeCount(headerPendingBadge, count);
 
         var currentIds = processing.map(function (o) { return o.id; });
         var hasNew = currentIds.some(function (id) {
@@ -321,8 +394,8 @@
     function renderOrders(orders) {
         if (!ordersGrid) return;
 
-        if (orders.length === 0) {
-            ordersGrid.innerHTML = '<div class="rmm-loading-state" style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--rmm-text-muted); font-size:15px;">هیچ سفارشی در این وضعیت موجود نیست.</div>';
+        if (!orders.length) {
+            ordersGrid.innerHTML = '<div class="rmm-loading-state" style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--rmm-text-muted); font-size:14px;">هیچ سفارشی در این وضعیت موجود نیست.</div>';
             return;
         }
 
@@ -336,18 +409,15 @@
             order.items.forEach(function (it) {
                 var metaHtml = '';
                 if (it.meta && it.meta.length) {
-                    var safeMeta = it.meta.map(function(m) { return escapeHtml(m); });
+                    var safeMeta = it.meta.map(function (m) { return escapeHtml(m); });
                     metaHtml = '<div class="rmm-item-mods">' + safeMeta.join(' | ') + '</div>';
                 }
                 itemsHtml += '<li class="rmm-card-item"><div><strong>' + escapeHtml(it.quantity) + 'x</strong> ' + escapeHtml(it.name) + metaHtml + '</div><span>' + Number(it.total).toLocaleString('fa-IR') + '</span></li>';
             });
 
-            var nextStatusBtn = '';
-            if (order.status === 'processing') {
-                nextStatusBtn = '<button class="rmm-btn-status-toggle" style="background:#10b981; color:#fff;" onclick="window.rmmUpdateOrderStatus(' + order.id + ', \'completed\')">✅ تحویل شد</button>';
-            } else {
-                nextStatusBtn = '<span style="font-size:12px; color:var(--rmm-success); font-weight:bold;">✔ انجام شده</span>';
-            }
+            var nextStatusBtn = (order.status === 'processing')
+                ? '<button type="button" class="rmm-btn-status-toggle" onclick="window.rmmUpdateOrderStatus(' + order.id + ', \'completed\')">✅ تحویل شد</button>'
+                : '<span style="font-size:12px; color:var(--rmm-success); font-weight:700;">✔ انجام شده</span>';
 
             html += '<div class="rmm-order-card ' + escapeHtml(order.status) + '">' +
                 '<div class="rmm-card-header">' +
@@ -355,11 +425,11 @@
                 '<div>' + typeBadge + '</div>' +
                 '</div>' +
                 '<ul class="rmm-card-items">' + itemsHtml + '</ul>' +
-                (order.notes ? '<div style="font-size:12px; background:var(--rmm-warning-bg); color:var(--rmm-warning); padding:6px 10px; border-radius:8px; margin-bottom:10px; border:1px solid var(--rmm-warning);">📝 ' + escapeHtml(order.notes) + '</div>' : '') +
+                (order.notes ? '<div style="font-size:12px; background:var(--rmm-warning-bg); color:var(--rmm-warning); padding:6px 10px; border-radius:8px; margin-bottom:10px;">📝 ' + escapeHtml(order.notes) + '</div>' : '') +
                 '<div class="rmm-card-footer">' +
-                '<div style="font-weight:800; font-size:14px; color:var(--rmm-text);">مجموع: ' + Number(order.total).toLocaleString('fa-IR') + ' ' + escapeHtml(order.currency) + '</div>' +
+                '<div style="font-weight:800; font-size:13.5px; color:var(--rmm-text);">مجموع: ' + Number(order.total).toLocaleString('fa-IR') + ' ' + escapeHtml(order.currency) + '</div>' +
                 '<div style="display:flex; gap:8px;">' +
-                '<button class="rmm-btn-print-receipt" onclick="window.rmmPrintReceipt(' + order.id + ')">🖨️ فیش</button>' +
+                '<button type="button" class="rmm-btn-print-receipt" onclick="window.rmmPrintReceipt(' + order.id + ')">🖨️ فیش</button>' +
                 nextStatusBtn +
                 '</div>' +
                 '</div>' +
@@ -369,18 +439,17 @@
         ordersGrid.innerHTML = html;
     }
 
-    // Global order status handler
     window.rmmUpdateOrderStatus = function (orderId, newStatus) {
         apiRequest('update-order-status', 'POST', { order_id: orderId, status: newStatus })
             .then(function (res) {
                 if (res && res.success) {
                     showToast('وضعیت سفارش #' + orderId + ' به‌روز شد.', 'success');
                     fetchOrders();
+                    if (config.can_view_catalog) fetchStats();
                 }
             });
     };
 
-    // Filter Buttons for Orders
     var orderFilters = document.querySelectorAll('.rmm-order-filter');
     orderFilters.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -458,8 +527,9 @@
             });
     };
 
-    // 9. Products & Inventory Management
+    // 9. Products & Inventory Management (with Pagination & Quick Price Edit)
     function fetchProducts() {
+        if (!config.can_view_catalog) return;
         apiRequest('products', 'GET', { branch_id: state.branchId })
             .then(function (res) {
                 if (res && res.success && res.products) {
@@ -467,10 +537,9 @@
                     updateMenuStats();
                     renderCategoryChips();
                     filterAndRenderProducts();
-                } else {
-                    if (productsBody) {
-                        productsBody.innerHTML = '<tr><td colspan="7" class="rmm-center" style="padding:30px; text-align:center; color:var(--rmm-text-muted);">هیچ محصولی در ووکامرس یافت نشد.</td></tr>';
-                    }
+                } else if (productsBody) {
+                    productsBody.innerHTML = '<tr><td colspan="8" style="padding:36px; text-align:center; color:var(--rmm-text-muted);">هیچ محصولی در ووکامرس یافت نشد.</td></tr>';
+                    if (tablePaginationEl) tablePaginationEl.style.display = 'none';
                 }
             });
     }
@@ -487,44 +556,69 @@
     }
 
     function renderCategoryChips() {
-        if (!categoryChipsWrap) return;
-
-        var html = '<button class="rmm-cat-chip ' + (state.activeCategory === 'all' ? 'active' : '') + '" data-cat="all">' +
-            '<span>🍽️</span>' +
-            '<span>همه دسته‌ها</span>' +
-            '<span class="rmm-chip-count">' + state.products.length + '</span>' +
-            '</button>';
-
-        state.categories.forEach(function (cat) {
-            var count = state.products.filter(function (p) {
-                return (p.category_id && p.category_id == cat.id) ||
-                       (p.categories && p.categories.indexOf(cat.name) !== -1);
-            }).length;
-
-            var isActive = (state.activeCategory == cat.id) ? 'active' : '';
-            html += '<button class="rmm-cat-chip ' + isActive + '" data-cat="' + escapeHtml(cat.id) + '">' +
-                '<span>🍲</span>' +
-                '<span>' + escapeHtml(cat.name) + '</span>' +
-                '<span class="rmm-chip-count">' + escapeHtml(count) + '</span>' +
+        if (categoryChipsWrap) {
+            var html = '<button type="button" class="rmm-cat-chip ' + (state.activeCategory === 'all' ? 'active' : '') + '" data-cat="all">' +
+                '<span>همه غذاها</span>' +
+                '<span class="rmm-chip-count">' + state.products.length + '</span>' +
                 '</button>';
-        });
 
-        categoryChipsWrap.innerHTML = html;
+            state.categories.forEach(function (cat) {
+                var count = state.products.filter(function (p) {
+                    return (p.category_id && p.category_id == cat.id) ||
+                           (p.categories && p.categories.indexOf(cat.name) !== -1);
+                }).length;
 
-        // Attach chip click listeners
-        categoryChipsWrap.querySelectorAll('.rmm-cat-chip').forEach(function (chip) {
-            chip.addEventListener('click', function () {
-                categoryChipsWrap.querySelectorAll('.rmm-cat-chip').forEach(function (c) { c.classList.remove('active'); });
-                chip.classList.add('active');
-                state.activeCategory = chip.getAttribute('data-cat');
-                filterAndRenderProducts();
+                var isActive = (state.activeCategory == cat.id) ? 'active' : '';
+                html += '<button type="button" class="rmm-cat-chip ' + isActive + '" data-cat="' + escapeHtml(cat.id) + '">' +
+                    '<span>' + escapeHtml(cat.name) + '</span>' +
+                    '<span class="rmm-chip-count">' + escapeHtml(count) + '</span>' +
+                    '</button>';
             });
+
+            categoryChipsWrap.innerHTML = html;
+
+            categoryChipsWrap.querySelectorAll('.rmm-cat-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    state.activeCategory = chip.getAttribute('data-cat');
+                    state.currentPage = 1;
+                    syncCategoryFilterUI();
+                    filterAndRenderProducts();
+                });
+            });
+        }
+
+        if (categorySelectFilter) {
+            var selHtml = '<option value="all">همه دسته‌بندی‌ها</option>';
+            state.categories.forEach(function (cat) {
+                selHtml += '<option value="' + escapeHtml(cat.id) + '">' + escapeHtml(cat.name) + '</option>';
+            });
+            categorySelectFilter.innerHTML = selHtml;
+            categorySelectFilter.value = String(state.activeCategory);
+        }
+    }
+
+    function syncCategoryFilterUI() {
+        if (categoryChipsWrap) {
+            categoryChipsWrap.querySelectorAll('.rmm-cat-chip').forEach(function (c) {
+                c.classList.toggle('active', c.getAttribute('data-cat') == String(state.activeCategory));
+            });
+        }
+        if (categorySelectFilter) {
+            categorySelectFilter.value = String(state.activeCategory);
+        }
+    }
+
+    if (categorySelectFilter) {
+        categorySelectFilter.addEventListener('change', function () {
+            state.activeCategory = this.value;
+            state.currentPage = 1;
+            syncCategoryFilterUI();
+            filterAndRenderProducts();
         });
     }
 
     function filterAndRenderProducts() {
         var filtered = state.products.filter(function (p) {
-            // Category check
             var matchesCategory = true;
             if (state.activeCategory !== 'all') {
                 var catId = parseInt(state.activeCategory, 10);
@@ -535,7 +629,6 @@
                 matchesCategory = (p.category_id == catId) || (catName && p.categories && p.categories.indexOf(catName) !== -1);
             }
 
-            // Search query check
             var matchesSearch = true;
             if (state.searchQuery) {
                 var q = state.searchQuery.toLowerCase();
@@ -548,140 +641,315 @@
             return matchesCategory && matchesSearch;
         });
 
+        state.filteredProducts = filtered;
         renderProducts(filtered);
     }
 
     function renderProducts(products) {
         if (!productsBody) return;
-        if (products.length === 0) {
-            productsBody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:40px; color:var(--rmm-text-muted); font-size:14px;">هیچ غذایی با این مشخصات یافت نشد.</td></tr>';
+        if (!products.length) {
+            productsBody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:42px; color:var(--rmm-text-muted); font-size:13.5px;">هیچ غذایی با این مشخصات یافت نشد.</td></tr>';
+            if (tablePaginationEl) tablePaginationEl.style.display = 'none';
             return;
         }
 
+        var pageSize = parseInt(state.pageSize, 10) || 10;
+        var total = products.length;
+        var totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (state.currentPage > totalPages) state.currentPage = totalPages;
+        if (state.currentPage < 1) state.currentPage = 1;
+
+        var startIdx = (state.currentPage - 1) * pageSize;
+        var endIdx = Math.min(startIdx + pageSize, total);
+        var pageItems = products.slice(startIdx, endIdx);
+
         var badgeMap = {
-            'chef': '⭐ پیشنهاد سرآشپز',
+            'chef': '⭐ سرآشپز',
             'spicy': '🌶️ تند',
             'vegan': '🌱 گیاهی',
             'popular': '🔥 پرفروش',
             'new': '✨ جدید',
-            'custom': '🎨 اختصاصی'
+            'custom': '🎨 ویژه'
         };
 
         var html = '';
-        products.forEach(function (p) {
+        pageItems.forEach(function (p, i) {
+            var rowNumber = startIdx + i + 1;
             var checked = p.is_available ? 'checked' : '';
             var cats = (p.categories && p.categories.length) ? p.categories.join('، ') : '-';
             var badgeLabel = (p.badge_text) ? p.badge_text : (badgeMap[p.badge] || (p.badge !== 'none' && p.badge !== 'custom' ? p.badge : ''));
             var badgeIcon = (p.badge_custom_icon) ? p.badge_custom_icon : '';
-            var badgeImg = (p.badge_image) ? '<img src="' + escapeHtml(p.badge_image) + '" style="width:14px;height:14px;object-fit:contain;vertical-align:middle;margin-left:3px;border-radius:3px;">' : '';
+            var badgeImg = (p.badge_image) ? '<img src="' + escapeHtml(p.badge_image) + '" style="width:13px;height:13px;object-fit:contain;border-radius:3px;">' : '';
             var badgeHtml = (badgeLabel || badgeImg || (p.badge && p.badge !== 'none')) ? '<span class="rmm-card-badge-pill">' + badgeImg + (badgeIcon ? escapeHtml(badgeIcon) + ' ' : '') + escapeHtml(badgeLabel) + '</span>' : '';
 
+            var regFormatted = formatThousand(p.regular_price || 0) || '0';
+            var saleFormatted = p.sale_price ? formatThousand(p.sale_price) : '';
+            var displayMobilePrice = saleFormatted ? saleFormatted : regFormatted;
+
+            var stockPillHtml = p.is_available
+                ? '<span class="rmm-stock-pill is-in">📦 موجود</span>'
+                : '<span class="rmm-stock-pill is-out">✕ ناموجود</span>';
+
+            var statusPillHtml = '<span class="rmm-status-text-pill ' + (p.is_available ? 'is-in' : 'is-out') + '" data-toggle-id="' + p.id + '">' + (p.is_available ? 'فعال' : 'غیرفعال') + '</span>';
+
+            var actionsHtml = '';
+            if (config.can_manage_menu) {
+                actionsHtml =
+                    '<button type="button" class="rmm-table-btn btn-edit" title="ویرایش کامل غذا" onclick="window.rmmEditFood(' + p.id + ')">' +
+                    '  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
+                    '</button>' +
+                    '<button type="button" class="rmm-table-btn btn-delete" title="حذف" onclick="window.rmmDeleteFood(' + p.id + ')">' +
+                    '  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+                    '</button>' +
+                    '<button type="button" class="rmm-table-btn btn-more" title="گزینه‌های بیشتر" data-more-id="' + p.id + '">' +
+                    '  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>' +
+                    '</button>' +
+                    '<div class="rmm-row-dropdown" id="rmm-dropdown-' + p.id + '">' +
+                    '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmOpenQuickPrice(' + p.id + ')">💰 ویرایش سریع قیمت</button>' +
+                    '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmEditFood(' + p.id + ')">✏️ ویرایش کامل غذا</button>' +
+                    '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmQuickToggleStock(' + p.id + ')">🔄 تغییر وضعیت موجودی</button>' +
+                    '  <button type="button" class="rmm-row-dropdown-item danger" onclick="window.rmmDeleteFood(' + p.id + ')">🗑️ انتقال به زباله‌دان</button>' +
+                    '</div>';
+            }
+
             html += '<tr class="rmm-food-row-card">' +
-                '<td class="rmm-cell-thumb"><img src="' + escapeHtml(p.image) + '" class="rmm-food-thumb" alt="" loading="lazy"></td>' +
+                '<td class="rmm-cell-thumb">' +
+                '  <div class="rmm-thumb-cell-inner">' +
+                '    <span class="rmm-row-drag-dots" aria-hidden="true">⋮⋮</span>' +
+                '    <img src="' + escapeHtml(p.image) + '" class="rmm-food-thumb" alt="" loading="lazy">' +
+                '  </div>' +
+                '</td>' +
                 '<td class="rmm-cell-info">' +
                 '  <div class="rmm-row-title-wrap">' +
-                '    <div class="rmm-row-title">' + escapeHtml(p.name) + badgeHtml + '</div>' +
+                '    <div class="rmm-row-title"><span class="rmm-row-index">' + rowNumber.toLocaleString('fa-IR') + '.</span> <span>' + escapeHtml(p.name) + '</span>' + badgeHtml + '</div>' +
                 (p.name_en ? '    <div class="rmm-row-title-en">' + escapeHtml(p.name_en) + '</div>' : '') +
                 '  </div>' +
                 '</td>' +
                 '<td class="rmm-cell-cat"><span class="rmm-cat-badge">' + escapeHtml(cats) + '</span></td>' +
                 '<td class="rmm-cell-reg-price">' +
-                '  <div class="rmm-price-control-group">' +
-                '    <span class="rmm-mobile-cell-label">قیمت عادی:</span>' +
-                '    <div class="rmm-input-unit-wrap">' +
-                '      <input type="text" inputmode="numeric" class="rmm-price-input" data-id="' + p.id + '" data-field="reg" value="' + formatThousand(p.regular_price || 0) + '">' +
-                '      <span class="rmm-cell-unit">تومان</span>' +
-                '    </div>' +
-                '  </div>' +
+                '  <button type="button" class="rmm-price-display-btn" onclick="window.rmmOpenQuickPrice(' + p.id + ')" title="کلیک برای ویرایش سریع قیمت">' +
+                '    <span>' + escapeHtml(displayMobilePrice) + '</span>' +
+                '    <span class="rmm-mobile-only" style="font-size:11px; font-weight:600; opacity:0.8;">تومان</span>' +
+                '    <span class="rmm-price-edit-hint">✏️</span>' +
+                '  </button>' +
                 '</td>' +
                 '<td class="rmm-cell-sale-price">' +
-                '  <div class="rmm-price-control-group">' +
-                '    <span class="rmm-mobile-cell-label">قیمت ویژه:</span>' +
-                '    <div class="rmm-input-unit-wrap">' +
-                '      <input type="text" inputmode="numeric" class="rmm-price-input" data-id="' + p.id + '" data-field="sale" value="' + (p.sale_price ? formatThousand(p.sale_price) : '') + '" placeholder="-">' +
-                '      <span class="rmm-cell-unit">تومان</span>' +
-                '    </div>' +
-                '  </div>' +
+                (saleFormatted
+                    ? '<button type="button" class="rmm-price-display-btn rmm-sale-price-val" onclick="window.rmmOpenQuickPrice(' + p.id + ')">' + escapeHtml(saleFormatted) + '</button>'
+                    : '<button type="button" class="rmm-price-display-btn rmm-sale-dash" onclick="window.rmmOpenQuickPrice(' + p.id + ')">-</button>') +
                 '</td>' +
-                '<td class="rmm-cell-stock">' +
-                '  <div class="rmm-stock-control-group">' +
-                '    <span class="rmm-mobile-cell-label">موجودی شعبه:</span>' +
-                '    <div class="rmm-stock-toggle-box">' +
-                '      <label class="rmm-switch" title="' + (p.is_available ? 'موجود در این شعبه' : 'ناموجود') + '">' +
-                '        <input type="checkbox" class="rmm-stock-toggle" data-id="' + p.id + '" ' + checked + '>' +
-                '        <span class="rmm-slider"></span>' +
-                '      </label>' +
-                '      <span class="rmm-stock-status-pill ' + (p.is_available ? 'is-in' : 'is-out') + '">' + (p.is_available ? 'موجود' : 'ناموجود') + '</span>' +
-                '    </div>' +
+                '<td class="rmm-cell-stock">' + stockPillHtml + '</td>' +
+                '<td class="rmm-cell-status">' +
+                '  <div class="rmm-status-cell-wrap">' +
+                '    <label class="rmm-switch" title="' + (p.is_available ? 'موجود در این شعبه' : 'ناموجود') + '">' +
+                '      <input type="checkbox" class="rmm-stock-toggle" data-id="' + p.id + '" ' + checked + '>' +
+                '      <span class="rmm-slider"></span>' +
+                '    </label>' +
+                statusPillHtml +
                 '  </div>' +
                 '</td>' +
                 '<td class="rmm-cell-actions">' +
-                '  <div class="rmm-action-btn-group">' +
-                '    <button type="button" class="rmm-table-btn btn-save" title="ذخیره قیمت" onclick="window.rmmSavePrice(' + p.id + ')"><svg width="15" height="15" style="vertical-align:middle; display:inline-block;" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M17 21.25H7C3.35 21.25 1.25 19.15 1.25 15.5V8.5C1.25 4.85 3.35 2.75 7 2.75H14C14.41 2.75 14.75 3.09 14.75 3.5C14.75 3.91 14.41 4.25 14 4.25H7C4.14 4.25 2.75 5.64 2.75 8.5V15.5C2.75 18.36 4.14 19.75 7 19.75H17C19.86 19.75 21.25 18.36 21.25 15.5V10.5C21.25 10.09 21.59 9.75 22 9.75C22.41 9.75 22.75 10.09 22.75 10.5V15.5C22.75 19.15 20.65 21.25 17 21.25Z"/> <path d="M11.9998 12.8707C11.1598 12.8707 10.3098 12.6108 9.65978 12.0808L6.52978 9.58076C6.20978 9.32076 6.14978 8.85075 6.40978 8.53075C6.66978 8.21075 7.13977 8.15076 7.45977 8.41076L10.5898 10.9108C11.3498 11.5208 12.6398 11.5208 13.3998 10.9108L14.5798 9.97076C14.8998 9.71076 15.3798 9.76075 15.6298 10.0908C15.8898 10.4108 15.8398 10.8908 15.5098 11.1408L14.3298 12.0808C13.6898 12.6108 12.8398 12.8707 11.9998 12.8707Z"/> <path d="M19.5 8.75C17.71 8.75 16.25 7.29 16.25 5.5C16.25 3.71 17.71 2.25 19.5 2.25C21.29 2.25 22.75 3.71 22.75 5.5C22.75 7.29 21.29 8.75 19.5 8.75ZM19.5 3.75C18.54 3.75 17.75 4.54 17.75 5.5C17.75 6.46 18.54 7.25 19.5 7.25C20.46 7.25 21.25 6.46 21.25 5.5C21.25 4.54 20.46 3.75 19.5 3.75Z"/> </svg> <span>ثبت قیمت</span></button>' +
-                '    <button type="button" class="rmm-table-btn btn-edit" title="ویرایش کامل غذا" onclick="window.rmmEditFood(' + p.id + ')"><svg width="15" height="15" style="vertical-align:middle; display:inline-block;" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M15 22.75H9C3.57 22.75 1.25 20.43 1.25 15V9C1.25 3.57 3.57 1.25 9 1.25H11C11.41 1.25 11.75 1.59 11.75 2C11.75 2.41 11.41 2.75 11 2.75H9C4.39 2.75 2.75 4.39 2.75 9V15C2.75 19.61 4.39 21.25 9 21.25H15C19.61 21.25 21.25 19.61 21.25 15V13C21.25 12.59 21.59 12.25 22 12.25C22.41 12.25 22.75 12.59 22.75 13V15C22.75 20.43 20.43 22.75 15 22.75Z"/> <path d="M8.50008 17.6905C7.89008 17.6905 7.33008 17.4705 6.92008 17.0705C6.43008 16.5805 6.22008 15.8705 6.33008 15.1205L6.76008 12.1105C6.84008 11.5305 7.22008 10.7805 7.63008 10.3705L15.5101 2.49055C17.5001 0.500547 19.5201 0.500547 21.5101 2.49055C22.6001 3.58055 23.0901 4.69055 22.9901 5.80055C22.9001 6.70055 22.4201 7.58055 21.5101 8.48055L13.6301 16.3605C13.2201 16.7705 12.4701 17.1505 11.8901 17.2305L8.88008 17.6605C8.75008 17.6905 8.62008 17.6905 8.50008 17.6905ZM16.5701 3.55055L8.69008 11.4305C8.50008 11.6205 8.28008 12.0605 8.24008 12.3205L7.81008 15.3305C7.77008 15.6205 7.83008 15.8605 7.98008 16.0105C8.13008 16.1605 8.37008 16.2205 8.66008 16.1805L11.6701 15.7505C11.9301 15.7105 12.3801 15.4905 12.5601 15.3005L20.4401 7.42055C21.0901 6.77055 21.4301 6.19055 21.4801 5.65055C21.5401 5.00055 21.2001 4.31055 20.4401 3.54055C18.8401 1.94055 17.7401 2.39055 16.5701 3.55055Z"/> <path d="M19.8501 9.83027C19.7801 9.83027 19.7101 9.82027 19.6501 9.80027C17.0201 9.06027 14.9301 6.97027 14.1901 4.34027C14.0801 3.94027 14.3101 3.53027 14.7101 3.41027C15.1101 3.30027 15.5201 3.53027 15.6301 3.93027C16.2301 6.06027 17.9201 7.75027 20.0501 8.35027C20.4501 8.46027 20.6801 8.88027 20.5701 9.28027C20.4801 9.62027 20.1801 9.83027 19.8501 9.83027Z"/> </svg> <span>ویرایش</span></button>' +
-                '    <button type="button" class="rmm-table-btn btn-delete" title="حذف" onclick="window.rmmDeleteFood(' + p.id + ')"><svg width="15" height="15" style="vertical-align:middle; display:inline-block;" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M13.3901 18.1091C13.2001 18.1091 13.0101 18.0391 12.8601 17.8891L10.1001 15.1291C9.81007 14.8391 9.81007 14.3591 10.1001 14.0691C10.3901 13.7791 10.8701 13.7791 11.1601 14.0691L13.9201 16.8291C14.2101 17.1191 14.2101 17.5991 13.9201 17.8891C13.7801 18.0391 13.5901 18.1091 13.3901 18.1091Z"/> <path d="M10.61 18.1403C10.42 18.1403 10.23 18.0703 10.08 17.9203C9.79005 17.6303 9.79005 17.1503 10.08 16.8603L12.84 14.1003C13.13 13.8103 13.61 13.8103 13.9 14.1003C14.19 14.3903 14.19 14.8703 13.9 15.1603L11.14 17.9203C10.99 18.0703 10.8 18.1403 10.61 18.1403Z"/> <path d="M5.18988 6.37945C4.99988 6.37945 4.79988 6.29945 4.65988 6.15945C4.36988 5.86945 4.36988 5.38945 4.65988 5.09945L8.28988 1.46945C8.57988 1.17945 9.05988 1.17945 9.34988 1.46945C9.63988 1.75945 9.63988 2.23945 9.34988 2.52945L5.71988 6.15945C5.56988 6.29945 5.37988 6.37945 5.18988 6.37945Z"/> <path d="M18.8101 6.37945C18.6201 6.37945 18.4301 6.30945 18.2801 6.15945L14.6501 2.52945C14.3601 2.23945 14.3601 1.75945 14.6501 1.46945C14.9401 1.17945 15.4201 1.17945 15.7101 1.46945L19.3401 5.09945C19.6301 5.38945 19.6301 5.86945 19.3401 6.15945C19.2001 6.29945 19.0001 6.37945 18.8101 6.37945Z"/> <path d="M20.21 10.5996C20.14 10.5996 20.07 10.5996 20 10.5996H19.77H4C3.3 10.6096 2.5 10.6096 1.92 10.0296C1.46 9.57961 1.25 8.87961 1.25 7.84961C1.25 5.09961 3.26 5.09961 4.22 5.09961H19.78C20.74 5.09961 22.75 5.09961 22.75 7.84961C22.75 8.88961 22.54 9.57961 22.08 10.0296C21.56 10.5496 20.86 10.5996 20.21 10.5996ZM4.22 9.09961H20.01C20.46 9.10961 20.88 9.10961 21.02 8.96961C21.09 8.89961 21.24 8.65961 21.24 7.84961C21.24 6.71961 20.96 6.59961 19.77 6.59961H4.22C3.03 6.59961 2.75 6.71961 2.75 7.84961C2.75 8.65961 2.91 8.89961 2.97 8.96961C3.11 9.09961 3.54 9.09961 3.98 9.09961H4.22Z"/> <path d="M14.89 22.7507H8.86C5.28 22.7507 4.48 20.6207 4.17 18.7707L2.76 10.1207C2.69 9.71073 2.97 9.33073 3.38 9.26073C3.79 9.19073 4.17 9.47073 4.24 9.88073L5.65 18.5207C5.94 20.2907 6.54 21.2507 8.86 21.2507H14.89C17.46 21.2507 17.75 20.3507 18.08 18.6107L19.76 9.86073C19.84 9.45073 20.23 9.18073 20.64 9.27073C21.05 9.35073 21.31 9.74073 21.23 10.1507L19.55 18.9007C19.16 20.9307 18.51 22.7507 14.89 22.7507Z"/> </svg></button>' +
-                '  </div>' +
+                '  <div class="rmm-action-btn-group">' + actionsHtml + '</div>' +
                 '</td>' +
                 '</tr>';
         });
 
         productsBody.innerHTML = html;
+        renderPagination(total, totalPages, startIdx + 1, endIdx);
+        bindProductRowListeners();
+    }
 
-        // Attach event listeners for stock toggles
-        document.querySelectorAll('.rmm-stock-toggle').forEach(function (toggle) {
-            toggle.addEventListener('change', function () {
-                var pId = this.getAttribute('data-id');
-                var status = this.checked ? 'instock' : 'outofstock';
-                
-                // Optimistic UI update
-                var food = state.products.find(function (f) { return f.id == pId; });
-                if (food) food.is_available = (status === 'instock');
-                updateMenuStats();
+    function renderPagination(total, totalPages, fromNum, toNum) {
+        if (!tablePaginationEl) return;
+        tablePaginationEl.style.display = 'flex';
 
-                apiRequest('toggle-stock', 'POST', {
-                    product_id: pId,
-                    branch_id: state.branchId,
-                    status: status
-                }).then(function (res) {
-                    if (res && res.success) {
-                        showToast('وضعیت موجودی غذا به‌روزرسانی شد.', 'success');
-                    } else {
-                        showToast('خطا در به‌روزرسانی موجودی', 'error');
-                        fetchProducts();
-                    }
-                });
+        if (paginationInfoEl) {
+            paginationInfoEl.textContent = 'نمایش ' + fromNum.toLocaleString('fa-IR') + ' تا ' + toNum.toLocaleString('fa-IR') + ' از ' + total.toLocaleString('fa-IR') + ' غذا';
+        }
+
+        if (!paginationButtonsEl) return;
+        if (totalPages <= 1) {
+            paginationButtonsEl.innerHTML = '';
+            return;
+        }
+
+        var btnHtml = '<button type="button" class="rmm-page-btn" data-page="' + (state.currentPage - 1) + '" ' + (state.currentPage <= 1 ? 'disabled' : '') + '>&lsaquo;</button>';
+
+        var startP = Math.max(1, state.currentPage - 2);
+        var endP = Math.min(totalPages, startP + 4);
+        if (endP - startP < 4) startP = Math.max(1, endP - 4);
+
+        for (var p = startP; p <= endP; p++) {
+            btnHtml += '<button type="button" class="rmm-page-btn ' + (p === state.currentPage ? 'active' : '') + '" data-page="' + p + '">' + p.toLocaleString('fa-IR') + '</button>';
+        }
+
+        btnHtml += '<button type="button" class="rmm-page-btn" data-page="' + (state.currentPage + 1) + '" ' + (state.currentPage >= totalPages ? 'disabled' : '') + '>&rsaquo;</button>';
+        paginationButtonsEl.innerHTML = btnHtml;
+
+        paginationButtonsEl.querySelectorAll('.rmm-page-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                if (this.disabled) return;
+                state.currentPage = parseInt(this.getAttribute('data-page'), 10) || 1;
+                renderProducts(state.filteredProducts);
             });
         });
     }
 
-    // Save Price Inline
-    window.rmmSavePrice = function (productId) {
-        var regInput = document.querySelector('.rmm-price-input[data-id="' + productId + '"][data-field="reg"]');
-        var saleInput = document.querySelector('.rmm-price-input[data-id="' + productId + '"][data-field="sale"]');
+    if (pageSizeSelect) {
+        pageSizeSelect.addEventListener('change', function () {
+            state.pageSize = parseInt(this.value, 10) || 10;
+            state.currentPage = 1;
+            renderProducts(state.filteredProducts);
+        });
+    }
 
-        var regVal = regInput ? regInput.value.replace(/,/g, '').trim() : '0';
-        var saleVal = (saleInput && saleInput.value) ? saleInput.value.replace(/,/g, '').trim() : '';
-        var regPrice = parseFloat(regVal) || 0;
-        var salePrice = saleVal ? parseFloat(saleVal) : null;
+    function performStockToggle(pId, newAvailable) {
+        var status = newAvailable ? 'instock' : 'outofstock';
+        var food = state.products.find(function (f) { return f.id == pId; });
+        if (food) food.is_available = newAvailable;
+        updateMenuStats();
+        renderProducts(state.filteredProducts);
 
-        apiRequest('update-price', 'POST', {
-            product_id: productId,
+        apiRequest('toggle-stock', 'POST', {
+            product_id: pId,
             branch_id: state.branchId,
-            regular_price: regPrice,
-            sale_price: salePrice
+            status: status
         }).then(function (res) {
             if (res && res.success) {
-                showToast('قیمت غذا با موفقیت برای این شعبه ثبت شد.', 'success');
+                showToast('وضعیت موجودی غذا به‌روزرسانی شد.', 'success');
             } else {
-                showToast('خطا در ثبت قیمت', 'error');
+                showToast('خطا در به‌روزرسانی موجودی', 'error');
+                fetchProducts();
             }
         });
+    }
+
+    window.rmmQuickToggleStock = function (pId) {
+        closeAllRowDropdowns();
+        var food = state.products.find(function (f) { return f.id == pId; });
+        if (!food) return;
+        performStockToggle(pId, !food.is_available);
     };
+
+    function closeAllRowDropdowns() {
+        document.querySelectorAll('.rmm-row-dropdown.is-open').forEach(function (dd) {
+            dd.classList.remove('is-open');
+        });
+    }
+
+    function bindProductRowListeners() {
+        document.querySelectorAll('.rmm-stock-toggle').forEach(function (toggle) {
+            toggle.addEventListener('change', function () {
+                var pId = this.getAttribute('data-id');
+                performStockToggle(pId, this.checked);
+            });
+        });
+
+        // Mobile status pill click also toggles stock
+        document.querySelectorAll('.rmm-status-text-pill[data-toggle-id]').forEach(function (pill) {
+            pill.addEventListener('click', function () {
+                if (window.innerWidth > 959) return;
+                var pId = this.getAttribute('data-toggle-id');
+                window.rmmQuickToggleStock(pId);
+            });
+        });
+
+        document.querySelectorAll('.rmm-table-btn.btn-more[data-more-id]').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var pid = this.getAttribute('data-more-id');
+                var dd = document.getElementById('rmm-dropdown-' + pid);
+                var wasOpen = dd && dd.classList.contains('is-open');
+                closeAllRowDropdowns();
+                if (dd && !wasOpen) {
+                    dd.classList.add('is-open');
+                }
+            });
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.rmm-action-btn-group')) {
+            closeAllRowDropdowns();
+        }
+    });
+
+    // Quick Price Modal
+    var quickPriceModal = document.getElementById('rmm-quick-price-modal');
+    var quickPriceForm = document.getElementById('rmm-quick-price-form');
+    var closeQuickPriceBtn = document.getElementById('rmm-close-quick-price-btn');
+    var cancelQuickPriceBtn = document.getElementById('rmm-cancel-quick-price-btn');
+
+    window.rmmOpenQuickPrice = function (productId) {
+        closeAllRowDropdowns();
+        if (!config.can_manage_menu || !quickPriceModal) return;
+        var food = state.products.find(function (p) { return p.id == productId; });
+        if (!food) return;
+
+        document.getElementById('rmm-qp-product-id').value = food.id;
+        document.getElementById('rmm-quick-price-food-name').textContent = food.name;
+        document.getElementById('rmm-qp-regular').value = formatThousand(food.regular_price || 0);
+        document.getElementById('rmm-qp-sale').value = food.sale_price ? formatThousand(food.sale_price) : '';
+
+        quickPriceModal.style.display = 'flex';
+        setTimeout(function () {
+            document.getElementById('rmm-qp-regular').focus();
+        }, 50);
+    };
+
+    function closeQuickPriceModal() {
+        if (quickPriceModal) quickPriceModal.style.display = 'none';
+    }
+
+    if (closeQuickPriceBtn) closeQuickPriceBtn.addEventListener('click', closeQuickPriceModal);
+    if (cancelQuickPriceBtn) cancelQuickPriceBtn.addEventListener('click', closeQuickPriceModal);
+    if (quickPriceModal) {
+        quickPriceModal.addEventListener('click', function (e) {
+            if (e.target === quickPriceModal) closeQuickPriceModal();
+        });
+    }
+
+    if (quickPriceForm) {
+        quickPriceForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var productId = parseInt(document.getElementById('rmm-qp-product-id').value, 10) || 0;
+            var regRaw = document.getElementById('rmm-qp-regular').value.replace(/,/g, '').trim();
+            var saleRaw = document.getElementById('rmm-qp-sale').value.replace(/,/g, '').trim();
+            var regPrice = parseFloat(regRaw) || 0;
+            var salePrice = (saleRaw && parseFloat(saleRaw) > 0 && parseFloat(saleRaw) < regPrice) ? parseFloat(saleRaw) : null;
+
+            var saveBtn = document.getElementById('rmm-save-quick-price-btn');
+            if (saveBtn) saveBtn.disabled = true;
+
+            apiRequest('update-price', 'POST', {
+                product_id: productId,
+                branch_id: state.branchId,
+                regular_price: regPrice,
+                sale_price: salePrice
+            }).then(function (res) {
+                if (res && res.success) {
+                    var food = state.products.find(function (p) { return p.id == productId; });
+                    if (food) {
+                        food.regular_price = regPrice;
+                        food.sale_price = salePrice || '';
+                    }
+                    renderProducts(state.filteredProducts);
+                    closeQuickPriceModal();
+                    showToast('قیمت غذا با موفقیت برای این شعبه ثبت شد.', 'success');
+                } else {
+                    showToast((res && res.message) ? res.message : 'خطا در ثبت قیمت', 'error');
+                }
+            }).finally(function () {
+                if (saveBtn) saveBtn.disabled = false;
+            });
+        });
+    }
 
     // Search input handler
     if (searchInput) {
         searchInput.addEventListener('input', function () {
             state.searchQuery = this.value.trim();
+            state.currentPage = 1;
             if (clearSearchBtn) {
                 clearSearchBtn.style.display = state.searchQuery ? 'block' : 'none';
             }
@@ -693,6 +961,7 @@
         clearSearchBtn.addEventListener('click', function () {
             searchInput.value = '';
             state.searchQuery = '';
+            state.currentPage = 1;
             clearSearchBtn.style.display = 'none';
             filterAndRenderProducts();
             searchInput.focus();
@@ -710,7 +979,7 @@
         var targetUrl = window.location.origin + '/?branch=' + state.branchId + '&table=' + tableNo;
         var qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(targetUrl);
 
-        qrPreviewArea.innerHTML = '<div style="border:2px dashed var(--rmm-secondary); border-radius:16px; padding:24px; text-align:center; max-width:280px; background:var(--rmm-glass-bg); backdrop-filter:var(--rmm-glass-blur); box-shadow:var(--rmm-glass-shadow);">' +
+        qrPreviewArea.innerHTML = '<div style="border:2px dashed var(--rmm-primary); border-radius:16px; padding:24px; text-align:center; max-width:280px; background:var(--rmm-bg-tertiary); box-shadow:var(--rmm-glass-shadow);">' +
             '<h3 style="margin-bottom:12px; font-weight:800; color:var(--rmm-text);">میز شماره ' + tableNo + '</h3>' +
             '<img src="' + qrImgUrl + '" style="width:200px; height:200px; display:block; margin:0 auto 12px; border-radius:8px;" alt="">' +
             '<p style="font-size:12px; color:var(--rmm-text-muted);">اسکن برای سفارش آنلاین مستقیم</p>' +
@@ -732,6 +1001,7 @@
             var qrImgUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(targetUrl);
 
             var w = window.open('', '_blank');
+            if (!w) return;
             w.document.write('<html><head><title>میز ' + t + '</title><style>body { text-align:center; font-family:tahoma; padding:40px; } .card { border:2px dashed #000; padding:30px; display:inline-block; border-radius:12px; }</style></head><body>' +
                 '<div class="card">' +
                 '<h2>میز شماره ' + t + '</h2>' +
@@ -746,9 +1016,26 @@
 
     // 11. Fetch Stats & Branch Shift
     function fetchStats() {
+        if (!config.can_view_catalog) return;
         apiRequest('stats', 'GET', { branch_id: state.branchId })
             .then(function (res) {
-                if (res && res.success && toggleBranchBtn) {
+                if (!res || !res.success) return;
+
+                if (statTotalOrders) {
+                    statTotalOrders.textContent = Number(res.total_orders || 0).toLocaleString('fa-IR');
+                }
+                if (statPendingOrders) {
+                    statPendingOrders.textContent = Number(res.pending_orders || 0).toLocaleString('fa-IR');
+                }
+                if (statTotalSales) {
+                    var salesNum = Math.round(Number(res.total_sales || 0));
+                    statTotalSales.textContent = salesNum.toLocaleString('fa-IR');
+                }
+                if (statSalesCurrency && res.currency) {
+                    statSalesCurrency.textContent = res.currency;
+                }
+
+                if (toggleBranchBtn) {
                     if (res.branch_is_open) {
                         toggleBranchBtn.className = 'rmm-btn-status open';
                         toggleBranchBtn.textContent = '🟢 شعبه باز است (کلیک برای بستن)';
@@ -793,6 +1080,7 @@
     var categorySelect = document.getElementById('rmm-food-form-category');
 
     function fetchCategories() {
+        if (!config.can_view_catalog) return;
         apiRequest('categories', 'GET').then(function (res) {
             if (res && res.success && res.categories) {
                 state.categories = res.categories;
@@ -827,6 +1115,12 @@
         var prepTimeEl = document.getElementById('rmm-food-form-prep-time');
         var ingredientsEl = document.getElementById('rmm-food-form-ingredients');
         var badgeEl = document.getElementById('rmm-food-form-badge');
+        var badgeTextEl = document.getElementById('rmm-food-form-badge-text');
+        var badgeIconEl = document.getElementById('rmm-food-form-badge-icon');
+        var badgeImageEl = document.getElementById('rmm-food-form-badge-image');
+        var badgeExtraBox = document.getElementById('rmm-badge-extra-settings');
+        var badgePreviewBox = document.getElementById('rmm-badge-img-preview');
+        var badgeImgTag = document.getElementById('rmm-badge-img-tag');
 
         if (product) {
             titleEl.textContent = 'ویرایش غذا: ' + product.name;
@@ -839,12 +1133,6 @@
             prepTimeEl.value = product.prep_time || '';
             ingredientsEl.value = product.ingredients || '';
             badgeEl.value = product.badge || 'none';
-            var badgeTextEl = document.getElementById('rmm-food-form-badge-text');
-            var badgeIconEl = document.getElementById('rmm-food-form-badge-icon');
-            var badgeImageEl = document.getElementById('rmm-food-form-badge-image');
-            var badgeExtraBox = document.getElementById('rmm-badge-extra-settings');
-            var badgePreviewBox = document.getElementById('rmm-badge-img-preview');
-            var badgeImgTag = document.getElementById('rmm-badge-img-tag');
 
             if (badgeTextEl) badgeTextEl.value = product.badge_text || '';
             if (badgeIconEl) badgeIconEl.value = product.badge_custom_icon || '';
@@ -861,8 +1149,16 @@
                 categorySelect.value = product.category_id;
             }
 
-            // Populate multilingual translations
-            document.querySelectorAll('.rmm-trans-name-input').forEach(function(inp) {
+            var prodBranches = Array.isArray(product.branches) ? product.branches.map(function (b) { return parseInt(b, 10); }) : [];
+            document.querySelectorAll('.rmm-branch-checkbox').forEach(function (cb) {
+                if (prodBranches.length > 0) {
+                    cb.checked = prodBranches.indexOf(parseInt(cb.value, 10)) !== -1;
+                } else {
+                    cb.checked = true;
+                }
+            });
+
+            document.querySelectorAll('.rmm-trans-name-input').forEach(function (inp) {
                 var lang = inp.getAttribute('data-lang');
                 var descInp = document.querySelector('.rmm-trans-desc-input[data-lang="' + lang + '"]');
                 var ingInp = document.querySelector('.rmm-trans-ingredients-input[data-lang="' + lang + '"]');
@@ -882,9 +1178,8 @@
                 }
             });
 
-            // Populate images
             state.currentMainImage = (product.image_id && product.image) ? { id: product.image_id, url: product.image } : { id: 0, url: '' };
-            state.currentGallery = (product.gallery && Array.isArray(product.gallery)) ? product.gallery.map(function(g){ return { id: g.id, url: g.url }; }) : [];
+            state.currentGallery = (product.gallery && Array.isArray(product.gallery)) ? product.gallery.map(function (g) { return { id: g.id, url: g.url }; }) : [];
             renderMainImageUI();
             renderGalleryUI();
         } else {
@@ -899,23 +1194,20 @@
             ingredientsEl.value = '';
             badgeEl.value = 'none';
 
-            var badgeTextEl = document.getElementById('rmm-food-form-badge-text');
-            var badgeIconEl = document.getElementById('rmm-food-form-badge-icon');
-            var badgeImageEl = document.getElementById('rmm-food-form-badge-image');
-            var badgeExtraBox = document.getElementById('rmm-badge-extra-settings');
-            var badgePreviewBox = document.getElementById('rmm-badge-img-preview');
             if (badgeTextEl) badgeTextEl.value = '';
             if (badgeIconEl) badgeIconEl.value = '';
             if (badgeImageEl) badgeImageEl.value = '';
             if (badgeExtraBox) badgeExtraBox.style.display = 'none';
             if (badgePreviewBox) badgePreviewBox.style.display = 'none';
 
-            // Clear multilingual translations
-            document.querySelectorAll('.rmm-trans-name-input').forEach(function(inp) { inp.value = ''; });
-            document.querySelectorAll('.rmm-trans-desc-input').forEach(function(inp) { inp.value = ''; });
-            document.querySelectorAll('.rmm-trans-ingredients-input').forEach(function(inp) { inp.value = ''; });
+            document.querySelectorAll('.rmm-branch-checkbox').forEach(function (cb) {
+                cb.checked = true;
+            });
 
-            // Clear images
+            document.querySelectorAll('.rmm-trans-name-input, .rmm-trans-desc-input, .rmm-trans-ingredients-input').forEach(function (inp) {
+                inp.value = '';
+            });
+
             state.currentMainImage = { id: 0, url: '' };
             state.currentGallery = [];
             renderMainImageUI();
@@ -993,7 +1285,6 @@
         });
     }
 
-    // Main image file selection
     var mainFileInput = document.getElementById('rmm-main-image-file');
     var mainDropArea = document.getElementById('rmm-main-image-drop');
     var changeMainBtn = document.getElementById('rmm-btn-change-main-img');
@@ -1076,7 +1367,6 @@
         });
     }
 
-    // Gallery images selection
     var addGalleryBtn = document.getElementById('rmm-btn-add-gallery');
     var galleryFileInput = document.getElementById('rmm-gallery-image-file');
 
@@ -1093,11 +1383,7 @@
 
             showToast('در حال بارگذاری ' + files.length + ' تصویر در آلبوم...', 'info');
 
-            var uploadPromises = files.map(function (f) {
-                return uploadImageFile(f);
-            });
-
-            Promise.all(uploadPromises).then(function (results) {
+            Promise.all(files.map(uploadImageFile)).then(function (results) {
                 var addedCount = 0;
                 results.forEach(function (res) {
                     if (res && res.success && res.id) {
@@ -1114,7 +1400,6 @@
         });
     }
 
-    // Remove single gallery image
     document.addEventListener('click', function (e) {
         if (e.target && e.target.classList.contains('rmm-gallery-del-btn')) {
             e.preventDefault();
@@ -1138,18 +1423,8 @@
         });
     }
 
-    var mobileFabAddFood = document.getElementById('rmm-mobile-fab-add-food');
-    if (mobileFabAddFood) {
-        mobileFabAddFood.addEventListener('click', function (e) {
-            e.preventDefault();
-            openFoodModal(null);
-        });
-    }
-
     if (closeFoodModalBtn) closeFoodModalBtn.addEventListener('click', closeFoodModal);
     if (cancelFoodBtn) cancelFoodBtn.addEventListener('click', closeFoodModal);
-
-    // Close on backdrop click
     if (foodModal) {
         foodModal.addEventListener('click', function (e) {
             if (e.target === foodModal) closeFoodModal();
@@ -1157,6 +1432,7 @@
     }
 
     window.rmmEditFood = function (productId) {
+        closeAllRowDropdowns();
         var found = state.products.find(function (p) { return p.id == productId; });
         if (found) {
             openFoodModal(found);
@@ -1228,18 +1504,19 @@
     }
 
     window.rmmDeleteFood = function (productId) {
+        closeAllRowDropdowns();
         if (!confirm('آیا از حذف این غذا مطمئن هستید؟ این غذا به سطل زباله منتقل می‌شود.')) return;
         apiRequest('delete-product', 'POST', { product_id: productId }).then(function (res) {
             if (res && res.success) {
                 showToast(res.message, 'success');
                 fetchProducts();
             } else {
-                showToast('خطا در حذف غذا', 'error');
+                showToast((res && res.message) ? res.message : 'خطا در حذف غذا', 'error');
             }
         });
     };
 
-    // 13. AI Auto-Translate Button in Modal
+    // 13. AI Auto-Translate Button in Food Modal
     var aiTranslateBtn = document.getElementById('rmm-ai-translate-btn');
     if (aiTranslateBtn) {
         aiTranslateBtn.addEventListener('click', function () {
@@ -1285,9 +1562,6 @@
                         throw new Error(res.message || 'خطا در ترجمه');
                     }
                     return false;
-                }).catch(function (err) {
-                    console.error('Translation error for ' + langCode, err);
-                    return Promise.reject(err);
                 });
 
                 promises.push(p);
@@ -1377,12 +1651,13 @@
         });
     }
 
-    // ==========================================
-    // 7. CATEGORY MANAGEMENT & AI TRANSLATION
-    // ==========================================
+    // 15. Category Management & AI Translation
     var catModal = document.getElementById('rmm-category-modal');
     var catEditModal = document.getElementById('rmm-category-edit-modal');
     var manageCatsBtn = document.getElementById('rmm-manage-categories-btn');
+    var sidebarCatsBtn = document.getElementById('rmm-sidebar-cats-btn');
+    var drawerCatsBtn = document.getElementById('rmm-drawer-cats-btn');
+    var mobileCatsBtn = document.getElementById('rmm-mobile-cats-btn');
     var closeCatModalBtn = document.getElementById('rmm-close-cat-modal-btn');
     var closeCatEditModalBtn = document.getElementById('rmm-close-cat-edit-modal-btn');
     var cancelCatBtn = document.getElementById('rmm-cancel-cat-btn');
@@ -1392,7 +1667,6 @@
     var catForm = document.getElementById('rmm-category-form');
     var catAiTranslateBtn = document.getElementById('rmm-cat-ai-translate-btn');
 
-    // Category Image Dropzone elements
     var catImageDropzone = document.getElementById('rmm-cat-image-dropzone');
     var catImageFileInput = document.getElementById('rmm-cat-image-file-input');
     var catDropzoneEmpty = document.getElementById('rmm-cat-dropzone-empty');
@@ -1400,6 +1674,19 @@
     var catPreviewImg = document.getElementById('rmm-cat-preview-img');
     var catRemoveImgBtn = document.getElementById('rmm-cat-remove-img-btn');
     var catThumbIdInput = document.getElementById('rmm-cat-form-thumb-id');
+
+    function openCategoryManagerModal() {
+        closeMobileDrawer();
+        if (catModal) {
+            catModal.style.display = 'flex';
+            renderCategoryList();
+        }
+    }
+
+    if (manageCatsBtn) manageCatsBtn.addEventListener('click', openCategoryManagerModal);
+    if (sidebarCatsBtn) sidebarCatsBtn.addEventListener('click', openCategoryManagerModal);
+    if (drawerCatsBtn) drawerCatsBtn.addEventListener('click', openCategoryManagerModal);
+    if (mobileCatsBtn) mobileCatsBtn.addEventListener('click', openCategoryManagerModal);
 
     function renderCategoryList() {
         if (!catListContainer) return;
@@ -1411,15 +1698,15 @@
         var html = '';
         var total = state.categories.length;
         state.categories.forEach(function (cat, index) {
-            var thumbSrc = cat.thumbnail_url || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23cbd5e1\'%3E%3Cpath d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z\'/ %3E%3C/svg%3E';
+            var thumbSrc = cat.thumbnail_url || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23cbd5e1\'%3E%3Cpath d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z\'/%3E%3C/svg%3E';
             var isFirst = (index === 0);
             var isLast = (index === total - 1);
 
             html += '<div class="rmm-cat-item-card" data-id="' + escapeHtml(cat.id) + '" data-index="' + index + '">' +
                 '<div class="rmm-cat-order-col">' +
-                '<button type="button" class="rmm-btn-order-move rmm-btn-order-up" data-id="' + escapeHtml(cat.id) + '" title="انتقال به بالا (اولویت بیشتر)" ' + (isFirst ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : '') + '>▲</button>' +
-                '<span class="rmm-cat-order-num" title="رتبه اولویت">#' + (index + 1) + '</span>' +
-                '<button type="button" class="rmm-btn-order-move rmm-btn-order-down" data-id="' + escapeHtml(cat.id) + '" title="انتقال به پایین (اولویت کمتر)" ' + (isLast ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : '') + '>▼</button>' +
+                '<button type="button" class="rmm-btn-order-move rmm-btn-order-up" data-id="' + escapeHtml(cat.id) + '" title="انتقال به بالا" ' + (isFirst ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : '') + '>▲</button>' +
+                '<span class="rmm-cat-order-num">#' + (index + 1) + '</span>' +
+                '<button type="button" class="rmm-btn-order-move rmm-btn-order-down" data-id="' + escapeHtml(cat.id) + '" title="انتقال به پایین" ' + (isLast ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : '') + '>▼</button>' +
                 '</div>' +
                 '<div class="rmm-cat-item-info">' +
                 '<img src="' + escapeHtml(thumbSrc) + '" class="rmm-cat-item-thumb" alt="' + escapeHtml(cat.name) + '">' +
@@ -1430,8 +1717,8 @@
                 '</div>' +
                 '<div class="rmm-cat-item-actions">' +
                 '<span class="rmm-cat-item-count">' + escapeHtml(cat.count || 0) + ' غذا</span>' +
-                '<button type="button" class="rmm-btn-cat-action edit rmm-edit-cat-btn" data-id="' + escapeHtml(cat.id) + '"><svg width="15" height="15" style="vertical-align:middle; display:inline-block;" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M15 22.75H9C3.57 22.75 1.25 20.43 1.25 15V9C1.25 3.57 3.57 1.25 9 1.25H11C11.41 1.25 11.75 1.59 11.75 2C11.75 2.41 11.41 2.75 11 2.75H9C4.39 2.75 2.75 4.39 2.75 9V15C2.75 19.61 4.39 21.25 9 21.25H15C19.61 21.25 21.25 19.61 21.25 15V13C21.25 12.59 21.59 12.25 22 12.25C22.41 12.25 22.75 12.59 22.75 13V15C22.75 20.43 20.43 22.75 15 22.75Z"/> <path d="M8.50008 17.6905C7.89008 17.6905 7.33008 17.4705 6.92008 17.0705C6.43008 16.5805 6.22008 15.8705 6.33008 15.1205L6.76008 12.1105C6.84008 11.5305 7.22008 10.7805 7.63008 10.3705L15.5101 2.49055C17.5001 0.500547 19.5201 0.500547 21.5101 2.49055C22.6001 3.58055 23.0901 4.69055 22.9901 5.80055C22.9001 6.70055 22.4201 7.58055 21.5101 8.48055L13.6301 16.3605C13.2201 16.7705 12.4701 17.1505 11.8901 17.2305L8.88008 17.6605C8.75008 17.6905 8.62008 17.6905 8.50008 17.6905ZM16.5701 3.55055L8.69008 11.4305C8.50008 11.6205 8.28008 12.0605 8.24008 12.3205L7.81008 15.3305C7.77008 15.6205 7.83008 15.8605 7.98008 16.0105C8.13008 16.1605 8.37008 16.2205 8.66008 16.1805L11.6701 15.7505C11.9301 15.7105 12.3801 15.4905 12.5601 15.3005L20.4401 7.42055C21.0901 6.77055 21.4301 6.19055 21.4801 5.65055C21.5401 5.00055 21.2001 4.31055 20.4401 3.54055C18.8401 1.94055 17.7401 2.39055 16.5701 3.55055Z"/> <path d="M19.8501 9.83027C19.7801 9.83027 19.7101 9.82027 19.6501 9.80027C17.0201 9.06027 14.9301 6.97027 14.1901 4.34027C14.0801 3.94027 14.3101 3.53027 14.7101 3.41027C15.1101 3.30027 15.5201 3.53027 15.6301 3.93027C16.2301 6.06027 17.9201 7.75027 20.0501 8.35027C20.4501 8.46027 20.6801 8.88027 20.5701 9.28027C20.4801 9.62027 20.1801 9.83027 19.8501 9.83027Z"/> </svg> ویرایش</button>' +
-                '<button type="button" class="rmm-btn-cat-action delete rmm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '"><svg width="15" height="15" style="vertical-align:middle; display:inline-block;" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M13.3901 18.1091C13.2001 18.1091 13.0101 18.0391 12.8601 17.8891L10.1001 15.1291C9.81007 14.8391 9.81007 14.3591 10.1001 14.0691C10.3901 13.7791 10.8701 13.7791 11.1601 14.0691L13.9201 16.8291C14.2101 17.1191 14.2101 17.5991 13.9201 17.8891C13.7801 18.0391 13.5901 18.1091 13.3901 18.1091Z"/> <path d="M10.61 18.1403C10.42 18.1403 10.23 18.0703 10.08 17.9203C9.79005 17.6303 9.79005 17.1503 10.08 16.8603L12.84 14.1003C13.13 13.8103 13.61 13.8103 13.9 14.1003C14.19 14.3903 14.19 14.8703 13.9 15.1603L11.14 17.9203C10.99 18.0703 10.8 18.1403 10.61 18.1403Z"/> <path d="M5.18988 6.37945C4.99988 6.37945 4.79988 6.29945 4.65988 6.15945C4.36988 5.86945 4.36988 5.38945 4.65988 5.09945L8.28988 1.46945C8.57988 1.17945 9.05988 1.17945 9.34988 1.46945C9.63988 1.75945 9.63988 2.23945 9.34988 2.52945L5.71988 6.15945C5.56988 6.29945 5.37988 6.37945 5.18988 6.37945Z"/> <path d="M18.8101 6.37945C18.6201 6.37945 18.4301 6.30945 18.2801 6.15945L14.6501 2.52945C14.3601 2.23945 14.3601 1.75945 14.6501 1.46945C14.9401 1.17945 15.4201 1.17945 15.7101 1.46945L19.3401 5.09945C19.6301 5.38945 19.6301 5.86945 19.3401 6.15945C19.2001 6.29945 19.0001 6.37945 18.8101 6.37945Z"/> <path d="M20.21 10.5996C20.14 10.5996 20.07 10.5996 20 10.5996H19.77H4C3.3 10.6096 2.5 10.6096 1.92 10.0296C1.46 9.57961 1.25 8.87961 1.25 7.84961C1.25 5.09961 3.26 5.09961 4.22 5.09961H19.78C20.74 5.09961 22.75 5.09961 22.75 7.84961C22.75 8.88961 22.54 9.57961 22.08 10.0296C21.56 10.5496 20.86 10.5996 20.21 10.5996ZM4.22 9.09961H20.01C20.46 9.10961 20.88 9.10961 21.02 8.96961C21.09 8.89961 21.24 8.65961 21.24 7.84961C21.24 6.71961 20.96 6.59961 19.77 6.59961H4.22C3.03 6.59961 2.75 6.71961 2.75 7.84961C2.75 8.65961 2.91 8.89961 2.97 8.96961C3.11 9.09961 3.54 9.09961 3.98 9.09961H4.22Z"/> <path d="M14.89 22.7507H8.86C5.28 22.7507 4.48 20.6207 4.17 18.7707L2.76 10.1207C2.69 9.71073 2.97 9.33073 3.38 9.26073C3.79 9.19073 4.17 9.47073 4.24 9.88073L5.65 18.5207C5.94 20.2907 6.54 21.2507 8.86 21.2507H14.89C17.46 21.2507 17.75 20.3507 18.08 18.6107L19.76 9.86073C19.84 9.45073 20.23 9.18073 20.64 9.27073C21.05 9.35073 21.31 9.74073 21.23 10.1507L19.55 18.9007C19.16 20.9307 18.51 22.7507 14.89 22.7507Z"/> </svg> حذف</button>' +
+                '<button type="button" class="rmm-btn-cat-action edit rmm-edit-cat-btn" data-id="' + escapeHtml(cat.id) + '">✏️ ویرایش</button>' +
+                '<button type="button" class="rmm-btn-cat-action delete rmm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">🗑️ حذف</button>' +
                 '</div>' +
                 '</div>';
         });
@@ -1455,8 +1742,6 @@
             } else {
                 showToast('خطا در ذخیره‌سازی اولویت دسته‌بندی‌ها!', 'error');
             }
-        }).catch(function (err) {
-            showToast('خطای ارتباط با سرور در ذخیره اولویت‌ها', 'error');
         }).finally(function () {
             if (saveCatOrderBtn) saveCatOrderBtn.disabled = false;
         });
@@ -1494,7 +1779,6 @@
                 catDropzonePreview.style.display = 'none';
             }
 
-            // Populate translations
             var trans = cat.translations || {};
             document.querySelectorAll('.rmm-cat-trans-name').forEach(function (inp) {
                 var lang = inp.getAttribute('data-lang');
@@ -1524,52 +1808,13 @@
         catEditModal.style.display = 'flex';
     }
 
-    if (manageCatsBtn) {
-        manageCatsBtn.addEventListener('click', function () {
-            if (catModal) {
-                catModal.style.display = 'flex';
-                renderCategoryList();
-            }
-        });
-    }
+    if (closeCatModalBtn) closeCatModalBtn.addEventListener('click', function () { if (catModal) catModal.style.display = 'none'; });
+    if (catModal) catModal.addEventListener('click', function (e) { if (e.target === this) catModal.style.display = 'none'; });
+    if (createNewCatBtn) createNewCatBtn.addEventListener('click', function () { openCategoryEditModal(null); });
+    if (closeCatEditModalBtn) closeCatEditModalBtn.addEventListener('click', function () { if (catEditModal) catEditModal.style.display = 'none'; });
+    if (cancelCatBtn) cancelCatBtn.addEventListener('click', function () { if (catEditModal) catEditModal.style.display = 'none'; });
+    if (catEditModal) catEditModal.addEventListener('click', function (e) { if (e.target === this) catEditModal.style.display = 'none'; });
 
-    if (closeCatModalBtn) {
-        closeCatModalBtn.addEventListener('click', function () {
-            if (catModal) catModal.style.display = 'none';
-        });
-    }
-
-    if (catModal) {
-        catModal.addEventListener('click', function (e) {
-            if (e.target === this) catModal.style.display = 'none';
-        });
-    }
-
-    if (createNewCatBtn) {
-        createNewCatBtn.addEventListener('click', function () {
-            openCategoryEditModal(null);
-        });
-    }
-
-    if (closeCatEditModalBtn) {
-        closeCatEditModalBtn.addEventListener('click', function () {
-            if (catEditModal) catEditModal.style.display = 'none';
-        });
-    }
-
-    if (cancelCatBtn) {
-        cancelCatBtn.addEventListener('click', function () {
-            if (catEditModal) catEditModal.style.display = 'none';
-        });
-    }
-
-    if (catEditModal) {
-        catEditModal.addEventListener('click', function (e) {
-            if (e.target === this) catEditModal.style.display = 'none';
-        });
-    }
-
-    // Category Edit & Delete delegation
     document.addEventListener('click', function (e) {
         var upBtn = e.target.closest('.rmm-btn-order-up');
         if (upBtn) {
@@ -1587,38 +1832,37 @@
 
         var downBtn = e.target.closest('.rmm-btn-order-down');
         if (downBtn) {
-            var catId = parseInt(downBtn.getAttribute('data-id'), 10);
-            var idx = state.categories.findIndex(function (c) { return c.id === catId; });
-            if (idx !== -1 && idx < state.categories.length - 1) {
-                var item = state.categories.splice(idx, 1)[0];
-                state.categories.splice(idx + 1, 0, item);
+            var catIdDown = parseInt(downBtn.getAttribute('data-id'), 10);
+            var idxDown = state.categories.findIndex(function (c) { return c.id === catIdDown; });
+            if (idxDown !== -1 && idxDown < state.categories.length - 1) {
+                var itemDown = state.categories.splice(idxDown, 1)[0];
+                state.categories.splice(idxDown + 1, 0, itemDown);
                 renderCategoryList();
                 renderCategoryChips();
-                saveCategoryOrder(false, 'اولویت «' + item.name + '» کاهش یافت و ذخیره شد.');
+                saveCategoryOrder(false, 'اولویت «' + itemDown.name + '» کاهش یافت و ذخیره شد.');
             }
             return;
         }
 
         var editBtn = e.target.closest('.rmm-edit-cat-btn');
         if (editBtn) {
-            var catId = parseInt(editBtn.getAttribute('data-id'), 10);
-            var found = state.categories.find(function (c) { return c.id == catId; });
+            var editCatId = parseInt(editBtn.getAttribute('data-id'), 10);
+            var found = state.categories.find(function (c) { return c.id == editCatId; });
             if (found) openCategoryEditModal(found);
             return;
         }
 
         var delBtn = e.target.closest('.rmm-delete-cat-btn');
         if (delBtn) {
-            var catId = parseInt(delBtn.getAttribute('data-id'), 10);
+            var delCatId = parseInt(delBtn.getAttribute('data-id'), 10);
             if (!confirm('آیا از حذف این دسته‌بندی اطمینان دارید؟ غذاهای این دسته بدون دسته‌بندی خواهند شد.')) {
                 return;
             }
-            apiRequest('delete-category', 'POST', { id: catId }).then(function (res) {
+            apiRequest('delete-category', 'POST', { id: delCatId }).then(function (res) {
                 if (res && res.success) {
                     showToast('دسته‌بندی با موفقیت حذف شد.', 'success');
                     fetchCategories();
                     fetchProducts();
-                    renderCategoryList();
                 } else {
                     showToast('خطا در حذف دسته‌بندی!', 'error');
                 }
@@ -1626,7 +1870,7 @@
         }
     });
 
-    // Category Image Dropzone handlers (with WebP conversion)
+    // Category Image Dropzone handlers
     var catChangeImgBtn = document.getElementById('rmm-cat-change-img-btn');
     if (catChangeImgBtn && catImageFileInput) {
         catChangeImgBtn.addEventListener('click', function (e) {
@@ -1686,12 +1930,9 @@
         var formData = new FormData();
         formData.append('file', file);
 
-        var url = config.rest_url + 'upload-image';
-        fetch(url, {
+        fetch(config.rest_url + 'upload-image', {
             method: 'POST',
-            headers: {
-                'X-WP-Nonce': config.nonce
-            },
+            headers: { 'X-WP-Nonce': config.nonce },
             body: formData
         }).then(function (res) {
             return res.json();
@@ -1775,7 +2016,6 @@
         });
     }
 
-    // Save Category Form submit
     if (catForm) {
         catForm.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -1814,21 +2054,16 @@
                     catEditModal.style.display = 'none';
                     fetchCategories();
                     fetchProducts();
-                    renderCategoryList();
                 } else {
                     showToast((res && res.message) ? res.message : 'خطا در ذخیره‌سازی دسته‌بندی!', 'error');
                 }
-            }).catch(function (err) {
-                showToast('خطا در ذخیره دسته‌بندی: ' + (err.message || 'خطای ناشناخته'), 'error');
             }).finally(function () {
                 if (saveBtn) saveBtn.disabled = false;
             });
         });
     }
 
-    // ==========================================
-    // 8. BRANCH MANAGEMENT (VIEW, EDIT, CREATE)
-    // ==========================================
+    // 16. Branch Management (View, Edit, Create)
     var branchModal = document.getElementById('rmm-branch-modal');
     var branchForm = document.getElementById('rmm-branch-form');
     var editCurrentBranchBtn = document.getElementById('rmm-edit-current-branch-btn');
@@ -1838,7 +2073,6 @@
 
     var currentBranchData = null;
 
-    // Immediately resolve current branch data from preloaded config
     if (state.branches && state.branches.length) {
         var preFound = state.branches.find(function (b) { return b.id == state.branchId; }) || state.branches[0];
         if (preFound) {
@@ -1849,6 +2083,7 @@
     }
 
     function fetchCurrentBranchDetails() {
+        if (!config.can_view_catalog) return;
         if (!state.branchId && branchSelect && branchSelect.value) {
             state.branchId = parseInt(branchSelect.value, 10);
         }
@@ -1928,45 +2163,15 @@
                 currentBranchData = branchToEdit;
                 openBranchModal(branchToEdit);
             } else {
-                apiRequest('branches', 'GET').then(function (res) {
-                    if (res && res.success && res.branches && res.branches.length) {
-                        state.branches = res.branches;
-                        var found = res.branches.find(function (b) { return b.id == state.branchId; }) || res.branches[0];
-                        currentBranchData = found;
-                        openBranchModal(found);
-                    } else {
-                        openBranchModal(null);
-                    }
-                }).catch(function () {
-                    openBranchModal(null);
-                });
+                openBranchModal(null);
             }
         });
     }
 
-    if (createNewBranchBtn) {
-        createNewBranchBtn.addEventListener('click', function () {
-            openBranchModal(null);
-        });
-    }
-
-    if (closeBranchModalBtn) {
-        closeBranchModalBtn.addEventListener('click', function () {
-            if (branchModal) branchModal.style.display = 'none';
-        });
-    }
-
-    if (cancelBranchBtn) {
-        cancelBranchBtn.addEventListener('click', function () {
-            if (branchModal) branchModal.style.display = 'none';
-        });
-    }
-
-    if (branchModal) {
-        branchModal.addEventListener('click', function (e) {
-            if (e.target === this) branchModal.style.display = 'none';
-        });
-    }
+    if (createNewBranchBtn) createNewBranchBtn.addEventListener('click', function () { openBranchModal(null); });
+    if (closeBranchModalBtn) closeBranchModalBtn.addEventListener('click', function () { if (branchModal) branchModal.style.display = 'none'; });
+    if (cancelBranchBtn) cancelBranchBtn.addEventListener('click', function () { if (branchModal) branchModal.style.display = 'none'; });
+    if (branchModal) branchModal.addEventListener('click', function (e) { if (e.target === this) branchModal.style.display = 'none'; });
 
     if (branchForm) {
         branchForm.addEventListener('submit', function (e) {
@@ -1995,15 +2200,13 @@
                     showToast(res.message || 'اطلاعات شعبه با موفقیت ذخیره شد.', 'success');
                     branchModal.style.display = 'none';
 
-                    if (id === 0 && res.branch) {
-                        if (branchSelect) {
-                            var opt = document.createElement('option');
-                            opt.value = res.branch.id;
-                            opt.textContent = res.branch.name;
-                            branchSelect.appendChild(opt);
-                            branchSelect.value = res.branch.id;
-                            state.branchId = res.branch.id;
-                        }
+                    if (id === 0 && res.branch && branchSelect) {
+                        var opt = document.createElement('option');
+                        opt.value = res.branch.id;
+                        opt.textContent = res.branch.name;
+                        branchSelect.appendChild(opt);
+                        branchSelect.value = res.branch.id;
+                        state.branchId = res.branch.id;
                     }
 
                     fetchCurrentBranchDetails();
@@ -2012,25 +2215,28 @@
                 } else {
                     showToast((res && res.message) ? res.message : 'خطا در ذخیره شعبه!', 'error');
                 }
-            }).catch(function (err) {
-                showToast('خطا در ارتباط با سرور: ' + (err.message || 'خطای ناشناخته'), 'error');
             }).finally(function () {
                 if (saveBtn) saveBtn.disabled = false;
             });
         });
     }
 
-    // Initial Load
-    fetchCategories();
-    fetchOrders();
-    fetchStats();
-    fetchCurrentBranchDetails();
-    setInterval(fetchOrders, 10000);
-
+    // Close modals/drawer/dropdowns on ESC
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.keyCode === 27) {
+            closeFoodModal();
+            closeQuickPriceModal();
+            closeMobileDrawer();
+            closeAllRowDropdowns();
+            if (catEditModal) catEditModal.style.display = 'none';
+            if (catModal) catModal.style.display = 'none';
+            if (branchModal) branchModal.style.display = 'none';
+        }
+    });
 
     // Live formatting with thousands separators for price inputs
     document.addEventListener('input', function (e) {
-        if (e.target && (e.target.classList.contains('rmm-price-input') || e.target.classList.contains('rmm-thousand-sep') || e.target.id === 'rmm-food-form-price' || e.target.id === 'rmm-food-form-sale-price')) {
+        if (e.target && (e.target.classList.contains('rmm-price-input') || e.target.classList.contains('rmm-thousand-sep'))) {
             var input = e.target;
             var cursor = input.selectionStart;
             var prevLen = input.value.length;
@@ -2049,5 +2255,17 @@
             }
         }
     });
+
+    // Initial Load (Role-aware)
+    fetchOrders();
+    if (config.can_view_catalog) {
+        fetchCategories();
+        fetchStats();
+        fetchCurrentBranchDetails();
+        if (state.activeTab === 'menu') {
+            fetchProducts();
+        }
+    }
+    setInterval(fetchOrders, 10000);
 
 })();
