@@ -121,7 +121,8 @@ html.rmm-portal-html[data-theme="dark"] {
    2. BASE RESET
    ========================================================================== */
 
-html.rmm-portal-html * {
+/* Keep the global reset low-specificity so component spacing rules can override it. */
+:where(html.rmm-portal-html *) {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
