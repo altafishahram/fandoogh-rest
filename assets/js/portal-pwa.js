@@ -136,7 +136,9 @@
     }
 
     function syncMobileNavActiveState(tab) {
-        syncMobileNavActiveState(tab);
+        document.querySelectorAll('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab]').forEach(function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
         if (portalNav) portalNav.classList.toggle('is-menu-active', tab === 'menu');
         var categoryAction = document.getElementById('rmm-mobile-cats-btn');
         if (categoryAction) categoryAction.classList.remove('active');
@@ -294,9 +296,7 @@
 
         state.activeTab = tab;
 
-        document.querySelectorAll('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab]').forEach(function (btn) {
-            btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
-        });
+        syncMobileNavActiveState(tab);
 
         tabContents.forEach(function (c) {
             c.classList.remove('active');
