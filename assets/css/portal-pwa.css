@@ -3130,3 +3130,82 @@ body.rmm-portal-body {
     .rmm-modal-box { width: 100%; max-width: 100%; padding-inline: 14px; }
     .rmm-page-intro-text h2 { font-size: 15px; }
 }
+
+
+/* Responsive spacing hardening: keep card content clear of viewport edges
+   and account for mobile safe areas without changing the desktop layout. */
+@media (max-width: 959px) {
+    .rmm-portal-main {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .rmm-orders-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rmm-order-card {
+        padding: 16px;
+    }
+
+    .rmm-qr-builder-wrap,
+    .rmm-shift-card,
+    .rmm-branch-management-card {
+        padding: 18px;
+    }
+
+    .rmm-qr-controls {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .rmm-form-card {
+        padding: 14px;
+    }
+
+    .rmm-modal-box {
+        padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .rmm-modal-actions {
+        flex-wrap: wrap;
+    }
+
+    .rmm-modal-actions > button {
+        min-height: 42px;
+    }
+
+    .rmm-portal-nav {
+        height: calc(64px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+@media (max-width: 480px) {
+    .rmm-order-card {
+        padding: 14px;
+    }
+
+    .rmm-qr-builder-wrap,
+    .rmm-shift-card,
+    .rmm-branch-management-card {
+        padding: 14px;
+    }
+
+    .rmm-form-card {
+        padding: 12px;
+    }
+
+    .rmm-modal-box {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .rmm-modal-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .rmm-modal-actions > button {
+        width: 100%;
+    }
+}
