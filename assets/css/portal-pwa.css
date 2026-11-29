@@ -2987,84 +2987,148 @@ body.rmm-portal-body {
         justify-content: flex-end;
     }
 
-    /* Floating mobile navigation dock */
+    /* Hybrid RTL navigation: sliding capsule + isolated menu action. */
     .rmm-portal-nav {
         position: fixed;
-        left: max(12px, env(safe-area-inset-left, 0px));
-        right: max(12px, env(safe-area-inset-right, 0px));
-        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-        width: min(560px, calc(100% - 24px));
-        height: 72px;
-        margin-inline: auto;
-        padding: 7px 10px;
+        inset-inline: 0;
+        bottom: 0;
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
         display: flex;
+        flex-direction: row;
+        direction: rtl;
         align-items: center;
-        justify-content: space-around;
-        gap: 4px;
-        background: color-mix(in srgb, var(--rmm-card-bg) 92%, transparent);
-        border: 1px solid var(--rmm-card-border);
-        border-radius: 22px;
-        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
-        -webkit-backdrop-filter: blur(20px) saturate(1.45);
-        backdrop-filter: blur(20px) saturate(1.45);
+        justify-content: space-between;
+        gap: 11px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
         z-index: 950;
+        pointer-events: none;
         isolation: isolate;
     }
 
-    .rmm-portal-nav .rmm-tab-btn {
+    .rmm-nav-capsule {
         position: relative;
-        flex: 1 1 0;
-        min-width: 0;
-        min-height: 54px;
-        padding: 5px 2px;
         display: flex;
-        flex-direction: column;
+        flex: 1 1 auto;
+        flex-direction: row;
+        direction: rtl;
+        align-items: center;
+        min-width: 0;
+        height: 62px;
+        padding: 5px;
+        overflow: hidden;
+        border: 1px solid var(--rmm-card-border);
+        border-radius: 9999px;
+        background: color-mix(in srgb, var(--rmm-card-bg) 92%, transparent);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14), 0 2px 7px rgba(15, 23, 42, 0.05);
+        -webkit-backdrop-filter: blur(20px) saturate(1.45);
+        backdrop-filter: blur(20px) saturate(1.45);
+        pointer-events: auto;
+        isolation: isolate;
+    }
+
+    .rmm-nav-capsule .nav-sliding-pill {
+        position: absolute;
+        top: 5px;
+        bottom: 5px;
+        left: 0;
+        width: 0;
+        border-radius: 9999px;
+        background: var(--rmm-primary-gradient);
+        box-shadow: 0 5px 14px var(--rmm-primary-glow);
+        opacity: 0;
+        transform: translateX(0);
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 0.35s cubic-bezier(0.34, 1.45, 0.64, 1), width 0.3s ease, opacity 0.2s ease;
+        will-change: transform, width;
+    }
+
+    .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: row;
         align-items: center;
         justify-content: center;
-        gap: 3px;
-        color: var(--rmm-text-muted);
-        background: transparent;
+        gap: 0;
+        min-width: 0;
+        min-height: 50px;
+        height: 50px;
+        padding: 4px 2px;
+        overflow: hidden;
         border: 0;
-        border-radius: 15px;
+        border-radius: 9999px;
+        background: transparent;
+        color: var(--rmm-text-muted);
         font-family: var(--rmm-font);
         cursor: pointer;
-        transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        white-space: nowrap;
+        transition: flex 0.3s ease, color 0.2s ease, transform 0.18s ease;
         -webkit-tap-highlight-color: transparent;
     }
 
-    .rmm-portal-nav .rmm-tab-btn:active {
-        transform: scale(0.94);
+    .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn.active {
+        flex: 1.45 1 0;
+        gap: 5px;
+        color: #ffffff;
+        font-weight: 800;
     }
 
-    .rmm-portal-nav .rmm-tab-btn:focus-visible,
+    .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn:active,
+    .rmm-portal-nav .rmm-nav-fab-btn:active { transform: scale(0.94); }
+
+    .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn:focus-visible,
     .rmm-portal-nav .rmm-nav-fab-btn:focus-visible {
         outline: 3px solid var(--rmm-primary-glow);
         outline-offset: 3px;
     }
 
-    .rmm-portal-nav .rmm-tab-btn.active {
-        color: var(--rmm-primary);
-        font-weight: 800;
-    }
-
-    .rmm-portal-nav .rmm-tab-btn.active .tab-icon-wrap {
-        color: var(--rmm-primary);
-        background: var(--rmm-primary-soft);
-        transform: translateY(-1px);
-    }
-
-    .rmm-portal-nav .tab-icon-wrap {
+    .rmm-portal-nav .rmm-nav-capsule .tab-icon-wrap {
         position: relative;
-        width: 34px;
-        height: 30px;
         display: inline-flex;
+        flex: 0 0 28px;
         align-items: center;
         justify-content: center;
-        border-radius: 11px;
-        transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        width: 28px;
+        height: 30px;
+        border-radius: 50%;
+        color: inherit;
+        transition: color 0.2s ease, background-color 0.2s ease;
     }
 
-    .rmm-portal-nav .rmm-counter-pill {
+    .rmm-portal-nav .rmm-nav-capsule .rmm-nav-svg {
+        width: 19px;
+        height: 19px;
+        flex: 0 0 auto;
+    }
+
+    .rmm-portal-nav .rmm-nav-capsule .tab-label-text {
+        display: none;
+        max-width: 0;
+        overflow: hidden;
+        color: inherit;
+        font-size: 9.5px;
+        font-weight: 800;
+        line-height: 1.2;
+        text-overflow: clip;
+        white-space: nowrap;
+    }
+
+    .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn.active .tab-label-text {
+        display: inline-block;
+        max-width: 72px;
+    }
+
+    .rmm-portal-nav .rmm-nav-capsule .rmm-counter-pill {
         position: absolute;
         top: -5px;
         left: -7px;
@@ -3081,57 +3145,59 @@ body.rmm-portal-body {
         text-align: center;
     }
 
-    .rmm-portal-nav .tab-label-text {
-        max-width: 100%;
-        overflow: hidden;
-        color: inherit;
-        font-size: 10px;
-        font-weight: 700;
-        line-height: 1.2;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    /* Elevated center action */
-    .rmm-nav-fab-notch {
+    .rmm-portal-nav .rmm-nav-fab-btn {
         position: relative;
-        flex: 0 0 58px;
-        width: 58px;
+        display: inline-flex;
+        flex: 0 0 54px;
+        align-items: center;
+        justify-content: center;
+        width: 54px;
         height: 54px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .rmm-nav-fab-btn {
-        position: absolute;
-        top: -15px;
-        width: 50px;
-        height: 50px;
+        min-width: 54px;
+        min-height: 54px;
         padding: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1px;
-        border: 3px solid var(--rmm-card-bg);
-        border-radius: 17px;
-        background: var(--rmm-primary-gradient);
-        box-shadow: 0 7px 18px var(--rmm-primary-glow), 0 2px 5px rgba(15, 23, 42, 0.12);
-        color: #ffffff;
+        border: 1px solid var(--rmm-card-border);
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--rmm-card-bg) 92%, transparent);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+        color: var(--rmm-primary);
         cursor: pointer;
-        transition: transform 180ms ease, box-shadow 180ms ease;
+        pointer-events: auto;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+        -webkit-backdrop-filter: blur(18px) saturate(1.35);
+        backdrop-filter: blur(18px) saturate(1.35);
     }
 
-    .rmm-nav-fab-btn:active {
-        transform: scale(0.94);
-    }
-
-    .rmm-fab-label {
+    .rmm-portal-nav .rmm-nav-fab-btn.active {
+        border-color: transparent;
+        background: var(--rmm-primary-gradient);
+        box-shadow: 0 8px 22px var(--rmm-primary-glow), 0 0 0 4px color-mix(in srgb, var(--rmm-primary) 12%, transparent);
         color: #ffffff;
-        font-size: 9px;
-        font-weight: 800;
-        line-height: 1;
+    }
+
+    .rmm-portal-nav .rmm-nav-fab-btn svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+    }
+
+    .rmm-portal-nav.is-menu-active .rmm-nav-capsule .nav-sliding-pill {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn.active .tab-icon-wrap {
+        color: #ffffff;
+        background: transparent;
+    }
+
+    @media (max-width: 380px) {
+        .rmm-portal-nav { gap: 9px; padding-inline: 10px; }
+        .rmm-nav-capsule { height: 60px; padding: 4px; }
+        .rmm-portal-nav .rmm-nav-capsule .rmm-tab-btn.active { gap: 3px; }
+        .rmm-portal-nav .rmm-nav-capsule .tab-label-text { font-size: 9px; }
+        .rmm-portal-nav .rmm-nav-capsule .tab-icon-wrap { flex-basis: 25px; width: 25px; }
+        .rmm-portal-nav .rmm-nav-fab-btn { flex-basis: 52px; width: 52px; height: 52px; min-width: 52px; min-height: 52px; }
     }
 }
 
@@ -3183,7 +3249,7 @@ body.rmm-portal-body {
    and account for mobile safe areas without changing the desktop layout. */
 @media (max-width: 959px) {
     .rmm-portal-main {
-        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     }
 
     .rmm-orders-grid {

@@ -604,49 +604,45 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
         </div>
 
         <!-- MOBILE BOTTOM NAVIGATION BAR -->
-        <nav class="rmm-portal-nav" id="rmm-portal-nav" aria-label="<?php esc_attr_e('ناوبری موبایل', 'fondogh-online-menu'); ?>">
-            <button type="button" class="rmm-tab-btn <?php echo ($default_tab === 'orders') ? 'active' : ''; ?>" data-tab="orders">
-                <span class="tab-icon-wrap">
-                    <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                    <span id="rmm-mobile-pending-badge" class="rmm-counter-pill" style="display:none;">0</span>
-                </span>
-                <span class="tab-label-text"><?php _e('سفارش‌ها', 'fondogh-online-menu'); ?></span>
-            </button>
-
-            <?php if ($can_view_catalog) : ?>
-                <button type="button" class="rmm-tab-btn" data-tab="qrcode">
+        <nav class="rmm-portal-nav<?php echo ($default_tab === 'menu') ? ' is-menu-active' : ''; ?>" id="rmm-portal-nav" dir="rtl" aria-label="<?php esc_attr_e('ناوبری موبایل', 'fondogh-online-menu'); ?>">
+            <div class="rmm-nav-capsule" id="rmm-nav-capsule">
+                <span class="nav-sliding-pill" id="rmm-nav-sliding-pill" aria-hidden="true"></span>
+                <button type="button" class="rmm-tab-btn <?php echo ($default_tab === 'orders') ? 'active' : ''; ?>" data-tab="orders">
                     <span class="tab-icon-wrap">
-                        <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 14v7h-6"></path></svg>
+                        <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span id="rmm-mobile-pending-badge" class="rmm-counter-pill" style="display:none;">0</span>
                     </span>
-                    <span class="tab-label-text"><?php _e('میزها', 'fondogh-online-menu'); ?></span>
+                    <span class="tab-label-text"><?php _e('سفارش‌ها', 'fondogh-online-menu'); ?></span>
                 </button>
-
-                <!-- Center Elevated Menu Button -->
-                <div class="rmm-nav-fab-notch">
-                    <button type="button" class="rmm-tab-btn rmm-nav-fab-btn <?php echo ($default_tab === 'menu') ? 'active' : ''; ?>" data-tab="menu" aria-label="<?php esc_attr_e('منو', 'fondogh-online-menu'); ?>">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
-                        <span class="rmm-fab-label"><?php _e('منو', 'fondogh-online-menu'); ?></span>
-                    </button>
-                </div>
-
-                <?php if ($can_manage_menu) : ?>
-                    <button type="button" class="rmm-tab-btn" id="rmm-mobile-cats-btn">
+                <?php if ($can_view_catalog) : ?>
+                    <button type="button" class="rmm-tab-btn <?php echo ($default_tab === 'qrcode') ? 'active' : ''; ?>" data-tab="qrcode">
                         <span class="tab-icon-wrap">
-                            <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                            <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3z"></path><path d="M20 14v7h-6"></path></svg>
                         </span>
-                        <span class="tab-label-text"><?php _e('دسته‌ها', 'fondogh-online-menu'); ?></span>
+                        <span class="tab-label-text"><?php _e('میزها', 'fondogh-online-menu'); ?></span>
+                    </button>
+                    <?php if ($can_manage_menu) : ?>
+                        <button type="button" class="rmm-tab-btn" id="rmm-mobile-cats-btn" data-nav-action="categories" aria-label="<?php esc_attr_e('دسته‌ها', 'fondogh-online-menu'); ?>">
+                            <span class="tab-icon-wrap">
+                                <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                            </span>
+                            <span class="tab-label-text"><?php _e('دسته‌ها', 'fondogh-online-menu'); ?></span>
+                        </button>
+                    <?php endif; ?>
+                    <button type="button" class="rmm-tab-btn <?php echo ($default_tab === 'settings') ? 'active' : ''; ?>" data-tab="settings">
+                        <span class="tab-icon-wrap">
+                            <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        </span>
+                        <span class="tab-label-text"><?php _e('تنظیمات', 'fondogh-online-menu'); ?></span>
                     </button>
                 <?php endif; ?>
-
-                <button type="button" class="rmm-tab-btn" data-tab="settings">
-                    <span class="tab-icon-wrap">
-                        <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-                    </span>
-                    <span class="tab-label-text"><?php _e('تنظیمات', 'fondogh-online-menu'); ?></span>
+            </div>
+            <?php if ($can_view_catalog) : ?>
+                <button type="button" class="rmm-tab-btn rmm-nav-fab-btn <?php echo ($default_tab === 'menu') ? 'active' : ''; ?>" data-tab="menu" aria-label="<?php esc_attr_e('منو', 'fondogh-online-menu'); ?>">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
                 </button>
             <?php endif; ?>
         </nav>
-
     </div>
 
     <!-- MODAL: ADD / EDIT FOOD ITEM -->
