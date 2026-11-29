@@ -1008,7 +1008,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                     <div class="rmm-form-card rmm-ai-card">
                         <div class="rmm-ai-header">
                             <div>
-                                <h4 class="rmm-form-card-title" style="margin:0;">✨ <?php _e('ترجمه چندزبانه هوشمند دسته', 'fondogh-online-menu'); ?></h4>
+                                <h4 class="rmm-form-card-title rmm-no-margin">✨ <?php _e('ترجمه چندزبانه هوشمند دسته', 'fondogh-online-menu'); ?></h4>
                                 <p class="rmm-ai-subtitle"><?php _e('با یک کلیک نام و توضیحات دسته‌بندی را به تمام زبان‌ها ترجمه کنید.', 'fondogh-online-menu'); ?></p>
                             </div>
                             <button type="button" id="rmm-cat-ai-translate-btn" class="rmm-btn-ai">
@@ -1018,17 +1018,17 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             </button>
                         </div>
 
-                        <div class="rmm-translations-grid" style="margin-top:14px;">
+                        <div class="rmm-translations-grid rmm-mt-14">
                             <?php foreach ($trans_langs as $lang_code => $l_data) : ?>
                                 <div class="rmm-lang-box" data-lang="<?php echo esc_attr($lang_code); ?>">
                                     <div class="rmm-lang-box-header">
                                         <span class="rmm-lang-flag"><?php echo esc_html($l_data['flag']); ?></span>
                                         <strong><?php echo esc_html($l_data['native']); ?> (<?php echo esc_html($l_data['name']); ?>)</strong>
                                     </div>
-                                    <div class="rmm-form-group" style="margin-top:8px;">
+                                    <div class="rmm-form-group rmm-mt-8">
                                         <input type="text" class="rmm-cat-trans-name" data-lang="<?php echo esc_attr($lang_code); ?>" placeholder="<?php printf(__('نام دسته به %s...', 'fondogh-online-menu'), $l_data['native']); ?>">
                                     </div>
-                                    <div class="rmm-form-group" style="margin-top:6px;">
+                                    <div class="rmm-form-group rmm-mt-6">
                                         <input type="text" class="rmm-cat-trans-desc" data-lang="<?php echo esc_attr($lang_code); ?>" placeholder="<?php printf(__('توضیح کوتاه به %s...', 'fondogh-online-menu'), $l_data['native']); ?>">
                                     </div>
                                 </div>
@@ -1095,7 +1095,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         </select>
                     </div>
 
-                    <div class="rmm-form-row" style="margin-top:10px;">
+                    <div class="rmm-form-row rmm-mt-10">
                         <label class="rmm-checkbox-label">
                             <input type="checkbox" id="rmm-branch-form-open" value="1" checked>
                             <span><?php _e('شعبه فعال و آماده دریافت سفارش است', 'fondogh-online-menu'); ?></span>
@@ -1115,7 +1115,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
     </div>
 
     <!-- Hidden Iframe for Direct 80mm Receipt Printing -->
-    <iframe id="rmm-receipt-print-frame" style="display:none; width:0; height:0; border:none;"></iframe>
+    <iframe id="rmm-receipt-print-frame" class="rmm-receipt-print-frame" title="<?php esc_attr_e('پنجره چاپ رسید', 'fondogh-online-menu'); ?>"></iframe>
 
     <?php
     $branches_list = [];
