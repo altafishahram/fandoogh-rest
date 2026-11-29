@@ -104,6 +104,55 @@
     var branchSelect = document.getElementById('rmm-portal-branch-select');
     var audioBtn = document.getElementById('rmm-audio-toggle-btn');
     var tabContents = document.querySelectorAll('.rmm-tab-content');
+    var portalNav = document.getElementById('rmm-portal-nav');
+    var navCapsule = document.getElementById('rmm-nav-capsule');
+    var navSlidingPill = document.getElementById('rmm-nav-sliding-pill');
+    var mobileNavLayoutTimer = null;
+
+    function updateMobileNavIndicator() {
+        if (!navCapsule || !navSlidingPill) return;
+        var activeTab = navCapsule.querySelector('.rmm-tab-btn.active');
+        if (!activeTab) {
+            navSlidingPill.style.opacity = '0';
+            return;
+        }
+
+        var parentRect = navCapsule.getBoundingClientRect();
+        var activeRect = activeTab.getBoundingClientRect();
+        var offsetX = activeRect.left - parentRect.left;
+
+        navSlidingPill.style.width = activeRect.width + 'px';
+        navSlidingPill.style.transform = 'translateX(' + offsetX + 'px)';
+        navSlidingPill.style.opacity = (portalNav && portalNav.classList.contains('is-menu-active')) ? '0' : '1';
+    }
+
+    function scheduleMobileNavIndicator() {
+        if (!navCapsule || !navSlidingPill) return;
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(updateMobileNavIndicator);
+        });
+        if (mobileNavLayoutTimer) window.clearTimeout(mobileNavLayoutTimer);
+        mobileNavLayoutTimer = window.setTimeout(updateMobileNavIndicator, 380);
+    }
+
+    function syncMobileNavActiveState(tab) {
+        syncMobileNavActiveState(tab);
+        if (portalNav) portalNav.classList.toggle('is-menu-active', tab === 'menu');
+        var categoryAction = document.getElementById('rmm-mobile-cats-btn');
+        if (categoryAction) categoryAction.classList.remove('active');
+        scheduleMobileNavIndicator();
+    }
+
+    if (portalNav) {
+        portalNav.addEventListener('transitionend', function (event) {
+            if (event.target.closest('.rmm-nav-capsule')) scheduleMobileNavIndicator();
+        });
+    }
+    window.addEventListener('resize', scheduleMobileNavIndicator);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleMobileNavIndicator);
+    }
+
 
     var ordersGrid = document.getElementById('rmm-orders-grid');
     var pendingBadge = document.getElementById('rmm-pending-badge');
@@ -1720,8 +1769,16 @@
         closeMobileDrawer();
         if (catModal) {
             catModal.style.display = 'flex';
+            if (mobileCatsBtn) mobileCatsBtn.classList.add('active');
+            if (portalNav) portalNav.classList.remove('is-menu-active');
+            scheduleMobileNavIndicator();
             renderCategoryList();
         }
+    }
+
+    function closeCategoryManagerModal() {
+        if (catModal) catModal.style.display = 'none';
+        syncMobileNavActiveState(state.activeTab);
     }
 
     if (manageCatsBtn) manageCatsBtn.addEventListener('click', openCategoryManagerModal);
@@ -1849,8 +1906,8 @@
         catEditModal.style.display = 'flex';
     }
 
-    if (closeCatModalBtn) closeCatModalBtn.addEventListener('click', function () { if (catModal) catModal.style.display = 'none'; });
-    if (catModal) catModal.addEventListener('click', function (e) { if (e.target === this) catModal.style.display = 'none'; });
+    if (closeCatModalBtn) closeCatModalBtn.addEventListener('click', closeCategoryManagerModal);
+    if (catModal) catModal.addEventListener('click', function (e) { if (e.target === this) closeCategoryManagerModal(); });
     if (createNewCatBtn) createNewCatBtn.addEventListener('click', function () { openCategoryEditModal(null); });
     if (closeCatEditModalBtn) closeCatEditModalBtn.addEventListener('click', function () { if (catEditModal) catEditModal.style.display = 'none'; });
     if (cancelCatBtn) cancelCatBtn.addEventListener('click', function () { if (catEditModal) catEditModal.style.display = 'none'; });
@@ -2269,7 +2326,7 @@
             closeMobileDrawer();
             closeAllRowDropdowns();
             if (catEditModal) catEditModal.style.display = 'none';
-            if (catModal) catModal.style.display = 'none';
+            if (catModal) closeCategoryManagerModal();
             if (branchModal) branchModal.style.display = 'none';
         }
     });
@@ -2315,6 +2372,9 @@
     document.addEventListener('visibilitychange', function () {
         if (!document.hidden) refreshDashboardData();
     });
+
+    syncMobileNavActiveState(state.activeTab);
+    scheduleMobileNavIndicator();
 
     // Initial Load (Role-aware)
     fetchOrders();
