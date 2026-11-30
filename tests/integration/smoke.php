@@ -364,10 +364,91 @@ if ($checkout_errors->has_errors()) {
     WP_CLI::error('Expected valid Branch A cart to pass checkout validation: ' . implode('; ', $checkout_errors->get_error_messages()));
 }
 
+// Variable product isolation: shared parent + branch-B exclusive variation
+WC()->cart->empty_cart();
+wc_clear_notices();
+
+$var_parent = new \WC_Product_Variable();
+$var_parent->set_name('CI Shared Variable Pizza');
+$var_parent->set_status('publish');
+$var_attr = new \WC_Product_Attribute();
+$var_attr->set_name('size');
+$var_attr->set_options(['Regular', 'Large']);
+$var_attr->set_visible(true);
+$var_attr->set_variation(true);
+$var_parent->set_attributes([$var_attr]);
+$var_parent_id = $var_parent->save();
+update_post_meta($var_parent_id, '_rmm_branches', []);
+
+$var_b = new \WC_Product_Variation();
+$var_b->set_parent_id($var_parent_id);
+$var_b->set_status('publish');
+$var_b->set_regular_price('220');
+$var_b->set_attributes(['size' => 'Large']);
+$var_b_id = $var_b->save();
+update_post_meta($var_b_id, '_rmm_branches', [$branch_b_id]);
+
+// On Branch A: exclusive Branch B variation must fail across Classic filter, WC_Cart::add_to_cart, and Store API
+$_GET['branch'] = $branch_a_id;
+\RMM\Branches\BranchContext::reset_active_branch_cache();
+if (false !== apply_filters('woocommerce_add_to_cart_validation', true, $var_parent_id, 1, $var_b_id)) {
+    WP_CLI::error('Expected woocommerce_add_to_cart_validation to reject Branch B exclusive variation on Branch A.');
+}
+wc_clear_notices();
+if (false !== WC()->cart->add_to_cart($var_parent_id, 1, $var_b_id, ['attribute_size' => 'Large'])) {
+    WP_CLI::error('Expected WC()->cart->add_to_cart() to reject Branch B exclusive variation on Branch A.');
+}
+wc_clear_notices();
+
+$var_store_blocked = false;
+try {
+    do_action('woocommerce_store_api_validate_add_to_cart', wc_get_product($var_b_id), ['quantity' => 1]);
+} catch (\Exception $e) {
+    $var_store_blocked = true;
+}
+if (!$var_store_blocked) {
+    WP_CLI::error('Expected Store API add-to-cart hook to reject Branch B exclusive variation on Branch A.');
+}
+
+// On Branch B: Branch B exclusive variation must pass add-to-cart and checkout validation
+$_GET['branch'] = $branch_b_id;
+\RMM\Branches\BranchContext::reset_active_branch_cache();
+if (true !== apply_filters('woocommerce_add_to_cart_validation', true, $var_parent_id, 1, $var_b_id)) {
+    WP_CLI::error('Expected woocommerce_add_to_cart_validation to allow Branch B variation on Branch B.');
+}
+do_action('woocommerce_store_api_validate_add_to_cart', wc_get_product($var_b_id), ['quantity' => 1]);
+if (!WC()->cart->add_to_cart($var_parent_id, 1, $var_b_id, ['attribute_size' => 'Large'])) {
+    WP_CLI::error('Expected WC()->cart->add_to_cart() to allow Branch B variation on Branch B.');
+}
+$var_checkout_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $var_checkout_errors);
+if ($var_checkout_errors->has_errors()) {
+    WP_CLI::error('Expected Branch B variation cart to pass checkout on Branch B: ' . implode('; ', $var_checkout_errors->get_error_messages()));
+}
+
+// Reassign variation exclusively to Branch A while parent remains shared -> checkout on Branch B must fail
+update_post_meta($var_b_id, '_rmm_branches', [$branch_a_id]);
+$var_revoked_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $var_revoked_errors);
+if (!$var_revoked_errors->has_errors()) {
+    WP_CLI::error('Expected checkout validation to reject variation reassigned away from Branch B even when parent is shared.');
+}
+$var_order_blocked = false;
+try {
+    do_action('woocommerce_checkout_create_order', new \WC_Order(), []);
+} catch (\Exception $e) {
+    $var_order_blocked = true;
+}
+if (!$var_order_blocked) {
+    WP_CLI::error('Expected order creation hook to reject variation reassigned away from active branch.');
+}
+
 WC()->cart->empty_cart();
 wc_clear_notices();
 unset($_GET['branch']);
 \RMM\Branches\BranchContext::reset_active_branch_cache();
+wp_delete_post($var_b_id, true);
+wp_delete_post($var_parent_id, true);
 wp_delete_post($branch_a_prod_id, true);
 wp_delete_post($branch_b_prod_id, true);
 wp_delete_term($branch_a_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
@@ -383,4 +464,5 @@ WP_CLI::log(wp_json_encode([
     'branch_inventory_table' => $table_name,
     'role_upgrade_migration_verified' => true,
     'branch_cart_checkout_isolation_verified' => true,
+    'variation_branch_isolation_verified' => true,
 ], JSON_UNESCAPED_SLASHES));

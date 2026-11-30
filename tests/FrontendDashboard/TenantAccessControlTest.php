@@ -80,6 +80,7 @@ if (!class_exists('WP_REST_Request')) {
 if (!class_exists('WC_Product_Simple')) {
     class WC_Product_Simple {
         public $id = 0;
+        public $parent_id = 0;
         public $name = '';
         public $status = 'publish';
         public $short_description = '';
@@ -94,6 +95,10 @@ if (!class_exists('WC_Product_Simple')) {
 
         public function get_id() {
             return $this->id;
+        }
+
+        public function get_parent_id() {
+            return $this->parent_id;
         }
 
         public function get_status() {
