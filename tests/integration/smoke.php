@@ -146,6 +146,51 @@ update_option('rmm_db_version', '1.0.2');
 delete_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION);
 set_transient('rmm_db_upgrade_failed', 1, 60);
 
+// 1. Real WordPress 'init' hook must execute role migration even when DB upgrade failed
+do_action('init');
+
+$init_migrated_role = get_role('restaurant_manager');
+foreach ($legacy_caps as $cap) {
+    if ($init_migrated_role->has_cap($cap)) {
+        WP_CLI::error('Legacy capability remained on restaurant_manager after do_action(init): ' . $cap);
+    }
+}
+if (!$init_migrated_role->has_cap('manage_restaurant_menu') || !$init_migrated_role->has_cap('upload_files') || !$init_migrated_role->has_cap('read')) {
+    WP_CLI::error('Required capabilities were removed from restaurant_manager after do_action(init).');
+}
+if (get_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION) !== \RMM\Core\Installer::ROLE_MIGRATION_VERSION) {
+    WP_CLI::error('Role migration version option was not recorded during do_action(init).');
+}
+if (!get_transient('rmm_db_upgrade_failed')) {
+    WP_CLI::error('Expected DB failure transient to remain active during init migration test.');
+}
+
+// 2. Real WordPress 'upgrader_process_complete' hook must force role migration on plugin update
+foreach ($legacy_caps as $cap) {
+    $init_migrated_role->add_cap($cap);
+}
+$upgrader_extra = [
+    'action'  => 'update',
+    'type'    => 'plugin',
+    'plugins' => [RMM_PLUGIN_BASENAME],
+];
+do_action('upgrader_process_complete', new \stdClass(), $upgrader_extra);
+
+$upgrader_migrated_role = get_role('restaurant_manager');
+foreach ($legacy_caps as $cap) {
+    if ($upgrader_migrated_role->has_cap($cap)) {
+        WP_CLI::error('Legacy capability remained on restaurant_manager after do_action(upgrader_process_complete): ' . $cap);
+    }
+}
+if (!$upgrader_migrated_role->has_cap('manage_restaurant_menu') || !$upgrader_migrated_role->has_cap('upload_files') || !$upgrader_migrated_role->has_cap('read')) {
+    WP_CLI::error('Required capabilities were removed from restaurant_manager after do_action(upgrader_process_complete).');
+}
+
+// 3. Installer::maybe_upgrade() must also execute security role migration despite DB failure transient
+foreach ($legacy_caps as $cap) {
+    $upgrader_migrated_role->add_cap($cap);
+}
+delete_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION);
 \RMM\Core\Installer::maybe_upgrade();
 
 $migrated_role = get_role('restaurant_manager');
@@ -154,42 +199,10 @@ foreach ($legacy_caps as $cap) {
         WP_CLI::error('Legacy capability remained on restaurant_manager after maybe_upgrade(): ' . $cap);
     }
 }
-if (!$migrated_role->has_cap('manage_restaurant_menu') || !$migrated_role->has_cap('upload_files') || !$migrated_role->has_cap('read')) {
-    WP_CLI::error('Required capabilities were removed from restaurant_manager.');
+if (get_option('rmm_db_version') !== '1.0.2') {
+    WP_CLI::error('Expected DB schema version upgrade to remain skipped while rmm_db_upgrade_failed transient is active.');
 }
-if (get_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION) !== \RMM\Core\Installer::ROLE_MIGRATION_VERSION) {
-    WP_CLI::error('Role migration version option was not recorded.');
-}
-
-// Verify non-admin init migration path and upgrader hook path independently
-foreach ($legacy_caps as $cap) {
-    $migrated_role->add_cap($cap);
-}
-delete_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION);
-\RMM\Core\Installer::maybe_migrate_roles();
-
-$init_migrated_role = get_role('restaurant_manager');
-foreach ($legacy_caps as $cap) {
-    if ($init_migrated_role->has_cap($cap)) {
-        WP_CLI::error('Legacy capability remained on restaurant_manager after maybe_migrate_roles(): ' . $cap);
-    }
-}
-
-foreach ($legacy_caps as $cap) {
-    $init_migrated_role->add_cap($cap);
-}
-\RMM\Core\Installer::on_upgrader_process_complete(new \stdClass(), [
-    'action'  => 'update',
-    'type'    => 'plugin',
-    'plugins' => [RMM_PLUGIN_BASENAME],
-]);
-
-$upgrader_migrated_role = get_role('restaurant_manager');
-foreach ($legacy_caps as $cap) {
-    if ($upgrader_migrated_role->has_cap($cap)) {
-        WP_CLI::error('Legacy capability remained on restaurant_manager after upgrader_process_complete: ' . $cap);
-    }
-}
+update_option('rmm_db_version', \RMM\Core\Installer::DB_VERSION);
 
 // Verify other roles and direct user capabilities were untouched
 $shop_manager_role = get_role('shop_manager');
@@ -201,8 +214,11 @@ if (!$admin_role || !$admin_role->has_cap('manage_options') || !$admin_role->has
     WP_CLI::error('Administrator capabilities were unexpectedly altered during migration.');
 }
 $reloaded_user = new \WP_User($test_user_id);
-if (empty($reloaded_user->caps['rmm_direct_user_cap'])) {
+if (empty($reloaded_user->caps['rmm_direct_user_cap']) || !$reloaded_user->has_cap('rmm_direct_user_cap')) {
     WP_CLI::error('Direct user capability was unexpectedly altered during role migration.');
+}
+if ($reloaded_user->has_cap('manage_woocommerce')) {
+    WP_CLI::error('restaurant_manager test user still inherited manage_woocommerce after migration.');
 }
 
 delete_transient('rmm_db_upgrade_failed');
