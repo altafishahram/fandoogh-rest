@@ -398,6 +398,7 @@ class MediaUploadSecurityTest extends TestCase {
             'post_status'    => $status,
             'post_mime_type' => $mime,
             'post_parent'    => (int) $parentId,
+            'post_author'    => function_exists('get_current_user_id') ? (int) get_current_user_id() : 0,
         ];
     }
 
@@ -445,6 +446,9 @@ class MediaUploadSecurityTest extends TestCase {
         $GLOBALS['rmm_test_products'][900]->id = 900;
         $GLOBALS['rmm_test_post_meta'][900]['_rmm_branches'] = [20];
         $this->seedAttachment(507, 'image/png', 'inherit', 'attachment', 900);
+        // An unattached image uploaded by another user must not be reusable by this branch manager.
+        $this->seedAttachment(508, 'image/png');
+        $GLOBALS['rmm_test_posts'][508]->post_author = 22;
 
         $controller = new RestApiController();
         $baseParams = [
@@ -490,6 +494,14 @@ class MediaUploadSecurityTest extends TestCase {
         $this->assertInstanceOf(WP_Error::class, $res);
         $this->assertSame('rmm_forbidden_attachment', $res->get_error_code());
         $this->assertSame(403, $res->get_error_data()['status']);
+
+        // Unattached media owned by another user is forbidden even when it is a valid image.
+        $foreign = $controller->save_product(new WP_REST_Request(array_merge($baseParams, [
+            'image_id' => 508,
+        ])));
+        $this->assertInstanceOf(WP_Error::class, $foreign);
+        $this->assertSame('rmm_forbidden_attachment', $foreign->get_error_code());
+        $this->assertSame(403, $foreign->get_error_data()['status']);
 
         // Valid featured and gallery image attachments succeed and deduplicate
         $ok = $controller->save_product(new WP_REST_Request(array_merge($baseParams, [
