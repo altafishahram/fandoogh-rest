@@ -1455,19 +1455,37 @@ class RestApiController {
         }
 
         if (!AuthController::is_global_manager()) {
-            $parent_id = absint($attachment->post_parent ?? 0);
-            if ($parent_id > 0 && $parent_id !== absint($current_product_id)) {
+            $parent_id            = absint($attachment->post_parent ?? 0);
+            $current_product_id   = absint($current_product_id);
+            $parent_is_accessible = ($parent_id > 0 && $parent_id === $current_product_id);
+
+            if ($parent_id > 0 && !$parent_is_accessible) {
                 $parent_post = get_post($parent_id);
                 if ($parent_post && ($parent_post->post_type ?? '') === 'product') {
                     $access = $this->assert_product_branch_access($parent_id);
                     if (is_wp_error($access)) {
-                        return new \WP_Error(
+                        return new \\WP_Error(
                             'rmm_forbidden_attachment',
                             __('شما به تصویر انتخاب‌شده دسترسی ندارید.', 'fondogh-online-menu'),
                             ['status' => 403]
                         );
                     }
+                    $parent_is_accessible = true;
                 }
+            }
+
+            // Unattached media is not globally shared: branch-scoped users may
+            // reuse their own uploads or media attached to a product they can access.
+            $attachment_author = absint($attachment->post_author ?? 0);
+            $current_user_id   = function_exists('get_current_user_id') ? absint(get_current_user_id()) : 0;
+            $is_owned_upload   = ($current_user_id > 0 && $attachment_author === $current_user_id);
+
+            if (!$is_owned_upload && !$parent_is_accessible) {
+                return new \\WP_Error(
+                    'rmm_forbidden_attachment',
+                    __('شما به تصویر انتخاب‌شده دسترسی ندارید.', 'fondogh-online-menu'),
+                    ['status' => 403]
+                );
             }
         }
 
