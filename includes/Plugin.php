@@ -22,6 +22,11 @@ class Plugin {
         $this->init_price_formatting();
         $this->init_modules();
 
+        // Security role migrations must run on normal requests & plugin upgrades,
+        // without waiting for an administrator to visit wp-admin.
+        add_action('init', ['\\RMM\\Core\\Installer', 'maybe_migrate_roles'], 1);
+        add_action('upgrader_process_complete', ['\\RMM\\Core\\Installer', 'on_upgrader_process_complete'], 10, 2);
+
         // Self-healing database check
         add_action('admin_init', ['\\RMM\\Core\\Installer', 'maybe_upgrade']);
     }

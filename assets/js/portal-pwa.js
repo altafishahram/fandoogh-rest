@@ -781,21 +781,25 @@
 
             var actionsHtml = '';
             if (config.can_manage_menu) {
-                actionsHtml =
-                    '<button type="button" class="rmm-table-btn btn-edit" title="ویرایش کامل غذا" onclick="window.rmmEditFood(' + p.id + ')">' +
-                    '  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
-                    '</button>' +
-                    '<button type="button" class="rmm-table-btn btn-delete" title="حذف" onclick="window.rmmDeleteFood(' + p.id + ')">' +
-                    '  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
-                    '</button>' +
+                var canEditFood = (p.can_edit !== false);
+                if (canEditFood) {
+                    actionsHtml +=
+                        '<button type="button" class="rmm-table-btn btn-edit" title="ویرایش کامل غذا" onclick="window.rmmEditFood(' + p.id + ')">' +
+                        '  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
+                        '</button>' +
+                        '<button type="button" class="rmm-table-btn btn-delete" title="حذف" onclick="window.rmmDeleteFood(' + p.id + ')">' +
+                        '  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+                        '</button>';
+                }
+                actionsHtml +=
                     '<button type="button" class="rmm-table-btn btn-more" title="گزینه‌های بیشتر" data-more-id="' + p.id + '">' +
                     '  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>' +
                     '</button>' +
                     '<div class="rmm-row-dropdown" id="rmm-dropdown-' + p.id + '">' +
                     '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmOpenQuickPrice(' + p.id + ')">💰 ویرایش سریع قیمت</button>' +
-                    '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmEditFood(' + p.id + ')">✏️ ویرایش کامل غذا</button>' +
+                    (canEditFood ? '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmEditFood(' + p.id + ')">✏️ ویرایش کامل غذا</button>' : '') +
                     '  <button type="button" class="rmm-row-dropdown-item" onclick="window.rmmQuickToggleStock(' + p.id + ')">🔄 تغییر وضعیت موجودی</button>' +
-                    '  <button type="button" class="rmm-row-dropdown-item danger" onclick="window.rmmDeleteFood(' + p.id + ')">🗑️ انتقال به زباله‌دان</button>' +
+                    (canEditFood ? '  <button type="button" class="rmm-row-dropdown-item danger" onclick="window.rmmDeleteFood(' + p.id + ')">🗑️ انتقال به زباله‌دان</button>' : '') +
                     '</div>';
             }
 
@@ -1767,6 +1771,7 @@
 
     function openCategoryManagerModal() {
         closeMobileDrawer();
+        if (!config.can_manage_categories) return;
         if (catModal) {
             catModal.style.display = 'flex';
             if (mobileCatsBtn) mobileCatsBtn.classList.add('active');
@@ -1854,7 +1859,7 @@
     }
 
     function openCategoryEditModal(cat) {
-        if (!catEditModal) return;
+        if (!config.can_manage_categories || !catEditModal) return;
         var idEl = document.getElementById('rmm-cat-form-id');
         var nameEl = document.getElementById('rmm-cat-form-name');
         var descEl = document.getElementById('rmm-cat-form-desc');

@@ -65,4 +65,18 @@ class AuthControllerTest extends TestCase {
         $this->assertFalse(AuthController::user_can_access_branch(4, 404));
         $this->assertFalse(AuthController::is_global_manager(404));
     }
+
+    public function test_only_global_managers_can_manage_shared_categories() {
+        $admin = $this->addUser(20, ['administrator'], ['manage_options']);
+        $shopManager = $this->addUser(21, ['shop_manager'], ['manage_woocommerce']);
+        $branchManager = $this->addUser(22, ['restaurant_manager'], ['manage_restaurant_menu', 'manage_woocommerce']);
+        $kitchen = $this->addUser(23, ['kitchen_staff'], ['view_kitchen_orders']);
+        $customer = $this->addUser(24, ['customer'], ['read']);
+
+        $this->assertTrue(AuthController::can_manage_categories($admin));
+        $this->assertTrue(AuthController::can_manage_categories($shopManager));
+        $this->assertFalse(AuthController::can_manage_categories($branchManager));
+        $this->assertFalse(AuthController::can_manage_categories($kitchen));
+        $this->assertFalse(AuthController::can_manage_categories($customer));
+    }
 }

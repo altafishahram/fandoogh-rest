@@ -7,7 +7,9 @@ if (!defined('ABSPATH')) {
 
 class Installer {
 
-    const DB_VERSION = '1.0.2';
+    const DB_VERSION = '1.0.3';
+    const ROLE_MIGRATION_VERSION = '1.0.3';
+    const ROLE_MIGRATION_OPTION = 'rmm_role_migration_version';
 
     /**
      * Check if custom branch inventory table exists in DB
@@ -23,9 +25,57 @@ class Installer {
     }
 
     /**
+     * Run security role migrations independently of DB table creation or admin login.
+     *
+     * @param bool $force Force re-checking role capabilities even if version matches.
+     * @return bool True if migration executed on the role, false if skipped or role missing.
+     */
+    public static function maybe_migrate_roles($force = false) {
+        $migrated_ver = get_option(self::ROLE_MIGRATION_OPTION, '0.0.0');
+        if (!$force && !version_compare((string) $migrated_ver, self::ROLE_MIGRATION_VERSION, '<')) {
+            return false;
+        }
+
+        $migrated = self::migrate_role_capabilities();
+        if ($migrated) {
+            update_option(self::ROLE_MIGRATION_OPTION, self::ROLE_MIGRATION_VERSION, true);
+        }
+
+        return $migrated;
+    }
+
+    /**
+     * Run security role migrations immediately when WordPress finishes updating this plugin.
+     *
+     * @param object $upgrader
+     * @param array  $hook_extra
+     * @return void
+     */
+    public static function on_upgrader_process_complete($upgrader, $hook_extra) {
+        if (!is_array($hook_extra) || ($hook_extra['type'] ?? '') !== 'plugin') {
+            return;
+        }
+
+        $basename = defined('RMM_PLUGIN_BASENAME') ? RMM_PLUGIN_BASENAME : 'fondogh-online-menu/fondogh-online-menu.php';
+        $updated_plugins = [];
+        if (!empty($hook_extra['plugins']) && is_array($hook_extra['plugins'])) {
+            $updated_plugins = $hook_extra['plugins'];
+        } elseif (!empty($hook_extra['plugin']) && is_string($hook_extra['plugin'])) {
+            $updated_plugins = [$hook_extra['plugin']];
+        }
+
+        if (in_array($basename, $updated_plugins, true)) {
+            self::maybe_migrate_roles(true);
+        }
+    }
+
+    /**
      * Self-healing DB check and migration on admin_init
      */
     public static function maybe_upgrade() {
+        // Role security migrations must never be blocked by DB table failure transients.
+        self::maybe_migrate_roles();
+
         // Prevent continuous retry spam if table creation recently failed
         if (get_transient('rmm_db_upgrade_failed')) {
             add_action('admin_notices', [__CLASS__, 'render_db_error_notice']);
@@ -33,9 +83,6 @@ class Installer {
         }
 
         $installed_ver = get_option('rmm_db_version', '0.0.0');
-        if (version_compare($installed_ver, '1.0.2', '<')) {
-            self::migrate_role_capabilities();
-        }
         if (version_compare($installed_ver, self::DB_VERSION, '<') || !self::table_exists()) {
             $created = self::create_tables();
             if (!$created || !self::table_exists()) {
@@ -71,7 +118,9 @@ class Installer {
         }
 
         try {
-            self::migrate_role_capabilities();
+            if (self::migrate_role_capabilities() && function_exists('update_option')) {
+                update_option(self::ROLE_MIGRATION_OPTION, self::ROLE_MIGRATION_VERSION, true);
+            }
         } catch (\Throwable $e) {
             error_log('RMM Activation Role Migration Error: ' . $e->getMessage());
         }
@@ -161,20 +210,14 @@ class Installer {
      */
     public static function register_roles() {
         try {
-            // Restaurant Manager
+            // Restaurant Manager (strictly scoped to the standalone restaurant portal & media uploads)
             add_role(
                 'restaurant_manager',
                 __('مدیر رستوران / شعبه', 'fondogh-online-menu'),
                 [
-                    'read'                      => true,
-                    'edit_posts'                => true,
-                    'upload_files'              => true,
-                    'manage_restaurant_menu'    => true,
-                    // A branch manager must never be a global WooCommerce manager.
-                    'view_woocommerce_reports'  => true,
-                    'edit_products'             => true,
-                    'publish_products'          => true,
-                    'read_private_products'     => true,
+                    'read'                   => true,
+                    'upload_files'           => true,
+                    'manage_restaurant_menu' => true,
                 ]
             );
 
@@ -208,15 +251,34 @@ class Installer {
     }
 
     /**
-     * Remove the legacy global WooCommerce capability from existing branch
+     * Remove legacy global WordPress/WooCommerce capabilities from existing branch
      * managers. add_role() does not update roles that already exist, so this
-     * runs on every activation for installations upgraded from older versions.
+     * runs on activation, upgrade hooks, and init migrations for upgraded sites.
+     *
+     * @return bool True when the restaurant_manager role was processed.
      */
     public static function migrate_role_capabilities() {
-        $manager = get_role('restaurant_manager');
-        if ($manager && is_object($manager) && method_exists($manager, 'remove_cap')) {
-            $manager->remove_cap('manage_woocommerce');
+        if (!function_exists('get_role')) {
+            return false;
         }
+
+        $manager = get_role('restaurant_manager');
+        if (!$manager || !is_object($manager) || !method_exists($manager, 'remove_cap')) {
+            return false;
+        }
+
+        foreach ([
+            'manage_woocommerce',
+            'edit_posts',
+            'view_woocommerce_reports',
+            'edit_products',
+            'publish_products',
+            'read_private_products',
+        ] as $cap) {
+            $manager->remove_cap($cap);
+        }
+
+        return true;
     }
 
     /**

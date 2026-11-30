@@ -21,6 +21,7 @@ if ($remove_data) {
     // 2. Delete plugin options and transients
     delete_option('rmm_settings');
     delete_option('rmm_db_version');
+    delete_option('rmm_role_migration_version');
     delete_option('rmm_category_order');
     delete_option('rmm_design_system');
     delete_option('rmm_ds_compiled_version');
