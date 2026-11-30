@@ -146,20 +146,34 @@ update_option('rmm_db_version', '1.0.2');
 delete_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION);
 set_transient('rmm_db_upgrade_failed', 1, 60);
 
-// 1. Real WordPress 'init' hook must execute role migration even when DB upgrade failed
-do_action('init');
+// 1. Real WordPress 'init' hook must execute role migration even when DB upgrade failed.
+// Run in a fresh non-admin WordPress bootstrap because WP-CLI already fired 'init' once
+// (and Elementor's init callback fails if fired twice in the same PHP process).
+$bootstrap_script = sprintf(
+    '$_SERVER["HTTP_HOST"]="localhost";$_SERVER["REQUEST_URI"]="/";define("WP_USE_THEMES",false);require %s;',
+    var_export(ABSPATH . 'wp-load.php', true)
+);
+$bootstrap_cmd = escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($bootstrap_script);
+$bootstrap_output = [];
+$bootstrap_exit = 0;
+exec($bootstrap_cmd . ' 2>&1', $bootstrap_output, $bootstrap_exit);
+if ($bootstrap_exit !== 0) {
+    WP_CLI::error('Fresh WordPress init bootstrap failed: ' . implode("\n", $bootstrap_output));
+}
+wp_cache_flush();
+wp_roles()->for_site();
 
 $init_migrated_role = get_role('restaurant_manager');
 foreach ($legacy_caps as $cap) {
     if ($init_migrated_role->has_cap($cap)) {
-        WP_CLI::error('Legacy capability remained on restaurant_manager after do_action(init): ' . $cap);
+        WP_CLI::error('Legacy capability remained on restaurant_manager after WordPress init hook: ' . $cap);
     }
 }
 if (!$init_migrated_role->has_cap('manage_restaurant_menu') || !$init_migrated_role->has_cap('upload_files') || !$init_migrated_role->has_cap('read')) {
-    WP_CLI::error('Required capabilities were removed from restaurant_manager after do_action(init).');
+    WP_CLI::error('Required capabilities were removed from restaurant_manager after WordPress init hook.');
 }
 if (get_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION) !== \RMM\Core\Installer::ROLE_MIGRATION_VERSION) {
-    WP_CLI::error('Role migration version option was not recorded during do_action(init).');
+    WP_CLI::error('Role migration version option was not recorded during WordPress init hook.');
 }
 if (!get_transient('rmm_db_upgrade_failed')) {
     WP_CLI::error('Expected DB failure transient to remain active during init migration test.');
@@ -169,13 +183,17 @@ if (!get_transient('rmm_db_upgrade_failed')) {
 foreach ($legacy_caps as $cap) {
     $init_migrated_role->add_cap($cap);
 }
+require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+$upgrader = new \Plugin_Upgrader(new \Automatic_Upgrader_Skin());
 $upgrader_extra = [
     'action'  => 'update',
     'type'    => 'plugin',
     'plugins' => [RMM_PLUGIN_BASENAME],
 ];
-do_action('upgrader_process_complete', new \stdClass(), $upgrader_extra);
+do_action('upgrader_process_complete', $upgrader, $upgrader_extra);
 
+wp_cache_flush();
+wp_roles()->for_site();
 $upgrader_migrated_role = get_role('restaurant_manager');
 foreach ($legacy_caps as $cap) {
     if ($upgrader_migrated_role->has_cap($cap)) {
