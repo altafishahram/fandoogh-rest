@@ -333,12 +333,12 @@ class AuthController {
 
             $login = sanitize_user(wp_unslash($_POST['log'] ?? ''), true);
             $client_ip = $_SERVER['REMOTE_ADDR'] ?? '';
-            $slug = \\RMM\\Core\\Settings::get('dashboard_slug', 'restaurant-portal');
+            $slug = \RMM\Core\Settings::get('dashboard_slug', 'restaurant-portal');
             $redirect_url = home_url('/' . $slug . '/');
             $generic_error = __('نام کاربری یا رمز عبور نامعتبر است، یا ورود موقتاً محدود شده است. لطفاً بعداً دوباره تلاش کنید.', 'fondogh-online-menu');
 
             if (self::is_login_rate_limited($login, $client_ip)) {
-                $redirect_url = add_query_arg('login_error', rawurlencode($generic_error), $redirect_url);
+                $redirect_url = add_query_arg('login_error', $generic_error, $redirect_url);
                 wp_safe_redirect($redirect_url);
                 exit;
             }
@@ -353,12 +353,12 @@ class AuthController {
 
             if (is_wp_error($user)) {
                 self::record_login_failure($login, $client_ip);
-                $redirect_url = add_query_arg('login_error', rawurlencode($generic_error), $redirect_url);
+                $redirect_url = add_query_arg('login_error', $generic_error, $redirect_url);
             } else {
                 self::clear_login_failures($login, $client_ip);
                 if (!self::is_authorized($user)) {
                     wp_logout();
-                    $redirect_url = add_query_arg('login_error', rawurlencode(__('حساب کاربری شما دسترسی به پنل مدیریت رستوران را ندارد.', 'fondogh-online-menu')), $redirect_url);
+                    $redirect_url = add_query_arg('login_error', __('حساب کاربری شما دسترسی به پنل مدیریت رستوران را ندارد.', 'fondogh-online-menu'), $redirect_url);
                 }
             }
 
