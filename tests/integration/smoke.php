@@ -287,7 +287,12 @@ wc_clear_notices();
 $_GET['branch'] = $branch_a_id;
 \RMM\Branches\BranchContext::reset_active_branch_cache();
 
-// Exclusive product from Branch B must be rejected on Branch A
+// Exclusive product from Branch B must be rejected both by validation filter and direct add_to_cart()
+if (false !== apply_filters('woocommerce_add_to_cart_validation', true, $branch_b_prod_id, 1)) {
+    WP_CLI::error('Expected woocommerce_add_to_cart_validation filter to reject exclusive product belonging to another branch.');
+}
+wc_clear_notices();
+
 if (false !== WC()->cart->add_to_cart($branch_b_prod_id, 1)) {
     WP_CLI::error('Expected add_to_cart to reject exclusive product belonging to another branch.');
 }

@@ -367,6 +367,26 @@ class BranchCartIsolationTest extends TestCase {
 
         $this->assertTrue($context->validate_add_to_cart(true, 103, 1));
         $this->assertTrue($context->validate_add_to_cart(true, 104, 1));
+
+        // Direct WC_Cart::add_to_cart() & Store API add-to-cart must enforce the same boundary.
+        $directBlocked = false;
+        try {
+            $context->attach_branch_to_cart_item([], 101, 0, 1);
+        } catch (\Exception $e) {
+            $directBlocked = true;
+        }
+        $this->assertTrue($directBlocked, 'attach_branch_to_cart_item must reject exclusive other-branch products.');
+
+        $attachedData = $context->attach_branch_to_cart_item([], 103, 0, 1);
+        $this->assertSame(10, $attachedData['_rmm_branch_id']);
+
+        $storeApiBlocked = false;
+        try {
+            $context->validate_store_api_add_to_cart($GLOBALS['rmm_test_products'][101], ['quantity' => 1]);
+        } catch (\Exception $e) {
+            $storeApiBlocked = true;
+        }
+        $this->assertTrue($storeApiBlocked, 'Store API add-to-cart must reject exclusive other-branch products.');
     }
 
     public function test_blocks_add_to_cart_on_view_only_closed_outofstock_or_branch_mixing() {

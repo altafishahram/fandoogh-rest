@@ -23,8 +23,9 @@ class BranchContext {
 
         // Cart validation, checkout isolation, and recalculation
         add_filter('woocommerce_add_to_cart_validation', [$this, 'validate_add_to_cart'], 10, 4);
+        add_action('woocommerce_store_api_validate_add_to_cart', [$this, 'validate_store_api_add_to_cart'], 10, 2);
         add_filter('woocommerce_update_cart_validation', [$this, 'validate_update_cart_item'], 10, 4);
-        add_filter('woocommerce_add_cart_item_data', [$this, 'attach_branch_to_cart_item'], 10, 3);
+        add_filter('woocommerce_add_cart_item_data', [$this, 'attach_branch_to_cart_item'], 10, 4);
         add_action('woocommerce_before_calculate_totals', [$this, 'enforce_cart_branch_prices'], 20, 1);
         add_action('woocommerce_check_cart_items', [$this, 'validate_cart_items_hook'], 10);
         add_action('woocommerce_after_checkout_validation', [$this, 'validate_checkout_after_validation'], 10, 2);
@@ -541,18 +542,18 @@ class BranchContext {
     }
 
     /**
-     * Validate Add to Cart against current branch
+     * Validate an add-to-cart request against branch status, cart mixing, and product assignment.
+     *
+     * @param int $product_id
+     * @param int $quantity
+     * @param int $variation_id
+     * @return true|\WP_Error
      */
-    public function validate_add_to_cart($passed, $product_id, $quantity, $variation_id = 0) {
-        if (!$passed) {
-            return false;
-        }
-
+    public static function validate_add_to_cart_request($product_id, $quantity = 1, $variation_id = 0) {
         $branch_id    = self::get_active_branch_id();
         $branch_check = self::validate_branch_for_ordering($branch_id);
         if (is_wp_error($branch_check)) {
-            self::add_error_notice($branch_check->get_error_message());
-            return false;
+            return $branch_check;
         }
 
         // Ensure cart doesn't mix items from different or missing branches
@@ -560,20 +561,63 @@ class BranchContext {
             foreach (WC()->cart->get_cart() as $cart_item) {
                 $cart_branch_id = absint($cart_item['_rmm_branch_id'] ?? 0);
                 if (($branch_id > 0 && $cart_branch_id !== $branch_id) || ($cart_branch_id > 0 && $cart_branch_id !== $branch_id)) {
-                    self::add_error_notice(__('سبد خرید شما حاوی آیتم‌هایی از شعبه دیگری است. لطفاً ابتدا سبد خرید را خالی کنید یا به همان شعبه بازگردید.', 'fondogh-online-menu'));
-                    return false;
+                    return new \WP_Error(
+                        'rmm_mixed_branch_cart',
+                        __('سبد خرید شما حاوی آیتم‌هایی از شعبه دیگری است. لطفاً ابتدا سبد خرید را خالی کنید یا به همان شعبه بازگردید.', 'fondogh-online-menu')
+                    );
                 }
             }
         }
 
         $target_product = ($variation_id && function_exists('wc_get_product')) ? wc_get_product($variation_id) : null;
-        $product_check  = self::validate_product_for_branch($product_id, $branch_id, $quantity, $target_product);
-        if (is_wp_error($product_check)) {
-            self::add_error_notice($product_check->get_error_message());
+        return self::validate_product_for_branch($product_id, $branch_id, $quantity, $target_product);
+    }
+
+    /**
+     * Validate Add to Cart against current branch (WC_Form_Handler & WC_AJAX)
+     */
+    public function validate_add_to_cart($passed, $product_id, $quantity, $variation_id = 0) {
+        if (!$passed) {
+            return false;
+        }
+
+        $result = self::validate_add_to_cart_request($product_id, $quantity, $variation_id);
+        if (is_wp_error($result)) {
+            self::add_error_notice($result->get_error_message());
             return false;
         }
 
         return true;
+    }
+
+    /**
+     * Validate WooCommerce Blocks Store API Add-to-Cart requests.
+     *
+     * @throws \Exception When branch or product assignment validation fails.
+     */
+    public function validate_store_api_add_to_cart($product, $request = null) {
+        if (!is_object($product) || !method_exists($product, 'get_id')) {
+            return;
+        }
+
+        $parent_id    = method_exists($product, 'get_parent_id') ? absint($product->get_parent_id()) : 0;
+        $product_id   = $parent_id > 0 ? $parent_id : absint($product->get_id());
+        $variation_id = $parent_id > 0 ? absint($product->get_id()) : 0;
+        $quantity     = (is_array($request) || (is_object($request) && method_exists($request, 'offsetGet')))
+            ? max(1, absint($request['quantity'] ?? 1))
+            : 1;
+
+        $result = self::validate_add_to_cart_request($product_id, $quantity, $variation_id);
+        if (!is_wp_error($result)) {
+            return;
+        }
+
+        $route_exception = '\\Automattic\\WooCommerce\\StoreApi\\Exceptions\\RouteException';
+        if (class_exists($route_exception)) {
+            throw new $route_exception($result->get_error_code(), $result->get_error_message(), 400);
+        }
+
+        throw new \Exception($result->get_error_message());
     }
 
     /**
@@ -776,9 +820,20 @@ class BranchContext {
     }
 
     /**
-     * Attach current branch to cart item data
+     * Enforce branch isolation inside WC_Cart::add_to_cart() and attach current branch metadata.
+     *
+     * Throwing an Exception here is caught by WC_Cart::add_to_cart() which emits an
+     * error notice and returns false, closing programmatic and Store API bypasses of
+     * woocommerce_add_to_cart_validation.
+     *
+     * @throws \Exception When add-to-cart validation fails for the active branch.
      */
-    public function attach_branch_to_cart_item($cart_item_data, $product_id, $variation_id) {
+    public function attach_branch_to_cart_item($cart_item_data, $product_id, $variation_id, $quantity = 1) {
+        $result = self::validate_add_to_cart_request($product_id, $quantity, $variation_id);
+        if (is_wp_error($result)) {
+            throw new \Exception($result->get_error_message());
+        }
+
         $cart_item_data['_rmm_branch_id'] = self::get_active_branch_id();
         return $cart_item_data;
     }
