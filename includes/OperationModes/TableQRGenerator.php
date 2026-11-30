@@ -32,7 +32,9 @@ class TableQRGenerator {
      */
     public static function get_qr_image_url($branch_id, $table_number, $size = 250) {
         $target_url = self::get_table_url($branch_id, $table_number);
-        // Using qrserver API with URL encoding
+        $size = max(64, min(1000, absint($size)));
+
+        // The provider host is fixed; constrain size before sending the table URL off-site.
         return 'https://api.qrserver.com/v1/create-qr-code/?size=' . $size . 'x' . $size . '&data=' . rawurlencode($target_url);
     }
 
