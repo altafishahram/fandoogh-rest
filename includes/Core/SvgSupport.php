@@ -28,12 +28,12 @@ class SvgSupport {
         'fedropshadow', 'feflood', 'fefunca', 'fefuncb', 'fefuncg', 'fefuncr',
         'fegaussianblur', 'feimage', 'femerge', 'femergenode', 'femorphology',
         'feoffset', 'fepointlight', 'fespecularlighting', 'fespotlight', 'fetile', 'feturbulence',
-        'image', 'style',
+        'image',
     ];
 
     /** @var string[] Strict allowlist of safe SVG attributes (lowercase localName). */
     private static $allowed_attributes = [
-        'id', 'class', 'style', 'tabindex', 'lang', 'xmlns', 'viewbox', 'preserveaspectratio',
+        'id', 'class', 'tabindex', 'lang', 'xmlns', 'viewbox', 'preserveaspectratio',
         'width', 'height', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry',
         'dx', 'dy', 'd', 'points', 'pathlength',
         'fill', 'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap',
@@ -311,7 +311,7 @@ class SvgSupport {
 
         if ($node->hasAttributes()) {
             $remove = [];
-            $url_ref_attrs = ['fill', 'stroke', 'clip-path', 'mask', 'filter', 'marker-start', 'marker-mid', 'marker-end'];
+            $url_ref_attrs = ['fill', 'stroke', 'clip-path', 'mask', 'filter', 'marker-start', 'marker-mid', 'marker-end', 'cursor'];
 
             foreach ($node->attributes as $attribute) {
                 $local   = strtolower((string) ($attribute->localName ?: $attribute->nodeName));
@@ -342,9 +342,8 @@ class SvgSupport {
                 }
 
                 if ($local === 'style') {
-                    if (self::is_dangerous_css($value)) {
-                        $remove[] = $attribute;
-                    }
+                    // Do not retain inline CSS: deny-list checks are bypassable via CSS escapes.
+                    $remove[] = $attribute;
                     continue;
                 }
 
@@ -358,7 +357,8 @@ class SvgSupport {
                     continue;
                 }
 
-                if (in_array($local, $url_ref_attrs, true) && stripos($value, 'url(') !== false) {
+                if (in_array($local, $url_ref_attrs, true) && (stripos($value, 'url') !== false || strpos($value, chr(92)) !== false)) {
+                    // Only a single local fragment is allowed; reject external, escaped, or malformed URL tokens.
                     if (!preg_match('/^url\(\s*[\'"]?#[a-zA-Z0-9_-]+[\'"]?\s*\)$/i', trim($value))) {
                         $remove[] = $attribute;
                     }

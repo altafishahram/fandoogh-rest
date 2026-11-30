@@ -15,6 +15,27 @@ class AiTranslator {
      * @return array|\WP_Error Translated key-value array or WP_Error on failure
      */
     public static function translate_batch($texts, $target_lang) {
+        if (!is_array($texts) || count($texts) > 30) {
+            return new \WP_Error('rmm_translate_input', __('درخواست ترجمه نامعتبر یا بیش از حد بزرگ است.', 'fondogh-online-menu'));
+        }
+
+        $allowed_languages = ['en', 'ar', 'tr', 'fr', 'de', 'ru', 'zh', 'fa'];
+        if (!is_scalar($target_lang) || !in_array(sanitize_key((string) $target_lang), $allowed_languages, true)) {
+            return new \WP_Error('rmm_translate_language', __('زبان مقصد پشتیبانی نمی‌شود.', 'fondogh-online-menu'));
+        }
+        $target_lang = sanitize_key((string) $target_lang);
+
+        $total_chars = 0;
+        foreach ($texts as $text) {
+            if (!is_string($text)) {
+                return new \WP_Error('rmm_translate_input', __('ساختار متن‌های ارسالی برای ترجمه معتبر نیست.', 'fondogh-online-menu'));
+            }
+            $total_chars += strlen($text);
+            if (strlen($text) > 5000 || $total_chars > 25000) {
+                return new \WP_Error('rmm_translate_input', __('حجم متن‌های ارسالی برای ترجمه بیش از حد مجاز است.', 'fondogh-online-menu'));
+            }
+        }
+
         $provider = \RMM\Core\Settings::get('ai_translate_provider', 'google_free');
         $api_key  = \RMM\Core\Settings::get('gemini_api_key', '');
 
@@ -55,6 +76,7 @@ class AiTranslator {
             'ar' => 'Arabic',
             'tr' => 'Turkish',
             'fr' => 'French',
+            'de' => 'German',
             'ru' => 'Russian',
             'zh' => 'Simplified Chinese',
             'fa' => 'Persian'
@@ -82,8 +104,12 @@ class AiTranslator {
             ]
         ];
 
-        $response = wp_remote_post($url, [
+        $response = wp_safe_remote_post($url, [
             'timeout' => 20,
+            'redirection' => 0,
+            'reject_unsafe_urls' => true,
+            'sslverify' => true,
+            'limit_response_size' => 1048576,
             'headers' => [
                 'Content-Type'   => 'application/json',
                 'x-goog-api-key' => $api_key,
@@ -137,8 +163,12 @@ class AiTranslator {
 
             $url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' . rawurlencode($target_lang) . '&dt=t';
 
-            $response = wp_remote_post($url, [
+            $response = wp_safe_remote_post($url, [
                 'timeout' => 12,
+                'redirection' => 0,
+                'reject_unsafe_urls' => true,
+                'sslverify' => true,
+                'limit_response_size' => 1048576,
                 'headers' => [
                     'User-Agent'   => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
                     'Content-Type' => 'application/x-www-form-urlencoded; charset=UTF-8',
@@ -189,8 +219,12 @@ class AiTranslator {
 
             $url = 'https://api.mymemory.translated.net/get?q=' . rawurlencode($text) . '&langpair=fa|' . rawurlencode($target_lang);
 
-            $response = wp_remote_get($url, [
+            $response = wp_safe_remote_get($url, [
                 'timeout' => 12,
+                'redirection' => 0,
+                'reject_unsafe_urls' => true,
+                'sslverify' => true,
+                'limit_response_size' => 1048576,
                 'headers' => [
                     'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
                 ],
