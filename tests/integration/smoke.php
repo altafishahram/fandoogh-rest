@@ -102,6 +102,113 @@ if (strpos($rendered_page, 'id="rmm-modifiers-modal"') !== false ||
     WP_CLI::error('Duplicate global IDs were emitted by the menu widget instances.');
 }
 
+// Upgrade-path integration test: legacy restaurant_manager role migration
+if (false === has_action('init', ['\\RMM\\Core\\Installer', 'maybe_migrate_roles'])) {
+    WP_CLI::error('Role security migration is not hooked to init.');
+}
+if (false === has_action('upgrader_process_complete', ['\\RMM\\Core\\Installer', 'on_upgrader_process_complete'])) {
+    WP_CLI::error('Role security migration is not hooked to upgrader_process_complete.');
+}
+if (false === has_action('admin_init', ['\\RMM\\Core\\Installer', 'maybe_upgrade'])) {
+    WP_CLI::error('Installer maybe_upgrade is not hooked to admin_init.');
+}
+
+$legacy_caps = [
+    'manage_woocommerce',
+    'edit_posts',
+    'view_woocommerce_reports',
+    'edit_products',
+    'publish_products',
+    'read_private_products',
+];
+
+$manager_role = get_role('restaurant_manager');
+if (!$manager_role) {
+    WP_CLI::error('The restaurant_manager role was not registered.');
+}
+
+$test_user_id = wp_insert_user([
+    'user_login' => 'rmm_upgrade_test_user',
+    'user_pass'  => wp_generate_password(16),
+    'role'       => 'restaurant_manager',
+]);
+if (is_wp_error($test_user_id) || !$test_user_id) {
+    WP_CLI::error('Could not create upgrade integration test user.');
+}
+$test_user = new \WP_User($test_user_id);
+$test_user->add_cap('rmm_direct_user_cap');
+
+// Seed legacy role capabilities and simulate a failing DB upgrade transient
+foreach ($legacy_caps as $cap) {
+    $manager_role->add_cap($cap);
+}
+update_option('rmm_db_version', '1.0.2');
+delete_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION);
+set_transient('rmm_db_upgrade_failed', 1, 60);
+
+\RMM\Core\Installer::maybe_upgrade();
+
+$migrated_role = get_role('restaurant_manager');
+foreach ($legacy_caps as $cap) {
+    if ($migrated_role->has_cap($cap)) {
+        WP_CLI::error('Legacy capability remained on restaurant_manager after maybe_upgrade(): ' . $cap);
+    }
+}
+if (!$migrated_role->has_cap('manage_restaurant_menu') || !$migrated_role->has_cap('upload_files') || !$migrated_role->has_cap('read')) {
+    WP_CLI::error('Required capabilities were removed from restaurant_manager.');
+}
+if (get_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION) !== \RMM\Core\Installer::ROLE_MIGRATION_VERSION) {
+    WP_CLI::error('Role migration version option was not recorded.');
+}
+
+// Verify non-admin init migration path and upgrader hook path independently
+foreach ($legacy_caps as $cap) {
+    $migrated_role->add_cap($cap);
+}
+delete_option(\RMM\Core\Installer::ROLE_MIGRATION_OPTION);
+\RMM\Core\Installer::maybe_migrate_roles();
+
+$init_migrated_role = get_role('restaurant_manager');
+foreach ($legacy_caps as $cap) {
+    if ($init_migrated_role->has_cap($cap)) {
+        WP_CLI::error('Legacy capability remained on restaurant_manager after maybe_migrate_roles(): ' . $cap);
+    }
+}
+
+foreach ($legacy_caps as $cap) {
+    $init_migrated_role->add_cap($cap);
+}
+\RMM\Core\Installer::on_upgrader_process_complete(new \stdClass(), [
+    'action'  => 'update',
+    'type'    => 'plugin',
+    'plugins' => [RMM_PLUGIN_BASENAME],
+]);
+
+$upgrader_migrated_role = get_role('restaurant_manager');
+foreach ($legacy_caps as $cap) {
+    if ($upgrader_migrated_role->has_cap($cap)) {
+        WP_CLI::error('Legacy capability remained on restaurant_manager after upgrader_process_complete: ' . $cap);
+    }
+}
+
+// Verify other roles and direct user capabilities were untouched
+$shop_manager_role = get_role('shop_manager');
+if (!$shop_manager_role || !$shop_manager_role->has_cap('manage_woocommerce') || !$shop_manager_role->has_cap('manage_restaurant_menu')) {
+    WP_CLI::error('Shop manager capabilities were unexpectedly altered during migration.');
+}
+$admin_role = get_role('administrator');
+if (!$admin_role || !$admin_role->has_cap('manage_options') || !$admin_role->has_cap('manage_restaurant_menu')) {
+    WP_CLI::error('Administrator capabilities were unexpectedly altered during migration.');
+}
+$reloaded_user = new \WP_User($test_user_id);
+if (empty($reloaded_user->caps['rmm_direct_user_cap'])) {
+    WP_CLI::error('Direct user capability was unexpectedly altered during role migration.');
+}
+
+delete_transient('rmm_db_upgrade_failed');
+require_once ABSPATH . 'wp-admin/includes/user.php';
+wp_delete_user($test_user_id);
+
 WP_CLI::log(wp_json_encode([
     'status' => 'ok',
     'wordpress' => get_bloginfo('version'),
@@ -110,4 +217,5 @@ WP_CLI::log(wp_json_encode([
     'registered_food_menu_widget' => true,
     'multiple_widget_instances' => 2,
     'branch_inventory_table' => $table_name,
+    'role_upgrade_migration_verified' => true,
 ], JSON_UNESCAPED_SLASHES));

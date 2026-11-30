@@ -344,8 +344,22 @@ if (!function_exists('update_option')) {
     }
 }
 
+if (!function_exists('get_transient')) {
+    function get_transient($transient) {
+        return $GLOBALS['rmm_test_transients'][$transient] ?? false;
+    }
+}
+
+if (!function_exists('set_transient')) {
+    function set_transient($transient, $value, $expiration = 0) {
+        $GLOBALS['rmm_test_transients'][$transient] = $value;
+        return true;
+    }
+}
+
 if (!function_exists('delete_transient')) {
     function delete_transient($transient) {
+        unset($GLOBALS['rmm_test_transients'][$transient]);
         return true;
     }
 }
@@ -387,10 +401,17 @@ class TenantAccessControlTest extends TestCase {
         $GLOBALS['rmm_test_trashed_posts']  = [];
         $GLOBALS['rmm_test_next_product_id']= 1000;
         $GLOBALS['rmm_test_roles']          = [
-            'administrator' => new RMM_Test_Role('administrator', 'Administrator', ['manage_options' => true]),
-            'shop_manager'  => new RMM_Test_Role('shop_manager', 'Shop Manager', ['manage_woocommerce' => true]),
+            'administrator' => new RMM_Test_Role('administrator', 'Administrator', [
+                'manage_options'         => true,
+                'manage_restaurant_menu' => true,
+            ]),
+            'shop_manager'  => new RMM_Test_Role('shop_manager', 'Shop Manager', [
+                'manage_woocommerce'     => true,
+                'manage_restaurant_menu' => true,
+            ]),
         ];
         $GLOBALS['rmm_test_options']        = [];
+        $GLOBALS['rmm_test_transients']     = [];
     }
 
     private function setCurrentUser($id, array $roles = [], array $caps = [], array $assignedBranches = []) {
@@ -616,6 +637,87 @@ class TenantAccessControlTest extends TestCase {
         }
         $this->assertTrue($role->capabilities['manage_restaurant_menu']);
         $this->assertTrue($role->capabilities['upload_files']);
+    }
+
+    public function test_upgrade_path_runs_role_migration_without_admin_login_or_db_table_success() {
+        $pluginSource = file_get_contents(dirname(__DIR__, 2) . '/includes/Plugin.php');
+        $this->assertNotFalse($pluginSource);
+        $this->assertStringContainsString("add_action('init', ['\\\\RMM\\\\Core\\\\Installer', 'maybe_migrate_roles']", $pluginSource);
+        $this->assertStringContainsString("add_action('upgrader_process_complete', ['\\\\RMM\\\\Core\\\\Installer', 'on_upgrader_process_complete']", $pluginSource);
+
+        // Seed legacy restaurant_manager role, other roles, and a direct user capability.
+        $legacyCaps = [
+            'read'                     => true,
+            'upload_files'             => true,
+            'manage_restaurant_menu'   => true,
+            'manage_woocommerce'       => true,
+            'edit_posts'               => true,
+            'view_woocommerce_reports' => true,
+            'edit_products'            => true,
+            'publish_products'         => true,
+            'read_private_products'    => true,
+        ];
+        $GLOBALS['rmm_test_roles']['restaurant_manager'] = new RMM_Test_Role('restaurant_manager', 'Manager', $legacyCaps);
+        $GLOBALS['rmm_test_roles']['kitchen_staff']      = new RMM_Test_Role('kitchen_staff', 'Kitchen', [
+            'read'                => true,
+            'view_kitchen_orders' => true,
+        ]);
+
+        $directCapUser = new RMM_Test_User(55, ['restaurant_manager'], ['edit_posts', 'custom_direct_cap']);
+        $GLOBALS['rmm_test_users'][55] = $directCapUser;
+
+        // Simulate a failed DB upgrade transient: security role migration must still run.
+        $GLOBALS['rmm_test_options']['rmm_db_version'] = '1.0.2';
+        $GLOBALS['rmm_test_transients']['rmm_db_upgrade_failed'] = 1;
+
+        Installer::maybe_upgrade();
+
+        $managerRole = get_role('restaurant_manager');
+        foreach ([
+            'manage_woocommerce',
+            'edit_posts',
+            'view_woocommerce_reports',
+            'edit_products',
+            'publish_products',
+            'read_private_products',
+        ] as $removedCap) {
+            $this->assertArrayNotHasKey($removedCap, $managerRole->capabilities);
+        }
+        $this->assertTrue($managerRole->capabilities['read']);
+        $this->assertTrue($managerRole->capabilities['upload_files']);
+        $this->assertTrue($managerRole->capabilities['manage_restaurant_menu']);
+        $this->assertSame(Installer::ROLE_MIGRATION_VERSION, get_option(Installer::ROLE_MIGRATION_OPTION));
+
+        // Other roles and direct user capabilities must remain untouched.
+        $this->assertTrue(get_role('shop_manager')->capabilities['manage_woocommerce']);
+        $this->assertTrue(get_role('administrator')->capabilities['manage_options']);
+        $this->assertTrue(get_role('kitchen_staff')->capabilities['view_kitchen_orders']);
+        $this->assertTrue($directCapUser->caps['edit_posts']);
+        $this->assertTrue($directCapUser->caps['custom_direct_cap']);
+
+        // Simulate non-admin init migration path when role migration option was not yet stored.
+        foreach (['manage_woocommerce', 'edit_products', 'publish_products'] as $cap) {
+            $managerRole->add_cap($cap, true);
+        }
+        unset($GLOBALS['rmm_test_options'][Installer::ROLE_MIGRATION_OPTION]);
+        $this->assertTrue(Installer::maybe_migrate_roles());
+        $this->assertArrayNotHasKey('manage_woocommerce', $managerRole->capabilities);
+        $this->assertArrayNotHasKey('edit_products', $managerRole->capabilities);
+        $this->assertArrayNotHasKey('publish_products', $managerRole->capabilities);
+
+        // Verify upgrader_process_complete triggers only for this plugin.
+        $managerRole->add_cap('edit_products', true);
+        Installer::on_upgrader_process_complete(new \stdClass(), [
+            'type'    => 'plugin',
+            'plugins' => ['other-plugin/other-plugin.php'],
+        ]);
+        $this->assertTrue($managerRole->capabilities['edit_products']);
+
+        Installer::on_upgrader_process_complete(new \stdClass(), [
+            'type'    => 'plugin',
+            'plugins' => ['fondogh-online-menu/fondogh-online-menu.php'],
+        ]);
+        $this->assertArrayNotHasKey('edit_products', $managerRole->capabilities);
     }
 
     public function test_wp_admin_settings_and_branch_taxonomy_require_privileged_capabilities() {
