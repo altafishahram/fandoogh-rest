@@ -192,3 +192,4 @@ if (!function_exists('delete_transient')) {
         return true;
     }
 }
+require_once dirname(__DIR__) . '/includes/Core/SvgSupport.php';
