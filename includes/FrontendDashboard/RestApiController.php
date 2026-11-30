@@ -865,6 +865,11 @@ class RestApiController {
             return new \WP_Error('rmm_invalid_name', __('نام دسته‌بندی الزامی است.', 'fondogh-online-menu'), ['status' => 400]);
         }
 
+        $clean_thumb_id = $this->validate_image_attachment_id($thumb_id, 0);
+        if (is_wp_error($clean_thumb_id)) {
+            return $clean_thumb_id;
+        }
+
         if ($cat_id > 0) {
             $updated = wp_update_term($cat_id, 'product_cat', [
                 'name'        => $name,
@@ -884,7 +889,7 @@ class RestApiController {
         }
 
         // Save thumbnail
-        update_term_meta($cat_id, 'thumbnail_id', $thumb_id);
+        update_term_meta($cat_id, 'thumbnail_id', $clean_thumb_id);
 
         // Save order if passed
         if ($order !== null && $order !== '') {
@@ -1148,20 +1153,47 @@ class RestApiController {
             $product->set_stock_status($stock_status);
         }
 
-        // Featured Image
+        // Featured Image (validated before persisting product)
         if ($request->has_param('image_id')) {
-            $image_id = absint($request->get_param('image_id'));
-            $product->set_image_id($image_id);
+            $raw_image_id = $request->get_param('image_id');
+            if ($raw_image_id !== null && $raw_image_id !== '' && !is_numeric($raw_image_id)) {
+                return new \WP_Error('rmm_invalid_attachment', __('شناسه تصویر اصلی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
+            }
+            $clean_image_id = $this->validate_image_attachment_id(absint($raw_image_id), $product_id);
+            if (is_wp_error($clean_image_id)) {
+                return $clean_image_id;
+            }
+            $product->set_image_id($clean_image_id);
         }
 
-        // Product Gallery Album
+        // Product Gallery Album (all IDs validated before persisting product)
         if ($request->has_param('gallery_ids')) {
             $gallery_ids = $request->get_param('gallery_ids');
-            if (is_array($gallery_ids)) {
-                $clean_gallery = array_filter(array_map('absint', $gallery_ids));
-                $product->set_gallery_image_ids($clean_gallery);
-            } else {
+            if ($gallery_ids === null || $gallery_ids === '') {
                 $product->set_gallery_image_ids([]);
+            } elseif (!is_array($gallery_ids)) {
+                return new \WP_Error('rmm_invalid_attachment', __('لیست تصاویر گالری باید آرایه معتبر باشد.', 'fondogh-online-menu'), ['status' => 400]);
+            } else {
+                $clean_gallery = [];
+                foreach ($gallery_ids as $raw_gid) {
+                    if ($raw_gid === null || $raw_gid === '' || $raw_gid === 0 || $raw_gid === '0') {
+                        continue;
+                    }
+                    if (!is_numeric($raw_gid)) {
+                        return new \WP_Error('rmm_invalid_attachment', __('شناسه تصویر گالری نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
+                    }
+                    $gid = absint($raw_gid);
+                    $validated_gid = $this->validate_image_attachment_id($gid, $product_id);
+                    if (is_wp_error($validated_gid)) {
+                        return $validated_gid;
+                    }
+                    $clean_gallery[] = $validated_gid;
+                }
+                $clean_gallery = array_values(array_unique($clean_gallery));
+                if (count($clean_gallery) > 20) {
+                    return new \WP_Error('rmm_too_many_gallery_images', __('حداکثر ۲۰ تصویر در گالری محصول مجاز است.', 'fondogh-online-menu'), ['status' => 400]);
+                }
+                $product->set_gallery_image_ids($clean_gallery);
             }
         }
 
@@ -1351,123 +1383,489 @@ class RestApiController {
     }
 
     /**
+     * Allowed raster image extensions mapped to canonical MIME types.
+     *
+     * @return array<string, string>
+     */
+    private static function get_allowed_image_mimes() {
+        return [
+            'jpg|jpeg|jpe' => 'image/jpeg',
+            'png'          => 'image/png',
+            'gif'          => 'image/gif',
+            'webp'         => 'image/webp',
+        ];
+    }
+
+    /**
+     * Normalize non-standard alias MIME strings to canonical image MIME types.
+     *
+     * @param string $mime
+     * @return string
+     */
+    private static function normalize_image_mime($mime) {
+        $mime = strtolower(trim((string) $mime));
+        $aliases = [
+            'image/jpg'    => 'image/jpeg',
+            'image/pjpeg'  => 'image/jpeg',
+            'image/x-png'  => 'image/png',
+            'image/x-webp' => 'image/webp',
+        ];
+        return $aliases[$mime] ?? $mime;
+    }
+
+    /**
+     * Validate a WordPress attachment ID for product featured/gallery or category thumbnail assignment.
+     *
+     * @param int $attachment_id
+     * @param int $current_product_id
+     * @return int|\WP_Error
+     */
+    public function validate_image_attachment_id($attachment_id, $current_product_id = 0) {
+        $attachment_id = absint($attachment_id);
+        if ($attachment_id === 0) {
+            return 0;
+        }
+
+        $attachment = function_exists('get_post') ? get_post($attachment_id) : null;
+        if (
+            !$attachment
+            || ($attachment->post_type ?? '') !== 'attachment'
+            || ($attachment->post_status ?? '') === 'trash'
+        ) {
+            return new \WP_Error(
+                'rmm_invalid_attachment',
+                __('تصویر انتخاب‌شده در کتابخانه رسانه یافت نشد یا معتبر نیست.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        $mime = function_exists('get_post_mime_type')
+            ? self::normalize_image_mime((string) get_post_mime_type($attachment_id))
+            : self::normalize_image_mime((string) ($attachment->post_mime_type ?? ''));
+
+        $allowed_mimes = array_values(self::get_allowed_image_mimes());
+        $is_image      = !function_exists('wp_attachment_is_image') || wp_attachment_is_image($attachment_id);
+
+        if (!$is_image || !in_array($mime, $allowed_mimes, true)) {
+            return new \WP_Error(
+                'rmm_invalid_attachment_type',
+                __('فایل انتخاب‌شده یک تصویر با فرمت مجاز نیست.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        if (!AuthController::is_global_manager()) {
+            $parent_id            = absint($attachment->post_parent ?? 0);
+            $current_product_id   = absint($current_product_id);
+            $parent_is_accessible = ($parent_id > 0 && $parent_id === $current_product_id);
+
+            if ($parent_id > 0 && !$parent_is_accessible) {
+                $parent_post = get_post($parent_id);
+                if ($parent_post && ($parent_post->post_type ?? '') === 'product') {
+                    $access = $this->assert_product_branch_access($parent_id);
+                    if (is_wp_error($access)) {
+                        return new \WP_Error(
+                            'rmm_forbidden_attachment',
+                            __('شما به تصویر انتخاب‌شده دسترسی ندارید.', 'fondogh-online-menu'),
+                            ['status' => 403]
+                        );
+                    }
+                    $parent_is_accessible = true;
+                }
+            }
+
+            // Unattached media is not globally shared: branch-scoped users may
+            // reuse their own uploads or media attached to a product they can access.
+            $attachment_author = absint($attachment->post_author ?? 0);
+            $current_user_id   = function_exists('get_current_user_id') ? absint(get_current_user_id()) : 0;
+            $is_owned_upload   = ($current_user_id > 0 && $attachment_author === $current_user_id);
+
+            if (!$is_owned_upload && !$parent_is_accessible) {
+                return new \WP_Error(
+                    'rmm_forbidden_attachment',
+                    __('شما به تصویر انتخاب‌شده دسترسی ندارید.', 'fondogh-online-menu'),
+                    ['status' => 403]
+                );
+            }
+        }
+
+        return $attachment_id;
+    }
+
+    /**
+     * Parse PHP memory_limit notation (e.g. '128M', '1G', '-1') to bytes.
+     *
+     * @param string|int $limit
+     * @return int Bytes, or -1 when unlimited.
+     */
+    public static function parse_memory_limit_bytes($limit) {
+        $raw = trim((string) $limit);
+        if ($raw === '' || $raw === '-1' || (is_numeric($raw) && (int) $raw <= 0)) {
+            return -1;
+        }
+
+        if (function_exists('wp_convert_hr_to_bytes')) {
+            $bytes = (int) wp_convert_hr_to_bytes($raw);
+            return $bytes > 0 ? $bytes : -1;
+        }
+
+        if (!preg_match('/^(\d+)\s*([kmg]?)$/i', $raw, $matches)) {
+            return -1;
+        }
+
+        $value = (int) $matches[1];
+        switch (strtolower($matches[2])) {
+            case 'g':
+                $value *= 1024 * 1024 * 1024;
+                break;
+            case 'm':
+                $value *= 1024 * 1024;
+                break;
+            case 'k':
+                $value *= 1024;
+                break;
+        }
+
+        return $value > 0 ? $value : -1;
+    }
+
+    /**
+     * Ensure available PHP runtime memory can safely accommodate GD decode + resize buffers.
+     *
+     * @param int      $orig_w
+     * @param int      $orig_h
+     * @param int      $dst_w
+     * @param int      $dst_h
+     * @param int      $file_size
+     * @param int|null $memory_limit_bytes
+     * @param int|null $memory_used_bytes
+     * @return true|\WP_Error
+     */
+    public static function validate_gd_memory_budget(
+        $orig_w,
+        $orig_h,
+        $dst_w,
+        $dst_h,
+        $file_size,
+        $memory_limit_bytes = null,
+        $memory_used_bytes = null
+    ) {
+        if ($memory_limit_bytes === null) {
+            $memory_limit_bytes = self::parse_memory_limit_bytes(ini_get('memory_limit'));
+        }
+
+        if ($memory_limit_bytes <= 0) {
+            return true;
+        }
+
+        if ($memory_used_bytes === null) {
+            $memory_used_bytes = (int) memory_get_usage(true);
+        }
+
+        $available_bytes = max(0, (int) $memory_limit_bytes - max(0, (int) $memory_used_bytes));
+        $reserve_bytes   = min(16 * 1024 * 1024, (int) floor((int) $memory_limit_bytes * 0.2));
+        $usable_bytes    = max(0, $available_bytes - $reserve_bytes);
+
+        // libgd truecolor allocates ~5 bytes/pixel + decoder overhead (~1.5x) for source + target canvases
+        $estimated_bytes = (int) ceil((((int) $orig_w * (int) $orig_h * 5) + ((int) $dst_w * (int) $dst_h * 5)) * 1.5) + max(0, (int) $file_size);
+
+        if ($estimated_bytes > $usable_bytes) {
+            return new \WP_Error(
+                'rmm_image_memory_limit',
+                __('ابعاد تصویر برای ظرفیت حافظه در دسترس سرور بیش از حد بزرگ است. لطفاً تصویر کوچک‌تری انتخاب کنید.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        return true;
+    }
+
+    /**
+     * Validate an uploaded image file's size, real MIME type, dimensions, pixel count,
+     * and runtime memory budget before any GD processing runs.
+     *
+     * @param array    $file
+     * @param int      $max_size_kb
+     * @param int      $max_width
+     * @param int      $max_height
+     * @param int|null $memory_limit_bytes
+     * @param int|null $memory_used_bytes
+     * @return array|\WP_Error
+     */
+    public static function validate_uploaded_image_file(
+        array $file,
+        $max_size_kb = 3072,
+        $max_width = 1200,
+        $max_height = 1200,
+        $memory_limit_bytes = null,
+        $memory_used_bytes = null
+    ) {
+        if (!empty($file['error']) && (int) $file['error'] !== UPLOAD_ERR_OK) {
+            return new \WP_Error('rmm_upload_failed', __('خطا در دریافت فایل آپلود شده.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        $tmp_path = (isset($file['tmp_name']) && is_string($file['tmp_name'])) ? $file['tmp_name'] : '';
+        if ($tmp_path === '' || !is_file($tmp_path)) {
+            return new \WP_Error('rmm_upload_failed', __('فایل موقت آپلود در دسترس نیست.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        $actual_size   = @filesize($tmp_path);
+        $reported_size = (isset($file['size']) && is_numeric($file['size'])) ? (int) $file['size'] : 0;
+        if ($actual_size === false || $actual_size <= 0) {
+            return new \WP_Error('rmm_invalid_image', __('فایل ارسال‌شده خالی یا نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        $max_size_kb = max(1, absint($max_size_kb));
+        $max_bytes   = $max_size_kb * 1024;
+        if ($actual_size > $max_bytes || $reported_size > $max_bytes) {
+            return new \WP_Error(
+                'rmm_file_too_large',
+                sprintf(
+                    __('حجم فایل (%s) بیشتر از سقف مجاز (%d کیلوبایت) است.', 'fondogh-online-menu'),
+                    function_exists('size_format') ? size_format($actual_size) : ($actual_size . ' B'),
+                    $max_size_kb
+                ),
+                ['status' => 400]
+            );
+        }
+
+        $allowed_mimes = array_values(self::get_allowed_image_mimes());
+        $detected_mime = '';
+        if (class_exists('finfo')) {
+            $finfo    = new \finfo(FILEINFO_MIME_TYPE);
+            $raw_mime = @$finfo->file($tmp_path);
+            if (is_string($raw_mime) && $raw_mime !== '') {
+                $detected_mime = self::normalize_image_mime($raw_mime);
+            }
+        } elseif (function_exists('mime_content_type')) {
+            $raw_mime = @mime_content_type($tmp_path);
+            if (is_string($raw_mime) && $raw_mime !== '') {
+                $detected_mime = self::normalize_image_mime($raw_mime);
+            }
+        }
+
+        if ($detected_mime !== '' && !in_array($detected_mime, $allowed_mimes, true)) {
+            return new \WP_Error(
+                'rmm_invalid_image_type',
+                __('فرمت واقعی فایل مجاز نیست. فرمت‌های مجاز: JPG، PNG، GIF و WEBP.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        $allowed_types = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF];
+        if (defined('IMAGETYPE_WEBP')) {
+            $allowed_types[] = IMAGETYPE_WEBP;
+        }
+
+        $size_info  = @getimagesize($tmp_path);
+        $width      = is_array($size_info) ? (int) ($size_info[0] ?? 0) : 0;
+        $height     = is_array($size_info) ? (int) ($size_info[1] ?? 0) : 0;
+        $image_type = is_array($size_info) ? (int) ($size_info[2] ?? 0) : 0;
+        $header_mime = is_array($size_info) ? self::normalize_image_mime((string) ($size_info['mime'] ?? '')) : '';
+
+        if ($width < 1 || $height < 1 || !in_array($image_type, $allowed_types, true) || !in_array($header_mime, $allowed_mimes, true)) {
+            return new \WP_Error(
+                'rmm_invalid_image',
+                __('فایل ارسال‌شده یک تصویر معتبر با فرمت مجاز نیست.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        if ($detected_mime !== '' && $detected_mime !== $header_mime) {
+            return new \WP_Error(
+                'rmm_mime_mismatch',
+                __('محتوای واقعی فایل با نوع تصویر گزارش‌شده مطابقت ندارد.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        $filename = (isset($file['name']) && is_string($file['name'])) ? $file['name'] : '';
+        if ($filename !== '' && function_exists('wp_check_filetype_and_ext')) {
+            $wp_filetype = wp_check_filetype_and_ext($tmp_path, $filename, self::get_allowed_image_mimes());
+            $wp_mime     = self::normalize_image_mime((string) ($wp_filetype['type'] ?? ''));
+            if (empty($wp_filetype['ext']) || !in_array($wp_mime, $allowed_mimes, true)) {
+                return new \WP_Error(
+                    'rmm_invalid_image_type',
+                    __('پسوند یا نوع فایل تصویر با فرمت‌های مجاز مطابقت ندارد.', 'fondogh-online-menu'),
+                    ['status' => 400]
+                );
+            }
+        }
+
+        if ($width > 8000 || $height > 8000 || ($width * $height) > 40000000) {
+            return new \WP_Error(
+                'rmm_image_too_large',
+                __('ابعاد تصویر فراتر از حد مجاز (حداکثر ۸۰۰۰×۸۰۰۰ پیکسل یا ۴۰ مگاپیکسل) است.', 'fondogh-online-menu'),
+                ['status' => 400]
+            );
+        }
+
+        $new_w = $width;
+        $new_h = $height;
+        if ($max_width > 0 && $max_height > 0 && ($width > $max_width || $height > $max_height)) {
+            $ratio = min($max_width / $width, $max_height / $height);
+            $new_w = max(1, (int) round($width * $ratio));
+            $new_h = max(1, (int) round($height * $ratio));
+        }
+
+        $memory_check = self::validate_gd_memory_budget(
+            $width,
+            $height,
+            $new_w,
+            $new_h,
+            $actual_size,
+            $memory_limit_bytes,
+            $memory_used_bytes
+        );
+        if (is_wp_error($memory_check)) {
+            return $memory_check;
+        }
+
+        return [
+            'tmp_path'   => $tmp_path,
+            'mime'       => $header_mime,
+            'width'      => $width,
+            'height'     => $height,
+            'dst_width'  => $new_w,
+            'dst_height' => $new_h,
+            'size'       => $actual_size,
+        ];
+    }
+
+    /**
+     * Decode an already-validated image file into a GD handle without loading raw bytes twice.
+     *
+     * Returns null when WebP reading is unavailable on the server so caller may fall back
+     * to WordPress Media Library handling, or false when the image stream is corrupt.
+     *
+     * @param string $tmp_path
+     * @param string $mime
+     * @return \GdImage|resource|false|null
+     */
+    private static function create_gd_image_from_file($tmp_path, $mime) {
+        switch ($mime) {
+            case 'image/jpeg':
+                return function_exists('imagecreatefromjpeg') ? @imagecreatefromjpeg($tmp_path) : null;
+            case 'image/png':
+                return function_exists('imagecreatefrompng') ? @imagecreatefrompng($tmp_path) : null;
+            case 'image/gif':
+                return function_exists('imagecreatefromgif') ? @imagecreatefromgif($tmp_path) : null;
+            case 'image/webp':
+                return function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($tmp_path) : null;
+            default:
+                return false;
+        }
+    }
+
+    /**
      * Upload Image to WordPress Media Library (Featured or Gallery) with Auto-WebP & Resize
      */
     public function upload_image(\WP_REST_Request $request) {
-        if (empty($_FILES['file'])) {
+        if (empty($_FILES['file']) || !is_array($_FILES['file'])) {
             return new \WP_Error('rmm_no_file', __('هیچ فایلی برای آپلود ارسال نشده است.', 'fondogh-online-menu'), ['status' => 400]);
         }
 
         $file = $_FILES['file'];
-
-        if (!empty($file['error']) && $file['error'] !== UPLOAD_ERR_OK) {
-            return new \WP_Error('rmm_upload_failed', __('خطا در دریافت فایل آپلود شده.', 'fondogh-online-menu'), ['status' => 400]);
+        if (isset($file['name']) && is_string($file['name']) && function_exists('wp_unslash')) {
+            $file['name'] = wp_unslash($file['name']);
         }
 
-        // Check max filesize
-        $max_size_kb = \RMM\Core\Settings::get('image_max_size_kb', 3072);
-        if ($file['size'] > ($max_size_kb * 1024)) {
-            return new \WP_Error('rmm_file_too_large', sprintf(__('حجم فایل (%s) بیشتر از سقف مجاز (%d کیلوبایت) است.', 'fondogh-online-menu'), size_format($file['size']), $max_size_kb), ['status' => 400]);
-        }
-
+        $max_size_kb = absint(\RMM\Core\Settings::get('image_max_size_kb', 3072)) ?: 3072;
         $enable_webp = \RMM\Core\Settings::get('enable_webp_conversion', 'yes') === 'yes';
         $max_width   = absint(\RMM\Core\Settings::get('image_max_width', 1200)) ?: 1200;
         $max_height  = absint(\RMM\Core\Settings::get('image_max_height', 1200)) ?: 1200;
-        $quality     = absint(\RMM\Core\Settings::get('webp_quality', 82)) ?: 82;
+        $quality     = max(10, min(100, absint(\RMM\Core\Settings::get('webp_quality', 82)) ?: 82));
 
         require_once(ABSPATH . 'wp-admin/includes/image.php');
         require_once(ABSPATH . 'wp-admin/includes/file.php');
         require_once(ABSPATH . 'wp-admin/includes/media.php');
 
+        $validated = self::validate_uploaded_image_file($file, $max_size_kb, $max_width, $max_height);
+        if (is_wp_error($validated)) {
+            return $validated;
+        }
+
         $attachment_id = 0;
 
         // Perform WebP conversion and scaling if enabled and supported by PHP GD
-        if ($enable_webp && function_exists('imagewebp') && function_exists('imagecreatefromstring')) {
-            $tmp_path = $file['tmp_name'];
-            $img_data = @file_get_contents($tmp_path);
-            if ($img_data) {
-                // Safeguard against memory exhaustion from maliciously crafted excessive pixel dimensions
-                $size_info = @getimagesizefromstring($img_data);
-                if ($size_info && (!empty($size_info[0]) && !empty($size_info[1]))) {
-                    if ($size_info[0] > 8000 || $size_info[1] > 8000 || ($size_info[0] * $size_info[1]) > 40000000) {
-                        return new \WP_Error('rmm_image_too_large', __('ابعاد تصویر فراتر از حد مجاز (حداکثر ۸۰۰۰×۸۰۰۰ پیکسل) است.', 'fondogh-online-menu'), ['status' => 400]);
-                    }
+        if ($enable_webp && function_exists('imagewebp')) {
+            $src_img = self::create_gd_image_from_file($validated['tmp_path'], $validated['mime']);
+            if ($src_img === false) {
+                return new \WP_Error(
+                    'rmm_invalid_image',
+                    __('تصویر ارسال‌شده خراب یا قابل رمزگشایی نیست.', 'fondogh-online-menu'),
+                    ['status' => 400]
+                );
+            }
+
+            if ($src_img) {
+                $orig_w = imagesx($src_img);
+                $orig_h = imagesy($src_img);
+                $new_w  = $validated['dst_width'];
+                $new_h  = $validated['dst_height'];
+
+                $dst_img = imagecreatetruecolor($new_w, $new_h);
+                if (!$dst_img) {
+                    imagedestroy($src_img);
+                    return new \WP_Error('rmm_image_processing_failed', __('خطا در آماده‌سازی بوم پردازش تصویر.', 'fondogh-online-menu'), ['status' => 500]);
                 }
 
-                $src_img = @imagecreatefromstring($img_data);
-                if ($src_img) {
-                    $orig_w = imagesx($src_img);
-                    $orig_h = imagesy($src_img);
+                // Maintain alpha transparency for WebP / PNG
+                imagealphablending($dst_img, false);
+                imagesavealpha($dst_img, true);
+                $transparent = imagecolorallocatealpha($dst_img, 255, 255, 255, 127);
+                imagefilledrectangle($dst_img, 0, 0, $new_w, $new_h, $transparent);
 
-                    $new_w = $orig_w;
-                    $new_h = $orig_h;
+                imagecopyresampled($dst_img, $src_img, 0, 0, 0, 0, $new_w, $new_h, $orig_w, $orig_h);
 
-                    // Compute proportionate scaling down if dimensions exceed bounds
-                    if ($orig_w > $max_width || $orig_h > $max_height) {
-                        $ratio = min($max_width / $orig_w, $max_height / $orig_h);
-                        $new_w = max(1, (int) round($orig_w * $ratio));
-                        $new_h = max(1, (int) round($orig_h * $ratio));
-                    }
+                $orig_filename = pathinfo((string) ($file['name'] ?? ''), PATHINFO_FILENAME);
+                $clean_slug    = sanitize_file_name($orig_filename);
+                if (empty($clean_slug)) {
+                    $clean_slug = 'food-' . time();
+                }
 
-                    $dst_img = imagecreatetruecolor($new_w, $new_h);
-                    // Maintain alpha transparency for WebP / PNG
-                    imagealphablending($dst_img, false);
-                    imagesavealpha($dst_img, true);
-                    $transparent = imagecolorallocatealpha($dst_img, 255, 255, 255, 127);
-                    imagefilledrectangle($dst_img, 0, 0, $new_w, $new_h, $transparent);
+                $upload_dir = wp_upload_dir();
+                if (empty($upload_dir['error']) && wp_mkdir_p($upload_dir['path'])) {
+                    $candidate_name = $clean_slug . '-' . wp_generate_password(6, false) . '.webp';
+                    $webp_filename  = function_exists('wp_unique_filename')
+                        ? wp_unique_filename($upload_dir['path'], $candidate_name)
+                        : $candidate_name;
+                    $target_file    = trailingslashit($upload_dir['path']) . $webp_filename;
 
-                    imagecopyresampled($dst_img, $src_img, 0, 0, 0, 0, $new_w, $new_h, $orig_w, $orig_h);
+                    if (imagewebp($dst_img, $target_file, $quality)) {
+                        imagedestroy($dst_img);
+                        imagedestroy($src_img);
 
-                    $orig_filename = pathinfo($file['name'], PATHINFO_FILENAME);
-                    $clean_slug = sanitize_file_name($orig_filename);
-                    if (empty($clean_slug)) {
-                        $clean_slug = 'food-' . time();
-                    }
-                    $webp_filename = $clean_slug . '-' . wp_generate_password(6, false) . '.webp';
+                        $attachment = [
+                            'post_mime_type' => 'image/webp',
+                            'post_title'     => sanitize_text_field(preg_replace('/\.[^.]+$/', '', (string) ($file['name'] ?? $clean_slug))),
+                            'post_content'   => '',
+                            'post_status'    => 'inherit',
+                        ];
 
-                    $upload_dir = wp_upload_dir();
-                    if (empty($upload_dir['error']) && wp_mkdir_p($upload_dir['path'])) {
-                        $target_file = $upload_dir['path'] . '/' . $webp_filename;
-
-                        if (imagewebp($dst_img, $target_file, $quality)) {
-                            imagedestroy($dst_img);
-                            imagedestroy($src_img);
-
-                            $attachment = [
-                                'post_mime_type' => 'image/webp',
-                                'post_title'     => preg_replace('/\.[^.]+$/', '', $file['name']),
-                                'post_content'   => '',
-                                'post_status'    => 'inherit'
-                            ];
-
-                            $attachment_id = wp_insert_attachment($attachment, $target_file);
-                            if (!is_wp_error($attachment_id) && $attachment_id > 0) {
-                                $attach_data = wp_generate_attachment_metadata($attachment_id, $target_file);
-                                wp_update_attachment_metadata($attachment_id, $attach_data);
-                            } else {
-                                $attachment_id = 0;
-                            }
+                        $attachment_id = wp_insert_attachment($attachment, $target_file);
+                        if (!is_wp_error($attachment_id) && $attachment_id > 0) {
+                            $attach_data = wp_generate_attachment_metadata($attachment_id, $target_file);
+                            wp_update_attachment_metadata($attachment_id, $attach_data);
                         } else {
-                            imagedestroy($dst_img);
-                            imagedestroy($src_img);
+                            @unlink($target_file);
+                            return new \WP_Error('rmm_upload_error', __('ثبت تصویر در کتابخانه رسانه ناموفق بود.', 'fondogh-online-menu'), ['status' => 500]);
                         }
                     } else {
                         imagedestroy($dst_img);
                         imagedestroy($src_img);
                     }
+                } else {
+                    imagedestroy($dst_img);
+                    imagedestroy($src_img);
                 }
             }
         }
 
-        // Fallback to standard WP upload handler if WebP wasn't generated (restricted to image MIME types only)
+        // Fallback to standard WP upload handler for pre-validated images when WebP isn't generated
         if (!$attachment_id) {
             $image_mimes_filter = function ($mimes) {
-                return [
-                    'jpg|jpeg|jpe' => 'image/jpeg',
-                    'png'          => 'image/png',
-                    'gif'          => 'image/gif',
-                    'webp'         => 'image/webp',
-                ];
+                return self::get_allowed_image_mimes();
             };
             add_filter('upload_mimes', $image_mimes_filter, 999);
             $attachment_id = media_handle_upload('file', 0);
@@ -1477,7 +1875,7 @@ class RestApiController {
             }
         }
 
-        $url = wp_get_attachment_image_url($attachment_id, 'medium') ?: wp_get_attachment_url($attachment_id);
+        $url      = wp_get_attachment_image_url($attachment_id, 'medium') ?: wp_get_attachment_url($attachment_id);
         $full_url = wp_get_attachment_url($attachment_id);
 
         return rest_ensure_response([

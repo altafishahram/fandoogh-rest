@@ -454,6 +454,86 @@ wp_delete_post($branch_b_prod_id, true);
 wp_delete_term($branch_a_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
 wp_delete_term($branch_b_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
 
+// Media upload and attachment ID validation integration test (real GD + WordPress Media Library)
+wp_set_current_user(1);
+$rest_controller = new \RMM\FrontendDashboard\RestApiController();
+
+$fake_upload_path = wp_tempnam('rmm-fake-upload.jpg');
+file_put_contents($fake_upload_path, '<?php echo "invalid";');
+$_FILES['file'] = [
+    'name'     => 'fake.jpg',
+    'type'     => 'image/jpeg',
+    'tmp_name' => $fake_upload_path,
+    'error'    => UPLOAD_ERR_OK,
+    'size'     => filesize($fake_upload_path),
+];
+$bad_upload = $rest_controller->upload_image(new \WP_REST_Request());
+if (!is_wp_error($bad_upload)) {
+    WP_CLI::error('Expected upload_image() to reject disguised PHP payload before GD processing.');
+}
+@unlink($fake_upload_path);
+
+$real_png_path = wp_tempnam('rmm-valid-upload.png');
+$gd_im = imagecreatetruecolor(64, 64);
+imagepng($gd_im, $real_png_path);
+imagedestroy($gd_im);
+$_FILES['file'] = [
+    'name'     => 'dish-photo.png',
+    'type'     => 'image/png',
+    'tmp_name' => $real_png_path,
+    'error'    => UPLOAD_ERR_OK,
+    'size'     => filesize($real_png_path),
+];
+$good_upload = $rest_controller->upload_image(new \WP_REST_Request());
+if (is_wp_error($good_upload)) {
+    WP_CLI::error('Expected valid PNG upload to succeed: ' . $good_upload->get_error_message());
+}
+$upload_data = ($good_upload instanceof \WP_REST_Response) ? $good_upload->get_data() : $good_upload;
+$uploaded_att_id = absint($upload_data['id'] ?? 0);
+if (!$uploaded_att_id || empty($upload_data['is_webp']) || get_post_mime_type($uploaded_att_id) !== 'image/webp') {
+    WP_CLI::error('Expected upload_image() to produce a valid WebP Media Library attachment.');
+}
+@unlink($real_png_path);
+unset($_FILES['file']);
+
+// save_product must reject non-attachment post IDs (such as $page_id) and accept real image attachments
+$bad_save_req = new \WP_REST_Request('POST', '/rmm/v1/portal/save-product');
+$bad_save_req->set_param('name', 'CI Invalid Image Product');
+$bad_save_req->set_param('regular_price', 100);
+$bad_save_req->set_param('image_id', $page_id);
+$bad_save_res = $rest_controller->save_product($bad_save_req);
+if (!is_wp_error($bad_save_res)) {
+    WP_CLI::error('Expected save_product() to reject non-attachment post ID for image_id.');
+}
+
+$bad_gallery_req = new \WP_REST_Request('POST', '/rmm/v1/portal/save-product');
+$bad_gallery_req->set_param('name', 'CI Invalid Gallery Product');
+$bad_gallery_req->set_param('regular_price', 100);
+$bad_gallery_req->set_param('image_id', $uploaded_att_id);
+$bad_gallery_req->set_param('gallery_ids', [$page_id]);
+$bad_gallery_res = $rest_controller->save_product($bad_gallery_req);
+if (!is_wp_error($bad_gallery_res)) {
+    WP_CLI::error('Expected save_product() to reject non-attachment post ID inside gallery_ids.');
+}
+
+$good_save_req = new \WP_REST_Request('POST', '/rmm/v1/portal/save-product');
+$good_save_req->set_param('name', 'CI Valid Media Product');
+$good_save_req->set_param('regular_price', 100);
+$good_save_req->set_param('image_id', $uploaded_att_id);
+$good_save_req->set_param('gallery_ids', [$uploaded_att_id]);
+$good_save_res = $rest_controller->save_product($good_save_req);
+if (is_wp_error($good_save_res)) {
+    WP_CLI::error('Expected save_product() to accept valid WebP attachment IDs: ' . $good_save_res->get_error_message());
+}
+$good_save_data = ($good_save_res instanceof \WP_REST_Response) ? $good_save_res->get_data() : $good_save_res;
+$saved_media_prod_id = absint($good_save_data['product_id'] ?? 0);
+if (!$saved_media_prod_id) {
+    WP_CLI::error('Expected saved product ID from save_product().');
+}
+wp_delete_post($saved_media_prod_id, true);
+wp_delete_attachment($uploaded_att_id, true);
+wp_set_current_user(0);
+
 WP_CLI::log(wp_json_encode([
     'status' => 'ok',
     'wordpress' => get_bloginfo('version'),
@@ -465,4 +545,5 @@ WP_CLI::log(wp_json_encode([
     'role_upgrade_migration_verified' => true,
     'branch_cart_checkout_isolation_verified' => true,
     'variation_branch_isolation_verified' => true,
+    'media_upload_security_verified' => true,
 ], JSON_UNESCAPED_SLASHES));
