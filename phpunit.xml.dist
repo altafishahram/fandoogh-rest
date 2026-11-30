@@ -6,6 +6,7 @@
          failOnWarning="true">
     <testsuites>
         <testsuite name="Fondogh Online Menu">
+            <directory>tests/Core</directory>
             <directory>tests/Branches</directory>
             <directory>tests/FrontendDashboard</directory>
             <directory>tests/Elementor</directory>
