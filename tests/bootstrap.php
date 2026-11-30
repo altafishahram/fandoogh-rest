@@ -28,7 +28,7 @@ function do_action($hook) {
 }
 
 function is_wp_error($value) {
-    return false;
+    return class_exists('WP_Error', false) && $value instanceof WP_Error;
 }
 
 function get_current_user_id() {
