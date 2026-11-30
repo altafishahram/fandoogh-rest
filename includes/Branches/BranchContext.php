@@ -356,6 +356,46 @@ class BranchContext {
     }
 
     /**
+     * Collect explicit branch IDs assigned directly on a single post ID (product or variation).
+     *
+     * @param int $target_id
+     * @return int[]
+     */
+    private static function get_direct_product_assigned_branches($target_id) {
+        $target_id = absint($target_id);
+        if (!$target_id) {
+            return [];
+        }
+
+        $assigned      = [];
+        $meta_branches = get_post_meta($target_id, '_rmm_branches', true);
+        if (!empty($meta_branches)) {
+            foreach ((array) $meta_branches as $branch_id) {
+                $branch_id = absint($branch_id);
+                if ($branch_id > 0) {
+                    $assigned[] = $branch_id;
+                }
+            }
+        }
+
+        if (taxonomy_exists(BranchTaxonomy::TAXONOMY) && function_exists('wp_get_post_terms')) {
+            $term_branches = wp_get_post_terms($target_id, BranchTaxonomy::TAXONOMY, ['fields' => 'ids']);
+            if (!empty($term_branches) && !is_wp_error($term_branches)) {
+                foreach ((array) $term_branches as $term_item) {
+                    $term_id = is_object($term_item) && isset($term_item->term_id)
+                        ? absint($term_item->term_id)
+                        : absint($term_item);
+                    if ($term_id > 0) {
+                        $assigned[] = $term_id;
+                    }
+                }
+            }
+        }
+
+        return array_values(array_unique($assigned));
+    }
+
+    /**
      * Collect explicit branch IDs assigned to a product via _rmm_branches meta or branch taxonomy.
      *
      * Empty result indicates a shared product available across all branches.
@@ -369,63 +409,53 @@ class BranchContext {
             return [];
         }
 
-        $target_ids = [$product_id];
-        if (function_exists('wp_get_post_parent_id')) {
-            $parent_id = absint(wp_get_post_parent_id($product_id));
-            if ($parent_id > 0) {
-                $target_ids[] = $parent_id;
-            }
+        $own_branches    = self::get_direct_product_assigned_branches($product_id);
+        $parent_id       = function_exists('wp_get_post_parent_id') ? absint(wp_get_post_parent_id($product_id)) : 0;
+        $parent_branches = $parent_id > 0 ? self::get_direct_product_assigned_branches($parent_id) : [];
+
+        if (!empty($own_branches) && !empty($parent_branches)) {
+            return array_values(array_intersect($own_branches, $parent_branches));
         }
 
-        $assigned = [];
-        foreach ($target_ids as $target_id) {
-            $meta_branches = get_post_meta($target_id, '_rmm_branches', true);
-            if (!empty($meta_branches)) {
-                foreach ((array) $meta_branches as $branch_id) {
-                    $branch_id = absint($branch_id);
-                    if ($branch_id > 0) {
-                        $assigned[] = $branch_id;
-                    }
-                }
-            }
-
-            if (taxonomy_exists(BranchTaxonomy::TAXONOMY) && function_exists('wp_get_post_terms')) {
-                $term_branches = wp_get_post_terms($target_id, BranchTaxonomy::TAXONOMY, ['fields' => 'ids']);
-                if (!empty($term_branches) && !is_wp_error($term_branches)) {
-                    foreach ((array) $term_branches as $term_item) {
-                        $term_id = is_object($term_item) && isset($term_item->term_id)
-                            ? absint($term_item->term_id)
-                            : absint($term_item);
-                        if ($term_id > 0) {
-                            $assigned[] = $term_id;
-                        }
-                    }
-                }
-            }
-        }
-
-        return array_values(array_unique($assigned));
+        return !empty($own_branches) ? $own_branches : $parent_branches;
     }
 
     /**
-     * Check whether a product may be ordered in the specified branch.
+     * Check whether a product (and optional selected variation) may be ordered in $branch_id.
      *
-     * Shared products (no explicit branch assignment) return true for valid contexts;
-     * branch-restricted products return true only when assigned to $branch_id.
+     * Both parent product and selected variation are checked independently so a
+     * variation-level branch restriction cannot be bypassed when the parent is shared
+     * (or vice versa).
+     *
+     * @param int $product_id
+     * @param int $branch_id
+     * @param int $variation_id
+     * @return bool
      */
-    public static function is_product_available_for_branch($product_id, $branch_id) {
-        $branch_id = absint($branch_id);
-        $assigned  = self::get_product_assigned_branches($product_id);
+    public static function is_product_available_for_branch($product_id, $branch_id, $variation_id = 0) {
+        $branch_id    = absint($branch_id);
+        $product_id   = absint($product_id);
+        $variation_id = absint($variation_id);
 
-        if (empty($assigned)) {
-            return true;
+        if ($product_id > 0 && function_exists('wp_get_post_parent_id')) {
+            $parent_id = absint(wp_get_post_parent_id($product_id));
+            if ($parent_id > 0) {
+                if ($variation_id === 0) {
+                    $variation_id = $product_id;
+                }
+                $product_id = $parent_id;
+            }
         }
 
-        if ($branch_id <= 0) {
-            return false;
+        $check_ids = array_values(array_unique(array_filter([$product_id, $variation_id])));
+        foreach ($check_ids as $target_id) {
+            $assigned = self::get_direct_product_assigned_branches($target_id);
+            if (!empty($assigned) && ($branch_id <= 0 || !in_array($branch_id, $assigned, true))) {
+                return false;
+            }
         }
 
-        return in_array($branch_id, $assigned, true);
+        return true;
     }
 
     /**
@@ -469,21 +499,37 @@ class BranchContext {
     }
 
     /**
-     * Verify a product is published, assigned to $branch_id, and in stock for that branch.
+     * Verify a product (and optional variation) is published, assigned to $branch_id, and in stock for that branch.
      *
      * @param int         $product_id
      * @param int         $branch_id
      * @param int         $quantity
      * @param object|null $product
+     * @param int         $variation_id
      * @return true|\WP_Error
      */
-    public static function validate_product_for_branch($product_id, $branch_id, $quantity = 1, $product = null) {
-        $product_id = absint($product_id);
-        $branch_id  = absint($branch_id);
-        $quantity   = max(1, absint($quantity));
+    public static function validate_product_for_branch($product_id, $branch_id, $quantity = 1, $product = null, $variation_id = 0) {
+        $product_id   = absint($product_id);
+        $variation_id = absint($variation_id);
+        $branch_id    = absint($branch_id);
+        $quantity     = max(1, absint($quantity));
 
-        if (!is_object($product) && $product_id && function_exists('wc_get_product')) {
-            $product = wc_get_product($product_id);
+        if ($variation_id === 0 && is_object($product) && method_exists($product, 'get_id')) {
+            $obj_id        = absint($product->get_id());
+            $obj_parent_id = method_exists($product, 'get_parent_id') ? absint($product->get_parent_id()) : 0;
+            if ($obj_parent_id > 0) {
+                $variation_id = $obj_id;
+                if ($product_id === 0) {
+                    $product_id = $obj_parent_id;
+                }
+            } elseif ($obj_id > 0 && $product_id > 0 && $obj_id !== $product_id) {
+                $variation_id = $obj_id;
+            }
+        }
+
+        $target_lookup_id = $variation_id ?: $product_id;
+        if (!is_object($product) && $target_lookup_id && function_exists('wc_get_product')) {
+            $product = wc_get_product($target_lookup_id);
         }
 
         if (!is_object($product)) {
@@ -495,7 +541,7 @@ class BranchContext {
 
         $status = method_exists($product, 'get_status') ? $product->get_status() : '';
         if ($status === '' && function_exists('get_post_status')) {
-            $status = (string) get_post_status($product_id);
+            $status = (string) get_post_status($target_lookup_id);
         }
         if ($status !== 'publish') {
             return new \WP_Error(
@@ -504,22 +550,40 @@ class BranchContext {
             );
         }
 
-        if (!self::is_product_available_for_branch($product_id, $branch_id)) {
+        if ($variation_id > 0 && $product_id > 0 && $product_id !== $variation_id && function_exists('get_post_status')) {
+            $parent_status = (string) get_post_status($product_id);
+            if ($parent_status !== '' && $parent_status !== 'publish') {
+                return new \WP_Error(
+                    'rmm_unavailable_product',
+                    __('این محصول در حال حاضر قابل سفارش نیست.', 'fondogh-online-menu')
+                );
+            }
+        }
+
+        if (!self::is_product_available_for_branch($product_id, $branch_id, $variation_id)) {
             return new \WP_Error(
                 'rmm_product_not_in_branch',
                 __('این محصول به شعبه انتخابی شما اختصاص ندارد و قابل افزودن یا سفارش نیست.', 'fondogh-online-menu')
             );
         }
 
-        $inv_item = $branch_id > 0 ? InventoryRepository::get_item($product_id, $branch_id) : null;
-        if ($inv_item) {
-            if (!$inv_item->is_available || $inv_item->stock_status === 'outofstock') {
-                return new \WP_Error(
-                    'rmm_out_of_stock',
-                    __('این غذا در حال حاضر در شعبه انتخابی شما تمام شده است.', 'fondogh-online-menu')
-                );
+        $has_branch_inventory = false;
+        if ($branch_id > 0) {
+            foreach (array_values(array_unique(array_filter([$variation_id, $product_id]))) as $inv_product_id) {
+                $inv_item = InventoryRepository::get_item($inv_product_id, $branch_id);
+                if ($inv_item) {
+                    $has_branch_inventory = true;
+                    if (!$inv_item->is_available || $inv_item->stock_status === 'outofstock') {
+                        return new \WP_Error(
+                            'rmm_out_of_stock',
+                            __('این غذا در حال حاضر در شعبه انتخابی شما تمام شده است.', 'fondogh-online-menu')
+                        );
+                    }
+                }
             }
-        } elseif (method_exists($product, 'is_in_stock') && !$product->is_in_stock()) {
+        }
+
+        if (!$has_branch_inventory && method_exists($product, 'is_in_stock') && !$product->is_in_stock()) {
             return new \WP_Error(
                 'rmm_out_of_stock',
                 __('این غذا در حال حاضر ناموجود است.', 'fondogh-online-menu')
@@ -542,7 +606,7 @@ class BranchContext {
     }
 
     /**
-     * Validate an add-to-cart request against branch status, cart mixing, and product assignment.
+     * Validate an add-to-cart request against branch status, cart mixing, and product/variation assignment.
      *
      * @param int $product_id
      * @param int $quantity
@@ -569,8 +633,20 @@ class BranchContext {
             }
         }
 
+        $product_id   = absint($product_id);
+        $variation_id = absint($variation_id);
+        if ($product_id > 0 && function_exists('wp_get_post_parent_id')) {
+            $parent_id = absint(wp_get_post_parent_id($product_id));
+            if ($parent_id > 0) {
+                if ($variation_id === 0) {
+                    $variation_id = $product_id;
+                }
+                $product_id = $parent_id;
+            }
+        }
+
         $target_product = ($variation_id && function_exists('wc_get_product')) ? wc_get_product($variation_id) : null;
-        return self::validate_product_for_branch($product_id, $branch_id, $quantity, $target_product);
+        return self::validate_product_for_branch($product_id, $branch_id, $quantity, $target_product, $variation_id);
     }
 
     /**
@@ -646,8 +722,9 @@ class BranchContext {
         }
 
         $product_id    = absint($values['product_id'] ?? 0);
+        $variation_id  = absint($values['variation_id'] ?? 0);
         $product       = (isset($values['data']) && is_object($values['data'])) ? $values['data'] : null;
-        $product_check = self::validate_product_for_branch($product_id, $item_branch_id, $quantity, $product);
+        $product_check = self::validate_product_for_branch($product_id, $item_branch_id, $quantity, $product, $variation_id);
         if (is_wp_error($product_check)) {
             self::add_error_notice($product_check->get_error_message());
             return false;
@@ -748,7 +825,7 @@ class BranchContext {
             $qty          = $quantities_by_stock_key[$stock_key] ?? max(1, absint($cart_item['quantity'] ?? 1));
             $product      = (isset($cart_item['data']) && is_object($cart_item['data'])) ? $cart_item['data'] : null;
 
-            $item_check = self::validate_product_for_branch($product_id, $target_branch_id, $qty, $product);
+            $item_check = self::validate_product_for_branch($product_id, $target_branch_id, $qty, $product, $variation_id);
             if (is_wp_error($item_check)) {
                 return $item_check;
             }
