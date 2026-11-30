@@ -12,6 +12,7 @@ $GLOBALS['rmm_test_users'] = [];
 $GLOBALS['rmm_test_current_user_id'] = 0;
 $GLOBALS['rmm_test_terms'] = [];
 $GLOBALS['rmm_test_actions'] = [];
+$GLOBALS['rmm_test_transients'] = [];
 
 function absint($value) {
     return abs((int) $value);
@@ -167,3 +168,27 @@ require_once __DIR__ . '/stubs/BranchTaxonomy.php';
 require_once dirname(__DIR__) . '/includes/Branches/InventoryRepository.php';
 require_once dirname(__DIR__) . '/includes/FrontendDashboard/AuthController.php';
 require_once dirname(__DIR__) . '/includes/Core/GitHubUpdater.php';
+
+
+if (!function_exists('wp_salt')) {
+    function wp_salt($scheme = 'auth') {
+        return 'rmm-test-secret-' . $scheme;
+    }
+}
+if (!function_exists('get_transient')) {
+    function get_transient($key) {
+        return $GLOBALS['rmm_test_transients'][$key] ?? false;
+    }
+}
+if (!function_exists('set_transient')) {
+    function set_transient($key, $value, $expiration = 0) {
+        $GLOBALS['rmm_test_transients'][$key] = $value;
+        return true;
+    }
+}
+if (!function_exists('delete_transient')) {
+    function delete_transient($key) {
+        unset($GLOBALS['rmm_test_transients'][$key]);
+        return true;
+    }
+}

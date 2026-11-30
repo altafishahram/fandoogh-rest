@@ -59,9 +59,15 @@ if (!class_exists('WP_Error')) {
 if (!class_exists('WP_REST_Request')) {
     class WP_REST_Request {
         private $params;
+        private $headers;
 
-        public function __construct(array $params = []) {
+        public function __construct(array $params = [], array $headers = []) {
             $this->params = $params;
+            $this->headers = array_change_key_case($headers, CASE_LOWER);
+        }
+
+        public function get_header($name) {
+            return $this->headers[strtolower($name)] ?? '';
         }
 
         public function get_param($key) {

@@ -158,40 +158,57 @@ class RestApiController {
         ]);
     }
 
-    public function check_permission() {
-        return AuthController::is_authorized();
+    /**
+     * Portal REST endpoints use WordPress cookie authentication only.
+     * Require the REST nonce explicitly as a fail-closed defense in depth.
+     */
+    private function has_valid_portal_nonce($request) {
+        if (!is_user_logged_in() || !is_object($request) || !method_exists($request, 'get_header')) {
+            return false;
+        }
+
+        $nonce = $request->get_header('X-WP-Nonce');
+        if (!is_string($nonce) || $nonce === '') {
+            return false;
+        }
+
+        return (bool) wp_verify_nonce(wp_unslash($nonce), 'wp_rest');
     }
 
-    public function can_view() {
-        return AuthController::can_view_catalog();
+    public function check_permission($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::is_authorized();
     }
 
-    public function can_manage_menu() {
-        return AuthController::can_manage_menu();
+    public function can_view($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_view_catalog();
     }
 
-    public function can_manage_categories() {
-        return AuthController::can_manage_categories();
+    public function can_manage_menu($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_manage_menu();
     }
 
-    public function can_manage_inventory() {
-        return AuthController::can_manage_inventory();
+    public function can_manage_categories($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_manage_categories();
     }
 
-    public function can_manage_branches() {
-        return AuthController::can_manage_branches();
+    public function can_manage_inventory($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_manage_inventory();
     }
 
-    public function can_view_orders() {
-        return AuthController::can_view_orders();
+    public function can_manage_branches($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_manage_branches();
     }
 
-    public function can_update_orders() {
-        return AuthController::can_update_order_status();
+    public function can_view_orders($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_view_orders();
     }
 
-    public function can_upload() {
-        return AuthController::can_upload_media();
+    public function can_update_orders($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_update_order_status();
+    }
+
+    public function can_upload($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_upload_media();
     }
 
     /**

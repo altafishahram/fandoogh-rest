@@ -62,9 +62,15 @@ if (!class_exists('WP_Error')) {
 if (!class_exists('WP_REST_Request')) {
     class WP_REST_Request {
         private $params;
+        private $headers;
 
-        public function __construct(array $params = []) {
+        public function __construct(array $params = [], array $headers = []) {
             $this->params = $params;
+            $this->headers = array_change_key_case($headers, CASE_LOWER);
+        }
+
+        public function get_header($name) {
+            return $this->headers[strtolower($name)] ?? '';
         }
 
         public function get_param($key) {
@@ -260,6 +266,23 @@ if (!function_exists('sanitize_textarea_field')) {
 if (!function_exists('esc_url_raw')) {
     function esc_url_raw($url) {
         return (string) $url;
+    }
+}
+
+
+if (!function_exists('is_user_logged_in')) {
+    function is_user_logged_in() {
+        return get_current_user_id() > 0;
+    }
+}
+if (!function_exists('wp_verify_nonce')) {
+    function wp_verify_nonce($nonce, $action = -1) {
+        return ($nonce === 'valid-rest-nonce' && $action === 'wp_rest') ? 1 : false;
+    }
+}
+if (!function_exists('wp_unslash')) {
+    function wp_unslash($value) {
+        return is_array($value) ? array_map('wp_unslash', $value) : stripslashes((string) $value);
     }
 }
 
@@ -505,25 +528,30 @@ class TenantAccessControlTest extends TestCase {
             $this->assertArrayHasKey($route, $GLOBALS['rmm_test_rest_routes']);
             $callback = $GLOBALS['rmm_test_rest_routes'][$route]['permission_callback'];
 
+            $validRequest = new WP_REST_Request([], ['X-WP-Nonce' => 'valid-rest-nonce']);
+
             $this->setCurrentUser(11, ['restaurant_manager'], ['manage_restaurant_menu', 'manage_woocommerce'], [10]);
-            $this->assertFalse(call_user_func($callback), "Branch manager must be denied on {$route}");
+            $this->assertFalse(call_user_func($callback, $validRequest), "Branch manager must be denied on {$route}");
 
             $this->setCurrentUser(12, ['kitchen_staff'], ['view_kitchen_orders'], [10]);
-            $this->assertFalse(call_user_func($callback), "Kitchen staff must be denied on {$route}");
+            $this->assertFalse(call_user_func($callback, $validRequest), "Kitchen staff must be denied on {$route}");
 
             $this->setCurrentUser(13, ['shop_manager'], ['manage_woocommerce'], [10, 20]);
-            $this->assertTrue(call_user_func($callback), "Shop manager must be allowed on {$route}");
+            $this->assertFalse(call_user_func($callback, new WP_REST_Request()), "Missing nonce must be denied on {$route}");
+            $this->assertFalse(call_user_func($callback, new WP_REST_Request([], ['X-WP-Nonce' => 'invalid'])), "Invalid nonce must be denied on {$route}");
+            $this->assertTrue(call_user_func($callback, $validRequest), "Shop manager must be allowed on {$route}");
 
             $this->setCurrentUser(14, ['administrator'], ['manage_options'], [10, 20]);
-            $this->assertTrue(call_user_func($callback), "Administrator must be allowed on {$route}");
+            $this->assertTrue(call_user_func($callback, $validRequest), "Administrator must be allowed on {$route}");
         }
 
         // Branch managers still retain menu item & branch inventory callbacks.
         $this->setCurrentUser(11, ['restaurant_manager'], ['manage_restaurant_menu'], [10]);
-        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/save-product']['permission_callback']));
-        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/toggle-stock']['permission_callback']));
-        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/update-price']['permission_callback']));
-        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/categories']['permission_callback']));
+        $validRequest = new WP_REST_Request([], ['X-WP-Nonce' => 'valid-rest-nonce']);
+        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/save-product']['permission_callback'], $validRequest));
+        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/toggle-stock']['permission_callback'], $validRequest));
+        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/update-price']['permission_callback'], $validRequest));
+        $this->assertTrue(call_user_func($GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/categories']['permission_callback'], $validRequest));
     }
 
     public function test_shared_products_are_visible_and_inventory_manageable_per_branch_but_not_globally_editable() {

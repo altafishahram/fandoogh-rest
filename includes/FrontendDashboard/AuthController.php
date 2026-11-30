@@ -7,6 +7,37 @@ if (!defined('ABSPATH')) {
 
 class AuthController {
 
+    const LOGIN_MAX_ATTEMPTS = 5;
+    const LOGIN_WINDOW_SECONDS = 900;
+
+    public static function get_login_rate_limit_key($username, $ip = null) {
+        if ($ip === null) {
+            $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        }
+        $username = strtolower(trim((string) $username));
+        $ip = filter_var((string) $ip, FILTER_VALIDATE_IP) ? (string) $ip : 'unknown';
+        $secret = function_exists('wp_salt') ? wp_salt('auth') : (defined('AUTH_KEY') ? AUTH_KEY : __FILE__);
+        return 'rmm_login_' . hash_hmac('sha256', $ip . '|' . $username, $secret);
+    }
+
+    public static function is_login_rate_limited($username, $ip = null) {
+        $state = get_transient(self::get_login_rate_limit_key($username, $ip));
+        return is_array($state) && (int) ($state['attempts'] ?? 0) >= self::LOGIN_MAX_ATTEMPTS;
+    }
+
+    public static function record_login_failure($username, $ip = null) {
+        $key = self::get_login_rate_limit_key($username, $ip);
+        $state = get_transient($key);
+        $attempts = is_array($state) ? (int) ($state['attempts'] ?? 0) : 0;
+        $attempts++;
+        set_transient($key, ['attempts' => $attempts], self::LOGIN_WINDOW_SECONDS);
+        return $attempts;
+    }
+
+    public static function clear_login_failures($username, $ip = null) {
+        delete_transient(self::get_login_rate_limit_key($username, $ip));
+    }
+
     public function __construct() {
         add_action('init', [$this, 'handle_auth_actions']);
     }
@@ -300,23 +331,34 @@ class AuthController {
                 wp_die(__('اعتبارسنجی امنیتی ناموفق بود.', 'fondogh-online-menu'));
             }
 
+            $login = sanitize_user(wp_unslash($_POST['log'] ?? ''), true);
+            $client_ip = $_SERVER['REMOTE_ADDR'] ?? '';
+            $slug = \RMM\Core\Settings::get('dashboard_slug', 'restaurant-portal');
+            $redirect_url = home_url('/' . $slug . '/');
+            $generic_error = __('نام کاربری یا رمز عبور نامعتبر است، یا ورود موقتاً محدود شده است. لطفاً بعداً دوباره تلاش کنید.', 'fondogh-online-menu');
+
+            if (self::is_login_rate_limited($login, $client_ip)) {
+                $redirect_url = add_query_arg('login_error', $generic_error, $redirect_url);
+                wp_safe_redirect($redirect_url);
+                exit;
+            }
+
             $credentials = [
-                'user_login'    => sanitize_user($_POST['log'] ?? ''),
-                'user_password' => $_POST['pwd'] ?? '',
+                'user_login'    => $login,
+                'user_password' => wp_unslash($_POST['pwd'] ?? ''),
                 'remember'      => !empty($_POST['rememberme']),
             ];
 
             $user = wp_signon($credentials, is_ssl());
 
-            $slug = \RMM\Core\Settings::get('dashboard_slug', 'restaurant-portal');
-            $redirect_url = home_url('/' . $slug . '/');
-
             if (is_wp_error($user)) {
-                $redirect_url = add_query_arg('login_error', urlencode($user->get_error_message()), $redirect_url);
+                self::record_login_failure($login, $client_ip);
+                $redirect_url = add_query_arg('login_error', $generic_error, $redirect_url);
             } else {
+                self::clear_login_failures($login, $client_ip);
                 if (!self::is_authorized($user)) {
                     wp_logout();
-                    $redirect_url = add_query_arg('login_error', urlencode(__('حساب کاربری شما دسترسی به پنل مدیریت رستوران را ندارد.', 'fondogh-online-menu')), $redirect_url);
+                    $redirect_url = add_query_arg('login_error', __('حساب کاربری شما دسترسی به پنل مدیریت رستوران را ندارد.', 'fondogh-online-menu'), $redirect_url);
                 }
             }
 
