@@ -283,11 +283,38 @@ class InventoryRepository {
     }
 
     /**
+     * Clear in-memory inventory lookup cache (all entries, one branch, or one product+branch).
+     */
+    public static function clear_cache($product_id = 0, $branch_id = 0) {
+        $product_id = absint($product_id);
+        $branch_id  = absint($branch_id);
+
+        if ($product_id && $branch_id) {
+            unset(self::$cache["{$product_id}_{$branch_id}"]);
+            return;
+        }
+
+        if ($branch_id) {
+            $suffix = "_{$branch_id}";
+            $len    = strlen($suffix);
+            foreach (array_keys(self::$cache) as $key) {
+                if (substr($key, -$len) === $suffix) {
+                    unset(self::$cache[$key]);
+                }
+            }
+            return;
+        }
+
+        self::$cache = [];
+    }
+
+    /**
      * Delete inventory records when a branch term is deleted
      */
     public static function delete_for_branch($branch_id) {
         global $wpdb;
         $table = self::table();
+        self::clear_cache(0, $branch_id);
         return $wpdb->delete($table, ['branch_id' => absint($branch_id)], ['%d']);
     }
 }

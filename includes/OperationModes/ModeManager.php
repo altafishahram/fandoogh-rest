@@ -227,7 +227,16 @@ class ModeManager {
      * Check minimum order amount for current branch
      */
     public function validate_min_order_amount() {
-        if (is_admin() || !is_cart() && !is_checkout()) {
+        $is_ajax_request = function_exists('wp_doing_ajax') ? wp_doing_ajax() : defined('DOING_AJAX');
+        if (is_admin() && !$is_ajax_request) {
+            return;
+        }
+
+        $is_checkout_ctx = (function_exists('is_cart') && is_cart())
+            || (function_exists('is_checkout') && is_checkout())
+            || (defined('WOOCOMMERCE_CHECKOUT') && WOOCOMMERCE_CHECKOUT);
+
+        if (!$is_checkout_ctx) {
             return;
         }
 
@@ -240,10 +249,13 @@ class ModeManager {
         if ($min_order > 0 && WC()->cart) {
             $cart_total = WC()->cart->get_subtotal();
             if ($cart_total < $min_order) {
-                wc_add_notice(sprintf(
+                $message = sprintf(
                     __('حداقل مبلغ سفارش برای این شعبه %s است. لطفاً برای تکمیل خرید، آیتم‌های دیگری به سبد اضافه کنید.', 'fondogh-online-menu'),
                     wc_price($min_order)
-                ), 'error');
+                );
+                if (!function_exists('wc_has_notice') || !wc_has_notice($message, 'error')) {
+                    wc_add_notice($message, 'error');
+                }
             }
         }
     }
