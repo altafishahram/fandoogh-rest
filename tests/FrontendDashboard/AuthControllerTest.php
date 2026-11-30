@@ -9,12 +9,38 @@ class AuthControllerTest extends TestCase {
         $GLOBALS['rmm_test_users'] = [];
         $GLOBALS['rmm_test_current_user_id'] = 0;
         $GLOBALS['rmm_test_terms'] = [];
+        $GLOBALS['rmm_test_transients'] = [];
     }
 
     private function addUser($id, array $roles = [], array $caps = []) {
         $user = new RMM_Test_User($id, $roles, $caps);
         $GLOBALS['rmm_test_users'][$id] = $user;
         return $user;
+    }
+
+    public function test_login_throttle_blocks_after_five_failures_and_is_scoped_to_user_and_ip() {
+        $username = 'Manager@Example.com';
+        $ip = '192.0.2.10';
+
+        $this->assertFalse(AuthController::is_login_rate_limited($username, $ip));
+        for ($i = 1; $i <= AuthController::LOGIN_MAX_ATTEMPTS; $i++) {
+            $this->assertSame($i, AuthController::record_login_failure($username, $ip));
+        }
+
+        $this->assertTrue(AuthController::is_login_rate_limited($username, $ip));
+        $this->assertFalse(AuthController::is_login_rate_limited($username, '192.0.2.11'));
+        $this->assertFalse(AuthController::is_login_rate_limited('another-user', $ip));
+
+        AuthController::clear_login_failures($username, $ip);
+        $this->assertFalse(AuthController::is_login_rate_limited($username, $ip));
+    }
+
+    public function test_login_throttle_key_does_not_expose_username_or_ip() {
+        $key = AuthController::get_login_rate_limit_key('manager@example.com', '192.0.2.12');
+
+        $this->assertStringStartsWith('rmm_login_', $key);
+        $this->assertStringNotContainsString('manager', $key);
+        $this->assertStringNotContainsString('192.0.2.12', $key);
     }
 
     public function test_kitchen_staff_can_update_kitchen_orders_but_not_manage_menu() {
