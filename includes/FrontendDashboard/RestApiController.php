@@ -21,7 +21,8 @@ class RestApiController {
      | --- | --- |
      | stats / products / categories / branches (read) | can_view |
      | toggle-stock / update-price | can_manage_inventory |
-     | save-product / delete-product / category writes | can_manage_menu |
+     | save-product / delete-product | can_manage_menu |
+     | reorder-categories / save-category / delete-category | can_manage_categories |
      | save-branch | can_manage_branches |
      | live-orders / order-receipt | can_view_orders |
      | update-order-status | can_update_orders |
@@ -79,25 +80,25 @@ class RestApiController {
             'permission_callback' => [$this, 'can_view'],
         ]);
 
-        // Reorder Categories (Prioritization)
+        // Reorder Categories (Prioritization - Global managers only)
         register_rest_route(self::NAMESPACE, '/portal/reorder-categories', [
             'methods'             => 'POST',
             'callback'            => [$this, 'reorder_categories'],
-            'permission_callback' => [$this, 'can_manage_menu'],
+            'permission_callback' => [$this, 'can_manage_categories'],
         ]);
 
-        // Save Category (Create or Edit)
+        // Save Category (Create or Edit - Global managers only)
         register_rest_route(self::NAMESPACE, '/portal/save-category', [
             'methods'             => 'POST',
             'callback'            => [$this, 'save_category'],
-            'permission_callback' => [$this, 'can_manage_menu'],
+            'permission_callback' => [$this, 'can_manage_categories'],
         ]);
 
-        // Delete Category
+        // Delete Category (Global managers only)
         register_rest_route(self::NAMESPACE, '/portal/delete-category', [
             'methods'             => 'POST',
             'callback'            => [$this, 'delete_category'],
-            'permission_callback' => [$this, 'can_manage_menu'],
+            'permission_callback' => [$this, 'can_manage_categories'],
         ]);
 
         // Branches list
@@ -167,6 +168,10 @@ class RestApiController {
 
     public function can_manage_menu() {
         return AuthController::can_manage_menu();
+    }
+
+    public function can_manage_categories() {
+        return AuthController::can_manage_categories();
     }
 
     public function can_manage_inventory() {
@@ -285,6 +290,11 @@ class RestApiController {
      * @return true|\WP_Error
      */
     private function assert_product_branch_access($product_id) {
+        $product = wc_get_product($product_id);
+        if (!$product) {
+            return new \WP_Error('rmm_product_not_found', __('محصول مورد نظر یافت نشد.', 'fondogh-online-menu'), ['status' => 404]);
+        }
+
         if (AuthController::is_global_manager()) {
             return true;
         }
@@ -305,8 +315,10 @@ class RestApiController {
 
     /**
      * Verify a product can receive a branch-specific inventory update.
-     * Global managers may manage any product; branch-scoped users may only
-     * update products assigned to the requested branch.
+     * Global managers may manage any product. Branch-scoped users may manage
+     * branch-scoped stock and prices for products assigned to the requested
+     * branch as well as shared products (empty _rmm_branches), matching what
+     * get_products() displays in their portal.
      *
      * @param int $product_id
      * @param int $branch_id
@@ -323,9 +335,8 @@ class RestApiController {
         }
 
         $prod_branches = array_values(array_filter(array_map('absint', (array) get_post_meta($product_id, '_rmm_branches', true))));
-        $has_inventory_row = (bool) \RMM\Branches\InventoryRepository::get_item($product_id, $branch_id);
 
-        if (!in_array(absint($branch_id), $prod_branches, true) && !$has_inventory_row) {
+        if (!empty($prod_branches) && !in_array(absint($branch_id), $prod_branches, true)) {
             return new \WP_Error('rmm_forbidden_product_branch', __('این محصول به شعبه انتخاب‌شده اختصاص ندارد یا دسترسی آن برای شما مجاز نیست.', 'fondogh-online-menu'), ['status' => 403]);
         }
 
@@ -393,6 +404,7 @@ class RestApiController {
 
         $branch_inventory = \RMM\Branches\InventoryRepository::get_branch_inventory($branch_id);
         $is_global_manager = AuthController::is_global_manager();
+        $user_branches = $is_global_manager ? [] : AuthController::get_user_branches();
 
         $posts = get_posts([
             'post_type'              => 'product',
@@ -472,6 +484,7 @@ class RestApiController {
                 'badge_custom_icon' => get_post_meta($post->ID, '_rmm_badge_custom_icon', true) ?: '',
                 'badge_image'       => get_post_meta($post->ID, '_rmm_badge_image', true) ?: '',
                 'branches'          => $assigned_branches,
+                'can_edit'          => ($is_global_manager || (!empty($assigned_branches) && empty(array_diff($assigned_branches, $user_branches)))),
                 'translations'  => get_post_meta($post->ID, '_rmm_translations', true) ?: (object)[],
             ];
         }
@@ -1161,7 +1174,11 @@ class RestApiController {
         // Category
         if ($request->has_param('category_id')) {
             $cat_id = absint($request->get_param('category_id'));
-            wp_set_object_terms($saved_id, $cat_id > 0 ? [$cat_id] : [], 'product_cat');
+            if ($cat_id > 0 && term_exists($cat_id, 'product_cat')) {
+                wp_set_object_terms($saved_id, [$cat_id], 'product_cat');
+            } elseif ($cat_id === 0) {
+                wp_set_object_terms($saved_id, [], 'product_cat');
+            }
         }
 
         // Restaurant Meta Fields

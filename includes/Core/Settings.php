@@ -170,6 +170,10 @@ class Settings {
     }
 
     public function render_settings_page() {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('شما اجازهٔ دسترسی به این بخش را ندارید.', 'fondogh-online-menu'), 403);
+        }
+
         $settings = get_option('rmm_settings', []);
         $mode = $settings['operation_mode'] ?? 'online_delivery';
         $portal_slug = $settings['dashboard_slug'] ?? 'restaurant-portal';

@@ -42,6 +42,12 @@ class BranchTaxonomy {
             'rewrite'               => ['slug' => 'branch'],
             'show_in_rest'          => true,
             'public'                => true,
+            'capabilities'          => [
+                'manage_terms' => 'manage_woocommerce',
+                'edit_terms'   => 'manage_woocommerce',
+                'delete_terms' => 'manage_woocommerce',
+                'assign_terms' => 'manage_woocommerce',
+            ],
         ]);
     }
 
@@ -163,7 +169,7 @@ class BranchTaxonomy {
             return;
         }
 
-        if (!current_user_can('manage_categories')) {
+        if (!current_user_can('manage_woocommerce') && !current_user_can('manage_options')) {
             return;
         }
 

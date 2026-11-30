@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 
 class Installer {
 
-    const DB_VERSION = '1.0.2';
+    const DB_VERSION = '1.0.3';
 
     /**
      * Check if custom branch inventory table exists in DB
@@ -33,7 +33,7 @@ class Installer {
         }
 
         $installed_ver = get_option('rmm_db_version', '0.0.0');
-        if (version_compare($installed_ver, '1.0.2', '<')) {
+        if (version_compare($installed_ver, '1.0.3', '<')) {
             self::migrate_role_capabilities();
         }
         if (version_compare($installed_ver, self::DB_VERSION, '<') || !self::table_exists()) {
@@ -161,20 +161,14 @@ class Installer {
      */
     public static function register_roles() {
         try {
-            // Restaurant Manager
+            // Restaurant Manager (strictly scoped to the standalone restaurant portal & media uploads)
             add_role(
                 'restaurant_manager',
                 __('مدیر رستوران / شعبه', 'fondogh-online-menu'),
                 [
-                    'read'                      => true,
-                    'edit_posts'                => true,
-                    'upload_files'              => true,
-                    'manage_restaurant_menu'    => true,
-                    // A branch manager must never be a global WooCommerce manager.
-                    'view_woocommerce_reports'  => true,
-                    'edit_products'             => true,
-                    'publish_products'          => true,
-                    'read_private_products'     => true,
+                    'read'                   => true,
+                    'upload_files'           => true,
+                    'manage_restaurant_menu' => true,
                 ]
             );
 
@@ -208,14 +202,23 @@ class Installer {
     }
 
     /**
-     * Remove the legacy global WooCommerce capability from existing branch
+     * Remove legacy global WordPress/WooCommerce capabilities from existing branch
      * managers. add_role() does not update roles that already exist, so this
-     * runs on every activation for installations upgraded from older versions.
+     * runs on activation and DB migrations for installations upgraded from older versions.
      */
     public static function migrate_role_capabilities() {
         $manager = get_role('restaurant_manager');
         if ($manager && is_object($manager) && method_exists($manager, 'remove_cap')) {
-            $manager->remove_cap('manage_woocommerce');
+            foreach ([
+                'manage_woocommerce',
+                'edit_posts',
+                'view_woocommerce_reports',
+                'edit_products',
+                'publish_products',
+                'read_private_products',
+            ] as $cap) {
+                $manager->remove_cap($cap);
+            }
         }
     }
 

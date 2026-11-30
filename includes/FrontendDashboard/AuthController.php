@@ -199,6 +199,22 @@ class AuthController {
     }
 
     /**
+     * Check if user can create, edit, delete, or reorder global product categories.
+     * Product categories are shared across all branches, so only global managers
+     * (administrator / shop_manager) may modify them.
+     */
+    public static function can_manage_categories($user = null) {
+        if (!$user) {
+            $user = wp_get_current_user();
+        }
+        if (!$user || !$user->exists()) {
+            return false;
+        }
+
+        return self::is_global_manager($user->ID);
+    }
+
+    /**
      * Check if user can update branch inventory & pricing
      */
     public static function can_manage_inventory($user = null) {
