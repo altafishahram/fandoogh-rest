@@ -11,19 +11,46 @@ if (!class_exists('WP_Error')) {
         public $code;
         public $message;
         public $data;
+        public $errors = [];
 
         public function __construct($code = '', $message = '', $data = []) {
             $this->code    = $code;
             $this->message = $message;
             $this->data    = $data;
+            if ($code !== '') {
+                $this->errors[$code][] = $message;
+            }
+        }
+
+        public function add($code, $message, $data = '') {
+            if ($this->code === '') {
+                $this->code    = $code;
+                $this->message = $message;
+                $this->data    = $data;
+            }
+            $this->errors[$code][] = $message;
         }
 
         public function get_error_code() {
             return $this->code;
         }
 
-        public function get_error_message() {
+        public function get_error_message($code = '') {
+            if ($code !== '' && !empty($this->errors[$code])) {
+                return $this->errors[$code][0];
+            }
             return $this->message;
+        }
+
+        public function get_error_messages($code = '') {
+            if ($code !== '') {
+                return $this->errors[$code] ?? [];
+            }
+            $all = [];
+            foreach ($this->errors as $messages) {
+                $all = array_merge($all, $messages);
+            }
+            return $all;
         }
 
         public function get_error_data() {
@@ -60,11 +87,32 @@ if (!class_exists('WC_Product_Simple')) {
         public $price = '';
         public $sale_price = '';
         public $stock_status = 'instock';
+        public $manage_stock = false;
+        public $stock_quantity = null;
         public $image_id = 0;
         public $gallery_ids = [];
 
         public function get_id() {
             return $this->id;
+        }
+
+        public function get_status() {
+            return $this->status;
+        }
+
+        public function is_in_stock() {
+            return $this->stock_status !== 'outofstock';
+        }
+
+        public function managing_stock() {
+            return (bool) $this->manage_stock;
+        }
+
+        public function has_enough_stock($quantity) {
+            if (!$this->managing_stock() || $this->stock_quantity === null) {
+                return $this->is_in_stock();
+            }
+            return $this->is_in_stock() && ((int) $this->stock_quantity >= (int) $quantity);
         }
 
         public function set_name($name) {

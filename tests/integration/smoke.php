@@ -243,6 +243,131 @@ delete_transient('rmm_db_upgrade_failed');
 require_once ABSPATH . 'wp-admin/includes/user.php';
 wp_delete_user($test_user_id);
 
+// Branch cart and checkout isolation integration test against real WooCommerce cart/hooks
+$branch_a = wp_insert_term('CI Smoke Branch A', \RMM\Branches\BranchTaxonomy::TAXONOMY);
+$branch_b = wp_insert_term('CI Smoke Branch B', \RMM\Branches\BranchTaxonomy::TAXONOMY);
+if (is_wp_error($branch_a) || is_wp_error($branch_b)) {
+    WP_CLI::error('Could not create CI smoke test branches.');
+}
+$branch_a_id = (int) $branch_a['term_id'];
+$branch_b_id = (int) $branch_b['term_id'];
+update_term_meta($branch_a_id, '_rmm_is_open', '1');
+update_term_meta($branch_a_id, '_rmm_mode', 'online_delivery');
+update_term_meta($branch_b_id, '_rmm_is_open', '1');
+update_term_meta($branch_b_id, '_rmm_mode', 'online_delivery');
+
+$branch_a_prod = new \WC_Product_Simple();
+$branch_a_prod->set_name('CI Branch A Kebab');
+$branch_a_prod->set_status('publish');
+$branch_a_prod->set_regular_price('150');
+$branch_a_prod_id = $branch_a_prod->save();
+update_post_meta($branch_a_prod_id, '_rmm_branches', [$branch_a_id]);
+
+$branch_b_prod = new \WC_Product_Simple();
+$branch_b_prod->set_name('CI Branch B Burger');
+$branch_b_prod->set_status('publish');
+$branch_b_prod->set_regular_price('180');
+$branch_b_prod_id = $branch_b_prod->save();
+update_post_meta($branch_b_prod_id, '_rmm_branches', [$branch_b_id]);
+
+if (function_exists('wc_load_cart')) {
+    if (!WC()->session && method_exists(WC(), 'initialize_session')) {
+        WC()->initialize_session();
+    }
+    if (!WC()->cart) {
+        wc_load_cart();
+    }
+}
+if (!WC()->cart) {
+    WP_CLI::error('WooCommerce cart could not be initialized in smoke test.');
+}
+WC()->cart->empty_cart();
+wc_clear_notices();
+
+$_GET['branch'] = $branch_a_id;
+\RMM\Branches\BranchContext::reset_active_branch_cache();
+
+// Exclusive product from Branch B must be rejected on Branch A
+if (false !== WC()->cart->add_to_cart($branch_b_prod_id, 1)) {
+    WP_CLI::error('Expected add_to_cart to reject exclusive product belonging to another branch.');
+}
+if (empty(wc_get_notices('error'))) {
+    WP_CLI::error('Expected WooCommerce error notice when adding another branch exclusive product.');
+}
+wc_clear_notices();
+
+// Exclusive product from active Branch A must succeed
+$added_key = WC()->cart->add_to_cart($branch_a_prod_id, 1);
+if (!$added_key) {
+    WP_CLI::error('Expected add_to_cart to allow Branch A exclusive product on Branch A.');
+}
+
+// Simulate status changes after add-to-cart and verify real checkout validation hooks reject them
+update_term_meta($branch_a_id, '_rmm_is_open', '0');
+$checkout_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $checkout_errors);
+if (!$checkout_errors->has_errors()) {
+    WP_CLI::error('Expected woocommerce_after_checkout_validation to fail when branch closed after add-to-cart.');
+}
+
+update_term_meta($branch_a_id, '_rmm_is_open', '1');
+update_term_meta($branch_a_id, '_rmm_mode', 'view_only');
+$checkout_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $checkout_errors);
+if (!$checkout_errors->has_errors()) {
+    WP_CLI::error('Expected woocommerce_after_checkout_validation to fail when branch switched to view_only.');
+}
+
+update_term_meta($branch_a_id, '_rmm_mode', 'online_delivery');
+\RMM\Branches\InventoryRepository::toggle_stock($branch_a_prod_id, $branch_a_id, 'outofstock');
+$checkout_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $checkout_errors);
+if (!$checkout_errors->has_errors()) {
+    WP_CLI::error('Expected woocommerce_after_checkout_validation to fail when branch item went out of stock.');
+}
+
+// Re-assign product away from Branch A and verify order creation hook throws
+\RMM\Branches\InventoryRepository::toggle_stock($branch_a_prod_id, $branch_a_id, 'instock');
+update_post_meta($branch_a_prod_id, '_rmm_branches', [$branch_b_id]);
+$order_blocked = false;
+try {
+    do_action('woocommerce_checkout_create_order', new \WC_Order(), []);
+} catch (\Exception $e) {
+    $order_blocked = true;
+}
+if (!$order_blocked) {
+    WP_CLI::error('Expected woocommerce_checkout_create_order to block unassigned/stale cart item.');
+}
+
+// Restore assignment to Branch A, switch active branch to B, verify mismatch fails checkout
+update_post_meta($branch_a_prod_id, '_rmm_branches', [$branch_a_id]);
+$_GET['branch'] = $branch_b_id;
+\RMM\Branches\BranchContext::reset_active_branch_cache();
+$checkout_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $checkout_errors);
+if (!$checkout_errors->has_errors()) {
+    WP_CLI::error('Expected woocommerce_after_checkout_validation to block checkout when active branch mismatches cart branch.');
+}
+
+// Switch back to Branch A and confirm valid cart passes checkout validation cleanly
+$_GET['branch'] = $branch_a_id;
+\RMM\Branches\BranchContext::reset_active_branch_cache();
+wc_clear_notices();
+$checkout_errors = new \WP_Error();
+do_action('woocommerce_after_checkout_validation', [], $checkout_errors);
+if ($checkout_errors->has_errors()) {
+    WP_CLI::error('Expected valid Branch A cart to pass checkout validation: ' . implode('; ', $checkout_errors->get_error_messages()));
+}
+
+WC()->cart->empty_cart();
+wc_clear_notices();
+unset($_GET['branch']);
+\RMM\Branches\BranchContext::reset_active_branch_cache();
+wp_delete_post($branch_a_prod_id, true);
+wp_delete_post($branch_b_prod_id, true);
+wp_delete_term($branch_a_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
+wp_delete_term($branch_b_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
+
 WP_CLI::log(wp_json_encode([
     'status' => 'ok',
     'wordpress' => get_bloginfo('version'),
@@ -252,4 +377,5 @@ WP_CLI::log(wp_json_encode([
     'multiple_widget_instances' => 2,
     'branch_inventory_table' => $table_name,
     'role_upgrade_migration_verified' => true,
+    'branch_cart_checkout_isolation_verified' => true,
 ], JSON_UNESCAPED_SLASHES));
