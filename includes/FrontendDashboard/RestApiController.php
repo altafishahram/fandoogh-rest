@@ -1464,7 +1464,7 @@ class RestApiController {
                 if ($parent_post && ($parent_post->post_type ?? '') === 'product') {
                     $access = $this->assert_product_branch_access($parent_id);
                     if (is_wp_error($access)) {
-                        return new \\WP_Error(
+                        return new \WP_Error(
                             'rmm_forbidden_attachment',
                             __('شما به تصویر انتخاب‌شده دسترسی ندارید.', 'fondogh-online-menu'),
                             ['status' => 403]
@@ -1481,7 +1481,7 @@ class RestApiController {
             $is_owned_upload   = ($current_user_id > 0 && $attachment_author === $current_user_id);
 
             if (!$is_owned_upload && !$parent_is_accessible) {
-                return new \\WP_Error(
+                return new \WP_Error(
                     'rmm_forbidden_attachment',
                     __('شما به تصویر انتخاب‌شده دسترسی ندارید.', 'fondogh-online-menu'),
                     ['status' => 403]
