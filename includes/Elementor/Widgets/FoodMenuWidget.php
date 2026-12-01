@@ -1890,6 +1890,19 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_responsive_control(
+            'cat_desc_spacing',
+            [
+                'label' => __('فاصله توضیحات از عنوان دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \\Elementor\\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'rem'],
+                'range' => ['px' => ['min' => 0, 'max' => 40], 'rem' => ['min' => 0, 'max' => 2.5]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-category-desc' => 'margin-top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
             'cat_header_gap',
             [
                 'label' => __('فاصله تصویر و متن دسته‌بندی', 'fondogh-online-menu'),
@@ -2084,6 +2097,10 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                     'px' => [
                         'min' => 10,
                         'max' => 80,
+                    ],
+                    'rem' => [
+                        'min' => 0.5,
+                        'max' => 5,
                     ],
                 ],
                 'selectors'  => [
