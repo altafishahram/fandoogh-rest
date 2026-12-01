@@ -21,7 +21,7 @@ class TokenSchema {
                 'subtle'           => '#1a233a',
                 'text'             => '#f8fafc',
                 'text_secondary'   => '#cbd5e1',
-                'muted'            => '#64748b',
+                'muted'            => '#94a3b8',
                 'success'          => '#34d399',
                 'danger'           => '#f87171',
                 'warning'          => '#fbbf24',
@@ -31,6 +31,11 @@ class TokenSchema {
                 'desc_size'        => '13px',
                 'price_size'       => '15px',
                 'font_weight'      => '600',
+                'line_height'      => '1.7em',
+                'letter_spacing'   => '0px',
+                'focus_ring_color' => '#38bdf8',
+                'focus_ring_width' => '2px',
+                'motion_duration'  => '200ms',
                 /* ── Shape ── */
                 'radius_card'      => '16px',
                 'radius_btn'       => '12px',
@@ -89,7 +94,7 @@ class TokenSchema {
                 'search_bg'        => '#131b2e',
                 'search_border'    => '#1e293b',
                 'search_icon'      => '#94a3b8',
-                'search_placeholder' => '#64748b',
+                'search_placeholder' => '#94a3b8',
                 'search_radius'    => '12px',
                 /* ── Language / Theme toggle ── */
                 'lang_bg'          => '#131b2e',
@@ -137,7 +142,7 @@ class TokenSchema {
         /* ── Light mode defaults ── */
         return [
             /* ── Base Colors ── */
-            'primary'          => '#0284c7',
+            'primary'          => '#0369a1',
             'primary_hover'    => '#0369a1',
             'primary_soft'     => 'rgba(2, 132, 199, 0.12)',
             'on_primary'       => '#ffffff',
@@ -147,16 +152,21 @@ class TokenSchema {
             'subtle'           => '#f1f5f9',
             'text'             => '#0f172a',
             'text_secondary'   => '#475569',
-            'muted'            => '#94a3b8',
-            'success'          => '#10b981',
-            'danger'           => '#ef4444',
-            'warning'          => '#f59e0b',
+            'muted'            => '#64748b',
+            'success'          => '#047857',
+            'danger'           => '#b91c1c',
+            'warning'          => '#92400e',
             /* ── Typography ── */
             'font_family'      => "'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             'title_size'       => '16px',
             'desc_size'        => '13px',
             'price_size'       => '15px',
             'font_weight'      => '600',
+            'line_height'      => '1.7em',
+            'letter_spacing'   => '0px',
+            'focus_ring_color' => '#0369a1',
+            'focus_ring_width' => '2px',
+            'motion_duration'  => '200ms',
             /* ── Shape ── */
             'radius_card'      => '16px',
             'radius_btn'       => '12px',
@@ -172,7 +182,7 @@ class TokenSchema {
             'icon_size'        => '18px',
             /* ── Badge ── */
             'badge_bg'         => '#f59e0b',
-            'badge_text'       => '#ffffff',
+            'badge_text'       => '#0f172a',
             'badge_radius'     => '999px',
             /* ── Food Card ── */
             'card_image_ratio' => '4 / 3',
@@ -195,7 +205,7 @@ class TokenSchema {
             'cat_icon'         => '18px',
             'cat_idle_bg'      => '#f1f5f9',
             'cat_idle_text'    => '#475569',
-            'cat_active_bg'    => '#0284c7',
+            'cat_active_bg'    => '#0369a1',
             'cat_active_text'  => '#ffffff',
             /* ── Category Sheet (popup category grid) ── */
             'sheet_bg'               => '#ffffff',
@@ -204,7 +214,7 @@ class TokenSchema {
             'sheet_card_bg'          => '#f8fafc',
             'sheet_card_border'      => '#e2e8f0',
             'sheet_card_text'        => '#334155',
-            'sheet_card_active_bg'   => '#0284c7',
+            'sheet_card_active_bg'   => '#0369a1',
             'sheet_card_active_text' => '#ffffff',
             'sheet_radius'           => '24px',
             'sheet_pad'              => '18px',
@@ -214,8 +224,8 @@ class TokenSchema {
             /* ── Search ── */
             'search_bg'        => '#ffffff',
             'search_border'    => '#e2e8f0',
-            'search_icon'      => '#94a3b8',
-            'search_placeholder' => '#94a3b8',
+            'search_icon'      => '#64748b',
+            'search_placeholder' => '#64748b',
             'search_radius'    => '12px',
             /* ── Language / Theme toggle ── */
             'lang_bg'          => '#ffffff',
@@ -233,13 +243,13 @@ class TokenSchema {
             'lang_modal_card_bg'        => '#f8fafc',
             'lang_modal_card_border'    => '#e2e8f0',
             'lang_modal_card_text'      => '#0f172a',
-            'lang_modal_card_active_bg' => '#0284c7',
+            'lang_modal_card_active_bg' => '#0369a1',
             'lang_modal_card_active_text' => '#ffffff',
             /* ── Floating Cart ── */
             'cart_bg'          => '#0f172a',
             'cart_text'        => '#ffffff',
             'cart_radius'      => '16px',
-            'cart_badge_bg'    => '#0284c7',
+            'cart_badge_bg'    => '#0369a1',
             'cart_badge_text'  => '#ffffff',
             'cart_dock'        => 'bottom',
             /* ── Catalog Selection List Popup (لیست انتخاب‌های من) ── */
@@ -262,10 +272,10 @@ class TokenSchema {
 
     public static function get_default_settings() {
         return [
-            'version'          => '1.0.0',
-            'activeMode'       => 'light',
+            'version'          => '1.1.0',
+            'activeMode'       => 'dark',
             'default_theme'    => 'dark',
-            'elementor_bridge' => false,
+            'elementor_bridge' => true,
             'light'            => self::get_default_tokens('light'),
             'dark'             => self::get_default_tokens('dark'),
             'saved_at'         => '',
@@ -300,6 +310,14 @@ class TokenSchema {
         }
 
         return $fallback;
+    }
+
+    public static function sanitize_duration($val, $fallback = '200ms') {
+        if (!is_scalar($val)) {
+            return $fallback;
+        }
+        $val = trim((string) $val);
+        return preg_match('/^[0-9]+([.][0-9]+)?(ms|s)$/i', $val) ? $val : $fallback;
     }
 
     public static function sanitize_css_size($val, $fallback = '16px') {
@@ -399,7 +417,7 @@ class TokenSchema {
         $color_keys = [
             'primary', 'primary_hover', 'primary_soft', 'on_primary',
             'bg', 'card', 'border', 'subtle', 'text', 'text_secondary',
-            'muted', 'success', 'danger', 'warning', 'icon_color',
+            'muted', 'success', 'danger', 'warning', 'icon_color', 'focus_ring_color',
             /* Badge */
             'badge_bg', 'badge_text',
             /* Categories */
@@ -435,6 +453,7 @@ class TokenSchema {
         /* ── Sizes & Spacing ── */
         $size_keys = [
             'title_size', 'desc_size', 'price_size',
+            'line_height', 'letter_spacing', 'focus_ring_width', 'motion_duration',
             'radius_card', 'radius_btn', 'radius_input',
             'pad_card', 'gap_grid', 'icon_size',
             /* Badge */
@@ -461,9 +480,13 @@ class TokenSchema {
             'catalog_radius', 'catalog_card_radius',
         ];
         foreach ($size_keys as $k) {
-            $clean[$k] = isset($raw[$k])
-                ? self::sanitize_css_size($raw[$k], $defaults[$k])
-                : $defaults[$k];
+            if (!isset($raw[$k])) {
+                $clean[$k] = $defaults[$k];
+            } elseif ($k === 'motion_duration') {
+                $clean[$k] = self::sanitize_duration($raw[$k], $defaults[$k]);
+            } else {
+                $clean[$k] = self::sanitize_css_size($raw[$k], $defaults[$k]);
+            }
         }
 
         /* ── Px-only values (blur) ── */
@@ -542,11 +565,19 @@ class TokenSchema {
             return $defaults;
         }
 
+        $default_theme = (isset($raw['default_theme']) && $raw['default_theme'] === 'light') ? 'light' : 'dark';
+        $stored_version = isset($raw['version']) ? (string) $raw['version'] : '1.0.0';
+        // The bridge flag was previously present but not implemented. Enable it once
+        // during schema migration; subsequent explicit user choices are preserved.
+        $elementor_bridge = version_compare($stored_version, '1.1.0', '<')
+            ? true
+            : (isset($raw['elementor_bridge']) ? !empty($raw['elementor_bridge']) : true);
+
         $clean = [
-            'version'          => '1.0.0',
-            'activeMode'       => (isset($raw['activeMode']) && $raw['activeMode'] === 'dark') ? 'dark' : 'light',
-            'default_theme'    => (isset($raw['default_theme']) && $raw['default_theme'] === 'light') ? 'light' : 'dark',
-            'elementor_bridge' => !empty($raw['elementor_bridge']),
+            'version'          => '1.1.0',
+            'activeMode'       => (isset($raw['activeMode']) && in_array($raw['activeMode'], ['light', 'dark'], true)) ? $raw['activeMode'] : $default_theme,
+            'default_theme'    => $default_theme,
+            'elementor_bridge' => $elementor_bridge,
             'light'            => isset($raw['light']) ? self::sanitize_tokens($raw['light'], 'light') : $defaults['light'],
             'dark'             => isset($raw['dark'])  ? self::sanitize_tokens($raw['dark'],  'dark')  : $defaults['dark'],
             'saved_at'         => gmdate('c'),

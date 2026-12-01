@@ -523,6 +523,41 @@
       text-align: center;
       margin-top: 14px;
     }
+
+    /* Design Studio usability */
+    .rmm-s-search { position:sticky; top:0; z-index:8; padding:12px; background:#fff; border-bottom:1px solid #e2e8f0; }
+    .rmm-s-search label { display:block; margin-bottom:6px; color:#334155; font-size:12px; font-weight:700; }
+    #rmm-studio-search { width:100%; min-height:38px; padding:8px 11px; border:1px solid #cbd5e1; border-radius:9px; background:#f8fafc; color:#0f172a; font:inherit; font-size:12px; outline:none; }
+    #rmm-studio-search:focus { border-color:#0284c7; box-shadow:0 0 0 3px rgba(2,132,199,.14); background:#fff; }
+    .rmm-s-search-hint { margin-top:5px; color:#64748b; font-size:10px; }
+    .rmm-s-search-empty { padding:18px 12px; margin:10px; border:1px dashed #cbd5e1; border-radius:10px; color:#64748b; text-align:center; font-size:12px; }
+    .rmm-s-panel[hidden], .rmm-s-field[hidden] { display:none !important; }
+    .rmm-s-bridge-card { margin:12px; padding:14px; border:1px solid #ddd6fe; border-radius:12px; background:#fafaff; }
+    .rmm-s-bridge-title { color:#312e81; font-size:13px; font-weight:800; }
+    .rmm-s-bridge-card p { margin:8px 0 12px; color:#475569; font-size:11px; line-height:1.9; }
+    .rmm-s-bridge-toggle { display:flex; align-items:center; gap:9px; padding:10px; border-radius:9px; background:#eef2ff; color:#312e81; font-size:12px; font-weight:700; cursor:pointer; }
+    .rmm-s-bridge-toggle input { width:17px; height:17px; accent-color:#4f46e5; }
+    .rmm-s-bridge-status { margin-top:10px; padding:9px 10px; border-radius:8px; background:#f1f5f9; color:#475569; font-size:11px; line-height:1.8; }
+    .rmm-s-bridge-map { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px; }
+    .rmm-s-bridge-map > div { display:flex; flex-direction:column; gap:6px; padding:11px; border:1px solid #e2e8f0; border-radius:10px; background:#fff; }
+    .rmm-s-bridge-map strong { margin-bottom:3px; color:#0f172a; font-size:12px; }
+    .rmm-s-bridge-map span { color:#475569; font-size:10px; line-height:1.7; }
+    .rmm-s-toast--warning { background:#b45309; }
+    @media (max-width: 900px) {
+      body { height:auto !important; min-height:100vh; overflow:auto !important; }
+      body > .flex-1.flex.overflow-hidden { flex-direction:column; overflow:visible !important; }
+      body > header { height:auto !important; min-height:56px; flex-wrap:wrap; gap:8px; padding:10px !important; }
+      body > header > div:last-child { flex-wrap:wrap; justify-content:flex-start; }
+      body > .flex-1.flex.overflow-hidden > aside { width:100% !important; max-height:52vh; height:auto !important; }
+      body > .flex-1.flex.overflow-hidden > main { min-height:48vh; overflow:auto; }
+      .rmm-s-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      body > header > div:first-child p { display:none; }
+      .rmm-s-bridge-map { grid-template-columns:1fr; }
+      body > header > div:last-child { gap:5px; }
+      body > header > div:last-child button { padding-left:7px !important; padding-right:7px !important; }
+    }
   </style>
   {{RMM_TOKEN_CSS}}
   {{RMM_COMPONENT_CSS}}
@@ -586,6 +621,12 @@
 
     <!-- Controls Sidebar -->
     <aside class="w-[340px] bg-white border-l border-slate-200 flex flex-col h-full shrink-0 z-10 shadow-sm overflow-y-auto">
+      <div class="rmm-s-search">
+        <label for="rmm-studio-search">جستجوی تنظیمات</label>
+        <input id="rmm-studio-search" type="search" placeholder="مثلاً رنگ، فونت، گوشه، فاصله..." autocomplete="off">
+        <div class="rmm-s-search-hint">نام گزینه یا نام فنی آن را جستجو کنید.</div>
+      </div>
+      <div id="rmm-studio-search-empty" class="rmm-s-search-empty" hidden>تنظیمی با این عبارت پیدا نشد.</div>
       <!-- Component Tabs -->
       <div class="rmm-s-tabs">
         <button type="button" data-rmm-sidebar-tab="base" class="rmm-s-sidebar-tab rmm-s-sidebar-tab--active">🎨 پایه و تم</button>
@@ -597,6 +638,7 @@
         <button type="button" data-rmm-sidebar-tab="lang" class="rmm-s-sidebar-tab">🌐 زبان و تم</button>
         <button type="button" data-rmm-sidebar-tab="cart" class="rmm-s-sidebar-tab">🛒 سبد شناور</button>
         <button type="button" data-rmm-sidebar-tab="catalog" class="rmm-s-sidebar-tab">📝 لیست انتخاب‌ها</button>
+        <button type="button" data-rmm-sidebar-tab="elementor" class="rmm-s-sidebar-tab">🔗 اتصال المنتور</button>
       </div>
 
       <!-- Panel: Base / Theme -->
@@ -731,6 +773,29 @@
           <input type="text" class="rmm-s-input" data-rmm-token="price_size" dir="ltr">
         </div>
         <div class="rmm-s-field">
+          <label>ارتفاع خط (Line Height)</label>
+          <input type="text" class="rmm-s-input" data-rmm-token="line_height" dir="ltr">
+        </div>
+        <div class="rmm-s-field">
+          <label>فاصله حروف (Letter Spacing)</label>
+          <input type="text" class="rmm-s-input" data-rmm-token="letter_spacing" dir="ltr">
+        </div>
+        <div class="rmm-s-field">
+          <label>رنگ حلقه فوکوس (دسترسی‌پذیری)</label>
+          <div class="rmm-s-color">
+            <input type="color" data-rmm-token="focus_ring_color">
+            <input type="text" class="rmm-s-input" data-rmm-companion="focus_ring_color" data-rmm-token="focus_ring_color" dir="ltr">
+          </div>
+        </div>
+        <div class="rmm-s-field">
+          <label>ضخامت حلقه فوکوس</label>
+          <input type="text" class="rmm-s-input" data-rmm-token="focus_ring_width" dir="ltr">
+        </div>
+        <div class="rmm-s-field">
+          <label>مدت حرکت و انیمیشن</label>
+          <input type="text" class="rmm-s-input" data-rmm-token="motion_duration" dir="ltr">
+        </div>
+        <div class="rmm-s-field">
           <label>وزن فونت عنوان</label>
           <select class="rmm-s-input" data-rmm-token="font_weight">
             <option value="400">۴۰۰ (نازک)</option>
@@ -774,6 +839,28 @@
           <label>سایه دکمه</label>
           <input type="text" class="rmm-s-input" data-rmm-token="shadow_btn" dir="ltr">
         </div>
+      </div>
+
+      <!-- Panel: Elementor Global Styles -->
+      <div class="rmm-s-panel" data-rmm-panel="elementor">
+        <div class="rmm-s-section-title"><span class="rmm-s-dot bg-violet-500"></span> اتصال به Global Styles المنتور</div>
+        <div class="rmm-s-bridge-card">
+          <div class="rmm-s-bridge-title">همگام‌سازی خودکار رنگ‌ها و فونت‌ها</div>
+          <p>با فعال بودن این گزینه، هنگام ذخیره دیزاین سیستم، رنگ‌ها و تایپوگرافی پایه به چهار Global Color و چهار Global Font المنتور منتقل می‌شوند. ویجت‌های فندق نیز می‌توانند از همین مقادیر Global استفاده کنند.</p>
+          <div class="rmm-s-field">
+            <label class="rmm-s-bridge-toggle">
+              <input type="checkbox" id="rmm-elementor-bridge">
+              <span>اتصال و همگام‌سازی با المنتور فعال باشد</span>
+            </label>
+          </div>
+          <div id="rmm-elementor-bridge-status" class="rmm-s-bridge-status" role="status"></div>
+        </div>
+        <div class="rmm-s-section-title"><span class="rmm-s-dot bg-sky-500"></span> نگاشت مقادیر</div>
+        <div class="rmm-s-bridge-map">
+          <div><strong>رنگ‌ها</strong><span>Primary ← رنگ سازمانی</span><span>Secondary ← رنگ متن توضیحات</span><span>Text ← رنگ متن اصلی</span><span>Accent ← رنگ هاور</span></div>
+          <div><strong>فونت‌ها</strong><span>Primary / Secondary ← فونت تیتر</span><span>Text ← فونت توضیحات</span><span>Accent ← فونت قیمت</span></div>
+        </div>
+        <div class="rmm-s-hint">توجه: این Globalها در سراسر سایت Elementor قابل استفاده‌اند و هر ویجتی که از آن‌ها استفاده کند، تغییرات را دریافت می‌کند. مقادیر سفارشی حفظ می‌شوند؛ فقط چهار گزینه سیستمی تغییر می‌کنند. منبع همگام‌سازی، تم پیش‌فرض منو است.</div>
       </div>
 
       <!-- Panel: Food Card -->
