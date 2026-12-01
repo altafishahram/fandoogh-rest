@@ -435,7 +435,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-view-grid .rmm-card-image-wrap, {{WRAPPER}} .rmm-menu-container:not(.rmm-view-list) .rmm-card-image-wrap' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-view-grid .rmm-card-image-wrap, {{WRAPPER}} .rmm-menu-container:not(.rmm-view-list) .rmm-card-image-wrap' => 'height: {{SIZE}}{{UNIT}}; padding-top: 0;',
                 ],
             ]
         );
@@ -471,7 +471,49 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-view-list .rmm-card-image-wrap' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-view-list .rmm-card-image-wrap' => 'height: {{SIZE}}{{UNIT}}; padding-top: 0;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'card_image_object_fit',
+            [
+                'label'   => __('نحوه قرارگیری تصویر (Object Fit)', 'fondogh-online-menu'),
+                'type'    => \Elementor\Controls_Manager::SELECT,
+                'default' => 'cover',
+                'options' => [
+                    'cover'      => __('پر کردن کادر (Cover)', 'fondogh-online-menu'),
+                    'contain'    => __('نمایش کامل تصویر (Contain)', 'fondogh-online-menu'),
+                    'fill'       => __('کشیدن تصویر (Fill)', 'fondogh-online-menu'),
+                    'none'       => __('بدون تغییر اندازه (None)', 'fondogh-online-menu'),
+                    'scale-down' => __('کوچک‌سازی در صورت نیاز (Scale Down)', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-card-image-wrap .rmm-card-img' => 'object-fit: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'card_image_object_position',
+            [
+                'label'   => __('موقعیت تصویر داخل کادر', 'fondogh-online-menu'),
+                'type'    => \Elementor\Controls_Manager::SELECT,
+                'default' => 'center center',
+                'options' => [
+                    'center center' => __('وسط', 'fondogh-online-menu'),
+                    'center top'    => __('بالا', 'fondogh-online-menu'),
+                    'center bottom' => __('پایین', 'fondogh-online-menu'),
+                    'left center'   => __('چپ', 'fondogh-online-menu'),
+                    'right center'  => __('راست', 'fondogh-online-menu'),
+                    'left top'      => __('بالا-چپ', 'fondogh-online-menu'),
+                    'right top'     => __('بالا-راست', 'fondogh-online-menu'),
+                    'left bottom'   => __('پایین-چپ', 'fondogh-online-menu'),
+                    'right bottom'  => __('پایین-راست', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-card-image-wrap .rmm-card-img' => 'object-position: {{VALUE}};',
                 ],
             ]
         );
