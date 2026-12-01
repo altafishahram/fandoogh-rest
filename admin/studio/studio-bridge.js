@@ -258,6 +258,7 @@
     'sheet_radius', 'sheet_pad', 'sheet_gap', 'sheet_icon', 'sheet_card_radius',
     'lang_modal_radius', 'lang_modal_blur',
     'font_family', 'font_weight', 'title_size', 'desc_size', 'price_size',
+    'line_height', 'letter_spacing', 'focus_ring_width', 'motion_duration',
     'radius_card', 'radius_btn', 'radius_input', 'pad_card', 'gap_grid'
   ];
 
