@@ -1296,7 +1296,7 @@
             e.preventDefault();
             var $btn = $(this);
             var view = String($btn.attr('data-view') || '');
-            var viewClass = String($btn.attr('data-view-class') || '');
+            var viewClass = String($btn.attr('data-view-class') || ({ grid: 'rmm-view-grid', list: 'rmm-view-list' }[view] || ''));
             if (!/^[a-z0-9_-]+$/.test(view) || !/^rmm-view-[a-z0-9_-]+$/.test(viewClass)) return;
 
             var $switcher = $btn.closest('.rmm-view-switcher');
@@ -1321,7 +1321,7 @@
             // selected presentation class to every section, not only the first.
             $containers.each(function () {
                 $(this).removeClass(function (index, className) {
-                    return (className.match(/\\brmm-view-[a-z0-9_-]+\\b/g) || []).join(' ');
+                    return (className.match(/\brmm-view-[a-z0-9_-]+\b/g) || []).join(' ');
                 }).addClass(viewClass);
             });
 
