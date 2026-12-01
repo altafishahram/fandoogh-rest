@@ -103,7 +103,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                     '6' => '۶ ستون',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-container.rmm-view-grid, {{WRAPPER}} .rmm-menu-container:not(.rmm-view-list)' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr)) !important;',
+                    '{{WRAPPER}} .rmm-menu-container.rmm-view-grid, {{WRAPPER}} .rmm-menu-container:not(.rmm-view-list)' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));',
                 ],
             ]
         );
@@ -124,7 +124,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                     '4' => '۴ ستون',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-container.rmm-view-list' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr)) !important;',
+                    '{{WRAPPER}} .rmm-menu-container.rmm-view-list' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));',
                 ],
             ]
         );
@@ -2188,7 +2188,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه نشان تعداد', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cat-count-badge' => 'background: {{VALUE}} !important;',
+                    '{{WRAPPER}} .rmm-cat-count-badge' => 'background: {{VALUE}};',
                 ],
             
             'global' => [],
@@ -2201,7 +2201,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن نشان تعداد', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cat-count-badge' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .rmm-cat-count-badge' => 'color: {{VALUE}};',
                 ],
             
             'global' => [],
@@ -2250,8 +2250,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ خط جداکننده دسته‌بندی', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cat-divider-line' => 'background: {{VALUE}} !important;',
-                    '{{WRAPPER}} .rmm-cat-divider-ornament' => 'color: {{VALUE}} !important;',
+                    '{{WRAPPER}} .rmm-cat-divider-line' => 'background: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-cat-divider-ornament' => 'color: {{VALUE}};',
                 ],
             
             'global' => [],
