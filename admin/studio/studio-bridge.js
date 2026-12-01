@@ -208,7 +208,7 @@
     if (!term) {
       panels.forEach((panel) => {
         panel.style.display = 'none';
-        panel.querySelectorAll('.rmm-s-field').forEach((field) => { field.hidden = false; });
+        panel.querySelectorAll('.rmm-s-field, .rmm-s-section-title').forEach((item) => { item.hidden = false; });
       });
       tabs.forEach((tab) => { tab.style.display = ''; tab.classList.remove('rmm-s-sidebar-tab--active'); });
       if (empty) empty.hidden = true;
@@ -226,6 +226,15 @@
         const match = haystack.includes(term);
         field.hidden = !match;
         if (match) matches++;
+      });
+      panel.querySelectorAll('.rmm-s-section-title').forEach((heading) => {
+        let sibling = heading.nextElementSibling;
+        let hasVisibleField = false;
+        while (sibling && !sibling.classList.contains('rmm-s-section-title')) {
+          if (sibling.classList.contains('rmm-s-field') && !sibling.hidden) hasVisibleField = true;
+          sibling = sibling.nextElementSibling;
+        }
+        heading.hidden = !hasVisibleField;
       });
       const visible = matches > 0;
       panel.style.display = visible ? 'block' : 'none';
