@@ -1295,11 +1295,20 @@
             var view = $btn.attr('data-view');
             if (view !== 'grid' && view !== 'list') return;
 
-            var $wrapper = $btn.closest('.rmm-menu-widget-wrapper');
-            var $containers = $wrapper.find('.rmm-menu-container');
+            var $switcher = $btn.closest('.rmm-view-switcher');
+            var targetSelector = $switcher.attr('data-target');
+            var $targets;
+
+            try {
+                $targets = targetSelector ? $(targetSelector) : $btn.closest('.rmm-menu-widget-wrapper');
+            } catch (selectorError) {
+                return;
+            }
+
+            var $containers = $targets.filter('.rmm-menu-container').add($targets.find('.rmm-menu-container'));
             if (!$containers.length) return;
 
-            $wrapper.find('.rmm-view-toggle-btn, .rmm-view-btn')
+            $switcher.find('.rmm-view-btn')
                 .removeClass('is-active')
                 .attr('aria-pressed', 'false');
             $btn.addClass('is-active').attr('aria-pressed', 'true');
@@ -1323,11 +1332,14 @@
         // Restore only known customer preferences; never build a selector from stored data.
         try {
             var savedView = localStorage.getItem('rmm_user_view_pref');
-            if (savedView === 'grid' || savedView === 'list') {
-                $('.rmm-menu-widget-wrapper').each(function () {
-                    $(this).find('.rmm-view-btn[data-view="' + savedView + '"]').first().trigger('click');
-                });
-            }
+            $('.rmm-standalone-view-switcher').each(function () {
+                var $switcher = $(this);
+                var preferredView = (savedView === 'grid' || savedView === 'list')
+                    ? savedView
+                    : $switcher.attr('data-default-view');
+                if (preferredView !== 'grid' && preferredView !== 'list') preferredView = 'grid';
+                $switcher.find('.rmm-view-btn[data-view="' + preferredView + '"]').first().trigger('click');
+            });
         } catch (err) {}
 
 
