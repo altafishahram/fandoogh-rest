@@ -21,7 +21,7 @@ class TokenSchema {
                 'subtle'           => '#1a233a',
                 'text'             => '#f8fafc',
                 'text_secondary'   => '#cbd5e1',
-                'muted'            => '#64748b',
+                'muted'            => '#94a3b8',
                 'success'          => '#34d399',
                 'danger'           => '#f87171',
                 'warning'          => '#fbbf24',
@@ -34,11 +34,6 @@ class TokenSchema {
                 'line_height'      => '1.7em',
                 'letter_spacing'   => '0px',
                 'focus_ring_color' => '#38bdf8',
-                'focus_ring_width' => '2px',
-                'motion_duration'  => '200ms',
-                'line_height'      => '1.7em',
-                'letter_spacing'   => '0px',
-                'focus_ring_color' => '#0369a1',
                 'focus_ring_width' => '2px',
                 'motion_duration'  => '200ms',
                 /* ── Shape ── */
@@ -98,8 +93,8 @@ class TokenSchema {
                 /* ── Search ── */
                 'search_bg'        => '#131b2e',
                 'search_border'    => '#1e293b',
-                'search_icon'      => '#64748b',
-                'search_placeholder' => '#64748b',
+                'search_icon'      => '#94a3b8',
+                'search_placeholder' => '#94a3b8',
                 'search_radius'    => '12px',
                 /* ── Language / Theme toggle ── */
                 'lang_bg'          => '#131b2e',
@@ -167,6 +162,11 @@ class TokenSchema {
             'desc_size'        => '13px',
             'price_size'       => '15px',
             'font_weight'      => '600',
+            'line_height'      => '1.7em',
+            'letter_spacing'   => '0px',
+            'focus_ring_color' => '#0369a1',
+            'focus_ring_width' => '2px',
+            'motion_duration'  => '200ms',
             /* ── Shape ── */
             'radius_card'      => '16px',
             'radius_btn'       => '12px',
@@ -409,7 +409,7 @@ class TokenSchema {
         $color_keys = [
             'primary', 'primary_hover', 'primary_soft', 'on_primary',
             'bg', 'card', 'border', 'subtle', 'text', 'text_secondary',
-            'muted', 'success', 'danger', 'warning', 'icon_color',
+            'muted', 'success', 'danger', 'warning', 'icon_color', 'focus_ring_color',
             /* Badge */
             'badge_bg', 'badge_text',
             /* Categories */
