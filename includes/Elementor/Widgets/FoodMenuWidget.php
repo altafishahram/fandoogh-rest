@@ -480,7 +480,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'card_image_object_fit',
             [
                 'label'   => __('نحوه قرارگیری تصویر (Object Fit)', 'fondogh-online-menu'),
-                'type'    => \\Elementor\\Controls_Manager::SELECT,
+                'type'    => \Elementor\Controls_Manager::SELECT,
                 'default' => 'cover',
                 'options' => [
                     'cover'      => __('پر کردن کادر (Cover)', 'fondogh-online-menu'),
@@ -499,7 +499,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'card_image_object_position',
             [
                 'label'   => __('موقعیت تصویر داخل کادر', 'fondogh-online-menu'),
-                'type'    => \\Elementor\\Controls_Manager::SELECT,
+                'type'    => \Elementor\Controls_Manager::SELECT,
                 'default' => 'center center',
                 'options' => [
                     'center center' => __('وسط', 'fondogh-online-menu'),
