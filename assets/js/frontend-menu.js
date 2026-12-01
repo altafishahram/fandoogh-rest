@@ -1594,7 +1594,7 @@
             var $wrapper = $element.closest('.elementor-element');
             if (!$wrapper.length) return '';
 
-            var classes = String($wrapper.attr('class') || '').split(/\\s+/);
+            var classes = String($wrapper.attr('class') || '').split(/\s+/);
             for (var i = 0; i < classes.length; i++) {
                 if (/^elementor-element-[a-z0-9_-]+$/i.test(classes[i])) {
                     return classes[i];
@@ -1611,7 +1611,7 @@
         function applyCatalogElementorClass($drawer) {
             if (!$drawer || !$drawer.length) return;
 
-            String($drawer.attr('class') || '').split(/\\s+/).forEach(function (className) {
+            String($drawer.attr('class') || '').split(/\s+/).forEach(function (className) {
                 if (/^elementor-element-[a-z0-9_-]+$/i.test(className)) {
                     $drawer.removeClass(className);
                 }
