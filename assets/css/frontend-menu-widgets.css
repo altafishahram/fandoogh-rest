@@ -696,6 +696,13 @@
 
 
 
+.rmm-lang-trigger-btn:focus-visible,
+.rmm-lang-dropdown-item:focus-visible,
+.rmm-lang-pill-item:focus-visible {
+    outline: 2px solid var(--rmm-ds-primary, #0284c7);
+    outline-offset: 3px;
+}
+
 /* Static presentation extracted from widget markup. */
 
 .rmm-empty-cat-notice { padding: 15px; text-align: center; color: #888; border: 1px dashed #cbd5e1; border-radius: 8px; }
