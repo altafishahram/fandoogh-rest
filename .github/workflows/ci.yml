@@ -125,6 +125,11 @@ jobs:
           echo "Checking ${#files[@]} PHP files"
           printf '%s\0' "${files[@]}" | xargs -0 -n1 -P4 php -l
 
+      - name: Check frontend JavaScript syntax
+        run: |
+          set -euo pipefail
+          find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
   package:
     name: Build and verify release package
     runs-on: ubuntu-latest

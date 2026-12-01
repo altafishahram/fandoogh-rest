@@ -1461,6 +1461,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $this->end_controls_section();
 
         // 6b. Catalog Selection List Popup Style (لیست انتخاب‌های من)
+        // The catalog drawer is portaled to document.body; JS restores the Elementor page and widget scope around it.
         $this->start_controls_section(
             'section_style_catalog_modal',
             [
@@ -1475,7 +1476,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پرده پس‌زمینه (Backdrop)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1486,7 +1487,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر پاپ‌آپ', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1496,7 +1497,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_box_border',
                 'label'    => __('حاشیه کادر پاپ‌آپ', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
             ]
         );
 
@@ -1507,7 +1508,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1516,7 +1517,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'catalog_box_shadow',
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
             ]
         );
 
@@ -1536,7 +1537,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان لیست', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1546,7 +1547,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_title_typography',
                 'label'    => __('فونت و اندازه عنوان', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title',
             ]
         );
 
@@ -1556,7 +1557,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه آیکون بستن', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1567,7 +1568,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون بستن', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1580,7 +1581,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 14, 'max' => 40]],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1601,7 +1602,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کارت آیتم', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1611,7 +1612,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_item_border',
                 'label'    => __('حاشیه کارت آیتم', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-item-card',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card',
             ]
         );
 
@@ -1622,7 +1623,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1633,7 +1634,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان آیتم', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1643,7 +1644,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_item_title_typography',
                 'label'    => __('فونت و اندازه عنوان آیتم', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-item-title',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title',
             ]
         );
 
@@ -1653,7 +1654,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ مبلغ آیتم', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1674,7 +1675,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر تعداد', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1685,7 +1686,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه‌های + و −', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1696,7 +1697,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون/متن دکمه‌های + و −', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1709,7 +1710,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 20, 'max' => 48]],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1722,7 +1723,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 12, 'max' => 28]],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1734,7 +1735,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1745,7 +1746,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عدد تعداد', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1755,7 +1756,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_qty_num_typography',
                 'label'    => __('فونت و اندازه عدد تعداد', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-cat-qty-num',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num',
             ]
         );
 
@@ -1775,7 +1776,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر جمع کل', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1786,7 +1787,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ مبلغ جمع کل', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1796,7 +1797,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_total_typography',
                 'label'    => __('فونت و اندازه جمع کل', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-grand-label, .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-label, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount',
             ]
         );
 
@@ -1805,7 +1806,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_btn_typography',
                 'label'    => __('فونت و اندازه فونت دکمه‌ها', 'fondogh-online-menu'),
-                'selector' => '.rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, .rmm-catalog-drawer-backdrop .rmm-catalog-clear-btn',
+                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-clear-btn',
             ]
         );
 
@@ -1815,7 +1816,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ دکمه واتساپ', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1826,7 +1827,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه واتساپ', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1837,7 +1838,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ دکمه ادامه مشاهده منو', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -1848,7 +1849,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه ادامه', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1860,7 +1861,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1872,7 +1873,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'selectors'  => [
-                    '.rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );

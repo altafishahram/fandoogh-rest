@@ -596,6 +596,7 @@
             if (!pid) return;
 
             var $card = $(this).closest('.rmm-food-card');
+            rememberCatalogElementorContext($card.length ? $card : $(this));
             var $opener = $(this).closest('button, a, [tabindex]').first();
             if (!$opener.length && $card.length) {
                 $opener = $card.find('button.rmm-btn-details, button.rmm-btn-order, a').filter(':visible').first();
@@ -613,6 +614,7 @@
             e.preventDefault();
 
             var $card = $(this).closest('.rmm-food-card');
+            rememberCatalogElementorContext($card.length ? $card : $(this));
             var $opener = $(this).closest('button, a, [tabindex]').first();
             if (!$opener.length && $card.length) {
                 $opener = $card.find('button.rmm-btn-details, button.rmm-btn-order, a').filter(':visible').first();
@@ -1585,6 +1587,61 @@
         }
 
         var catalogList = loadCatalogList();
+        var activeCatalogElementorContext = null;
+
+        function getCatalogElementorContext($element) {
+            if (!$element || !$element.length) return null;
+            var $menuWrapper = $element.closest('.rmm-menu-widget-wrapper');
+            if (!$menuWrapper.length) return null;
+
+            var $widgetWrapper = $menuWrapper.closest('.elementor-element');
+            var $pageWrapper = $widgetWrapper.closest('.elementor');
+            if (!$widgetWrapper.length || !$pageWrapper.length) return null;
+
+            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\s+/).filter(function (className) {
+                return /^elementor-element-[a-z0-9_-]+$/i.test(className);
+            });
+            var pageClasses = String($pageWrapper.attr('class') || '').split(/\s+/);
+            var pageClass = '';
+
+            for (var i = 0; i < pageClasses.length; i++) {
+                if (/^elementor-\d+$/.test(pageClasses[i])) {
+                    pageClass = pageClasses[i];
+                    break;
+                }
+            }
+
+            if (!widgetClasses.length || !pageClass) return null;
+            return { pageClass: pageClass, widgetClasses: widgetClasses };
+        }
+
+        function rememberCatalogElementorContext($element) {
+            var context = getCatalogElementorContext($element);
+            if (context) activeCatalogElementorContext = context;
+        }
+
+        function applyCatalogElementorContext($drawer) {
+            if (!$drawer || !$drawer.length) return;
+
+            if (!activeCatalogElementorContext) {
+                rememberCatalogElementorContext($('.rmm-menu-widget-wrapper').first());
+            }
+            if (!activeCatalogElementorContext) return;
+
+            var $scope = $drawer.parent('.rmm-catalog-drawer-scope');
+            if (!$scope.length) {
+                $drawer.wrap('<div class="rmm-catalog-drawer-scope"></div>');
+                $scope = $drawer.parent('.rmm-catalog-drawer-scope');
+            }
+
+            $scope.attr(
+                'class',
+                'rmm-catalog-drawer-scope ' +
+                    activeCatalogElementorContext.pageClass +
+                    ' elementor-element ' +
+                    activeCatalogElementorContext.widgetClasses.join(' ')
+            );
+        }
 
         function getCurrencyLabel() {
             return (window.rmmConfig && window.rmmConfig.currency_symbol) ? window.rmmConfig.currency_symbol : 'تومان';
@@ -1721,6 +1778,7 @@
 
         function renderCatalogDrawerList() {
             var $drawer = ensureCatalogDrawer();
+            applyCatalogElementorContext($drawer);
             var $listEl = $drawer.find('#rmm-catalog-drawer-list');
             var totals = getCatalogTotals();
 
@@ -1794,6 +1852,7 @@
 
         function addToCatalogList(item, $triggerBtn) {
             if (!item || !item.id) return;
+            rememberCatalogElementorContext($triggerBtn);
             var key = String(item.id) + '|' + String(item.meta || '');
             var qtyToAdd = parseInt(item.qty, 10) || 1;
             var existing = null;
