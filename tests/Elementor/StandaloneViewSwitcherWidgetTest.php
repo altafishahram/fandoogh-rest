@@ -1,6 +1,6 @@
 <?php
 
-use PHPUnit\\Framework\\TestCase;
+use PHPUnit\Framework\TestCase;
 
 class StandaloneViewSwitcherWidgetTest extends TestCase {
 
@@ -26,7 +26,7 @@ class StandaloneViewSwitcherWidgetTest extends TestCase {
         $this->assertStringContainsString('target_selector', $widget);
         $this->assertStringContainsString('section_style_switcher', $widget);
         $this->assertStringContainsString('section_style_buttons', $widget);
-        $this->assertStringContainsString('Widgets\\\\ViewSwitcherWidget', $integration);
+        $this->assertStringContainsString('Widgets\\ViewSwitcherWidget', $integration);
     }
 
     public function test_view_switcher_targets_menu_containers_without_changing_order_logic() {
@@ -34,7 +34,7 @@ class StandaloneViewSwitcherWidgetTest extends TestCase {
 
         $this->assertNotFalse($source);
         $this->assertStringContainsString("attr('data-target')", $source);
-        $this->assertStringContainsString("$targets.find('.rmm-menu-container')", $source);
+        $this->assertStringContainsString('$targets.find(\'.rmm-menu-container\')', $source);
         $this->assertStringContainsString('.rmm-standalone-view-switcher', $source);
     }
 }
