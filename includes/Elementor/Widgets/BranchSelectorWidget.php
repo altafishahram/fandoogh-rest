@@ -105,7 +105,7 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'header_border_radius',
             [
                 'label'      => __('گردی کادر هدر', 'fondogh-online-menu'),
@@ -125,7 +125,7 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'header_padding',
             [
                 'label'      => __('فاصله داخلی (Padding)', 'fondogh-online-menu'),
@@ -133,6 +133,40 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px', 'em'],
                 'selectors'  => [
                     '{{WRAPPER}} .rmm-branch-header-bar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'header_content_gap',
+            [
+                'label'      => __('فاصله اجزای هدر', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 48],
+                    'em' => ['min' => 0, 'max' => 3, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-bar-inner' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'header_justify_content',
+            [
+                'label'   => __('چیدمان افقی اجزای هدر', 'fondogh-online-menu'),
+                'type'    => \Elementor\Controls_Manager::SELECT,
+                'default' => 'space-between',
+                'options' => [
+                    'flex-start'    => __('ابتدا', 'fondogh-online-menu'),
+                    'center'        => __('وسط', 'fondogh-online-menu'),
+                    'space-between' => __('با فاصله مساوی', 'fondogh-online-menu'),
+                    'flex-end'      => __('انتها', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-bar-inner' => 'justify-content: {{VALUE}};',
                 ],
             ]
         );
@@ -187,7 +221,7 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'picker_border_radius',
             [
                 'label'      => __('گردی باکس شعبه', 'fondogh-online-menu'),
@@ -196,6 +230,81 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors'  => [
                     '{{WRAPPER}} .rmm-branch-picker' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'picker_padding',
+            [
+                'label'      => __('فاصله داخلی انتخابگر شعبه', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-branch-picker' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'picker_content_gap',
+            [
+                'label'      => __('فاصله آیکون و نام شعبه', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 24],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-picker' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'branch_icon_size',
+            [
+                'label'      => __('اندازه آیکون مکان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 12, 'max' => 40],
+                    'em' => ['min' => 0.8, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'picker_hover_bg',
+            [
+                'label'     => __('پس‌زمینه انتخابگر هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'picker_focus_border',
+            [
+                'label'     => __('رنگ حاشیه انتخابگر هنگام فوکوس', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'picker_shadow',
+                'label'    => __('سایه انتخابگر شعبه', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-branch-picker',
             ]
         );
 
@@ -241,6 +350,61 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'table_typography',
+                'label'    => __('تایپوگرافی شماره میز', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-table-indicator',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'table_badge_padding',
+            [
+                'label'      => __('فاصله داخلی نشان شماره میز', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-table-indicator' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'table_badge_radius',
+            [
+                'label'      => __('گردی گوشه نشان شماره میز', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 40],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-table-indicator' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'table_badge_border',
+                'label'    => __('حاشیه نشان شماره میز', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-table-indicator',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'table_badge_shadow',
+                'label'    => __('سایه نشان شماره میز', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-table-indicator',
+            ]
+        );
+
         $this->add_control(
             'status_open_heading',
             [
@@ -268,6 +432,87 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'status_closed_heading',
+            [
+                'label'     => __('نشان وضعیت شعبه (شعبه بسته)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'status_closed_bg',
+            [
+                'label'     => __('پس‌زمینه شعبه بسته', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'status_closed_color',
+            [
+                'label'     => __('رنگ متن شعبه بسته', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'status_typography',
+                'label'    => __('تایپوگرافی وضعیت شعبه', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-status-pill',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'status_padding',
+            [
+                'label'      => __('فاصله داخلی نشان وضعیت', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-status-pill' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'status_radius',
+            [
+                'label'      => __('گردی گوشه نشان وضعیت', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 40],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-status-pill' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'status_dot_size',
+            [
+                'label'      => __('اندازه نقطه وضعیت', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => ['px' => ['min' => 4, 'max' => 20]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-status-pill .rmm-dot' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
