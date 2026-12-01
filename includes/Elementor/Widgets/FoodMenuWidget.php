@@ -714,7 +714,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'badge_border_radius',
             [
                 'label'      => __('انحنای لبه نشان‌ها', 'fondogh-online-menu'),
@@ -726,7 +726,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'badge_padding',
             [
                 'label'      => __('فاصله داخلی نشان‌ها', 'fondogh-online-menu'),
@@ -890,7 +890,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
 
         $this->end_controls_tabs();
 
-        $this->add_control(
+        $this->add_responsive_control(
             'btn_border_radius',
             [
                 'label'      => __('گردی لبه دکمه (Border Radius)', 'fondogh-online-menu'),
@@ -903,7 +903,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'btn_padding',
             [
                 'label'      => __('فاصله داخلی دکمه (Padding)', 'fondogh-online-menu'),
@@ -965,7 +965,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'modal_box_radius',
             [
                 'label'      => __('گردی لبه پنجره (Border Radius)', 'fondogh-online-menu'),
@@ -977,7 +977,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'modal_box_padding',
             [
                 'label'      => __('فاصله داخلی کادر پاپ‌آپ (Padding)', 'fondogh-online-menu'),
@@ -1207,7 +1207,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'modal_section_radius',
             [
                 'label'      => __('گردی کادر بخش‌ها', 'fondogh-online-menu'),
@@ -1340,7 +1340,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'modal_qty_btn_radius',
             [
                 'label'      => __('گردی دکمه‌های + و −', 'fondogh-online-menu'),
@@ -1434,7 +1434,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'modal_submit_radius',
             [
                 'label'      => __('گردی لبه دکمه', 'fondogh-online-menu'),
@@ -1446,7 +1446,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'modal_submit_padding',
             [
                 'label'      => __('فاصله داخلی دکمه (Padding)', 'fondogh-online-menu'),
@@ -1501,7 +1501,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'catalog_box_radius',
             [
                 'label'      => __('گردی لبه پاپ‌آپ', 'fondogh-online-menu'),
@@ -1616,7 +1616,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'catalog_item_radius',
             [
                 'label'      => __('گردی کارت آیتم', 'fondogh-online-menu'),
@@ -1728,7 +1728,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'catalog_qty_btn_radius',
             [
                 'label'      => __('گردی دکمه‌های + و −', 'fondogh-online-menu'),
@@ -1854,7 +1854,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'catalog_btn_radius',
             [
                 'label'      => __('گردی لبه دکمه‌ها', 'fondogh-online-menu'),
@@ -1866,7 +1866,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'catalog_btn_padding',
             [
                 'label'      => __('فاصله داخلی دکمه‌ها (Padding)', 'fondogh-online-menu'),
