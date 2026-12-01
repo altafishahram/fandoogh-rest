@@ -20,10 +20,10 @@ class DesignSystemTokensTest extends TestCase {
 
 
     public function test_motion_duration_uses_time_units_without_relaxing_dimension_validation() {
-        $this->assertSame('250ms', RMM\DesignSystem\\TokenSchema::sanitize_duration('250ms', '200ms'));
-        $this->assertSame('0.3s', RMM\DesignSystem\\TokenSchema::sanitize_duration('0.3s', '200ms'));
-        $this->assertSame('200ms', RMM\DesignSystem\\TokenSchema::sanitize_duration('250px', '200ms'));
-        $this->assertSame('16px', RMM\DesignSystem\\TokenSchema::sanitize_css_size('250ms', '16px'));
+        $this->assertSame('250ms', RMM\DesignSystem\TokenSchema::sanitize_duration('250ms', '200ms'));
+        $this->assertSame('0.3s', RMM\DesignSystem\TokenSchema::sanitize_duration('0.3s', '200ms'));
+        $this->assertSame('200ms', RMM\DesignSystem\TokenSchema::sanitize_duration('250px', '200ms'));
+        $this->assertSame('16px', RMM\DesignSystem\TokenSchema::sanitize_css_size('250ms', '16px'));
     }
 
     public function test_accessibility_and_motion_tokens_are_defined_for_both_themes() {
