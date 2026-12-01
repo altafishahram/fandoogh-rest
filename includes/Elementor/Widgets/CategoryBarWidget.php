@@ -232,6 +232,8 @@ class CategoryBarWidget extends Widget_Base {
                 'name'     => 'pills_typography',
                 'label'    => __('تایپوگرافی دکمه‌ها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-cat-pill',
+            
+            'global' => [],
             ]
         );
 
@@ -373,6 +375,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-cat-pill:focus-visible' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -384,6 +388,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-cat-pill:focus-visible' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -407,6 +413,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-category-nav-wrapper, {{WRAPPER}} .rmm-category-nav-wrapper' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -419,6 +427,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-cat-pill, {{WRAPPER}} .rmm-cat-pill' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -431,6 +441,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-cat-pill, {{WRAPPER}} .rmm-cat-pill' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -443,6 +455,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-cat-pill.active, body.light-theme {{WRAPPER}} .rmm-cat-pill:hover, {{WRAPPER}} .rmm-cat-pill.active, {{WRAPPER}} .rmm-cat-pill:hover' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -455,6 +469,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-cat-pill.active, body.light-theme {{WRAPPER}} .rmm-cat-pill:hover, {{WRAPPER}} .rmm-cat-pill.active, {{WRAPPER}} .rmm-cat-pill:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -478,6 +494,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-category-nav-wrapper, body.dark-theme {{WRAPPER}} .rmm-category-nav-wrapper' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -490,6 +508,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill, body.dark-theme {{WRAPPER}} .rmm-cat-pill' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -502,6 +522,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill, body.dark-theme {{WRAPPER}} .rmm-cat-pill' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -514,6 +536,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill.active, body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill:hover, body.dark-theme {{WRAPPER}} .rmm-cat-pill.active, body.dark-theme {{WRAPPER}} .rmm-cat-pill:hover' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -526,6 +550,8 @@ class CategoryBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill.active, body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill:hover, body.dark-theme {{WRAPPER}} .rmm-cat-pill.active, body.dark-theme {{WRAPPER}} .rmm-cat-pill:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 

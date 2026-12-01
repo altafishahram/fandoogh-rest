@@ -403,6 +403,8 @@ class FoodLoopWidget extends Widget_Base {
                 'name'     => 'loop_title_typography',
                 'label'    => __('تایپوگرافی عنوان غذا', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-title',
+            
+            'global' => [],
             ]
         );
 
@@ -412,6 +414,8 @@ class FoodLoopWidget extends Widget_Base {
                 'name'     => 'loop_price_typography',
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount',
+            
+            'global' => [],
             ]
         );
 
@@ -434,6 +438,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:focus-visible' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -445,6 +451,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:focus-visible' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -486,6 +494,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-food-card, {{WRAPPER}} .rmm-food-card' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -498,6 +508,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-food-title, {{WRAPPER}} .rmm-food-title' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -510,6 +522,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-food-ingredients, {{WRAPPER}} .rmm-food-ingredients' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -522,6 +536,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-food-price bdi, {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -534,6 +550,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-btn-order, {{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -546,6 +564,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-btn-order, {{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -585,6 +605,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-card, body.dark-theme {{WRAPPER}} .rmm-food-card' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -597,6 +619,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-title, body.dark-theme {{WRAPPER}} .rmm-food-title' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -609,6 +633,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-ingredients, body.dark-theme {{WRAPPER}} .rmm-food-ingredients' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -621,6 +647,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-price, body.dark-theme {{WRAPPER}} .rmm-food-price, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi, body.dark-theme {{WRAPPER}} .rmm-food-price bdi, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi *, body.dark-theme {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -633,6 +661,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -645,6 +675,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 

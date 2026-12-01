@@ -277,6 +277,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'condition' => [
                     'show_label' => 'yes',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -316,6 +318,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -328,6 +332,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -343,6 +349,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'condition' => [
                     'show_label' => 'yes',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -370,6 +378,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -381,6 +391,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -393,6 +405,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -416,6 +430,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -428,6 +444,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -443,6 +461,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'condition' => [
                     'show_label' => 'yes',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -470,6 +490,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -481,6 +503,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -493,6 +517,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -514,6 +540,8 @@ class ThemeToggleWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
+            
+            'global' => [],
             ]
         );
 

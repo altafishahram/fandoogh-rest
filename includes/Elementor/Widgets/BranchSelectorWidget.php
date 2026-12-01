@@ -94,6 +94,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-header-bar' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -190,6 +192,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-picker' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -201,6 +205,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -210,6 +216,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'name'     => 'picker_typography',
                 'label'    => __('تایپوگرافی نام شعبه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name',
+            
+            'global' => [],
             ]
         );
 
@@ -285,6 +293,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -296,6 +306,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -316,6 +328,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -347,6 +361,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-table-indicator' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -358,6 +374,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-table-indicator' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -367,6 +385,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'name'     => 'table_typography',
                 'label'    => __('تایپوگرافی شماره میز', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-table-indicator',
+            
+            'global' => [],
             ]
         );
 
@@ -433,6 +453,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.open' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -444,6 +466,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -464,6 +488,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -475,6 +501,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
                 ],
+            
+            'global' => [],
             ]
         );
 
@@ -484,6 +512,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'name'     => 'status_typography',
                 'label'    => __('تایپوگرافی وضعیت شعبه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-status-pill',
+            
+            'global' => [],
             ]
         );
 
