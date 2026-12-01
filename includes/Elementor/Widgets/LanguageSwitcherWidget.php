@@ -230,7 +230,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'icon_size',
             [
                 'label'      => __('اندازه آیکون کره زمین / پرچم', 'fondogh-online-menu'),
@@ -260,6 +260,55 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'default'   => '#eab308',
                 'selectors' => [
                     '{{WRAPPER}} .rmm-lang-icon-globe' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_hover_color',
+            [
+                'label'     => __('رنگ متن دکمه هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-trigger-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'button_content_gap',
+            [
+                'label'      => __('فاصله متن، پرچم و آیکون', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 28],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-trigger-btn' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -437,6 +486,245 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'dropdown_item_typography',
+                'label'    => __('تایپوگرافی گزینه‌های زبان', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-lang-dropdown-item',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'dropdown_panel_padding',
+            [
+                'label'      => __('فاصله داخلی منوی زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-lang-dropdown-panel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'dropdown_item_padding',
+            [
+                'label'      => __('فاصله داخلی گزینه زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-lang-dropdown-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'dropdown_item_gap',
+            [
+                'label'      => __('فاصله پرچم و نام زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 24],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-dropdown-item' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'dropdown_item_radius',
+            [
+                'label'      => __('گردی گوشه گزینه‌های زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 30],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-dropdown-item' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'item_focus_bg',
+            [
+                'label'     => __('پس‌زمینه گزینه هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'item_focus_color',
+            [
+                'label'     => __('رنگ متن گزینه هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_pills',
+            [
+                'label'     => __('استایل نمایش دکمه‌ای زبان‌ها (Pills)', 'fondogh-online-menu'),
+                'tab'       => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'display_mode' => 'pills',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'pill_typography',
+                'label'    => __('تایپوگرافی زبان‌ها', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-lang-pill-item',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pills_gap',
+            [
+                'label'      => __('فاصله بین دکمه‌های زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pills-component' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pill_padding',
+            [
+                'label'      => __('فاصله داخلی دکمه زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-lang-pill-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pill_radius',
+            [
+                'label'      => __('گردی گوشه دکمه زبان', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 40],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه زبان', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_text_color',
+            [
+                'label'     => __('رنگ متن دکمه زبان', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه زبان هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_hover_color',
+            [
+                'label'     => __('رنگ متن دکمه زبان هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_active_bg',
+            [
+                'label'     => __('پس‌زمینه زبان فعال', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_active_color',
+            [
+                'label'     => __('رنگ متن زبان فعال', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه زبان', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-lang-pill-item:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'pill_border',
+                'label'    => __('حاشیه دکمه‌های زبان', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-lang-pill-item',
             ]
         );
 
