@@ -90,11 +90,30 @@ class CssCompiler {
 .rmm-catalog-drawer-backdrop,
 .rmm-catalog-drawer {
   font-family: var(--rmm-ds-font-family);
+  line-height: var(--rmm-ds-line-height);
+  letter-spacing: var(--rmm-ds-letter-spacing);
   box-sizing: border-box;
 }
 
 .rmm-menu-widget-wrapper {
   gap: var(--rmm-ds-gap-grid);
+}
+
+/* ── Shared accessibility and motion tokens ─────────────────────────────── */
+.rmm-menu-widget-wrapper :focus-visible,
+.rmm-modal-backdrop :focus-visible,
+.rmm-entrance-modal-backdrop :focus-visible,
+.rmm-catalog-drawer-backdrop :focus-visible,
+.rmm-category-nav-wrapper :focus-visible {
+  outline: var(--rmm-ds-focus-ring-width) solid var(--rmm-ds-focus-ring-color);
+  outline-offset: 2px;
+}
+.rmm-food-card,
+.rmm-category-nav-wrapper .rmm-cat-pill,
+.rmm-menu-widget-wrapper .rmm-btn-order,
+.rmm-floating-cart-wrapper,
+.rmm-live-search-bar {
+  transition-duration: var(--rmm-ds-motion-duration);
 }
 
 /* ── Food Card (Grid & List) ────────────────────────────────────────────── */
