@@ -1870,6 +1870,130 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'cat_desc_color',
+            [
+                'label' => __('رنگ توضیحات دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-category-desc' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'cat_desc_typography',
+                'label' => __('تایپوگرافی توضیحات دسته‌بندی', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-category-desc',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_desc_spacing',
+            [
+                'label' => __('فاصله توضیحات از عنوان دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'rem'],
+                'range' => ['px' => ['min' => 0, 'max' => 40], 'rem' => ['min' => 0, 'max' => 2.5]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-category-desc' => 'margin-top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_header_gap',
+            [
+                'label' => __('فاصله تصویر و متن دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'rem'],
+                'range' => ['px' => ['min' => 0, 'max' => 40], 'rem' => ['min' => 0, 'max' => 3]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-header-main' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_thumb_size',
+            [
+                'label' => __('اندازه تصویر دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'rem'],
+                'range' => ['px' => ['min' => 24, 'max' => 120], 'rem' => ['min' => 1.5, 'max' => 7.5]],
+                'default' => ['unit' => 'px', 'size' => 44],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-header-thumb-wrap' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; min-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_thumb_radius',
+            [
+                'label' => __('گردی گوشه تصویر دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => ['px' => ['min' => 0, 'max' => 60], '%' => ['min' => 0, 'max' => 50]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-header-thumb-wrap' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'cat_header_bg',
+            [
+                'label' => __('پس‌زمینه سربرگ دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-category-header' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_header_padding',
+            [
+                'label' => __('فاصله داخلی سربرگ دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-category-header' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_header_radius',
+            [
+                'label' => __('گردی گوشه سربرگ دسته‌بندی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-category-header' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'cat_header_border',
+                'selector' => '{{WRAPPER}} .rmm-category-header',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'cat_header_shadow',
+                'selector' => '{{WRAPPER}} .rmm-category-header',
+            ]
+        );
+
+        $this->add_control(
             'cat_badge_bg',
             [
                 'label'     => __('رنگ پس‌زمینه نشان تعداد', 'fondogh-online-menu'),
@@ -1891,6 +2015,40 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'cat_badge_typography',
+                'label' => __('تایپوگرافی نشان تعداد غذاها', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cat-count-badge',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_badge_padding',
+            [
+                'label' => __('فاصله داخلی نشان تعداد', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-count-badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_badge_radius',
+            [
+                'label' => __('گردی گوشه نشان تعداد', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range' => ['px' => ['min' => 0, 'max' => 50], '%' => ['min' => 0, 'max' => 50]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-count-badge' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_control(
             'cat_divider_color',
             [
@@ -1903,16 +2061,46 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
+            'cat_divider_gap',
+            [
+                'label' => __('فاصله خطوط جداکننده', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'rem'],
+                'range' => ['px' => ['min' => 0, 'max' => 40], 'rem' => ['min' => 0, 'max' => 3]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-header-divider' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cat_divider_ornament_size',
+            [
+                'label' => __('اندازه نشان جداکننده', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range' => ['px' => ['min' => 8, 'max' => 32], 'em' => ['min' => 0.5, 'max' => 2]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-divider-ornament' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
             'cat_section_spacing',
             [
-                'label'      => __('فاصله بالای هر دسته‌بندی', 'fondogh-online-menu'),
+                'label'      => __('فاصله بین دسته‌بندی‌ها', 'fondogh-online-menu'),
                 'type'       => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px'],
+                'size_units' => ['px', 'rem'],
                 'range'      => [
                     'px' => [
                         'min' => 10,
                         'max' => 80,
+                    ],
+                    'rem' => [
+                        'min' => 0.5,
+                        'max' => 5,
                     ],
                 ],
                 'selectors'  => [
