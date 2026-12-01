@@ -272,7 +272,7 @@ class TokenSchema {
 
     public static function get_default_settings() {
         return [
-            'version'          => '1.0.0',
+            'version'          => '1.1.0',
             'activeMode'       => 'dark',
             'default_theme'    => 'dark',
             'elementor_bridge' => true,
@@ -553,11 +553,19 @@ class TokenSchema {
             return $defaults;
         }
 
+        $default_theme = (isset($raw['default_theme']) && $raw['default_theme'] === 'light') ? 'light' : 'dark';
+        $stored_version = isset($raw['version']) ? (string) $raw['version'] : '1.0.0';
+        // The bridge flag was previously present but not implemented. Enable it once
+        // during schema migration; subsequent explicit user choices are preserved.
+        $elementor_bridge = version_compare($stored_version, '1.1.0', '<')
+            ? true
+            : (isset($raw['elementor_bridge']) ? !empty($raw['elementor_bridge']) : true);
+
         $clean = [
-            'version'          => '1.0.0',
-            'activeMode'       => (isset($raw['activeMode']) && $raw['activeMode'] === 'dark') ? 'dark' : 'light',
-            'default_theme'    => (isset($raw['default_theme']) && $raw['default_theme'] === 'light') ? 'light' : 'dark',
-            'elementor_bridge' => !empty($raw['elementor_bridge']),
+            'version'          => '1.1.0',
+            'activeMode'       => (isset($raw['activeMode']) && in_array($raw['activeMode'], ['light', 'dark'], true)) ? $raw['activeMode'] : $default_theme,
+            'default_theme'    => $default_theme,
+            'elementor_bridge' => $elementor_bridge,
             'light'            => isset($raw['light']) ? self::sanitize_tokens($raw['light'], 'light') : $defaults['light'],
             'dark'             => isset($raw['dark'])  ? self::sanitize_tokens($raw['dark'],  'dark')  : $defaults['dark'],
             'saved_at'         => gmdate('c'),

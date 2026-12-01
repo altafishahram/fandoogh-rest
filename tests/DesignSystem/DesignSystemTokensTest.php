@@ -32,6 +32,65 @@ class DesignSystemTokensTest extends TestCase {
         $this->assertStringContainsString('var(--rmm-ds-motion-duration)', $css);
     }
 
+
+    private function contrast_ratio($foreground, $background) {
+        $luminance = function ($hex) {
+            $hex = ltrim($hex, '#');
+            $rgb = strlen($hex) === 3
+                ? [hexdec($hex[0] . $hex[0]), hexdec($hex[1] . $hex[1]), hexdec($hex[2] . $hex[2])]
+                : [hexdec(substr($hex, 0, 2)), hexdec(substr($hex, 2, 2)), hexdec(substr($hex, 4, 2))];
+            $channels = array_map(function ($value) {
+                $value /= 255;
+                return $value <= 0.04045 ? $value / 12.92 : pow(($value + 0.055) / 1.055, 2.4);
+            }, $rgb);
+            return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+        };
+        $a = $luminance($foreground);
+        $b = $luminance($background);
+        return (max($a, $b) + 0.05) / (min($a, $b) + 0.05);
+    }
+
+    public function test_light_theme_text_and_status_colors_meet_wcag_aa() {
+        $tokens = RMM\DesignSystem\TokenSchema::get_default_tokens('light');
+        $pairs = [
+            ['primary', '#ffffff'],
+            ['muted', '#ffffff'],
+            ['success', '#ffffff'],
+            ['danger', '#ffffff'],
+            ['warning', '#ffffff'],
+            ['badge_text', 'badge_bg'],
+            ['cat_active_text', 'cat_active_bg'],
+            ['sheet_card_active_text', 'sheet_card_active_bg'],
+            ['lang_modal_card_active_text', 'lang_modal_card_active_bg'],
+            ['cart_badge_text', 'cart_badge_bg'],
+        ];
+        foreach ($pairs as [$foreground, $background]) {
+            $background_color = isset($tokens[$background]) ? $tokens[$background] : $background;
+            $this->assertGreaterThanOrEqual(
+                4.5,
+                $this->contrast_ratio($tokens[$foreground], $background_color),
+                sprintf('Insufficient WCAG AA contrast for %s on %s', $foreground, $background)
+            );
+        }
+    }
+
+    public function test_legacy_settings_enable_the_new_elementor_bridge_once() {
+        $legacy = RMM\DesignSystem\TokenSchema::sanitize_settings([
+            'version' => '1.0.0',
+            'elementor_bridge' => false,
+            'default_theme' => 'dark',
+        ]);
+        $this->assertTrue($legacy['elementor_bridge']);
+        $this->assertSame('1.1.0', $legacy['version']);
+
+        $updated = RMM\DesignSystem\TokenSchema::sanitize_settings([
+            'version' => '1.1.0',
+            'elementor_bridge' => false,
+            'default_theme' => 'dark',
+        ]);
+        $this->assertFalse($updated['elementor_bridge']);
+    }
+
     public function test_light_and_dark_modes_share_the_same_token_schema() {
         $light = RMM\DesignSystem\TokenSchema::get_default_tokens('light');
         $dark  = RMM\DesignSystem\TokenSchema::get_default_tokens('dark');
