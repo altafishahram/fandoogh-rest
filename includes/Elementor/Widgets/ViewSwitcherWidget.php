@@ -447,7 +447,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn .rmm-view-icon' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'fill: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
             'global' => [],
@@ -457,7 +457,10 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'label' => __('رنگ آیکون در هاور', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
             'global' => [],
@@ -467,7 +470,10 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'label' => __('رنگ آیکون در حالت فعال', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
             'global' => [],
@@ -611,7 +617,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 $icon_selector => 'color: {{VALUE}};',
-                $icon_selector . ' svg' => 'fill: {{VALUE}};',
+                $icon_selector . ' svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
             'global' => [],
