@@ -356,6 +356,19 @@
     font-family: inherit;
 }
 
+/* Independent icon/text placement for the standalone View Switcher. */
+.rmm-view-btn.rmm-icon-position-after {
+    flex-direction: row-reverse;
+}
+
+.rmm-view-btn.rmm-icon-position-above {
+    flex-direction: column;
+}
+
+.rmm-view-btn.rmm-icon-position-below {
+    flex-direction: column-reverse;
+}
+
 .rmm-view-btn .rmm-view-icon {
     display: inline-flex;
     align-items: center;
