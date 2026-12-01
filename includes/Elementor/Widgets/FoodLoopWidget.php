@@ -411,7 +411,7 @@ class FoodLoopWidget extends Widget_Base {
             [
                 'name'     => 'loop_price_typography',
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-food-price',
+                'selector' => '{{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount',
             ]
         );
 
@@ -520,7 +520,7 @@ class FoodLoopWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#c82333',
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-food-price bdi, {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -619,7 +619,7 @@ class FoodLoopWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#f5e08b',
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-food-price, body.dark-theme {{WRAPPER}} .rmm-food-price' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-food-price, body.dark-theme {{WRAPPER}} .rmm-food-price, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi, body.dark-theme {{WRAPPER}} .rmm-food-price bdi, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi *, body.dark-theme {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             ]
         );
