@@ -641,7 +641,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                  data-target="<?php echo esc_attr($target_selector); ?>"
                  data-default-view="<?php echo esc_attr($default_view); ?>">
                 <button type="button" class="rmm-view-btn rmm-btn-grid rmm-icon-position-<?php echo esc_attr(in_array($settings['grid_icon_position'] ?? 'before', ['before', 'after', 'above', 'below'], true) ? $settings['grid_icon_position'] : 'before'); ?> <?php echo $default_view === 'grid' ? 'is-active' : ''; ?>"
-                        data-view="grid" aria-pressed="<?php echo $default_view === 'grid' ? 'true' : 'false'; ?>">
+                        data-view="grid" data-view-class="rmm-view-grid" aria-pressed="<?php echo $default_view === 'grid' ? 'true' : 'false'; ?>">
                     <?php if ($show_grid_icon) : ?>
                         <span class="rmm-view-icon" aria-hidden="true">
                             <?php
@@ -656,7 +656,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                     <?php if ($show_grid_label) : ?><span class="rmm-view-text"><?php echo esc_html($grid_label); ?></span><?php endif; ?>
                 </button>
                 <button type="button" class="rmm-view-btn rmm-btn-list rmm-icon-position-<?php echo esc_attr(in_array($settings['list_icon_position'] ?? 'before', ['before', 'after', 'above', 'below'], true) ? $settings['list_icon_position'] : 'before'); ?> <?php echo $default_view === 'list' ? 'is-active' : ''; ?>"
-                        data-view="list" aria-pressed="<?php echo $default_view === 'list' ? 'true' : 'false'; ?>">
+                        data-view="list" data-view-class="rmm-view-list" aria-pressed="<?php echo $default_view === 'list' ? 'true' : 'false'; ?>">
                     <?php if ($show_list_icon) : ?>
                         <span class="rmm-view-icon" aria-hidden="true">
                             <?php
