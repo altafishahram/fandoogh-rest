@@ -1893,7 +1893,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'cat_desc_spacing',
             [
                 'label' => __('فاصله توضیحات از عنوان دسته‌بندی', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::SLIDER,
+                'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => ['px', 'rem'],
                 'range' => ['px' => ['min' => 0, 'max' => 40], 'rem' => ['min' => 0, 'max' => 2.5]],
                 'selectors' => [
