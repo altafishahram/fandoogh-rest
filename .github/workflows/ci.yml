@@ -67,9 +67,9 @@ jobs:
           unzip -q "$RUNNER_TEMP/elementor.zip" -d "$WP_PATH/wp-content/plugins"
           php wp-cli.phar plugin activate elementor --path="$WP_PATH"
           php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("\\Elementor\\Widget_Base")) { WP_CLI::error("Elementor Widget_Base did not load after activation."); }'
-          php wp-cli.phar plugin install woocommerce --activate --path="$WP_PATH" || php wp-cli.phar plugin is-active woocommerce --path="$WP_PATH"
+          php wp-cli.phar plugin install woocommerce --activate --path="$WP_PATH" || true
+          php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("WooCommerce")) { WP_CLI::error("WooCommerce did not load after activation."); }'
           php wp-cli.phar plugin install "$GITHUB_WORKSPACE/fondogh-online-menu.zip" --activate --force --path="$WP_PATH"
-          php wp-cli.phar plugin is-active fondogh-online-menu --path="$WP_PATH"
           php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("\\RMM\\Plugin")) { WP_CLI::error("Fondogh core class did not load after activation."); }'
 
       - name: Verify real plugin integrations
