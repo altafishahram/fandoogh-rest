@@ -1598,14 +1598,14 @@
             var $pageWrapper = $widgetWrapper.closest('.elementor');
             if (!$widgetWrapper.length || !$pageWrapper.length) return null;
 
-            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\\s+/).filter(function (className) {
+            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\s+/).filter(function (className) {
                 return /^elementor-element-[a-z0-9_-]+$/i.test(className);
             });
-            var pageClasses = String($pageWrapper.attr('class') || '').split(/\\s+/);
+            var pageClasses = String($pageWrapper.attr('class') || '').split(/\s+/);
             var pageClass = '';
 
             for (var i = 0; i < pageClasses.length; i++) {
-                if (/^elementor-\\d+$/.test(pageClasses[i])) {
+                if (/^elementor-\d+$/.test(pageClasses[i])) {
                     pageClass = pageClasses[i];
                     break;
                 }
@@ -1636,7 +1636,7 @@
 
             $scope.attr('class', 'rmm-catalog-drawer-scope ' + activeCatalogElementorContext.pageClass);
 
-            String($drawer.attr('class') || '').split(/\\s+/).forEach(function (className) {
+            String($drawer.attr('class') || '').split(/\s+/).forEach(function (className) {
                 if (className === 'elementor-element' || /^elementor-element-[a-z0-9_-]+$/i.test(className)) {
                     $drawer.removeClass(className);
                 }
