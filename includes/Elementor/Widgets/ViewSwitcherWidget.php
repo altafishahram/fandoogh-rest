@@ -117,7 +117,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
 
         $this->end_controls_section();
 
-        $this->start_controls_section('section_style_wrapper', [
+        $this->start_controls_section('section_style_switcher', [
             'label' => __('استایل کادر اصلی', 'fondogh-online-menu'),
             'tab' => \Elementor\Controls_Manager::TAB_STYLE,
         ]);
