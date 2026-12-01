@@ -416,6 +416,8 @@ class FoodLoopWidget extends Widget_Base {
         );
 
 
+        $this->end_controls_section();
+
         $this->start_controls_section(
             'section_style_loop_order_button',
             [
