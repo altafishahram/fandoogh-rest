@@ -1290,12 +1290,14 @@
             $('#rmm-lb-cur').text(activeLightboxIndex + 1);
         });
 
-        // 6. Customer Live View Switcher (Grid vs List)
+        // 6. Customer View Switcher. Each button declares its own safe mode class,
+        // so new presentation modes can be registered without changing this handler.
         $(document).on('click', '.rmm-view-toggle-btn, .rmm-view-btn', function (e) {
             e.preventDefault();
             var $btn = $(this);
-            var view = $btn.attr('data-view');
-            if (view !== 'grid' && view !== 'list') return;
+            var view = String($btn.attr('data-view') || '');
+            var viewClass = String($btn.attr('data-view-class') || '');
+            if (!/^[a-z0-9_-]+$/.test(view) || !/^rmm-view-[a-z0-9_-]+$/.test(viewClass)) return;
 
             var $switcher = $btn.closest('.rmm-view-switcher');
             var targetSelector = $switcher.attr('data-target');
@@ -1316,14 +1318,11 @@
             $btn.addClass('is-active').attr('aria-pressed', 'true');
 
             // Category mode renders one menu container per category. Apply the
-            // selected view to every section instead of only the first category.
+            // selected presentation class to every section, not only the first.
             $containers.each(function () {
-                var $container = $(this);
-                if (view === 'list') {
-                    $container.removeClass('rmm-view-grid').addClass('rmm-view-list');
-                } else {
-                    $container.removeClass('rmm-view-list').addClass('rmm-view-grid');
-                }
+                $(this).removeClass(function (index, className) {
+                    return (className.match(/\\brmm-view-[a-z0-9_-]+\\b/g) || []).join(' ');
+                }).addClass(viewClass);
             });
 
             try {
@@ -1331,16 +1330,23 @@
             } catch (err) {}
         });
 
-        // Restore only known customer preferences; never build a selector from stored data.
+        // Restore a saved mode only when the current switcher actually offers it.
         try {
             var savedView = localStorage.getItem('rmm_user_view_pref');
             $('.rmm-standalone-view-switcher').each(function () {
                 var $switcher = $(this);
-                var preferredView = (savedView === 'grid' || savedView === 'list')
+                var $buttons = $switcher.find('.rmm-view-btn');
+                var preferredView = savedView && $buttons.filter(function () {
+                    return $(this).attr('data-view') === savedView;
+                }).length
                     ? savedView
                     : $switcher.attr('data-default-view');
-                if (preferredView !== 'grid' && preferredView !== 'list') preferredView = 'grid';
-                $switcher.find('.rmm-view-btn[data-view="' + preferredView + '"]').first().trigger('click');
+
+                var $preferredButton = $buttons.filter(function () {
+                    return $(this).attr('data-view') === preferredView;
+                }).first();
+                if (!$preferredButton.length) $preferredButton = $buttons.first();
+                $preferredButton.trigger('click');
             });
         } catch (err) {}
 
