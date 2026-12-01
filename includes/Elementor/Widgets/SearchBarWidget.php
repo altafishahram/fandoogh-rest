@@ -181,7 +181,8 @@ class SearchBarWidget extends Widget_Base {
                 'name'     => 'input_typography',
                 'label'    => __('تایپوگرافی متن', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-menu-search-field',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -284,7 +285,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-menu-search-field:hover' => 'border-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -295,7 +297,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-menu-search-field:focus' => 'border-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -306,7 +309,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-menu-search-field:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -358,7 +362,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-search-clear-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -369,7 +374,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-search-clear-btn' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -380,7 +386,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -391,7 +398,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -402,7 +410,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-search-clear-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -441,7 +450,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-menu-search-field, {{WRAPPER}} .rmm-menu-search-field' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -453,7 +463,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-menu-search-field, {{WRAPPER}} .rmm-menu-search-field' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -465,7 +476,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-menu-search-field::placeholder, {{WRAPPER}} .rmm-menu-search-field::placeholder' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -477,7 +489,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-search-icon, {{WRAPPER}} .rmm-search-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -516,7 +529,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field, body.dark-theme {{WRAPPER}} .rmm-menu-search-field' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -528,7 +542,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field, body.dark-theme {{WRAPPER}} .rmm-menu-search-field' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -540,7 +555,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field::placeholder, body.dark-theme {{WRAPPER}} .rmm-menu-search-field::placeholder' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -552,7 +568,8 @@ class SearchBarWidget extends Widget_Base {
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-search-icon, body.dark-theme {{WRAPPER}} .rmm-search-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
