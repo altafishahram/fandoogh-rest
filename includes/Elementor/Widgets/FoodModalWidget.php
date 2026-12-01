@@ -324,6 +324,68 @@ class FoodModalWidget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'close_button_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه بستن', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-close' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'close_button_color',
+            [
+                'label'     => __('رنگ آیکون دکمه بستن', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-close' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'close_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه بستن هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-close:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'close_button_hover_color',
+            [
+                'label'     => __('رنگ آیکون بستن هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-close:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'close_button_border',
+                'label'    => __('حاشیه دکمه بستن', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-close',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'close_button_shadow',
+                'label'    => __('سایه دکمه بستن', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-close',
+            ]
+        );
+
         $this->add_group_control(
             Group_Control_Border::get_type(),
             [
@@ -453,6 +515,39 @@ class FoodModalWidget extends Widget_Base {
                 'name'     => 'quantity_border',
                 'label'    => __('حاشیه کنترل تعداد', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-qty-stepper',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_button_icon_size',
+            [
+                'label'      => __('اندازه آیکون دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 10, 'max' => 36],
+                    'em' => ['min' => 0.8, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-add-cart .rmm-btn-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-modal-add-cart .rmm-btn-icon svg' => 'width: 1em; height: 1em;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_button_content_gap',
+            [
+                'label'      => __('فاصله آیکون و متن دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-add-cart' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
             ]
         );
 
