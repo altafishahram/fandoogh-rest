@@ -278,7 +278,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'show_label' => 'yes',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_responsive_control(
@@ -318,7 +319,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -331,7 +333,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -347,7 +350,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'show_label' => 'yes',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -375,7 +379,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -387,7 +392,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -400,7 +406,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->end_controls_section();
@@ -424,7 +431,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -437,7 +445,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -453,7 +462,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'show_label' => 'yes',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -481,7 +491,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -493,7 +504,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -506,7 +518,8 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->end_controls_section();
@@ -528,7 +541,8 @@ class ThemeToggleWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_responsive_control(
