@@ -41,10 +41,10 @@ class FoodCardLoopWidgetControlsTest extends TestCase {
         $card = file_get_contents(dirname(__DIR__, 2) . '/includes/Elementor/Widgets/FoodCardWidget.php');
         $loop = file_get_contents(dirname(__DIR__, 2) . '/includes/Elementor/Widgets/FoodLoopWidget.php');
 
-        $this->assertStringContainsString('class="rmm-food-card rmm-food-card-standalone ', $card);
+        $this->assertStringContainsString("$card_classes  = 'rmm-food-card rmm-food-card-standalone '", $card);
         $this->assertStringContainsString('class="rmm-food-image-wrap', $card);
         $this->assertStringContainsString('class="rmm-food-img"', $card);
-        $this->assertStringContainsString('class="rmm-food-loop-grid', $loop);
+        $this->assertStringContainsString('rmm-food-grid rmm-food-loop-grid', $loop);
         $this->assertStringContainsString('class="rmm-food-image-wrap', $loop);
         $this->assertStringContainsString('class="rmm-food-img"', $loop);
         $this->assertStringContainsString('class="rmm-btn-order', $loop);
