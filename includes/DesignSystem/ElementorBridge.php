@@ -28,9 +28,16 @@ class ElementorBridge {
 
         try {
             $kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
+            $kit_id = is_object($kit) && method_exists($kit, 'get_main_id') ? (int) $kit->get_main_id() : 0;
+            if ($kit_id <= 0) {
+                return [
+                    'available' => false,
+                    'message' => __('کیت فعال المنتور پیدا نشد.', 'fondogh-online-menu'),
+                ];
+            }
             return [
                 'available' => true,
-                'kit_id' => is_object($kit) && method_exists($kit, 'get_main_id') ? (int) $kit->get_main_id() : 0,
+                'kit_id' => $kit_id,
                 'message' => __('اتصال به Global Styles المنتور آماده است.', 'fondogh-online-menu'),
             ];
         } catch (\Throwable $e) {
@@ -141,7 +148,7 @@ class ElementorBridge {
 
         try {
             $kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
-            if (!is_object($kit) || !method_exists($kit, 'get_settings') || !method_exists($kit, 'save')) {
+            if (!is_object($kit) || !method_exists($kit, 'get_settings') || !method_exists($kit, 'update_settings')) {
                 return ['success' => false, 'message' => __('کیت فعال المنتور در دسترس نیست.', 'fondogh-online-menu')];
             }
             if (method_exists($kit, 'is_editable_by_current_user') && !$kit->is_editable_by_current_user()) {
@@ -156,15 +163,16 @@ class ElementorBridge {
             $colors = self::map_colors($kit->get_settings('system_colors'), $tokens);
             $typography = self::map_typography($kit->get_settings('system_typography'), $tokens);
 
-            $saved = $kit->save([
-                'settings' => [
-                    'system_colors' => $colors,
-                    'system_typography' => $typography,
-                ],
+            // update_settings merges only these two repeater controls into the kit,
+            // preserving all unrelated Site Settings. Clear Elementor's generated CSS cache.
+            $kit->update_settings([
+                'system_colors' => $colors,
+                'system_typography' => $typography,
             ]);
 
-            if (!$saved) {
-                return ['success' => false, 'message' => __('ذخیره Global Styles در المنتور ناموفق بود.', 'fondogh-online-menu')];
+            $elementor = \\Elementor\\Plugin::$instance;
+            if (isset($elementor->files_manager) && method_exists($elementor->files_manager, 'clear_cache')) {
+                $elementor->files_manager->clear_cache();
             }
 
             return [

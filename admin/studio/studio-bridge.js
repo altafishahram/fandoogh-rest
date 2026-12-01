@@ -408,9 +408,9 @@
       bridgeInput.checked = !!currentSettings.elementor_bridge;
       bridgeInput.disabled = !CFG.elementorBridgeAvailable;
       if (bridgeStatus) {
-        bridgeStatus.textContent = CFG.elementorBridgeAvailable
-          ? 'المنتور فعال است. با ذخیره تغییرات، چهار رنگ و چهار فونت سیستمی همگام می‌شوند.'
-          : 'برای استفاده از این اتصال، افزونه Elementor باید نصب و فعال باشد.';
+        bridgeStatus.textContent = (CFG.elementorBridgeStatus && CFG.elementorBridgeStatus.message)
+          ? CFG.elementorBridgeStatus.message + (CFG.elementorBridgeAvailable ? ' با ذخیره تغییرات، چهار رنگ و چهار فونت سیستمی همگام می‌شوند.' : '')
+          : (CFG.elementorBridgeAvailable ? 'المنتور فعال است؛ با ذخیره تغییرات Global Styles همگام می‌شود.' : 'برای استفاده از این اتصال، افزونه Elementor باید نصب و فعال باشد.');
       }
       bridgeInput.addEventListener('change', () => {
         currentSettings.elementor_bridge = bridgeInput.checked;
