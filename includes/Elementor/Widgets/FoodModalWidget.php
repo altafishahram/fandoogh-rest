@@ -254,7 +254,7 @@ class FoodModalWidget extends Widget_Base {
                 ],
                 'selectors'  => [
                     '{{WRAPPER}} .rmm-modal-banner' => 'height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} #rmm-modal-image' => 'width: 100%; height: 100%;',
+                    '{{WRAPPER}} .rmm-modal-image' => 'width: 100%; height: 100%;',
                 ],
             ]
         );
@@ -271,7 +271,7 @@ class FoodModalWidget extends Widget_Base {
                     'fill'    => __('کشیدن تصویر', 'fondogh-online-menu'),
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} #rmm-modal-image' => 'object-fit: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-modal-image' => 'object-fit: {{VALUE}};',
                 ],
             ]
         );
@@ -290,7 +290,7 @@ class FoodModalWidget extends Widget_Base {
                     'right center'  => __('راست', 'fondogh-online-menu'),
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} #rmm-modal-image' => 'object-position: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-modal-image' => 'object-position: {{VALUE}};',
                 ],
             ]
         );
@@ -842,13 +842,22 @@ class FoodModalWidget extends Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
+        $widget_id = sanitize_html_class($this->get_id());
+        $modal_id = 'rmm-food-modal-' . $widget_id;
+        $image_id = 'rmm-modal-image-' . $widget_id;
+        $title_id = 'rmm-modal-title-' . $widget_id;
+        $price_id = 'rmm-modal-price-' . $widget_id;
+        $meta_id = 'rmm-modal-meta-' . $widget_id;
+        $calories_id = 'rmm-modal-calories-' . $widget_id;
+        $description_id = 'rmm-modal-desc-' . $widget_id;
+        $options_id = 'rmm-modal-options-' . $widget_id;
 
         wp_enqueue_style('rmm-frontend-menu');
         wp_enqueue_script('rmm-frontend-menu');
         ?>
         <div class="rmm-modal-widget-container">
             <!-- Modal Structure for Interactive Quick View -->
-            <div id="rmm-food-modal" class="rmm-modal-backdrop rmm-food-details-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="rmm-modal-title">
+            <div id="<?php echo esc_attr($modal_id); ?>" class="rmm-modal-backdrop rmm-food-details-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="<?php echo esc_attr($title_id); ?>">
                 <div class="rmm-modal-content rmm-modal-style-01">
                     <button type="button" class="rmm-modal-close rmm-modal-close-trigger" aria-label="<?php esc_attr_e('بستن پنجره', 'fondogh-online-menu'); ?>">
                         <?php
@@ -861,7 +870,7 @@ class FoodModalWidget extends Widget_Base {
                     </button>
 
                     <div class="rmm-modal-banner rmm-modal-style-02">
-                        <img class="rmm-modal-style-03" id="rmm-modal-image" src="" alt="" style="display:none;">
+                        <img class="rmm-modal-image rmm-modal-style-03" id="<?php echo esc_attr($image_id); ?>" src="" alt="" style="display:none;">
                         <div class="rmm-modal-image-placeholder rmm-modal-style-04">
                             <i class="fas fa-utensils fa-3x" aria-hidden="true"></i>
                         </div>
@@ -869,22 +878,22 @@ class FoodModalWidget extends Widget_Base {
 
                     <div class="rmm-modal-body">
                         <div class="rmm-modal-style-05">
-                            <h2 id="rmm-modal-title" class="rmm-modal-title rmm-modal-style-06"></h2>
-                            <div id="rmm-modal-price" class="rmm-modal-price rmm-modal-style-07"></div>
+                            <h2 id="<?php echo esc_attr($title_id); ?>" class="rmm-modal-title rmm-modal-style-06"></h2>
+                            <div id="<?php echo esc_attr($price_id); ?>" class="rmm-modal-price rmm-modal-style-07"></div>
                         </div>
 
                         <?php if ($settings['show_calories_badge'] === 'yes') : ?>
-                            <div id="rmm-modal-meta" class="rmm-modal-meta rmm-modal-style-08">
-                                <span id="rmm-modal-calories" class="rmm-badge rmm-badge-cal rmm-modal-style-09" style="display:none;"></span>
+                            <div id="<?php echo esc_attr($meta_id); ?>" class="rmm-modal-meta rmm-modal-style-08">
+                                <span id="<?php echo esc_attr($calories_id); ?>" class="rmm-badge rmm-badge-cal rmm-modal-style-09" style="display:none;"></span>
                             </div>
                         <?php endif; ?>
 
                         <?php if ($settings['show_ingredients_section'] === 'yes') : ?>
-                            <div id="rmm-modal-desc" class="rmm-modal-desc rmm-modal-style-10"></div>
+                            <div id="<?php echo esc_attr($description_id); ?>" class="rmm-modal-desc rmm-modal-style-10"></div>
                         <?php endif; ?>
 
                         <!-- Addons / Variations Section -->
-                        <div id="rmm-modal-options" class="rmm-modal-options rmm-modal-style-11"></div>
+                        <div id="<?php echo esc_attr($options_id); ?>" class="rmm-modal-options rmm-modal-style-11"></div>
 
                         <div class="rmm-modal-footer rmm-modal-style-12">
                             <div class="rmm-qty-stepper rmm-modal-style-13">
