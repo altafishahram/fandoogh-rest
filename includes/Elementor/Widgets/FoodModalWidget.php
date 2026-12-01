@@ -129,7 +129,7 @@ class FoodModalWidget extends Widget_Base {
                     'size' => 520,
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-content, .rmm-food-details-modal .rmm-modal-content' => 'max-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-modal-content, {{WRAPPER}} .rmm-food-details-modal .rmm-modal-content' => 'max-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -152,7 +152,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => 'rgba(15, 23, 42, 0.65)',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-backdrop, {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-backdrop, {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -164,7 +164,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => 'rgba(0, 0, 0, 0.85)',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-backdrop, body.dark-theme .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-backdrop, body.dark-theme {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -186,7 +186,7 @@ class FoodModalWidget extends Widget_Base {
                     'size' => 8,
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-backdrop, .rmm-modal-backdrop' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
+                    '{{WRAPPER}} .rmm-modal-backdrop' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
                 ],
             ]
         );
@@ -217,7 +217,7 @@ class FoodModalWidget extends Widget_Base {
                     'isLinked' => true,
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-content, .rmm-food-details-modal .rmm-modal-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-modal-content, {{WRAPPER}} .rmm-food-details-modal .rmm-modal-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -237,7 +237,7 @@ class FoodModalWidget extends Widget_Base {
                     'isLinked' => false,
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-body, .rmm-food-details-modal .rmm-modal-body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-modal-body, {{WRAPPER}} .rmm-food-details-modal .rmm-modal-body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -657,7 +657,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-content, {{WRAPPER}} .rmm-modal-content' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-content, {{WRAPPER}} .rmm-modal-content' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -669,7 +669,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#0f172a',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-title, {{WRAPPER}} .rmm-modal-title' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-title, {{WRAPPER}} .rmm-modal-title' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -681,7 +681,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#475569',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-desc, {{WRAPPER}} .rmm-modal-desc' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-desc, {{WRAPPER}} .rmm-modal-desc' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -693,7 +693,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#c82333',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-price, {{WRAPPER}} .rmm-modal-price' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-price, {{WRAPPER}} .rmm-modal-price' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -705,7 +705,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#c82333',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-add-cart, {{WRAPPER}} .rmm-modal-add-cart' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-add-cart, {{WRAPPER}} .rmm-modal-add-cart' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -717,7 +717,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
-                    'body.light-theme .rmm-modal-add-cart, {{WRAPPER}} .rmm-modal-add-cart' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-add-cart, {{WRAPPER}} .rmm-modal-add-cart' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             ]
         );
@@ -726,7 +726,7 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'light_box_border',
-                'selector' => 'body.light-theme .rmm-modal-content, {{WRAPPER}} .rmm-modal-content',
+                'selector' => 'body.light-theme {{WRAPPER}} .rmm-modal-content, {{WRAPPER}} .rmm-modal-content',
             ]
         );
 
@@ -734,7 +734,7 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'light_box_shadow',
-                'selector' => 'body.light-theme .rmm-modal-content, {{WRAPPER}} .rmm-modal-content',
+                'selector' => 'body.light-theme {{WRAPPER}} .rmm-modal-content, {{WRAPPER}} .rmm-modal-content',
             ]
         );
 
@@ -756,7 +756,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#1f0d13',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-content, body.dark-theme .rmm-modal-content' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-content, body.dark-theme {{WRAPPER}} .rmm-modal-content' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -768,7 +768,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-title, body.dark-theme .rmm-modal-title' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-title, body.dark-theme {{WRAPPER}} .rmm-modal-title' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -780,7 +780,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#c7b2ab',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-desc, body.dark-theme .rmm-modal-desc' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-desc, body.dark-theme {{WRAPPER}} .rmm-modal-desc' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -792,7 +792,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#f5e08b',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-price, body.dark-theme .rmm-modal-price' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-price, body.dark-theme {{WRAPPER}} .rmm-modal-price' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -804,7 +804,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#d4af37',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-add-cart, body.dark-theme .rmm-modal-add-cart' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart' => 'background-color: {{VALUE}};',
                 ],
             ]
         );
@@ -816,7 +816,7 @@ class FoodModalWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'default'   => '#120305',
                 'selectors' => [
-                    'body:not(.light-theme) .rmm-modal-add-cart, body.dark-theme .rmm-modal-add-cart' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             ]
         );
@@ -825,7 +825,7 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'dark_box_border',
-                'selector' => 'body:not(.light-theme) .rmm-modal-content, body.dark-theme .rmm-modal-content',
+                'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-modal-content, body.dark-theme {{WRAPPER}} .rmm-modal-content',
             ]
         );
 
@@ -833,7 +833,7 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'dark_box_shadow',
-                'selector' => 'body:not(.light-theme) .rmm-modal-content, body.dark-theme .rmm-modal-content',
+                'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-modal-content, body.dark-theme {{WRAPPER}} .rmm-modal-content',
             ]
         );
 
