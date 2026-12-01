@@ -1634,18 +1634,13 @@
                 $scope = $drawer.parent('.rmm-catalog-drawer-scope');
             }
 
-            $scope.attr('class', 'rmm-catalog-drawer-scope ' + activeCatalogElementorContext.pageClass);
-
-            String($drawer.attr('class') || '').split(/\s+/).forEach(function (className) {
-                if (className === 'elementor-element' || /^elementor-element-[a-z0-9_-]+$/i.test(className)) {
-                    $drawer.removeClass(className);
-                }
-            });
-
-            $drawer.addClass('elementor-element');
-            activeCatalogElementorContext.widgetClasses.forEach(function (className) {
-                $drawer.addClass(className);
-            });
+            $scope.attr(
+                'class',
+                'rmm-catalog-drawer-scope ' +
+                    activeCatalogElementorContext.pageClass +
+                    ' elementor-element ' +
+                    activeCatalogElementorContext.widgetClasses.join(' ')
+            );
         }
 
         function getCurrencyLabel() {
