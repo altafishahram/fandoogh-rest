@@ -42,6 +42,8 @@ class ElementorBridgeTest extends TestCase {
             'desc_size' => '14px',
             'price_size' => '16px',
             'font_weight' => '700',
+            'line_height' => '1.7em',
+            'letter_spacing' => '0px',
         ]);
 
         $by_id = [];
@@ -53,7 +55,8 @@ class ElementorBridgeTest extends TestCase {
         $this->assertSame(18.0, $by_id['primary']['typography_font_size']['size']);
         $this->assertSame('Custom', $by_id['custom-font']['typography_font_family']);
         $this->assertSame('400', $by_id['text']['typography_font_weight']);
-        $this->assertSame('1.7em', '1.7em');
+        $this->assertSame(['unit' => 'em', 'size' => 1.7], $by_id['primary']['typography_line_height']);
+        $this->assertSame(['unit' => 'px', 'size' => 0.0], $by_id['primary']['typography_letter_spacing']);
         $this->assertSame('Brand Font', $by_id['custom-font']['title']);
     }
 }
