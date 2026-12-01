@@ -792,7 +792,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'out_of_stock_radius',
             [
                 'label'      => __('گردی کادر ناموجود', 'fondogh-online-menu'),
