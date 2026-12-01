@@ -231,7 +231,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'cart_border_radius',
             [
                 'label'      => __('گردی کادر سبد (Border Radius)', 'fondogh-online-menu'),
@@ -252,22 +252,10 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'cart_padding',
             [
                 'label'      => __('فاصله داخلی (Padding)', 'fondogh-online-menu'),
-                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em'],
-                'selectors'  => [
-                    '{{WRAPPER}} .rmm-floating-cart-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'cart_button_padding',
-            [
-                'label'      => __('فاصله داخلی دکمه سبد', 'fondogh-online-menu'),
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'selectors'  => [
