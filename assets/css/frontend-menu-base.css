@@ -145,9 +145,14 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
 }
 
 .rmm-cat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
     width: 22px;
     height: 22px;
     border-radius: 50%;
+    overflow: hidden;
     object-fit: cover;
 }
 
