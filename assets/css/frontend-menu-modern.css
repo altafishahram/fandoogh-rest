@@ -1,3 +1,8 @@
+/* The base grid image ratio must not add vertical padding to fixed-size list thumbnails. */
+.rmm-view-list .rmm-card-image-wrap {
+    padding-top: 0;
+}
+
 /* Modern menu presentation and shared frontend overrides. */
 .rmm-view-list .rmm-card-image-wrap{
     width: 130px;
