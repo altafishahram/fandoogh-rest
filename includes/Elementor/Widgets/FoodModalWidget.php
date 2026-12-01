@@ -242,6 +242,308 @@ class FoodModalWidget extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'banner_height',
+            [
+                'label'      => __('ارتفاع تصویر غذا', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'vh'],
+                'range'      => [
+                    'px' => ['min' => 100, 'max' => 600],
+                    'vh' => ['min' => 15, 'max' => 70],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-modal-banner' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} #rmm-modal-image' => 'height: 100%;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'banner_image_fit',
+            [
+                'label'   => __('نحوه نمایش تصویر غذا', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'cover',
+                'options' => [
+                    'cover'   => __('پر کردن کادر', 'fondogh-online-menu'),
+                    'contain' => __('نمایش کامل', 'fondogh-online-menu'),
+                    'fill'    => __('کشیدن تصویر', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} #rmm-modal-image' => 'object-fit: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'banner_image_position',
+            [
+                'label'   => __('موقعیت تصویر غذا', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'center center',
+                'options' => [
+                    'center center' => __('وسط', 'fondogh-online-menu'),
+                    'center top'    => __('بالا', 'fondogh-online-menu'),
+                    'center bottom' => __('پایین', 'fondogh-online-menu'),
+                    'left center'   => __('چپ', 'fondogh-online-menu'),
+                    'right center'  => __('راست', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} #rmm-modal-image' => 'object-position: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'close_button_size',
+            [
+                'label'      => __('اندازه دکمه بستن', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => ['px' => ['min' => 24, 'max' => 64]],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-modal-close' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'close_button_radius',
+            [
+                'label'      => __('گردی گوشه دکمه بستن', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-close' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'modal_box_border',
+                'label'    => __('حاشیه پنجره پاپ‌آپ', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-content',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'modal_box_shadow',
+                'label'    => __('سایه پنجره پاپ‌آپ', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-content',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ==================== MODAL CONTENT & CONTROLS ==================== //
+        $this->start_controls_section(
+            'section_style_modal_content',
+            [
+                'label' => __('تایپوگرافی و کنترل‌های داخلی', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'modal_title_typography',
+                'label'    => __('تایپوگرافی عنوان غذا', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-title',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'modal_description_typography',
+                'label'    => __('تایپوگرافی توضیحات غذا', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-desc',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'modal_price_typography',
+                'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-price',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'modal_footer_gap',
+            [
+                'label'      => __('فاصله بین اجزای پایین پنجره', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 48],
+                    'em' => ['min' => 0, 'max' => 3, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-footer' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'quantity_button_size',
+            [
+                'label'      => __('اندازه دکمه‌های تعداد', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => ['px' => ['min' => 24, 'max' => 64]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'quantity_radius',
+            [
+                'label'      => __('گردی گوشه کنترل تعداد', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-qty-btn, {{WRAPPER}} .rmm-qty-stepper' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'quantity_bg',
+            [
+                'label'     => __('پس‌زمینه کنترل تعداد', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-qty-stepper' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'quantity_text_color',
+            [
+                'label'     => __('رنگ متن کنترل تعداد', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-qty-stepper, {{WRAPPER}} .rmm-qty-btn, {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'quantity_border',
+                'label'    => __('حاشیه کنترل تعداد', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-qty-stepper',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'     => 'order_button_typography',
+                'label'    => __('تایپوگرافی دکمه سفارش', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-add-cart',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_button_padding',
+            [
+                'label'      => __('فاصله داخلی دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-modal-add-cart' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_button_radius',
+            [
+                'label'      => __('گردی گوشه دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 40],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-add-cart' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'order_button_border',
+                'label'    => __('حاشیه دکمه سفارش', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-add-cart',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'order_button_shadow',
+                'label'    => __('سایه دکمه سفارش', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-modal-add-cart',
+            ]
+        );
+
+        $this->add_control(
+            'order_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه سفارش هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-add-cart:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'order_button_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه سفارش هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-add-cart:hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'order_button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه سفارش', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-modal-add-cart:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ==================== LIGHT MODE STYLING ==================== //
