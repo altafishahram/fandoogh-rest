@@ -299,6 +299,9 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
 
         $this->end_controls_section();
 
+        $this->register_mode_style_controls('grid', __('استایل دکمه شبکه‌ای', 'fondogh-online-menu'));
+        $this->register_mode_style_controls('list', __('استایل دکمه لیستی', 'fondogh-online-menu'));
+
         $this->start_controls_section('section_style_hover', [
             'label' => __('استایل هنگام هاور', 'fondogh-online-menu'),
             'tab' => \Elementor\Controls_Manager::TAB_STYLE,
@@ -419,6 +422,128 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+            ],
+        ]);
+
+        $this->end_controls_section();
+    }
+
+
+    /**
+     * Register independent design controls for one view mode button.
+     */
+    private function register_mode_style_controls($mode, $label) {
+        $selector = '{{WRAPPER}} .rmm-btn-' . $mode;
+        $icon_selector = $selector . ' .rmm-view-icon';
+
+        $this->start_controls_section('section_style_' . $mode, [
+            'label' => $label,
+            'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+        ]);
+
+        $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), [
+            'name' => $mode . '_typography',
+            'selector' => $selector,
+        ]);
+
+        $this->add_responsive_control($mode . '_width', [
+            'label' => __('عرض دکمه', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', '%', 'em'],
+            'range' => [
+                'px' => ['min' => 20, 'max' => 400],
+                '%' => ['min' => 10, 'max' => 100],
+                'em' => ['min' => 1, 'max' => 30],
+            ],
+            'selectors' => [
+                $selector => 'width: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+
+        $this->add_responsive_control($mode . '_height', [
+            'label' => __('حداقل ارتفاع دکمه', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em'],
+            'range' => ['px' => ['min' => 20, 'max' => 160], 'em' => ['min' => 1, 'max' => 10]],
+            'selectors' => [
+                $selector => 'min-height: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+
+        $this->add_responsive_control($mode . '_margin', [
+            'label' => __('فاصله خارجی', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', '%', 'em', 'rem'],
+            'selectors' => [
+                $selector => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            ],
+        ]);
+
+        $this->add_responsive_control($mode . '_padding', [
+            'label' => __('فاصله داخلی', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', 'em', 'rem'],
+            'selectors' => [
+                $selector => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            ],
+        ]);
+
+        $this->add_responsive_control($mode . '_radius', [
+            'label' => __('گردی گوشه‌ها', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', '%', 'em'],
+            'selectors' => [
+                $selector => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            ],
+        ]);
+
+        $this->add_control($mode . '_text_color', [
+            'label' => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                $selector => 'color: {{VALUE}};',
+            ],
+        ]);
+
+        $this->add_control($mode . '_background', [
+            'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                $selector => 'background-color: {{VALUE}};',
+            ],
+        ]);
+
+        $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
+            'name' => $mode . '_border',
+            'selector' => $selector,
+        ]);
+
+        $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
+            'name' => $mode . '_shadow',
+            'selector' => $selector,
+        ]);
+
+        $this->add_responsive_control($mode . '_icon_size', [
+            'label' => __('اندازه آیکون', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em', 'rem'],
+            'range' => [
+                'px' => ['min' => 8, 'max' => 64],
+                'em' => ['min' => 0.5, 'max' => 4],
+                'rem' => ['min' => 0.5, 'max' => 4],
+            ],
+            'selectors' => [
+                $icon_selector => 'font-size: {{SIZE}}{{UNIT}};',
+                $icon_selector . ' svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+
+        $this->add_control($mode . '_icon_color', [
+            'label' => __('رنگ آیکون', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                $icon_selector => 'color: {{VALUE}};',
+                $icon_selector . ' svg' => 'fill: {{VALUE}};',
             ],
         ]);
 
