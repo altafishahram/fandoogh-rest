@@ -1461,7 +1461,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $this->end_controls_section();
 
         // 6b. Catalog Selection List Popup Style (لیست انتخاب‌های من)
-        // The catalog drawer is portaled to document.body; JS applies the active Elementor wrapper class to its root.
+        // The catalog drawer is portaled to document.body; JS restores the Elementor page and widget scope around it.
         $this->start_controls_section(
             'section_style_catalog_modal',
             [
