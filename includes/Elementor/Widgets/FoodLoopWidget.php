@@ -296,6 +296,107 @@ class FoodLoopWidget extends Widget_Base {
             ]
         );
 
+
+        $this->add_responsive_control(
+            'loop_image_height',
+            [
+                'label'      => __('ارتفاع تصویر کارت', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'vh'],
+                'range'      => ['px' => ['min' => 80, 'max' => 500]],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-food-image-wrap' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-food-img' => 'height: 100%;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'loop_image_object_fit',
+            [
+                'label'   => __('نحوه نمایش تصویر', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'cover',
+                'options' => [
+                    'cover'      => __('پر کردن کادر (Cover)', 'fondogh-online-menu'),
+                    'contain'    => __('نمایش کامل (Contain)', 'fondogh-online-menu'),
+                    'fill'       => __('کشیدن تصویر (Fill)', 'fondogh-online-menu'),
+                    'scale-down' => __('کوچک‌سازی در صورت نیاز', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-food-img' => 'object-fit: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'loop_image_object_position',
+            [
+                'label'   => __('موقعیت تصویر', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'center center',
+                'options' => [
+                    'center center' => __('وسط', 'fondogh-online-menu'),
+                    'center top'    => __('بالا', 'fondogh-online-menu'),
+                    'center bottom' => __('پایین', 'fondogh-online-menu'),
+                    'left center'   => __('چپ', 'fondogh-online-menu'),
+                    'right center'  => __('راست', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-food-img' => 'object-position: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'loop_image_border_radius',
+            [
+                'label'      => __('گردی گوشه‌های تصویر', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-food-img, {{WRAPPER}} .rmm-food-loop-grid .rmm-food-placeholder-img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'loop_order_actions_gap',
+            [
+                'label'      => __('فاصله بین دکمه‌های کارت', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => ['px' => ['min' => 0, 'max' => 40]],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-food-actions' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'loop_order_button_padding',
+            [
+                'label'      => __('فاصله داخلی دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'loop_order_button_radius',
+            [
+                'label'      => __('گردی گوشه دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
@@ -311,6 +412,57 @@ class FoodLoopWidget extends Widget_Base {
                 'name'     => 'loop_price_typography',
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-price',
+            ]
+        );
+
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_loop_order_button',
+            [
+                'label' => __('استایل دکمه سفارش', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'loop_order_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه سفارش در هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'loop_order_button_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه سفارش در هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order:focus-visible' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'loop_order_button_border',
+                'label'    => __('حاشیه دکمه سفارش', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'loop_order_button_shadow',
+                'label'    => __('سایه دکمه سفارش', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order',
             ]
         );
 

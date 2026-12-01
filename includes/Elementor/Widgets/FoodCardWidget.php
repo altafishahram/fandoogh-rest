@@ -272,6 +272,114 @@ class FoodCardWidget extends Widget_Base {
             ]
         );
 
+
+        $this->add_responsive_control(
+            'card_max_width',
+            [
+                'label'      => __('حداکثر عرض کارت', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 200, 'max' => 900],
+                    '%'  => ['min' => 20, 'max' => 100],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card-standalone' => 'max-width: {{SIZE}}{{UNIT}}; margin-inline: auto;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'image_object_fit',
+            [
+                'label'   => __('نحوه نمایش تصویر', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'cover',
+                'options' => [
+                    'cover'      => __('پر کردن کادر (Cover)', 'fondogh-online-menu'),
+                    'contain'    => __('نمایش کامل (Contain)', 'fondogh-online-menu'),
+                    'fill'       => __('کشیدن تصویر (Fill)', 'fondogh-online-menu'),
+                    'scale-down' => __('کوچک‌سازی در صورت نیاز', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-food-img' => 'object-fit: {{VALUE}};',
+                ],
+                'condition' => ['show_image' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
+            'image_object_position',
+            [
+                'label'   => __('موقعیت تصویر', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'center center',
+                'options' => [
+                    'center center' => __('وسط', 'fondogh-online-menu'),
+                    'center top'    => __('بالا', 'fondogh-online-menu'),
+                    'center bottom' => __('پایین', 'fondogh-online-menu'),
+                    'left center'   => __('چپ', 'fondogh-online-menu'),
+                    'right center'  => __('راست', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-food-img' => 'object-position: {{VALUE}};',
+                ],
+                'condition' => ['show_image' => 'yes'],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'image_border_radius',
+            [
+                'label'      => __('گردی گوشه‌های تصویر', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-food-img, {{WRAPPER}} .rmm-food-card-standalone .rmm-food-placeholder-img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => ['show_image' => 'yes'],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_actions_gap',
+            [
+                'label'      => __('فاصله بین دکمه‌های کارت', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => ['px' => ['min' => 0, 'max' => 40]],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-food-actions' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_button_padding',
+            [
+                'label'      => __('فاصله داخلی دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => ['show_order_btn' => 'yes'],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'order_button_radius',
+            [
+                'label'      => __('گردی گوشه دکمه سفارش', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => ['show_order_btn' => 'yes'],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ==================== STYLE: TYPOGRAPHY ==================== //
@@ -322,6 +430,61 @@ class FoodCardWidget extends Widget_Base {
                 'condition' => [
                     'show_order_btn' => 'yes',
                 ],
+            ]
+        );
+
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_order_button',
+            [
+                'label' => __('استایل دکمه سفارش', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'order_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه سفارش در هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => ['show_order_btn' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
+            'order_button_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه سفارش در هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+                'condition' => ['show_order_btn' => 'yes'],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'      => 'order_button_border',
+                'label'     => __('حاشیه دکمه سفارش', 'fondogh-online-menu'),
+                'selector'  => '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order',
+                'condition' => ['show_order_btn' => 'yes'],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'      => 'order_button_shadow',
+                'label'     => __('سایه دکمه سفارش', 'fondogh-online-menu'),
+                'selector'  => '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order',
+                'condition' => ['show_order_btn' => 'yes'],
             ]
         );
 
