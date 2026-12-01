@@ -20,13 +20,13 @@ class DesignSystemTokensTest extends TestCase {
 
 
     public function test_accessibility_and_motion_tokens_are_defined_for_both_themes() {
-        $light = RMM\\DesignSystem\\TokenSchema::get_default_tokens('light');
-        $dark = RMM\\DesignSystem\\TokenSchema::get_default_tokens('dark');
+        $light = RMM\DesignSystem\\TokenSchema::get_default_tokens('light');
+        $dark = RMM\DesignSystem\\TokenSchema::get_default_tokens('dark');
         foreach (['line_height', 'letter_spacing', 'focus_ring_color', 'focus_ring_width', 'motion_duration'] as $key) {
             $this->assertArrayHasKey($key, $light);
             $this->assertArrayHasKey($key, $dark);
         }
-        $css = RMM\\DesignSystem\\CssCompiler::get_component_mapping_css();
+        $css = RMM\DesignSystem\\CssCompiler::get_component_mapping_css();
         $this->assertStringContainsString('var(--rmm-ds-focus-ring-color)', $css);
         $this->assertStringContainsString('var(--rmm-ds-focus-ring-width)', $css);
         $this->assertStringContainsString('var(--rmm-ds-motion-duration)', $css);
