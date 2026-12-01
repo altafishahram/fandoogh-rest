@@ -657,6 +657,15 @@ class CategorySheetWidget extends Widget_Base {
         );
 
         $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'panel_border',
+                'label'    => __('حاشیه شیت', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-catsheet-panel',
+            ]
+        );
+
+        $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'panel_shadow',
@@ -749,6 +758,22 @@ class CategorySheetWidget extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'card_content_gap',
+            [
+                'label'      => __('فاصله تصویر و متن کارت', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-catsheet-card' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_control(
             'card_bg',
             [
@@ -767,6 +792,75 @@ class CategorySheetWidget extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'media_object_fit',
+            [
+                'label'   => __('نحوه نمایش تصویر دسته', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'cover',
+                'options' => [
+                    'cover'   => __('پر کردن کادر', 'fondogh-online-menu'),
+                    'contain' => __('نمایش کامل', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-catsheet-media img' => 'object-fit: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'card_shadow',
+                'label'    => __('سایه کارت‌ها', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-catsheet-card',
+            ]
+        );
+
+        $this->add_control(
+            'card_hover_bg',
+            [
+                'label'     => __('پس‌زمینه کارت هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-catsheet-card:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'card_hover_text',
+            [
+                'label'     => __('رنگ متن کارت هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-catsheet-card:hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'card_focus_bg',
+            [
+                'label'     => __('پس‌زمینه کارت هنگام فوکوس', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'card_focus_text',
+            [
+                'label'     => __('رنگ متن کارت هنگام فوکوس', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'color: {{VALUE}};',
                 ],
             ]
         );
