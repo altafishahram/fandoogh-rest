@@ -40,6 +40,10 @@ class LanguageSwitcherDesignControlsTest extends TestCase {
             $this->assertStringContainsString("'" . $control . "'", $widget);
         }
 
+        $this->assertStringContainsString('.rmm-lang-trigger-btn:focus-visible', $styles);
+        $this->assertStringContainsString('.rmm-lang-dropdown-item:focus-visible', $styles);
+        $this->assertStringContainsString('.rmm-lang-pill-item:focus-visible', $styles);
+
         foreach ([
             'rmm-lang-trigger-btn',
             'rmm-lang-dropdown-panel',
