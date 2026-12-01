@@ -496,6 +496,16 @@ class ThemeToggleWidget extends Widget_Base {
             ]
         );
 
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_interaction',
+            [
+                'label' => __('فوکوس و موقعیت دکمه شناور', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
         $this->add_control(
             'button_focus_ring',
             [
@@ -543,15 +553,17 @@ class ThemeToggleWidget extends Widget_Base {
             ]
         );
 
-        $this->add_responsive_control(
+        $this->add_control(
             'floating_z_index',
             [
                 'label'      => __('ترتیب لایه دکمه شناور (Z-index)', 'fondogh-online-menu'),
-                'type'       => Controls_Manager::SLIDER,
-                'size_units' => [''],
-                'range'      => ['' => ['min' => 1, 'max' => 999999, 'step' => 1]],
-                'selectors' => [
-                    '{{WRAPPER}} .rmm-theme-toggle-widget-btn.rmm-toggle-style-floating_corner' => 'z-index: {{SIZE}};',
+                'type'       => Controls_Manager::NUMBER,
+                'min'        => 1,
+                'max'        => 999999,
+                'step'       => 1,
+                'default'    => 99999,
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-theme-toggle-widget-btn.rmm-toggle-style-floating_corner' => 'z-index: {{VALUE}};',
                 ],
                 'condition' => ['design_style' => 'floating_corner'],
             ]
