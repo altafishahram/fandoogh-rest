@@ -488,8 +488,6 @@ class FoodCardWidget extends Widget_Base {
 
         $this->end_controls_section();
 
-        $this->end_controls_section();
-
         // ==================== LIGHT MODE STYLING ==================== //
         $this->start_controls_section(
             'section_style_card_light',
