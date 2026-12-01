@@ -63,10 +63,11 @@ jobs:
           php wp-cli.phar core download --path="$WP_PATH" --version=latest
           php wp-cli.phar config create --path="$WP_PATH" --dbname=wordpress --dbuser=wp --dbpass=wp --dbhost=127.0.0.1:3306 --skip-check
           php wp-cli.phar core install --path="$WP_PATH" --url=http://localhost --title="Fondogh CI" --admin_user=ci-admin --admin_password=ci-password --admin_email=ci@example.com --skip-email
-          php wp-cli.phar plugin install woocommerce --activate --path="$WP_PATH"
-          php wp-cli.phar plugin install https://downloads.wordpress.org/plugin/elementor.latest-stable.zip --activate --force --path="$WP_PATH"
-          php wp-cli.phar plugin is-active elementor --path="$WP_PATH"
+          curl -fsSL https://downloads.wordpress.org/plugin/elementor.latest-stable.zip -o "$RUNNER_TEMP/elementor.zip"
+          unzip -q "$RUNNER_TEMP/elementor.zip" -d "$WP_PATH/wp-content/plugins"
+          php wp-cli.phar plugin activate elementor --path="$WP_PATH"
           php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("\\Elementor\\Widget_Base")) { WP_CLI::error("Elementor Widget_Base did not load after activation."); }'
+          php wp-cli.phar plugin install woocommerce --activate --path="$WP_PATH"
           php wp-cli.phar plugin install "$GITHUB_WORKSPACE/fondogh-online-menu.zip" --activate --force --path="$WP_PATH"
 
       - name: Verify real plugin integrations
