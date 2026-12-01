@@ -596,6 +596,7 @@
             if (!pid) return;
 
             var $card = $(this).closest('.rmm-food-card');
+            rememberCatalogElementorClass($card.length ? $card : $(this));
             var $opener = $(this).closest('button, a, [tabindex]').first();
             if (!$opener.length && $card.length) {
                 $opener = $card.find('button.rmm-btn-details, button.rmm-btn-order, a').filter(':visible').first();
@@ -613,6 +614,7 @@
             e.preventDefault();
 
             var $card = $(this).closest('.rmm-food-card');
+            rememberCatalogElementorClass($card.length ? $card : $(this));
             var $opener = $(this).closest('button, a, [tabindex]').first();
             if (!$opener.length && $card.length) {
                 $opener = $card.find('button.rmm-btn-details, button.rmm-btn-order, a').filter(':visible').first();
@@ -1585,6 +1587,43 @@
         }
 
         var catalogList = loadCatalogList();
+        var activeCatalogElementorClass = '';
+
+        function getCatalogElementorClass($element) {
+            if (!$element || !$element.length) return '';
+            var $wrapper = $element.closest('.elementor-element');
+            if (!$wrapper.length) return '';
+
+            var classes = String($wrapper.attr('class') || '').split(/\\s+/);
+            for (var i = 0; i < classes.length; i++) {
+                if (/^elementor-element-[a-z0-9_-]+$/i.test(classes[i])) {
+                    return classes[i];
+                }
+            }
+            return '';
+        }
+
+        function rememberCatalogElementorClass($element) {
+            var className = getCatalogElementorClass($element);
+            if (className) activeCatalogElementorClass = className;
+        }
+
+        function applyCatalogElementorClass($drawer) {
+            if (!$drawer || !$drawer.length) return;
+
+            String($drawer.attr('class') || '').split(/\\s+/).forEach(function (className) {
+                if (/^elementor-element-[a-z0-9_-]+$/i.test(className)) {
+                    $drawer.removeClass(className);
+                }
+            });
+
+            if (!activeCatalogElementorClass) {
+                rememberCatalogElementorClass($('.rmm-menu-widget-wrapper').first());
+            }
+            if (activeCatalogElementorClass) {
+                $drawer.addClass(activeCatalogElementorClass);
+            }
+        }
 
         function getCurrencyLabel() {
             return (window.rmmConfig && window.rmmConfig.currency_symbol) ? window.rmmConfig.currency_symbol : 'تومان';
@@ -1721,6 +1760,7 @@
 
         function renderCatalogDrawerList() {
             var $drawer = ensureCatalogDrawer();
+            applyCatalogElementorClass($drawer);
             var $listEl = $drawer.find('#rmm-catalog-drawer-list');
             var totals = getCatalogTotals();
 
@@ -1794,6 +1834,7 @@
 
         function addToCatalogList(item, $triggerBtn) {
             if (!item || !item.id) return;
+            rememberCatalogElementorClass($triggerBtn);
             var key = String(item.id) + '|' + String(item.meta || '');
             var qtyToAdd = parseInt(item.qty, 10) || 1;
             var existing = null;
