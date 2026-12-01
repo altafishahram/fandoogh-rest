@@ -433,7 +433,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
      * Register independent design controls for one view mode button.
      */
     private function register_mode_style_controls($mode, $label) {
-        $selector = '{{WRAPPER}} .rmm-btn-' . $mode;
+        $selector = '{{WRAPPER}} .rmm-view-btn.rmm-btn-' . $mode;
         $icon_selector = $selector . ' .rmm-view-icon';
 
         $this->start_controls_section('section_style_' . $mode, [
