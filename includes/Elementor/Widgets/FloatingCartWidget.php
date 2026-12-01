@@ -72,7 +72,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-floating-cart-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -132,7 +133,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-floating-cart-btn, {{WRAPPER}} .rmm-cart-total' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -141,7 +143,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'name'     => 'cart_typography',
                 'label'    => __('تایپوگرافی متن سبد', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-cart-label, {{WRAPPER}} .rmm-cart-total',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -161,7 +164,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-cart-badge-count' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -172,7 +176,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-cart-badge-count' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -181,7 +186,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'name'     => 'badge_typography',
                 'label'    => __('تایپوگرافی شمارنده اقلام', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-cart-badge-count',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -318,7 +324,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'name'     => 'cart_total_typography',
                 'label'    => __('تایپوگرافی مبلغ سبد', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-cart-total',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -329,7 +336,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-floating-cart-btn:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -340,7 +348,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-floating-cart-btn:hover, {{WRAPPER}} .rmm-floating-cart-btn:hover .rmm-cart-total' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -351,7 +360,8 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-floating-cart-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
