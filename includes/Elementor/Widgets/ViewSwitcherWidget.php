@@ -1,0 +1,363 @@
+<?php
+namespace RMM\Elementor\Widgets;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+if (!class_exists('\Elementor\Widget_Base')) {
+    return;
+}
+
+class ViewSwitcherWidget extends \Elementor\Widget_Base {
+
+    public function get_name() {
+        return 'rmm_view_switcher';
+    }
+
+    public function get_title() {
+        return __('تغییر نحوه نمایش غذاها', 'fondogh-online-menu');
+    }
+
+    public function get_icon() {
+        return 'eicon-editor-list-ul';
+    }
+
+    public function get_categories() {
+        return ['tastymenu-category'];
+    }
+
+    public function get_script_depends() {
+        return ['rmm-frontend-menu'];
+    }
+
+    public function get_style_depends() {
+        return ['rmm-frontend-menu'];
+    }
+
+    protected function register_controls() {
+        $this->start_controls_section(
+            'section_content',
+            [
+                'label' => __('تنظیمات نمایش', 'fondogh-online-menu'),
+                'tab' => \Elementor\Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'target_selector',
+            [
+                'label' => __('انتخاب منوی هدف (CSS Selector)', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => '.rmm-menu-widget-wrapper',
+                'label_block' => true,
+                'description' => __('به‌صورت پیش‌فرض تمام ویجت‌های Food Menu صفحه هدف قرار می‌گیرند. برای هدف‌گیری یک منوی مشخص، کلاس CSS اختصاصی همان ویجت را وارد کنید.', 'fondogh-online-menu'),
+            ]
+        );
+
+        $this->add_control(
+            'default_view',
+            [
+                'label' => __('نمایش پیش‌فرض', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'grid',
+                'options' => [
+                    'grid' => __('شبکه‌ای', 'fondogh-online-menu'),
+                    'list' => __('لیستی', 'fondogh-online-menu'),
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'show_labels',
+            [
+                'label' => __('نمایش عنوان دکمه‌ها', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'default' => 'yes',
+                'return_value' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'grid_label',
+            [
+                'label' => __('عنوان نمایش شبکه‌ای', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => __('شبکه‌ای', 'fondogh-online-menu'),
+                'condition' => ['show_labels' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
+            'list_label',
+            [
+                'label' => __('عنوان نمایش لیستی', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::TEXT,
+                'default' => __('لیستی', 'fondogh-online-menu'),
+                'condition' => ['show_labels' => 'yes'],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_switcher',
+            [
+                'label' => __('استایل کلید تغییر نمایش', 'fondogh-online-menu'),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'alignment',
+            [
+                'label' => __('تراز', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => ['title' => __('ابتدا', 'fondogh-online-menu'), 'icon' => 'eicon-h-align-left'],
+                    'center' => ['title' => __('وسط', 'fondogh-online-menu'), 'icon' => 'eicon-h-align-center'],
+                    'flex-end' => ['title' => __('انتها', 'fondogh-online-menu'), 'icon' => 'eicon-h-align-right'],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-switcher-widget' => 'justify-content: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'switcher_gap',
+            [
+                'label' => __('فاصله دکمه‌ها', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'rem'],
+                'range' => ['px' => ['min' => 0, 'max' => 40], 'rem' => ['min' => 0, 'max' => 3]],
+                'default' => ['unit' => 'px', 'size' => 4],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-switcher' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'switcher_background',
+            [
+                'label' => __('پس‌زمینه کلیدها', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-switcher' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'switcher_padding',
+            [
+                'label' => __('فاصله داخلی کلیدها', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-switcher' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'switcher_border',
+                'selector' => '{{WRAPPER}} .rmm-view-switcher',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'switcher_radius',
+            [
+                'label' => __('گردی گوشه‌های کلیدها', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-switcher' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'switcher_shadow',
+                'selector' => '{{WRAPPER}} .rmm-view-switcher',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_buttons',
+            [
+                'label' => __('استایل دکمه‌ها', 'fondogh-online-menu'),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'button_typography',
+                'selector' => '{{WRAPPER}} .rmm-view-btn',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'button_padding',
+            [
+                'label' => __('فاصله داخلی دکمه', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'default' => ['top' => 8, 'right' => 14, 'bottom' => 8, 'left' => 14, 'unit' => 'px', 'isLinked' => false],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'button_radius',
+            [
+                'label' => __('گردی گوشه دکمه', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_size',
+            [
+                'label' => __('اندازه آیکون', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range' => ['px' => ['min' => 10, 'max' => 40], 'em' => ['min' => 0.5, 'max' => 3]],
+                'default' => ['unit' => 'px', 'size' => 15],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn .rmm-view-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_text_color',
+            [
+                'label' => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_background',
+            [
+                'label' => __('پس‌زمینه دکمه', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_hover_text_color',
+            [
+                'label' => __('رنگ متن در هاور', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn:hover' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_hover_background',
+            [
+                'label' => __('پس‌زمینه در هاور', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_active_text_color',
+            [
+                'label' => __('رنگ متن دکمه فعال', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn.is-active' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'button_active_background',
+            [
+                'label' => __('پس‌زمینه دکمه فعال', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-view-btn.is-active' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'button_border',
+                'selector' => '{{WRAPPER}} .rmm-view-btn',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'button_shadow',
+                'selector' => '{{WRAPPER}} .rmm-view-btn',
+            ]
+        );
+
+        $this->end_controls_section();
+    }
+
+    protected function render() {
+        $settings = $this->get_settings_for_display();
+        $target_selector = !empty($settings['target_selector']) ? trim($settings['target_selector']) : '.rmm-menu-widget-wrapper';
+        $default_view = (($settings['default_view'] ?? 'grid') === 'list') ? 'list' : 'grid';
+        $show_labels = ($settings['show_labels'] ?? 'yes') === 'yes';
+        $grid_label = !empty($settings['grid_label']) ? $settings['grid_label'] : __('شبکه‌ای', 'fondogh-online-menu');
+        $list_label = !empty($settings['list_label']) ? $settings['list_label'] : __('لیستی', 'fondogh-online-menu');
+        ?>
+        <div class="rmm-view-switcher-widget" style="display:flex;">
+            <div class="rmm-view-switcher rmm-standalone-view-switcher"
+                 role="group"
+                 aria-label="<?php esc_attr_e('تغییر نحوه نمایش غذاها', 'fondogh-online-menu'); ?>"
+                 data-target="<?php echo esc_attr($target_selector); ?>"
+                 data-default-view="<?php echo esc_attr($default_view); ?>">
+                <button type="button" class="rmm-view-btn rmm-btn-grid <?php echo $default_view === 'grid' ? 'is-active' : ''; ?>"
+                        data-view="grid" aria-pressed="<?php echo $default_view === 'grid' ? 'true' : 'false'; ?>">
+                    <span class="rmm-view-icon" aria-hidden="true">⊞</span>
+                    <?php if ($show_labels) : ?><span class="rmm-view-text"><?php echo esc_html($grid_label); ?></span><?php endif; ?>
+                </button>
+                <button type="button" class="rmm-view-btn rmm-btn-list <?php echo $default_view === 'list' ? 'is-active' : ''; ?>"
+                        data-view="list" aria-pressed="<?php echo $default_view === 'list' ? 'true' : 'false'; ?>">
+                    <span class="rmm-view-icon" aria-hidden="true">☰</span>
+                    <?php if ($show_labels) : ?><span class="rmm-view-text"><?php echo esc_html($list_label); ?></span><?php endif; ?>
+                </button>
+            </div>
+        </div>
+        <?php
+    }
+}
