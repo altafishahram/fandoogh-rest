@@ -72,6 +72,8 @@ class SettingsPage {
             'pluginUrl'  => defined('RMM_PLUGIN_URL') ? RMM_PLUGIN_URL : '',
             'settings'   => $settings,
             'defaults'   => $defaults,
+            'elementorBridgeAvailable' => ElementorBridge::is_available(),
+            'elementorBridgeStatus' => ElementorBridge::get_status(),
         ];
 
         $boot_script = '<script>window.RMM_STUDIO_CONFIG = ' . wp_json_encode($boot_config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . ';</script>';
@@ -112,14 +114,25 @@ class SettingsPage {
         }
 
         $clean = TokenSchema::sanitize_settings($decoded);
+        $compiled = CssCompiler::compile_and_save($clean);
+        if (!$compiled || empty($compiled['file_url'])) {
+            wp_send_json_error([
+                'message' => __('تنظیمات ذخیره نشد؛ تولید فایل استایل با خطا مواجه شد. فضای هاست و دسترسی پوشه uploads را بررسی کنید.', 'fondogh-online-menu'),
+            ], 500);
+        }
+
         update_option(self::OPTION_KEY, $clean, false); // autoload = false
 
-        $compiled = CssCompiler::compile_and_save($clean);
+        $elementor_sync = null;
+        if (!empty($clean['elementor_bridge'])) {
+            $elementor_sync = ElementorBridge::sync($clean);
+        }
 
         wp_send_json_success([
-            'message'  => __('تنظیمات دیزاین سیستم با موفقیت ذخیره و استایل‌ها کامپایل شدند.', 'fondogh-online-menu'),
+            'message'  => __('تنظیمات دیزاین سیستم ذخیره و استایل‌ها با موفقیت تولید شدند.', 'fondogh-online-menu'),
             'settings' => $clean,
             'compiled' => $compiled,
+            'elementor_sync' => $elementor_sync,
         ]);
     }
 
@@ -130,14 +143,21 @@ class SettingsPage {
         check_ajax_referer('rmm_reset_design_system', 'nonce');
 
         $defaults = TokenSchema::get_default_settings();
-        update_option(self::OPTION_KEY, $defaults, false);
-
         $compiled = CssCompiler::compile_and_save($defaults);
+        if (!$compiled || empty($compiled['file_url'])) {
+            wp_send_json_error([
+                'message' => __('بازنشانی انجام نشد؛ تولید فایل استایل با خطا مواجه شد.', 'fondogh-online-menu'),
+            ], 500);
+        }
+
+        update_option(self::OPTION_KEY, $defaults, false);
+        $elementor_sync = !empty($defaults['elementor_bridge']) ? ElementorBridge::sync($defaults) : null;
 
         wp_send_json_success([
             'message'  => __('تنظیمات دیزاین سیستم به حالت پیش‌فرض بازگردانی شد.', 'fondogh-online-menu'),
             'settings' => $defaults,
             'compiled' => $compiled,
+            'elementor_sync' => $elementor_sync,
         ]);
     }
 }

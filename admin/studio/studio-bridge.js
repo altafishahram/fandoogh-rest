@@ -198,6 +198,47 @@
     });
   }
 
+  /* ── Studio settings search ──────────────────────────── */
+  function filterStudioFields(query) {
+    const term = String(query || '').trim().toLocaleLowerCase();
+    const panels = Array.from(document.querySelectorAll('.rmm-s-panel'));
+    const tabs = Array.from(document.querySelectorAll('[data-rmm-sidebar-tab]'));
+    const empty = document.getElementById('rmm-studio-search-empty');
+
+    if (!term) {
+      panels.forEach((panel) => {
+        panel.style.display = 'none';
+        panel.querySelectorAll('.rmm-s-field').forEach((field) => { field.hidden = false; });
+      });
+      tabs.forEach((tab) => { tab.style.display = ''; tab.classList.remove('rmm-s-sidebar-tab--active'); });
+      if (empty) empty.hidden = true;
+      switchSidebarTab('base');
+      return;
+    }
+
+    let firstMatch = null;
+    panels.forEach((panel) => {
+      let matches = 0;
+      panel.querySelectorAll('.rmm-s-field').forEach((field) => {
+        const label = field.querySelector('label');
+        const keys = Array.from(field.querySelectorAll('[data-rmm-token]')).map((node) => node.dataset.rmmToken || '').join(' ');
+        const haystack = ((label ? label.textContent : '') + ' ' + keys).toLocaleLowerCase();
+        const match = haystack.includes(term);
+        field.hidden = !match;
+        if (match) matches++;
+      });
+      const visible = matches > 0;
+      panel.style.display = visible ? 'block' : 'none';
+      const tab = tabs.find((item) => item.dataset.rmmSidebarTab === panel.dataset.rmmPanel);
+      if (tab) {
+        tab.style.display = visible ? '' : 'none';
+        tab.classList.toggle('rmm-s-sidebar-tab--active', visible && !firstMatch);
+      }
+      if (visible && !firstMatch) firstMatch = panel;
+    });
+    if (empty) empty.hidden = !!firstMatch;
+  }
+
   /* ── Mode Switching (Light / Dark) ───────────────────── */
   // Layout/typography choices are structural: they should survive a theme
   // switch instead of snapping back to that mode's older value.
@@ -275,7 +316,14 @@
         if (res.success) {
           currentSettings = deepClone(res.data.settings);
           markClean();
-          showToast('✅ تنظیمات با موفقیت ذخیره شد.', 'success');
+          const sync = res.data.elementor_sync;
+          if (sync && sync.success) {
+            showToast('تنظیمات ذخیره شد و Global Styles المنتور همگام شد.', 'success');
+          } else if (sync && !sync.success) {
+            showToast('تنظیمات ذخیره شد؛ اتصال المنتور انجام نشد: ' + (sync.message || 'خطای نامشخص'), 'warning');
+          } else {
+            showToast('تنظیمات دیزاین سیستم ذخیره شد.', 'success');
+          }
         } else {
           showToast('❌ خطا در ذخیره: ' + (res.data && res.data.message ? res.data.message : 'خطای ناشناخته'), 'error');
         }
@@ -336,8 +384,39 @@
 
     // Sidebar component tabs
     document.querySelectorAll('[data-rmm-sidebar-tab]').forEach((tab) => {
-      tab.addEventListener('click', () => switchSidebarTab(tab.dataset.rmmSidebarTab));
+      tab.addEventListener('click', () => {
+        const search = document.getElementById('rmm-studio-search');
+        if (search) { search.value = ''; filterStudioFields(''); }
+        switchSidebarTab(tab.dataset.rmmSidebarTab);
+      });
     });
+
+    const studioSearch = document.getElementById('rmm-studio-search');
+    if (studioSearch) {
+      studioSearch.addEventListener('input', () => filterStudioFields(studioSearch.value));
+    }
+
+    // Elementor Global Styles bridge
+    const bridgeInput = document.getElementById('rmm-elementor-bridge');
+    const bridgeStatus = document.getElementById('rmm-elementor-bridge-status');
+    if (bridgeInput) {
+      bridgeInput.checked = !!currentSettings.elementor_bridge;
+      bridgeInput.disabled = !CFG.elementorBridgeAvailable;
+      if (bridgeStatus) {
+        bridgeStatus.textContent = CFG.elementorBridgeAvailable
+          ? 'المنتور فعال است. با ذخیره تغییرات، چهار رنگ و چهار فونت سیستمی همگام می‌شوند.'
+          : 'برای استفاده از این اتصال، افزونه Elementor باید نصب و فعال باشد.';
+      }
+      bridgeInput.addEventListener('change', () => {
+        currentSettings.elementor_bridge = bridgeInput.checked;
+        markDirty();
+        if (bridgeStatus && CFG.elementorBridgeAvailable) {
+          bridgeStatus.textContent = bridgeInput.checked
+            ? 'اتصال فعال شد؛ همگام‌سازی هنگام ذخیره انجام می‌شود.'
+            : 'اتصال غیرفعال شد؛ Global Styles المنتور در ذخیره بعدی تغییر نمی‌کند.';
+        }
+      });
+    }
 
     // Default theme dropdown change listener
     const defaultThemeSelect = document.getElementById('rmm-default-theme-select');

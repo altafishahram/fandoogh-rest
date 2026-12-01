@@ -137,7 +137,7 @@ class TokenSchema {
         /* ── Light mode defaults ── */
         return [
             /* ── Base Colors ── */
-            'primary'          => '#0284c7',
+            'primary'          => '#0369a1',
             'primary_hover'    => '#0369a1',
             'primary_soft'     => 'rgba(2, 132, 199, 0.12)',
             'on_primary'       => '#ffffff',
@@ -147,10 +147,10 @@ class TokenSchema {
             'subtle'           => '#f1f5f9',
             'text'             => '#0f172a',
             'text_secondary'   => '#475569',
-            'muted'            => '#94a3b8',
-            'success'          => '#10b981',
-            'danger'           => '#ef4444',
-            'warning'          => '#f59e0b',
+            'muted'            => '#64748b',
+            'success'          => '#047857',
+            'danger'           => '#b91c1c',
+            'warning'          => '#92400e',
             /* ── Typography ── */
             'font_family'      => "'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             'title_size'       => '16px',
@@ -263,9 +263,9 @@ class TokenSchema {
     public static function get_default_settings() {
         return [
             'version'          => '1.0.0',
-            'activeMode'       => 'light',
+            'activeMode'       => 'dark',
             'default_theme'    => 'dark',
-            'elementor_bridge' => false,
+            'elementor_bridge' => true,
             'light'            => self::get_default_tokens('light'),
             'dark'             => self::get_default_tokens('dark'),
             'saved_at'         => '',
