@@ -33,6 +33,7 @@ class ElementorIntegration {
         $widgets_manager->register(new Widgets\CategoryBarWidget());
         $widgets_manager->register(new Widgets\CategorySheetWidget());
         $widgets_manager->register(new Widgets\SearchBarWidget());
+        $widgets_manager->register(new Widgets\ViewSwitcherWidget());
         $widgets_manager->register(new Widgets\ThemeToggleWidget());
         $widgets_manager->register(new Widgets\LanguageSwitcherWidget());
         $widgets_manager->register(new Widgets\FloatingCartWidget());
