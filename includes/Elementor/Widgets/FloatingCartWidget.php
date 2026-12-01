@@ -75,6 +75,55 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'cart_max_width',
+            [
+                'label'      => __('حداکثر عرض نوار سبد', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%', 'vw'],
+                'range'      => [
+                    'px' => ['min' => 240, 'max' => 1200],
+                    '%'  => ['min' => 40, 'max' => 100],
+                    'vw' => ['min' => 40, 'max' => 100],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-wrapper' => 'max-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cart_bottom_offset',
+            [
+                'label'      => __('فاصله از پایین صفحه', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'vh'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 120],
+                    'vh' => ['min' => 0, 'max' => 20],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-wrapper' => 'bottom: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cart_side_offset',
+            [
+                'label'      => __('فاصله از کناره‌های صفحه', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 80],
+                    '%'  => ['min' => 0, 'max' => 15],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-wrapper' => 'left: {{SIZE}}{{UNIT}}; right: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_control(
             'cart_bar_text_color',
             [
@@ -126,6 +175,62 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'badge_typography',
+                'label'    => __('تایپوگرافی شمارنده اقلام', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cart-badge-count',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'badge_size',
+            [
+                'label'      => __('اندازه شمارنده اقلام', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => ['px' => ['min' => 20, 'max' => 56]],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cart-badge-count' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'badge_radius',
+            [
+                'label'      => __('گردی گوشه شمارنده', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 28],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cart-badge-count' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'badge_border',
+                'label'    => __('حاشیه شمارنده', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cart-badge-count',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'badge_shadow',
+                'label'    => __('سایه شمارنده', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cart-badge-count',
+            ]
+        );
+
         $this->add_control(
             'cart_border_radius',
             [
@@ -156,6 +261,117 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 'selectors'  => [
                     '{{WRAPPER}} .rmm-floating-cart-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cart_button_padding',
+            [
+                'label'      => __('فاصله داخلی دکمه سبد', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-floating-cart-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cart_content_gap',
+            [
+                'label'      => __('فاصله دو بخش دکمه سبد', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 48],
+                    'em' => ['min' => 0, 'max' => 3, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-btn' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cart_left_gap',
+            [
+                'label'      => __('فاصله شمارنده و متن', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cart-left' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'cart_right_gap',
+            [
+                'label'      => __('فاصله مبلغ و آیکون', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cart-right' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'cart_total_typography',
+                'label'    => __('تایپوگرافی مبلغ سبد', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cart-total',
+            ]
+        );
+
+        $this->add_control(
+            'cart_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'cart_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه هنگام هاور', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-btn:hover, {{WRAPPER}} .rmm-floating-cart-btn:hover .rmm-cart-total' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'cart_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-cart-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'cart_button_border',
+                'label'    => __('حاشیه دکمه سبد', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-floating-cart-btn',
             ]
         );
 
