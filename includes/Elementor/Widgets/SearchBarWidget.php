@@ -247,6 +247,180 @@ class SearchBarWidget extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'search_input_height',
+            [
+                'label'      => __('ارتفاع باکس جستجو', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => ['px' => ['min' => 32, 'max' => 100]],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-menu-search-field' => 'min-height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'search_icon_offset',
+            [
+                'label'      => __('فاصله آیکون جستجو از لبه', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 48],
+                    'em' => ['min' => 0, 'max' => 3, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-icon' => 'right: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'input_hover_border_color',
+            [
+                'label'     => __('رنگ حاشیه هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-menu-search-field:hover' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'input_focus_border_color',
+            [
+                'label'     => __('رنگ حاشیه هنگام فوکوس', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-menu-search-field:focus' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'input_focus_ring_color',
+            [
+                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-menu-search-field:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ------------------ CLEAR BUTTON STYLING ------------------ //
+        $this->start_controls_section(
+            'section_style_clear_button',
+            [
+                'label' => __('استایل دکمه پاک‌کردن جستجو', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'clear_button_size',
+            [
+                'label'      => __('اندازه دکمه پاک‌کردن', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => ['px' => ['min' => 20, 'max' => 56]],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-search-clear-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'clear_button_icon_size',
+            [
+                'label'      => __('اندازه آیکون پاک‌کردن', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 10, 'max' => 32],
+                    'em' => ['min' => 0.8, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-search-clear-btn svg' => 'width: 1em; height: 1em;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'clear_button_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه پاک‌کردن', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'clear_button_color',
+            [
+                'label'     => __('رنگ آیکون پاک‌کردن', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'clear_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه پاک‌کردن هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'clear_button_hover_color',
+            [
+                'label'     => __('رنگ آیکون پاک‌کردن هنگام هاور', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'clear_button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه پاک‌کردن', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'clear_button_radius',
+            [
+                'label'      => __('گردی گوشه دکمه پاک‌کردن', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 28],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-search-clear-btn' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ------------------ LIGHT MODE STYLING ------------------ //
