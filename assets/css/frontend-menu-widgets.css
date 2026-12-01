@@ -721,3 +721,8 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
 .rmm-portal-shortcode-launch { text-align: center; padding: 30px 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
 .rmm-portal-shortcode-launch p { margin: 0 0 14px; font-weight: 600; color: #0f172a; }
 .rmm-portal-shortcode-launch .rmm-portal-shortcode-button { display: inline-block; padding: 10px 22px; background: #0284c7; color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; }
+
+/* Keep the catalog portal in the DOM scope required by Elementor's generated widget CSS. */
+.rmm-catalog-drawer-scope {
+    display: contents;
+}
