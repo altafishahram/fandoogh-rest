@@ -436,7 +436,8 @@ class CategorySheetWidget extends Widget_Base {
                 'name'     => 'trigger_typography',
                 'label'    => __('تایپوگرافی دکمه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-trigger',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -523,7 +524,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-trigger' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -534,7 +536,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-trigger' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_tab();
@@ -554,7 +557,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -565,7 +569,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -576,7 +581,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'border-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_tab();
@@ -622,7 +628,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-panel' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -633,7 +640,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-backdrop' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -689,7 +697,8 @@ class CategorySheetWidget extends Widget_Base {
                 'name'     => 'sheet_title_typography',
                 'label'    => __('تایپوگرافی عنوان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-title',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -700,7 +709,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -721,7 +731,8 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-close' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .rmm-catsheet-handle' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -782,7 +793,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -793,7 +805,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card' => 'border-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -829,7 +842,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -840,7 +854,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card:hover' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -851,7 +866,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -862,7 +878,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -873,7 +890,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card.is-active' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -884,7 +902,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card.is-active' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -904,7 +923,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-media' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -915,7 +935,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-media' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -933,7 +954,8 @@ class CategorySheetWidget extends Widget_Base {
                 'name'     => 'card_label_typography',
                 'label'    => __('تایپوگرافی نام دسته', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-label',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -944,7 +966,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-label' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -955,7 +978,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-card.is-active .rmm-catsheet-label' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -964,7 +988,8 @@ class CategorySheetWidget extends Widget_Base {
                 'name'     => 'card_sub_typography',
                 'label'    => __('تایپوگرافی نام زبان دوم', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-sub',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -975,7 +1000,8 @@ class CategorySheetWidget extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catsheet-sub' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
