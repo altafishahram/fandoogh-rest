@@ -46,6 +46,10 @@ class FoodMenuWidgetMarkupTest extends TestCase {
         $this->assertStringContainsString('.rmm-card-image-wrap .rmm-card-img', $source);
         $this->assertStringContainsString('padding-top: 0;', $source);
         $this->assertStringContainsString("'class' => 'rmm-card-img'", $source);
+        $styles = file_get_contents(dirname(__DIR__, 2) . '/assets/css/frontend-menu-modern.css');
+        $this->assertNotFalse($styles);
+        $this->assertStringContainsString('.rmm-view-list .rmm-card-image-wrap {', $styles);
+        $this->assertStringContainsString('padding-top: 0;', $styles);
     }
 
     public function test_admin_settings_have_mobile_overflow_guards() {
