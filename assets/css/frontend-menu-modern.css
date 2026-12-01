@@ -222,24 +222,26 @@ html.rmm-modal-open{
         height: 110px;
         border-radius: 14px;
     }
-}body:not(.light-theme) .rmm-food-price,
-body:not(.light-theme) .rmm-food-price *,
-body:not(.light-theme) .rmm-card-regular-price,
-body:not(.light-theme) .rmm-card-regular-price *,
-body:not(.light-theme) .rmm-modal-food-price,
-body:not(.light-theme) .rmm-modal-food-price *,
-body:not(.light-theme) .woocommerce-Price-amount,
-body:not(.light-theme) .woocommerce-Price-amount *,
-body:not(.light-theme) .rmm-food-price bdi,
-body:not(.light-theme) .rmm-food-price bdi *{
-    color: var(--rmm-ds-primary) !important;
-}body.light-theme .rmm-food-price,
-body.light-theme .rmm-food-price *,
-body.light-theme .rmm-card-regular-price,
-body.light-theme .rmm-card-regular-price *,
-body.light-theme .woocommerce-Price-amount,
-body.light-theme .woocommerce-Price-amount *{
-    color: var(--rmm-ds-primary) !important;
+}:where(body:not(.light-theme)) .rmm-food-price,
+:where(body:not(.light-theme)) .rmm-food-price *,
+:where(body:not(.light-theme)) .rmm-card-regular-price,
+:where(body:not(.light-theme)) .rmm-card-regular-price *,
+:where(body:not(.light-theme)) .rmm-modal-food-price,
+:where(body:not(.light-theme)) .rmm-modal-food-price *,
+:where(body:not(.light-theme)) .woocommerce-Price-amount,
+:where(body:not(.light-theme)) .woocommerce-Price-amount *,
+:where(body:not(.light-theme)) .rmm-food-price bdi,
+:where(body:not(.light-theme)) .rmm-food-price bdi * {
+    color: var(--rmm-ds-primary);
+}
+
+:where(body.light-theme) .rmm-food-price,
+:where(body.light-theme) .rmm-food-price *,
+:where(body.light-theme) .rmm-card-regular-price,
+:where(body.light-theme) .rmm-card-regular-price *,
+:where(body.light-theme) .woocommerce-Price-amount,
+:where(body.light-theme) .woocommerce-Price-amount * {
+    color: var(--rmm-ds-primary);
 }.rmm-food-price ins,
 .rmm-food-price ins *,
 .rmm-card-sale-price,
