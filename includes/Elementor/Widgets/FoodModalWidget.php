@@ -254,7 +254,7 @@ class FoodModalWidget extends Widget_Base {
                 ],
                 'selectors'  => [
                     '{{WRAPPER}} .rmm-modal-banner' => 'height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} #rmm-modal-image' => 'height: 100%;',
+                    '{{WRAPPER}} #rmm-modal-image' => 'width: 100%; height: 100%;',
                 ],
             ]
         );
@@ -546,7 +546,7 @@ class FoodModalWidget extends Widget_Base {
                     'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-add-cart' => 'gap: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-modal-add-cart' => 'display: inline-flex; align-items: center; justify-content: center; gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
