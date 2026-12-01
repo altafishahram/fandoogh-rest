@@ -101,6 +101,19 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'condition' => ['show_grid_icon' => 'yes'],
         ]);
 
+        $this->add_control('grid_icon_position', [
+            'label' => __('جایگاه آیکون شبکه‌ای نسبت به متن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SELECT,
+            'default' => 'before',
+            'options' => [
+                'before' => __('قبل از متن', 'fondogh-online-menu'),
+                'after' => __('بعد از متن', 'fondogh-online-menu'),
+                'above' => __('بالای متن', 'fondogh-online-menu'),
+                'below' => __('پایین متن', 'fondogh-online-menu'),
+            ],
+            'condition' => ['show_grid_icon' => 'yes', 'show_grid_label' => 'yes'],
+        ]);
+
         $this->add_control('show_list_icon', [
             'label' => __('نمایش آیکون حالت لیستی', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::SWITCHER,
@@ -113,6 +126,19 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'type' => \Elementor\Controls_Manager::ICONS,
             'default' => ['value' => 'fas fa-list', 'library' => 'fa-solid'],
             'condition' => ['show_list_icon' => 'yes'],
+        ]);
+
+        $this->add_control('list_icon_position', [
+            'label' => __('جایگاه آیکون لیستی نسبت به متن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SELECT,
+            'default' => 'before',
+            'options' => [
+                'before' => __('قبل از متن', 'fondogh-online-menu'),
+                'after' => __('بعد از متن', 'fondogh-online-menu'),
+                'above' => __('بالای متن', 'fondogh-online-menu'),
+                'below' => __('پایین متن', 'fondogh-online-menu'),
+            ],
+            'condition' => ['show_list_icon' => 'yes', 'show_list_label' => 'yes'],
         ]);
 
         $this->end_controls_section();
@@ -551,6 +577,20 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selector' => $selector,
         ]);
 
+        $this->add_responsive_control($mode . '_icon_gap', [
+            'label' => __('فاصله آیکون از متن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em', 'rem'],
+            'range' => [
+                'px' => ['min' => 0, 'max' => 40],
+                'em' => ['min' => 0, 'max' => 3],
+                'rem' => ['min' => 0, 'max' => 3],
+            ],
+            'selectors' => [
+                $selector => 'gap: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+
         $this->add_responsive_control($mode . '_icon_size', [
             'label' => __('اندازه آیکون', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::SLIDER,
@@ -600,7 +640,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                  aria-label="<?php esc_attr_e('تغییر نحوه نمایش غذاها', 'fondogh-online-menu'); ?>"
                  data-target="<?php echo esc_attr($target_selector); ?>"
                  data-default-view="<?php echo esc_attr($default_view); ?>">
-                <button type="button" class="rmm-view-btn rmm-btn-grid <?php echo $default_view === 'grid' ? 'is-active' : ''; ?>"
+                <button type="button" class="rmm-view-btn rmm-btn-grid rmm-icon-position-<?php echo esc_attr(in_array($settings['grid_icon_position'] ?? 'before', ['before', 'after', 'above', 'below'], true) ? $settings['grid_icon_position'] : 'before'); ?> <?php echo $default_view === 'grid' ? 'is-active' : ''; ?>"
                         data-view="grid" aria-pressed="<?php echo $default_view === 'grid' ? 'true' : 'false'; ?>">
                     <?php if ($show_grid_icon) : ?>
                         <span class="rmm-view-icon" aria-hidden="true">
@@ -615,7 +655,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                     <?php endif; ?>
                     <?php if ($show_grid_label) : ?><span class="rmm-view-text"><?php echo esc_html($grid_label); ?></span><?php endif; ?>
                 </button>
-                <button type="button" class="rmm-view-btn rmm-btn-list <?php echo $default_view === 'list' ? 'is-active' : ''; ?>"
+                <button type="button" class="rmm-view-btn rmm-btn-list rmm-icon-position-<?php echo esc_attr(in_array($settings['list_icon_position'] ?? 'before', ['before', 'after', 'above', 'below'], true) ? $settings['list_icon_position'] : 'before'); ?> <?php echo $default_view === 'list' ? 'is-active' : ''; ?>"
                         data-view="list" aria-pressed="<?php echo $default_view === 'list' ? 'true' : 'false'; ?>">
                     <?php if ($show_list_icon) : ?>
                         <span class="rmm-view-icon" aria-hidden="true">
