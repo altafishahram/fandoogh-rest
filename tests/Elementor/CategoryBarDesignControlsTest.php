@@ -31,6 +31,8 @@ class CategoryBarDesignControlsTest extends TestCase {
         $this->assertStringContainsString("class=\"rmm-cat-pill", $widget);
         $this->assertStringContainsString("class=\"rmm-cat-icon\"", $widget);
         $this->assertStringContainsString('.rmm-cat-icon img', $styles);
+        $this->assertStringContainsString('display: inline-flex;', $styles);
+        $this->assertStringContainsString('overflow: hidden;', $styles);
         $this->assertStringContainsString('object-fit: cover;', $styles);
     }
 }
