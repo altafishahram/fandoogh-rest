@@ -318,9 +318,18 @@
     margin-bottom: 0;
 }
 
+.rmm-view-switcher-widget {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .rmm-view-switcher {
     display: inline-flex;
     align-items: center;
+    box-sizing: border-box;
+    max-width: 100%;
     background: var(--rmm-ds-subtle, #f1f5f9);
     padding: 4px;
     border-radius: var(--rmm-ds-radius-btn, 12px);
@@ -330,6 +339,9 @@
 
 .rmm-view-btn {
     border: none;
+    box-sizing: border-box;
+    justify-content: center;
+    min-width: 0;
     background: transparent;
     padding: 8px 14px;
     border-radius: var(--rmm-ds-radius-input, 8px);
@@ -345,7 +357,18 @@
 }
 
 .rmm-view-btn .rmm-view-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
     font-size: 15px;
+    line-height: 1;
+}
+
+.rmm-view-btn .rmm-view-icon svg {
+    display: block;
+    width: 1em;
+    height: 1em;
 }
 
 .rmm-view-btn:hover {
@@ -441,12 +464,6 @@
     }
     .rmm-menu-container.rmm-view-list .rmm-food-title {
         font-size: 14px;
-    }
-    .rmm-view-btn .rmm-view-text {
-        display: none;
-    }
-    .rmm-view-btn {
-        padding: 8px 10px;
     }
 }
 
