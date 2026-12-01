@@ -1319,10 +1319,15 @@
 
             // Category mode renders one menu container per category. Apply the
             // selected presentation class to every section, not only the first.
+            var modeClasses = ['rmm-view-grid', 'rmm-view-list'];
+            $switcher.find('.rmm-view-btn').each(function () {
+                var candidateClass = String($(this).attr('data-view-class') || '');
+                if (/^rmm-view-[a-z0-9_-]+$/.test(candidateClass) && modeClasses.indexOf(candidateClass) === -1) {
+                    modeClasses.push(candidateClass);
+                }
+            });
             $containers.each(function () {
-                $(this).removeClass(function (index, className) {
-                    return (className.match(/\brmm-view-[a-z0-9_-]+\b/g) || []).join(' ');
-                }).addClass(viewClass);
+                $(this).removeClass(modeClasses.join(' ')).addClass(viewClass);
             });
 
             try {
