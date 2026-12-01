@@ -170,7 +170,7 @@ class ElementorBridge {
                 'system_typography' => $typography,
             ]);
 
-            $elementor = \\Elementor\\Plugin::$instance;
+            $elementor = \Elementor\Plugin::$instance;
             if (isset($elementor->files_manager) && method_exists($elementor->files_manager, 'clear_cache')) {
                 $elementor->files_manager->clear_cache();
             }
