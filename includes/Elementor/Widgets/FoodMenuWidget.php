@@ -597,7 +597,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ قیمت', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-food-card .rmm-food-price, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-food-card .rmm-food-price, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-food-card .rmm-food-price bdi, {{WRAPPER}} .rmm-food-card .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -607,7 +607,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'price_typography',
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-food-card .rmm-food-price',
+                'selector' => '{{WRAPPER}} .rmm-food-card .rmm-food-price, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount',
             ]
         );
 
@@ -1126,7 +1126,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ قیمت', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-food-price, {{WRAPPER}} .rmm-modal-sale-price, {{WRAPPER}} .rmm-modal-regular-price' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .rmm-modal-food-price, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-modal-sale-price, {{WRAPPER}} .rmm-modal-regular-price' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -1135,7 +1135,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name'     => 'modal_price_typography',
-                'selector' => '{{WRAPPER}} .rmm-modal-food-price',
+                'selector' => '{{WRAPPER}} .rmm-modal-food-price, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount',
             ]
         );
 
