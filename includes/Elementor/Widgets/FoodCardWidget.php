@@ -398,7 +398,8 @@ class FoodCardWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی عنوان غذا', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-title',
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -411,7 +412,8 @@ class FoodCardWidget extends Widget_Base {
                     'show_description' => 'yes',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -421,7 +423,8 @@ class FoodCardWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount',
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -434,7 +437,8 @@ class FoodCardWidget extends Widget_Base {
                     'show_order_btn' => 'yes',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
 
@@ -458,7 +462,8 @@ class FoodCardWidget extends Widget_Base {
                 ],
                 'condition' => ['show_order_btn' => 'yes'],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -471,7 +476,8 @@ class FoodCardWidget extends Widget_Base {
                 ],
                 'condition' => ['show_order_btn' => 'yes'],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -515,7 +521,8 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-card-standalone, {{WRAPPER}} .rmm-food-card-standalone' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -528,7 +535,8 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-title, {{WRAPPER}} .rmm-food-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -541,7 +549,8 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-ingredients, {{WRAPPER}} .rmm-food-ingredients' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -554,7 +563,8 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-food-price bdi, {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -567,7 +577,8 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-btn-order, {{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -580,7 +591,8 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-btn-order, {{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
@@ -620,7 +632,8 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -633,7 +646,8 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-title, body.dark-theme {{WRAPPER}} .rmm-food-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -646,7 +660,8 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-ingredients, body.dark-theme {{WRAPPER}} .rmm-food-ingredients' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -659,7 +674,8 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-price, body.dark-theme {{WRAPPER}} .rmm-food-price, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi, body.dark-theme {{WRAPPER}} .rmm-food-price bdi, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi *, body.dark-theme {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -672,7 +688,8 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_control(
@@ -685,7 +702,8 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],]
+            'global' => [],
+            ]
         );
 
         $this->add_group_control(
