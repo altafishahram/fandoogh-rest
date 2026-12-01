@@ -318,7 +318,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-card' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -329,7 +330,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-card:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -559,7 +561,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-card .rmm-food-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -568,7 +571,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'title_typography',
                 'label'    => __('تایپوگرافی عنوان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-card .rmm-food-title',
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -599,7 +603,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-card .rmm-food-price, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-food-card .rmm-food-price bdi, {{WRAPPER}} .rmm-food-card .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -608,7 +613,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'price_typography',
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-card .rmm-food-price, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount',
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -639,7 +645,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-card .rmm-food-ingredients, {{WRAPPER}} .rmm-food-card .rmm-food-desc' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -648,7 +655,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'ingredients_typography',
                 'label'    => __('تایپوگرافی ترکیبات و توضیحات', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-card .rmm-food-ingredients, {{WRAPPER}} .rmm-food-card .rmm-food-desc',
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -679,7 +687,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-food-meta-row' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -688,7 +697,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'meta_typography',
                 'label'    => __('تایپوگرافی کالری و زمان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-meta-row',
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -711,7 +721,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'badge_typography',
                 'label'    => __('تایپوگرافی نشان‌ها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-card-badge',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -778,7 +789,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-out-badge' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -789,7 +801,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-out-badge' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -821,7 +834,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'btn_typography',
                 'label'    => __('تایپوگرافی دکمه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-btn-order',
-            ]
+            
+            'global' => [],]
         );
 
         $this->start_controls_tabs('tabs_button_style');
@@ -841,7 +855,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -852,7 +867,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_tab();
@@ -872,7 +888,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-btn-order:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -883,7 +900,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-btn-order:hover' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_tab();
@@ -942,7 +960,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -953,7 +972,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-box' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1025,7 +1045,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-close-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1036,7 +1057,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-close-btn' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1060,7 +1082,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-chip' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1071,7 +1094,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-chip' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1080,7 +1104,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'modal_chip_typography',
                 'label'    => __('تایپوگرافی چیپ‌ها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-chip',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1100,7 +1125,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-food-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1108,7 +1134,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_title_typography',
                 'selector' => '{{WRAPPER}} .rmm-modal-food-title',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1128,7 +1155,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-food-price, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-modal-sale-price, {{WRAPPER}} .rmm-modal-regular-price' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1136,7 +1164,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_price_typography',
                 'selector' => '{{WRAPPER}} .rmm-modal-food-price, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1156,7 +1185,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-desc-text, {{WRAPPER}} .rmm-modal-ingredients-text' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1164,7 +1194,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_desc_typography',
                 'selector' => '{{WRAPPER}} .rmm-modal-desc-text, {{WRAPPER}} .rmm-modal-ingredients-text',
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -1195,7 +1226,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-section-box' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1227,7 +1259,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-section-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1236,7 +1269,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'modal_section_title_typography',
                 'label'    => __('تایپوگرافی عنوان و گزینه‌های بخش', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-section-title, {{WRAPPER}} .rmm-modal-portion-item, {{WRAPPER}} .rmm-modal-addon-item',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1247,7 +1281,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-kitchen-note input' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1258,7 +1293,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-kitchen-note input' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -1289,7 +1325,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-qty-controls' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1300,7 +1337,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-qty-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1311,7 +1349,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-qty-btn' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1360,7 +1399,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1369,7 +1409,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'modal_qty_val_typography',
                 'label'    => __('فونت و اندازه عدد تعداد', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-qty-val',
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -1398,7 +1439,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'modal_submit_typography',
                 'label'    => __('فونت و اندازه فونت دکمه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-btn-submit',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1409,7 +1451,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-btn-submit' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1420,7 +1463,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-btn-submit' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1431,7 +1475,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-modal-btn-submit:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -1478,7 +1523,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1489,7 +1535,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1539,7 +1586,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1548,7 +1596,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_title_typography',
                 'label'    => __('فونت و اندازه عنوان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1559,7 +1608,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1570,7 +1620,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1604,7 +1655,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1636,7 +1688,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1645,7 +1698,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_item_title_typography',
                 'label'    => __('فونت و اندازه عنوان آیتم', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1656,7 +1710,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         // Quantity +/- Buttons in Catalog
@@ -1677,7 +1732,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1688,7 +1744,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1699,7 +1756,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1748,7 +1806,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1757,7 +1816,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_qty_num_typography',
                 'label'    => __('فونت و اندازه عدد تعداد', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num',
-            ]
+            
+            'global' => [],]
         );
 
         // Footer & Action Buttons
@@ -1778,7 +1838,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1789,7 +1850,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1798,7 +1860,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_total_typography',
                 'label'    => __('فونت و اندازه جمع کل', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-label, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1807,7 +1870,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_btn_typography',
                 'label'    => __('فونت و اندازه فونت دکمه‌ها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-clear-btn',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1818,7 +1882,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1829,7 +1894,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1840,7 +1906,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1851,7 +1918,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -1900,7 +1968,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-category-title' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1909,7 +1978,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'cat_title_typography',
                 'label'    => __('تایپوگرافی عنوان دسته‌بندی', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-category-title',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -1920,7 +1990,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-category-desc' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -1929,7 +2000,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name' => 'cat_desc_typography',
                 'label' => __('تایپوگرافی توضیحات دسته‌بندی', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-category-desc',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -1993,7 +2065,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-category-header' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -2044,7 +2117,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-cat-count-badge' => 'background: {{VALUE}} !important;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -2055,7 +2129,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-cat-count-badge' => 'color: {{VALUE}} !important;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -2064,7 +2139,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name' => 'cat_badge_typography',
                 'label' => __('تایپوگرافی نشان تعداد غذاها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-cat-count-badge',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -2101,7 +2177,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-cat-divider-line' => 'background: {{VALUE}} !important;',
                     '{{WRAPPER}} .rmm-cat-divider-ornament' => 'color: {{VALUE}} !important;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -2170,7 +2247,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-btn-order:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -2181,7 +2259,8 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-theme-toggle-btn:not(.rmm-theme-toggle-widget-btn):focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
