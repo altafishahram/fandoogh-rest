@@ -74,6 +74,26 @@ class DesignSystemTokensTest extends TestCase {
         }
     }
 
+
+    public function test_dark_theme_core_text_colors_meet_wcag_aa() {
+        $tokens = RMM\DesignSystem\TokenSchema::get_default_tokens('dark');
+        $pairs = [
+            ['text', 'bg'],
+            ['text_secondary', 'card'],
+            ['muted', 'card'],
+            ['primary', 'card'],
+            ['on_primary', 'primary'],
+            ['badge_text', 'badge_bg'],
+        ];
+        foreach ($pairs as [$foreground, $background]) {
+            $this->assertGreaterThanOrEqual(
+                4.5,
+                $this->contrast_ratio($tokens[$foreground], $tokens[$background]),
+                sprintf('Insufficient dark-theme contrast for %s on %s', $foreground, $background)
+            );
+        }
+    }
+
     public function test_legacy_settings_enable_the_new_elementor_bridge_once() {
         $legacy = RMM\DesignSystem\TokenSchema::sanitize_settings([
             'version' => '1.0.0',

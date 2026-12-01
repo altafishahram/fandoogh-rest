@@ -55,23 +55,30 @@ class ElementorBridge {
     public static function map_typography($rows, $tokens) {
         $family = isset($tokens['font_family']) ? self::get_primary_font_family($tokens['font_family']) : 'Vazirmatn';
         $map = [
-            'primary' => self::font_row('Primary', $family, isset($tokens['title_size']) ? $tokens['title_size'] : '16px', isset($tokens['font_weight']) ? $tokens['font_weight'] : '600'),
-            'secondary' => self::font_row('Secondary', $family, isset($tokens['title_size']) ? $tokens['title_size'] : '16px', isset($tokens['font_weight']) ? $tokens['font_weight'] : '600'),
-            'text' => self::font_row('Text', $family, isset($tokens['desc_size']) ? $tokens['desc_size'] : '13px', '400'),
-            'accent' => self::font_row('Accent', $family, isset($tokens['price_size']) ? $tokens['price_size'] : '15px', '700'),
+            'primary' => self::font_row('Primary', $family, isset($tokens['title_size']) ? $tokens['title_size'] : '16px', isset($tokens['font_weight']) ? $tokens['font_weight'] : '600', $tokens),
+            'secondary' => self::font_row('Secondary', $family, isset($tokens['title_size']) ? $tokens['title_size'] : '16px', isset($tokens['font_weight']) ? $tokens['font_weight'] : '600', $tokens),
+            'text' => self::font_row('Text', $family, isset($tokens['desc_size']) ? $tokens['desc_size'] : '13px', '400', $tokens),
+            'accent' => self::font_row('Accent', $family, isset($tokens['price_size']) ? $tokens['price_size'] : '15px', '700', $tokens),
         ];
 
         return self::upsert_rows($rows, $map, null);
     }
 
-    private static function font_row($title, $family, $size, $weight) {
-        return [
+    private static function font_row($title, $family, $size, $weight, $tokens) {
+        $row = [
             'title' => $title,
             'typography_typography' => 'custom',
             'typography_font_family' => $family,
             'typography_font_size' => self::parse_size($size),
             'typography_font_weight' => (string) $weight,
         ];
+        if (!empty($tokens['line_height'])) {
+            $row['typography_line_height'] = self::parse_size($tokens['line_height']);
+        }
+        if (!empty($tokens['letter_spacing'])) {
+            $row['typography_letter_spacing'] = self::parse_size($tokens['letter_spacing']);
+        }
+        return $row;
     }
 
     private static function parse_size($value) {
@@ -100,7 +107,9 @@ class ElementorBridge {
             $found = false;
             foreach ($rows as $index => $row) {
                 if (is_array($row) && isset($row['_id']) && (string) $row['_id'] === (string) $id) {
-                    $rows[$index] = array_merge($row, $values);
+                    $updates = $values;
+                    unset($updates['title']);
+                    $rows[$index] = array_merge($row, $updates);
                     $found = true;
                     break;
                 }

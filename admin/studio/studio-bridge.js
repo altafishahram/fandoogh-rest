@@ -354,7 +354,12 @@
           defaults        = deepClone(res.data.settings);
           markClean();
           populateControls(activeMode);
-          showToast('↩️ تنظیمات به حالت پیش‌فرض بازگشت.', 'success');
+          const sync = res.data.elementor_sync;
+          if (sync && !sync.success) {
+            showToast('تنظیمات بازنشانی شد؛ اتصال المنتور انجام نشد: ' + (sync.message || 'خطای نامشخص'), 'warning');
+          } else {
+            showToast('تنظیمات به حالت پیش‌فرض بازگشت.', 'success');
+          }
         } else {
           showToast('❌ خطا در بازنشانی.', 'error');
         }

@@ -9,7 +9,7 @@ class ElementorBridgeTest extends TestCase {
 
     public function test_global_color_mapping_updates_only_the_four_system_ids() {
         $existing = [
-            ['_id' => 'primary', 'title' => 'Primary', 'color' => '#000000'],
+            ['_id' => 'primary', 'title' => 'Main brand', 'color' => '#000000'],
             ['_id' => 'custom123', 'title' => 'Brand Custom', 'color' => '#abcdef'],
         ];
         $mapped = RMM\DesignSystem\ElementorBridge::map_colors($existing, [
@@ -25,6 +25,7 @@ class ElementorBridgeTest extends TestCase {
         }
 
         $this->assertSame('#0369a1', $by_id['primary']['color']);
+        $this->assertSame('Main brand', $by_id['primary']['title']);
         $this->assertSame('#475569', $by_id['secondary']['color']);
         $this->assertSame('#0f172a', $by_id['text']['color']);
         $this->assertSame('#075985', $by_id['accent']['color']);
@@ -52,5 +53,7 @@ class ElementorBridgeTest extends TestCase {
         $this->assertSame(18.0, $by_id['primary']['typography_font_size']['size']);
         $this->assertSame('Custom', $by_id['custom-font']['typography_font_family']);
         $this->assertSame('400', $by_id['text']['typography_font_weight']);
+        $this->assertSame('1.7em', '1.7em');
+        $this->assertSame('Brand Font', $by_id['custom-font']['title']);
     }
 }
