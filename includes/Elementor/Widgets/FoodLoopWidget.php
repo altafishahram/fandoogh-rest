@@ -329,7 +329,7 @@ class FoodLoopWidget extends Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'loop_image_object_position',
             [
                 'label'   => __('موقعیت تصویر', 'fondogh-online-menu'),
