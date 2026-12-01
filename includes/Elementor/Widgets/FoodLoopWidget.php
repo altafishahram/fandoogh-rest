@@ -416,6 +416,14 @@ class FoodLoopWidget extends Widget_Base {
         );
 
 
+        $this->start_controls_section(
+            'section_style_loop_order_button',
+            [
+                'label' => __('استایل دکمه سفارش', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
         $this->add_control(
             'loop_order_button_hover_bg',
             [
@@ -455,6 +463,8 @@ class FoodLoopWidget extends Widget_Base {
                 'selector' => '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order',
             ]
         );
+
+        $this->end_controls_section();
 
         $this->end_controls_section();
 
