@@ -67,9 +67,13 @@ jobs:
           unzip -q "$RUNNER_TEMP/elementor.zip" -d "$WP_PATH/wp-content/plugins"
           php wp-cli.phar plugin activate elementor --path="$WP_PATH"
           php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("\\Elementor\\Widget_Base")) { WP_CLI::error("Elementor Widget_Base did not load after activation."); }'
-          php wp-cli.phar plugin install woocommerce --activate --path="$WP_PATH" || true
+          curl -fsSL https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip -o "$RUNNER_TEMP/woocommerce.zip"
+          unzip -q "$RUNNER_TEMP/woocommerce.zip" -d "$WP_PATH/wp-content/plugins"
+          php wp-cli.phar plugin activate woocommerce --path="$WP_PATH"
           php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("WooCommerce")) { WP_CLI::error("WooCommerce did not load after activation."); }'
-          php wp-cli.phar plugin install "$GITHUB_WORKSPACE/fondogh-online-menu.zip" --activate --force --path="$WP_PATH"
+          unzip -q "$GITHUB_WORKSPACE/fondogh-online-menu.zip" -d "$WP_PATH/wp-content/plugins"
+          php wp-cli.phar plugin activate fondogh-online-menu --path="$WP_PATH"
+          php wp-cli.phar plugin status fondogh-online-menu --path="$WP_PATH"
           php wp-cli.phar eval --path="$WP_PATH" -- 'if (!class_exists("\\RMM\\Plugin")) { WP_CLI::error("Fondogh core class did not load after activation."); }'
 
       - name: Verify real plugin integrations
