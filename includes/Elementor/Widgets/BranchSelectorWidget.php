@@ -94,7 +94,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-header-bar' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -190,7 +191,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-picker' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -201,7 +203,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -210,7 +213,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'name'     => 'picker_typography',
                 'label'    => __('تایپوگرافی نام شعبه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -285,7 +289,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -296,7 +301,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -316,7 +322,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->end_controls_section();
@@ -347,7 +354,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-table-indicator' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -358,7 +366,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-table-indicator' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -367,7 +376,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'name'     => 'table_typography',
                 'label'    => __('تایپوگرافی شماره میز', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-table-indicator',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
@@ -433,7 +443,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.open' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -444,7 +455,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -464,7 +476,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_control(
@@ -475,7 +488,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
                 ],
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_group_control(
@@ -484,7 +498,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'name'     => 'status_typography',
                 'label'    => __('تایپوگرافی وضعیت شعبه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-status-pill',
-            ]
+            
+            'global' => [],]
         );
 
         $this->add_responsive_control(
