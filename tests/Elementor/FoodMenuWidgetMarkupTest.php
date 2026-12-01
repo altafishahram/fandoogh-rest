@@ -37,6 +37,17 @@ class FoodMenuWidgetMarkupTest extends TestCase {
         $this->assertStringContainsString('rmm-qty-val rmm-cat-qty-num', $source);
     }
 
+    public function test_food_menu_card_image_controls_target_existing_image_markup() {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+
+        $this->assertNotFalse($source);
+        $this->assertStringContainsString('card_image_object_fit', $source);
+        $this->assertStringContainsString('card_image_object_position', $source);
+        $this->assertStringContainsString('.rmm-card-image-wrap .rmm-card-img', $source);
+        $this->assertStringContainsString('padding-top: 0;', $source);
+        $this->assertStringContainsString("'class' => 'rmm-card-img'", $source);
+    }
+
     public function test_admin_settings_have_mobile_overflow_guards() {
         $source = file_get_contents(dirname(__DIR__, 2) . '/assets/css/admin-ui.css');
 
