@@ -1591,7 +1591,9 @@
 
         function getCatalogElementorClass($element) {
             if (!$element || !$element.length) return '';
-            var $wrapper = $element.closest('.elementor-element');
+            var $menuWrapper = $element.closest('.rmm-menu-widget-wrapper');
+            if (!$menuWrapper.length) return '';
+            var $wrapper = $menuWrapper.closest('.elementor-element');
             if (!$wrapper.length) return '';
 
             var classes = String($wrapper.attr('class') || '').split(/\s+/);
