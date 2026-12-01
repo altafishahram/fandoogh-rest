@@ -194,6 +194,39 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
     border-color: var(--rmm-ds-primary, #0284c7);
 }
 
+.rmm-standalone-search-wrap {
+    position: relative;
+}
+
+.rmm-search-clear-btn {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.rmm-search-clear-btn svg {
+    display: block;
+}
+
+.rmm-search-clear-btn:focus-visible {
+    outline: 2px solid var(--rmm-ds-primary, #0284c7);
+    outline-offset: 2px;
+}
+
 /* MENU LAYOUTS */
 .rmm-menu-container {
     display: grid;
