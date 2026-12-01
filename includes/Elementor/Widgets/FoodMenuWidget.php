@@ -129,41 +129,6 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        // Live Grid / List Toggle Switcher for Customers
-        $this->add_control(
-            'enable_view_switcher',
-            [
-                'label'        => __('دکمه تغییر زنده حالت شبکه / لیست برای مشتری', 'fondogh-online-menu'),
-                'type'         => \Elementor\Controls_Manager::SWITCHER,
-                'default'      => 'yes',
-                'return_value' => 'yes',
-                'description'  => __('به مشتری اجازه می‌دهد بین نمای شبکه‌ای و نمای لیستی سریع جابجا شود.', 'fondogh-online-menu'),
-            ]
-        );
-
-        $this->add_control(
-            'default_view',
-            [
-                'label'   => __('نمای پیش‌فرض منو', 'fondogh-online-menu'),
-                'type'    => \Elementor\Controls_Manager::SELECT,
-                'default' => 'grid',
-                'options' => [
-                    'grid' => __('شبکه‌ای (Grid)', 'fondogh-online-menu'),
-                    'list' => __('لیستی (List)', 'fondogh-online-menu'),
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'show_search',
-            [
-                'label'        => __('نمایش باکس جستجوی زنده غذا', 'fondogh-online-menu'),
-                'type'         => \Elementor\Controls_Manager::SWITCHER,
-                'default'      => 'yes',
-                'return_value' => 'yes',
-            ]
-        );
-
         $this->add_control(
             'show_badges',
             [
@@ -335,90 +300,6 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $this->end_controls_section();
 
         // ==================== STYLE TAB ==================== //
-
-        // 1. Search Bar Style
-        $this->start_controls_section(
-            'section_style_search',
-            [
-                'label' => __('استایل باکس جستجو', 'fondogh-online-menu'),
-                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                'condition' => [
-                    'show_search' => 'yes',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'search_bg_color',
-            [
-                'label'     => __('رنگ پس‌زمینه جستجو', 'fondogh-online-menu'),
-                'type'      => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-search-field' => 'background-color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'search_text_color',
-            [
-                'label'     => __('رنگ متن جستجو', 'fondogh-online-menu'),
-                'type'      => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-search-field' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'search_icon_color',
-            [
-                'label'     => __('رنگ آیکون ذره‌بین', 'fondogh-online-menu'),
-                'type'      => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .rmm-search-icon' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name'     => 'search_typography',
-                'label'    => __('تایپوگرافی متن جستجو', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-menu-search-field',
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name'     => 'search_border',
-                'selector' => '{{WRAPPER}} .rmm-menu-search-field',
-            ]
-        );
-
-        $this->add_control(
-            'search_border_radius',
-            [
-                'label'      => __('گردی کادر جستجو (Border Radius)', 'fondogh-online-menu'),
-                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%'],
-                'selectors'  => [
-                    '{{WRAPPER}} .rmm-menu-search-field' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Box_Shadow::get_type(),
-            [
-                'name'     => 'search_box_shadow',
-                'selector' => '{{WRAPPER}} .rmm-menu-search-field',
-            ]
-        );
-
-        $this->end_controls_section();
 
         // 2. Food Card Style
         $this->start_controls_section(
@@ -2059,7 +1940,6 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
 
         // Multilingual active strings
         $active_lang = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_current_language() : 'fa';
-        $search_placeholder = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('search_placeholder', $active_lang) : __('جستجو در منو (مثلاً پیتزا، برگر، سالاد...)', 'fondogh-online-menu');
         $str_minutes = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('minutes', $active_lang) : __('دقیقه', 'fondogh-online-menu');
         $str_out_of_stock = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('out_of_stock', $active_lang) : __('ناموجود در این شعبه', 'fondogh-online-menu');
         $str_order_wa = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('order_whatsapp', $active_lang) : __('سفارش در واتساپ', 'fondogh-online-menu');
@@ -2067,13 +1947,6 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $str_options = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('choose_options', $active_lang) : __('انتخاب مخلفات', 'fondogh-online-menu');
         $str_add = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('add_to_cart', $active_lang) : __('افزودن به سبد', 'fondogh-online-menu');
         $str_digital = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('digital_menu', $active_lang) : __('منو دیجیتال', 'fondogh-online-menu');
-        $str_grid_view = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('grid_view', $active_lang) : __('نمایش شبکه‌ای', 'fondogh-online-menu');
-        $str_list_view = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('list_view', $active_lang) : __('نمایش لیستی', 'fondogh-online-menu');
-
-        $enable_switcher = ($settings['enable_view_switcher'] ?? 'yes') === 'yes';
-        $default_view = $settings['default_view'] ?? 'grid';
-
-
 
         $max_items = absint($settings['max_products'] ?? 200) ?: 200;
 
@@ -2093,7 +1966,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             return;
         }
 
-        $view_class = ($default_view === 'list') ? 'rmm-view-list' : 'rmm-view-grid';
+        $view_class = 'rmm-view-grid';
         $desc_lines = $settings['desc_line_clamp'] ?? '1';
         $desc_class = ($desc_lines === 'full') ? 'rmm-desc-lines-full' : (($desc_lines === '2') ? 'rmm-desc-lines-2' : 'rmm-desc-lines-1');
         $grid_class = 'rmm-menu-container rmm-style-' . esc_attr($style) . ' ' . $view_class . ' rmm-cols-' . esc_attr($columns) . ' ' . $desc_class;
@@ -2170,32 +2043,9 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             : get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true]);
         ?>
         <div class="<?php echo esc_attr($wrapper_class); ?>">
-            
-            <div class="rmm-top-controls-bar">
-                <?php if ($settings['show_search'] === 'yes') : ?>
-                    <div class="rmm-live-search-bar">
-                        <span class="rmm-search-icon">🔍</span>
-                        <input type="text" class="rmm-menu-search-field" placeholder="<?php echo esc_attr($search_placeholder); ?>">
-                    </div>
-                <?php endif; ?>
-
-                <?php if ($enable_switcher) : ?>
-                    <div class="rmm-view-switcher" role="group" aria-label="<?php esc_attr_e('حالت نمایش منو', 'fondogh-online-menu'); ?>">
-                        <button type="button" class="rmm-view-btn rmm-btn-grid <?php echo ($default_view === 'grid') ? 'is-active' : ''; ?>" data-view="grid" aria-pressed="<?php echo ($default_view === 'grid') ? 'true' : 'false'; ?>" title="<?php echo esc_attr($str_grid_view); ?>">
-                            <span class="rmm-view-icon">⊞</span>
-                            <span class="rmm-view-text"><?php echo esc_html($str_grid_view); ?></span>
-                        </button>
-                        <button type="button" class="rmm-view-btn rmm-btn-list <?php echo ($default_view === 'list') ? 'is-active' : ''; ?>" data-view="list" aria-pressed="<?php echo ($default_view === 'list') ? 'true' : 'false'; ?>" title="<?php echo esc_attr($str_list_view); ?>">
-                            <span class="rmm-view-icon">☰</span>
-                            <span class="rmm-view-text"><?php echo esc_html($str_list_view); ?></span>
-                        </button>
-                    </div>
-                <?php endif; ?>
-            </div>
-
             <?php if ($show_category_headers && !empty($ordered_categories)) : ?>
                 <!-- نمای دسته‌بندی‌شده همراه با عنوان و جداکننده هر دسته -->
-                <div class="rmm-menu-catalog-wrap" data-default-view="<?php echo esc_attr($default_view); ?>">
+                <div class="rmm-menu-catalog-wrap">
                     <?php foreach ($ordered_categories as $cat) : 
                         $c_id = $cat->term_id;
                         if (empty($products_by_cat[$c_id])) continue;
@@ -2239,7 +2089,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 </div>
                             </header>
 
-                            <div class="<?php echo esc_attr($grid_class); ?>" data-default-view="<?php echo esc_attr($default_view); ?>">
+                            <div class="<?php echo esc_attr($grid_class); ?>">
                                 <?php foreach ($cat_foods as $prod) : ?>
                                     <?php $this->render_food_card($prod, $settings, $context_data); ?>
                                 <?php endforeach; ?>
@@ -2267,7 +2117,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 </div>
                             </header>
 
-                            <div class="<?php echo esc_attr($grid_class); ?>" data-default-view="<?php echo esc_attr($default_view); ?>">
+                            <div class="<?php echo esc_attr($grid_class); ?>">
                                 <?php foreach ($uncategorized_products as $prod) : ?>
                                     <?php $this->render_food_card($prod, $settings, $context_data); ?>
                                 <?php endforeach; ?>
@@ -2279,7 +2129,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             <?php else : ?>
 
                 <!-- حالت یکپارچه بدون سرفصل دسته‌بندی -->
-                <div class="<?php echo esc_attr($grid_class); ?>" data-default-view="<?php echo esc_attr($default_view); ?>">
+                <div class="<?php echo esc_attr($grid_class); ?>">
                     <?php foreach ($all_active_products as $prod) : ?>
                         <?php $this->render_food_card($prod, $settings, $context_data); ?>
                     <?php endforeach; ?>
