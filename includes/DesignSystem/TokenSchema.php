@@ -317,7 +317,7 @@ class TokenSchema {
             return $fallback;
         }
         $val = trim((string) $val);
-        return preg_match('/^[0-9]+(\\.[0-9]+)?(ms|s)$/i', $val) ? $val : $fallback;
+        return preg_match('/^[0-9]+([.][0-9]+)?(ms|s)$/i', $val) ? $val : $fallback;
     }
 
     public static function sanitize_css_size($val, $fallback = '16px') {
