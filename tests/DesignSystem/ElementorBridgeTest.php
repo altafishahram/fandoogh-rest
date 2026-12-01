@@ -1,6 +1,6 @@
 <?php
 
-use PHPUnit\\Framework\\TestCase;
+use PHPUnit\Framework\TestCase;
 
 require_once dirname(__DIR__, 2) . '/includes/DesignSystem/TokenSchema.php';
 require_once dirname(__DIR__, 2) . '/includes/DesignSystem/ElementorBridge.php';
@@ -12,7 +12,7 @@ class ElementorBridgeTest extends TestCase {
             ['_id' => 'primary', 'title' => 'Primary', 'color' => '#000000'],
             ['_id' => 'custom123', 'title' => 'Brand Custom', 'color' => '#abcdef'],
         ];
-        $mapped = RMM\\DesignSystem\\ElementorBridge::map_colors($existing, [
+        $mapped = RMM\DesignSystem\ElementorBridge::map_colors($existing, [
             'primary' => '#0369a1',
             'text_secondary' => '#475569',
             'text' => '#0f172a',
@@ -35,7 +35,7 @@ class ElementorBridgeTest extends TestCase {
         $existing = [
             ['_id' => 'custom-font', 'title' => 'Brand Font', 'typography_font_family' => 'Custom'],
         ];
-        $mapped = RMM\\DesignSystem\\ElementorBridge::map_typography($existing, [
+        $mapped = RMM\DesignSystem\ElementorBridge::map_typography($existing, [
             'font_family' => "'Vazirmatn', Tahoma, sans-serif",
             'title_size' => '18px',
             'desc_size' => '14px',
@@ -50,7 +50,6 @@ class ElementorBridgeTest extends TestCase {
 
         $this->assertSame('Vazirmatn', $by_id['primary']['typography_font_family']);
         $this->assertSame(18.0, $by_id['primary']['typography_font_size']['size']);
-        $this->assertSame('14px', '14px');
         $this->assertSame('Custom', $by_id['custom-font']['typography_font_family']);
         $this->assertSame('400', $by_id['text']['typography_font_weight']);
     }

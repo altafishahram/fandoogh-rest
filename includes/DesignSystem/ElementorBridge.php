@@ -1,5 +1,5 @@
 <?php
-namespace RMM\\DesignSystem;
+namespace RMM\DesignSystem;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -13,9 +13,9 @@ if (!defined('ABSPATH')) {
 class ElementorBridge {
 
     public static function is_available() {
-        return class_exists('\\Elementor\\Plugin')
-            && isset(\\Elementor\\Plugin::$instance)
-            && isset(\\Elementor\\Plugin::$instance->kits_manager);
+        return class_exists('\Elementor\Plugin')
+            && isset(\Elementor\Plugin::$instance)
+            && isset(\Elementor\Plugin::$instance->kits_manager);
     }
 
     public static function get_status() {
@@ -27,13 +27,13 @@ class ElementorBridge {
         }
 
         try {
-            $kit = \\Elementor\\Plugin::$instance->kits_manager->get_active_kit();
+            $kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
             return [
                 'available' => true,
                 'kit_id' => is_object($kit) && method_exists($kit, 'get_main_id') ? (int) $kit->get_main_id() : 0,
                 'message' => __('اتصال به Global Styles المنتور آماده است.', 'fondogh-online-menu'),
             ];
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             return [
                 'available' => false,
                 'message' => __('دریافت تنظیمات کیت المنتور ممکن نیست.', 'fondogh-online-menu'),
@@ -65,13 +65,11 @@ class ElementorBridge {
     }
 
     private static function font_row($title, $family, $size, $weight) {
-        $size_parts = self::parse_size($size);
-
         return [
             'title' => $title,
             'typography_typography' => 'custom',
             'typography_font_family' => $family,
-            'typography_font_size' => $size_parts,
+            'typography_font_size' => self::parse_size($size),
             'typography_font_weight' => (string) $weight,
         ];
     }
@@ -80,7 +78,7 @@ class ElementorBridge {
         if (is_numeric($value)) {
             return ['unit' => 'px', 'size' => (float) $value];
         }
-        if (preg_match('/^([0-9]+(?:\\.[0-9]+)?)(px|rem|em|vw)$/i', (string) $value, $match)) {
+        if (preg_match('/^([0-9]+(?:\.[0-9]+)?)(px|rem|em|vw)$/i', (string) $value, $match)) {
             return ['unit' => strtolower($match[2]), 'size' => (float) $match[1]];
         }
         return ['unit' => 'px', 'size' => 16];
@@ -88,7 +86,7 @@ class ElementorBridge {
 
     private static function get_primary_font_family($value) {
         $parts = explode(',', (string) $value);
-        $family = trim($parts[0], " \\t\\n\\r\\0\\x0B\\\"'");
+        $family = trim($parts[0], " \t\n\r\0\x0B\"'");
         return $family !== '' ? $family : 'Vazirmatn';
     }
 
@@ -133,7 +131,7 @@ class ElementorBridge {
         }
 
         try {
-            $kit = \\Elementor\\Plugin::$instance->kits_manager->get_active_kit();
+            $kit = \Elementor\Plugin::$instance->kits_manager->get_active_kit();
             if (!is_object($kit) || !method_exists($kit, 'get_settings') || !method_exists($kit, 'save')) {
                 return ['success' => false, 'message' => __('کیت فعال المنتور در دسترس نیست.', 'fondogh-online-menu')];
             }
@@ -165,7 +163,7 @@ class ElementorBridge {
                 'kit_id' => method_exists($kit, 'get_main_id') ? (int) $kit->get_main_id() : 0,
                 'message' => __('رنگ‌ها و فونت‌های سیستمی المنتور به‌روزرسانی شدند.', 'fondogh-online-menu'),
             ];
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             return ['success' => false, 'message' => __('هنگام همگام‌سازی با المنتور خطایی رخ داد.', 'fondogh-online-menu')];
         }
     }
