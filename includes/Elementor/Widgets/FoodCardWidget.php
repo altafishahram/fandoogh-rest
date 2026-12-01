@@ -434,6 +434,14 @@ class FoodCardWidget extends Widget_Base {
         );
 
 
+        $this->start_controls_section(
+            'section_style_order_button',
+            [
+                'label' => __('استایل دکمه سفارش', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
         $this->add_control(
             'order_button_hover_bg',
             [
@@ -477,6 +485,8 @@ class FoodCardWidget extends Widget_Base {
                 'condition' => ['show_order_btn' => 'yes'],
             ]
         );
+
+        $this->end_controls_section();
 
         $this->end_controls_section();
 
