@@ -2152,6 +2152,38 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_accessibility',
+            [
+                'label' => __('دسترسی‌پذیری و فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'btn_focus_ring_color',
+            [
+                'label'     => __('رنگ فوکوس دکمه سفارش', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-btn-order:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'theme_toggle_focus_ring_color',
+            [
+                'label'     => __('رنگ فوکوس دکمه تغییر تم', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-theme-toggle-btn:not(.rmm-theme-toggle-widget-btn):focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
     }
 
     protected function render() {

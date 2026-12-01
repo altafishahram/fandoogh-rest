@@ -21,6 +21,7 @@ class BranchSelectorDesignControlsTest extends TestCase {
             'picker_hover_bg',
             'picker_focus_border',
             'picker_shadow',
+            'picker_focus_ring',
             'table_typography',
             'table_badge_padding',
             'table_badge_radius',
@@ -50,6 +51,7 @@ class BranchSelectorDesignControlsTest extends TestCase {
             $this->assertStringContainsString($selector, $widget);
         }
 
+        $this->assertStringContainsString('.rmm-branch-dropdown:focus-visible', $styles);
         $this->assertStringContainsString('.rmm-branch-header-bar', $styles);
         $this->assertStringContainsString('.rmm-branch-picker', $styles);
         $this->assertStringContainsString('.rmm-status-pill', $styles);

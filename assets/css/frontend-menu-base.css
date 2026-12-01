@@ -40,6 +40,12 @@
     cursor: pointer;
 }
 
+.rmm-branch-dropdown:focus-visible {
+    outline: 2px solid var(--rmm-ds-primary, #0284c7);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
 .rmm-table-indicator {
     background: #e0f2fe;
     color: #0369a1;

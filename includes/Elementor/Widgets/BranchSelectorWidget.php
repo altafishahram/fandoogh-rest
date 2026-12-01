@@ -308,6 +308,17 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'picker_focus_ring',
+            [
+                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید انتخابگر', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // 3. Status Pill & Table Indicator

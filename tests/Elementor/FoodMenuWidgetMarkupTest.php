@@ -60,4 +60,17 @@ class FoodMenuWidgetMarkupTest extends TestCase {
         $this->assertStringContainsString('min-width: 0;', $source);
         $this->assertStringContainsString('overflow-wrap: anywhere;', $source);
     }
+
+    public function test_interactive_menu_controls_have_keyboard_focus_styles() {
+        $root = dirname(__DIR__, 2);
+        $widget = file_get_contents($root . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+        $styles = file_get_contents($root . '/assets/css/frontend-menu-modern.css');
+
+        $this->assertNotFalse($widget);
+        $this->assertNotFalse($styles);
+        $this->assertStringContainsString("'btn_focus_ring_color'", $widget);
+        $this->assertStringContainsString("'theme_toggle_focus_ring_color'", $widget);
+        $this->assertStringContainsString('.rmm-btn-order:focus-visible', $styles);
+        $this->assertStringContainsString('.rmm-theme-toggle-btn:not(.rmm-theme-toggle-widget-btn):focus-visible', $styles);
+    }
 }
