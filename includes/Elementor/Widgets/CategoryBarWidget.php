@@ -197,6 +197,24 @@ class CategoryBarWidget extends Widget_Base {
             ]
         );
 
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'container_border',
+                'label'    => __('حاشیه کانتینر', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-category-nav-wrapper',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'container_shadow',
+                'label'    => __('سایه کانتینر', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-category-nav-wrapper',
+            ]
+        );
+
         $this->end_controls_section();
 
         // 2. Pills Base & Typography
@@ -277,6 +295,94 @@ class CategoryBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-cat-icon'     => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; min-width: {{SIZE}}{{UNIT}};',
                     '{{WRAPPER}} .rmm-cat-icon i'   => 'font-size: {{SIZE}}{{UNIT}};',
                     '{{WRAPPER}} .rmm-cat-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pill_content_gap',
+            [
+                'label'      => __('فاصله آیکون از عنوان', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-cat-pill' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_image_fit',
+            [
+                'label'   => __('نحوه نمایش تصویر دسته', 'fondogh-online-menu'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'cover',
+                'options' => [
+                    'cover'   => __('پر کردن کادر', 'fondogh-online-menu'),
+                    'contain' => __('نمایش کامل', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-icon img' => 'object-fit: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'icon_image_radius',
+            [
+                'label'      => __('گردی گوشه تصویر دسته', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 50],
+                    '%'  => ['min' => 0, 'max' => 50],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-cat-icon, {{WRAPPER}} .rmm-cat-icon img' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name'     => 'pill_border',
+                'label'    => __('حاشیه دکمه‌ها', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cat-pill',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Box_Shadow::get_type(),
+            [
+                'name'     => 'pill_shadow',
+                'label'    => __('سایه دکمه‌ها', 'fondogh-online-menu'),
+                'selector' => '{{WRAPPER}} .rmm-cat-pill',
+            ]
+        );
+
+        $this->add_control(
+            'pill_focus_bg',
+            [
+                'label'     => __('پس‌زمینه هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-pill:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'pill_focus_text',
+            [
+                'label'     => __('رنگ متن هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-cat-pill:focus-visible' => 'color: {{VALUE}};',
                 ],
             ]
         );
