@@ -280,6 +280,22 @@ class ThemeToggleWidget extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'button_content_gap',
+            [
+                'label'      => __('فاصله آیکون و متن', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 32],
+                    'em' => ['min' => 0, 'max' => 2, 'step' => 0.1],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ------------------ LIGHT MODE STYLING ------------------ //
@@ -346,6 +362,40 @@ class ThemeToggleWidget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'light_hover_bg',
+            [
+                'label'     => __('پس‌زمینه هنگام هاور (روز)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'light_hover_icon_color',
+            [
+                'label'     => __('رنگ آیکون هنگام هاور (روز)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'light_hover_label_color',
+            [
+                'label'     => __('رنگ برچسب هنگام هاور (روز)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'condition' => ['show_label' => 'yes'],
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ------------------ DARK MODE STYLING ------------------ //
@@ -409,6 +459,113 @@ class ThemeToggleWidget extends Widget_Base {
             [
                 'name'     => 'dark_shadow',
                 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn',
+            ]
+        );
+
+        $this->add_control(
+            'dark_hover_bg',
+            [
+                'label'     => __('پس‌زمینه هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'dark_hover_icon_color',
+            [
+                'label'     => __('رنگ آیکون هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'dark_hover_label_color',
+            [
+                'label'     => __('رنگ برچسب هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'condition' => ['show_label' => 'yes'],
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_style_interaction',
+            [
+                'label' => __('فوکوس و موقعیت دکمه شناور', 'fondogh-online-menu'),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_control(
+            'button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'floating_horizontal_offset',
+            [
+                'label'      => __('فاصله افقی دکمه شناور از لبه', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 120],
+                    '%'  => ['min' => 0, 'max' => 20],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-pos-bottom_left, {{WRAPPER}} .rmm-floating-pos-top_left' => 'left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-floating-pos-bottom_right, {{WRAPPER}} .rmm-floating-pos-top_right' => 'right: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => ['design_style' => 'floating_corner'],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'floating_vertical_offset',
+            [
+                'label'      => __('فاصله عمودی دکمه شناور از لبه', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'vh'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 120],
+                    'vh' => ['min' => 0, 'max' => 20],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .rmm-floating-pos-bottom_left, {{WRAPPER}} .rmm-floating-pos-bottom_right' => 'bottom: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-floating-pos-top_left, {{WRAPPER}} .rmm-floating-pos-top_right' => 'top: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => ['design_style' => 'floating_corner'],
+            ]
+        );
+
+        $this->add_control(
+            'floating_z_index',
+            [
+                'label'      => __('ترتیب لایه دکمه شناور (Z-index)', 'fondogh-online-menu'),
+                'type'       => Controls_Manager::NUMBER,
+                'min'        => 1,
+                'max'        => 999999,
+                'step'       => 1,
+                'default'    => 99999,
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-theme-toggle-widget-btn.rmm-toggle-style-floating_corner' => 'z-index: {{VALUE}};',
+                ],
+                'condition' => ['design_style' => 'floating_corner'],
             ]
         );
 
