@@ -230,7 +230,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'icon_size',
             [
                 'label'      => __('اندازه آیکون کره زمین / پرچم', 'fondogh-online-menu'),
@@ -309,23 +309,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .rmm-lang-trigger-btn' => 'gap: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'button_icon_size',
-            [
-                'label'      => __('اندازه پرچم و آیکون', 'fondogh-online-menu'),
-                'type'       => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => ['px', 'em'],
-                'range'      => [
-                    'px' => ['min' => 12, 'max' => 40],
-                    'em' => ['min' => 0.8, 'max' => 2, 'step' => 0.1],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-icon, {{WRAPPER}} .rmm-lang-flag-icon' => 'font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .rmm-lang-icon svg, {{WRAPPER}} .rmm-lang-flag-icon svg' => 'width: 1em; height: 1em;',
                 ],
             ]
         );
