@@ -186,7 +186,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-switcher' => 'background-color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'switcher_border',
@@ -217,7 +218,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), [
             'name' => 'button_typography',
             'selector' => '{{WRAPPER}} .rmm-view-btn',
-        ]);
+        
+        'global' => [],]);
 
         $this->add_responsive_control('button_width', [
             'label' => __('عرض دکمه', 'fondogh-online-menu'),
@@ -277,7 +279,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn' => 'color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_control('button_background', [
             'label' => __('پس‌زمینه دکمه', 'fondogh-online-menu'),
@@ -285,7 +288,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn' => 'background-color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'button_border',
@@ -313,7 +317,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn:hover' => 'color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_control('button_hover_background', [
             'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
@@ -321,7 +326,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn:hover' => 'background-color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'button_hover_border',
@@ -346,7 +352,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn.is-active' => 'color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_control('button_active_background', [
             'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
@@ -354,7 +361,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn.is-active' => 'background-color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'button_active_border',
@@ -407,7 +415,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn .rmm-view-icon' => 'color: {{VALUE}};',
                 '{{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'fill: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_control('icon_hover_color', [
             'label' => __('رنگ آیکون در هاور', 'fondogh-online-menu'),
@@ -415,7 +424,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn:hover .rmm-view-icon' => 'color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_control('icon_active_color', [
             'label' => __('رنگ آیکون در حالت فعال', 'fondogh-online-menu'),
@@ -423,7 +433,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 '{{WRAPPER}} .rmm-view-btn.is-active .rmm-view-icon' => 'color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->end_controls_section();
     }
@@ -444,7 +455,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), [
             'name' => $mode . '_typography',
             'selector' => $selector,
-        ]);
+        
+        'global' => [],]);
 
         $this->add_responsive_control($mode . '_width', [
             'label' => __('عرض دکمه', 'fondogh-online-menu'),
@@ -503,7 +515,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 $selector => 'color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_control($mode . '_background', [
             'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
@@ -511,7 +524,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'selectors' => [
                 $selector => 'background-color: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => $mode . '_border',
@@ -545,7 +559,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 $icon_selector => 'color: {{VALUE}};',
                 $icon_selector . ' svg' => 'fill: {{VALUE}};',
             ],
-        ]);
+        
+        'global' => [],]);
 
         $this->end_controls_section();
     }
