@@ -312,6 +312,14 @@ class TokenSchema {
         return $fallback;
     }
 
+    public static function sanitize_duration($val, $fallback = '200ms') {
+        if (!is_scalar($val)) {
+            return $fallback;
+        }
+        $val = trim((string) $val);
+        return preg_match('/^[0-9]+(\\.[0-9]+)?(ms|s)$/i', $val) ? $val : $fallback;
+    }
+
     public static function sanitize_css_size($val, $fallback = '16px') {
         if (!is_scalar($val)) {
             return $fallback;
@@ -320,7 +328,7 @@ class TokenSchema {
         if ('auto' === strtolower($val)) {
             return 'auto';
         }
-        if (preg_match('/^[0-9]+(\.[0-9]+)?(px|rem|em|%|vh|vw|ms|s)$/i', $val)) {
+        if (preg_match('/^[0-9]+(\.[0-9]+)?(px|rem|em|%|vh|vw)$/i', $val)) {
             return $val;
         }
         if (is_numeric($val)) {
@@ -472,9 +480,13 @@ class TokenSchema {
             'catalog_radius', 'catalog_card_radius',
         ];
         foreach ($size_keys as $k) {
-            $clean[$k] = isset($raw[$k])
-                ? self::sanitize_css_size($raw[$k], $defaults[$k])
-                : $defaults[$k];
+            if (!isset($raw[$k])) {
+                $clean[$k] = $defaults[$k];
+            } elseif ($k === 'motion_duration') {
+                $clean[$k] = self::sanitize_duration($raw[$k], $defaults[$k]);
+            } else {
+                $clean[$k] = self::sanitize_css_size($raw[$k], $defaults[$k]);
+            }
         }
 
         /* ── Px-only values (blur) ── */
