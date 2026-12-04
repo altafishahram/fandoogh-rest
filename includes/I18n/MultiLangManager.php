@@ -391,6 +391,7 @@ class MultiLangManager {
 
         $dictionary = [
             'fa' => [
+                'categories_title'   => 'دسته‌بندی‌ها',
                 'all_categories'    => 'همه دسته‌ها',
                 'search_placeholder'=> 'جستجوی غذا...',
                 'digital_menu'      => 'منو دیجیتال',
@@ -444,6 +445,7 @@ class MultiLangManager {
                 'default_food_name' => 'غذا',
             ],
             'en' => [
+                'categories_title'   => 'Categories',
                 'all_categories'    => 'All Categories',
                 'search_placeholder'=> 'Search food...',
                 'digital_menu'      => 'Digital Menu',
@@ -497,6 +499,7 @@ class MultiLangManager {
                 'default_food_name' => 'Food',
             ],
             'ar' => [
+                'categories_title'   => 'الفئات',
                 'all_categories'    => 'جميع الأقسام',
                 'search_placeholder'=> 'البحث عن وجبة...',
                 'digital_menu'      => 'قائمة رقمية',
@@ -550,6 +553,7 @@ class MultiLangManager {
                 'default_food_name' => 'وجبة',
             ],
             'tr' => [
+                'categories_title'   => 'Kategoriler',
                 'all_categories'    => 'Tüm Kategoriler',
                 'search_placeholder'=> 'Yemek ara...',
                 'digital_menu'      => 'Dijital Menü',
@@ -603,6 +607,7 @@ class MultiLangManager {
                 'default_food_name' => 'Yemek',
             ],
             'fr' => [
+                'categories_title'   => 'Catégories',
                 'all_categories'    => 'Toutes Catégories',
                 'search_placeholder'=> 'Rechercher un plat...',
                 'digital_menu'      => 'Menu Digital',
@@ -656,6 +661,7 @@ class MultiLangManager {
                 'default_food_name' => 'Plat',
             ],
             'de' => [
+                'categories_title'   => 'Kategorien',
                 'all_categories'    => 'Alle Kategorien',
                 'search_placeholder'=> 'Gericht suchen...',
                 'digital_menu'      => 'Digitales Menü',
@@ -709,6 +715,7 @@ class MultiLangManager {
                 'default_food_name' => 'Gericht',
             ],
             'ru' => [
+                'categories_title'   => 'Категории',
                 'all_categories'    => 'Все категории',
                 'search_placeholder'=> 'Поиск блюда...',
                 'digital_menu'      => 'Цифровое меню',
@@ -762,6 +769,7 @@ class MultiLangManager {
                 'default_food_name' => 'Блюдо',
             ],
             'zh' => [
+                'categories_title'   => '分类',
                 'all_categories'    => '所有分类',
                 'search_placeholder'=> '搜索菜品...',
                 'digital_menu'      => '电子菜单',
