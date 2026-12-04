@@ -290,5 +290,8 @@ class CssArchitectureTest extends TestCase {
         $this->assertStringContainsString('.rmm-categories-editor-wrap.is-mobile-open', $portalCss);
 
         $this->assertStringContainsString("tab === 'categories'", $portalJs);
+        $this->assertStringContainsString("e.key === 'Escape'", $portalJs);
+        $this->assertStringContainsString("var file = this.files[0];", $portalJs);
+        $this->assertStringContainsString("this.value = '';", $portalJs);
     }
 }
