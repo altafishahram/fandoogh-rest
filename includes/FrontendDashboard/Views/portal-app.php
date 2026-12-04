@@ -438,6 +438,10 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
                                     <span><?php _e('مدیریت دسته‌ها', 'fondogh-online-menu'); ?></span>
                                 </button>
+                                <button id="rmm-manage-food-priority-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button" data-tab="food-order">
+                                    <span aria-hidden="true">↕</span>
+                                    <span><?php _e('اولویت نمایش غذاها', 'fondogh-online-menu'); ?></span>
+                                </button>
                             <?php endif; ?>
                             <?php if ($can_manage_menu) : ?>
                                 <button id="rmm-add-food-btn" class="rmm-btn-primary rmm-btn-add-food" type="button">
@@ -604,6 +608,50 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                 <?php endif; ?>
 
                 <?php if ($can_manage_categories) : ?>
+                <?php if ($can_manage_categories) : ?>
+                <!-- TAB: CATEGORY-SCOPED FOOD PRIORITY -->
+                <section id="tab-food-order" class="rmm-tab-content">
+                    <div class="rmm-section-header">
+                        <div>
+                            <h2><?php _e('اولویت نمایش غذاها', 'fondogh-online-menu'); ?></h2>
+                            <p><?php _e('ترتیب غذاها را برای هر دسته‌بندی به‌صورت مستقل مشخص کنید.', 'fondogh-online-menu'); ?></p>
+                        </div>
+                        <button type="button" class="rmm-btn-secondary" data-tab="menu"><?php _e('بازگشت به مدیریت غذاها', 'fondogh-online-menu'); ?></button>
+                    </div>
+
+                    <div class="rmm-food-priority-toolbar">
+                        <div class="rmm-form-group">
+                            <label for="rmm-food-priority-category"><?php _e('انتخاب دسته‌بندی', 'fondogh-online-menu'); ?></label>
+                            <select id="rmm-food-priority-category">
+                                <option value=""><?php _e('در حال بارگذاری دسته‌بندی‌ها...', 'fondogh-online-menu'); ?></option>
+                            </select>
+                        </div>
+                        <button type="button" class="rmm-btn-primary" id="rmm-save-food-priority-btn" disabled>
+                            <span aria-hidden="true">✓</span>
+                            <span><?php _e('ذخیره اولویت غذاها', 'fondogh-online-menu'); ?></span>
+                        </button>
+                    </div>
+
+                    <div class="rmm-cat-priority-alert">
+                        <span class="rmm-alert-icon">💡</span>
+                        <div>
+                            <strong><?php _e('راهنمای اولویت‌بندی غذاها:', 'fondogh-online-menu'); ?></strong>
+                            <?php _e('با دکمه‌های بالا و پایین، ترتیب غذاهای همین دسته را تنظیم کنید. اگر غذایی در چند دسته باشد، اولویت آن در هر دسته جداگانه ذخیره می‌شود. عدد کمتر یعنی نمایش بالاتر.', 'fondogh-online-menu'); ?>
+                        </div>
+                    </div>
+
+                    <div class="rmm-food-priority-panel">
+                        <div class="rmm-cat-panel-header">
+                            <h3><?php _e('فهرست غذاهای دسته', 'fondogh-online-menu'); ?></h3>
+                            <span id="rmm-food-priority-count" class="rmm-cat-item-count">۰ غذا</span>
+                        </div>
+                        <div id="rmm-food-priority-list" class="rmm-food-priority-list">
+                            <div class="rmm-loading-state"><?php _e('ابتدا یک دسته‌بندی انتخاب کنید.', 'fondogh-online-menu'); ?></div>
+                        </div>
+                    </div>
+                </section>
+                <?php endif; ?>
+
                 <!-- TAB: CATEGORIES MANAGEMENT & ORDERING (Split View on Desktop, Sheet Editor on Mobile) -->
                 <section id="tab-categories" class="rmm-tab-content">
                     <div class="rmm-section-header">
