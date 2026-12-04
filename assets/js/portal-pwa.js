@@ -1778,6 +1778,12 @@
         }
     }
 
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && catEditorWrap && catEditorWrap.classList.contains('is-mobile-open')) {
+            closeCategoryMobileEditor();
+        }
+    });
+
     function syncDefaultCategoryInspector() {
         if (!config.can_manage_categories || !catForm) return;
         if (state.selectedCategoryId === 0) return;
@@ -2062,7 +2068,9 @@
 
         catImageFileInput.addEventListener('change', function () {
             if (this.files && this.files.length) {
-                uploadCategoryImage(this.files[0]);
+                var file = this.files[0];
+                this.value = '';
+                uploadCategoryImage(file);
             }
         });
     }
