@@ -636,7 +636,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $list_value = trim((string) ($settings['list_label'] ?? ''));
         $grid_label = ($grid_value !== '' && $grid_value !== 'شبکه‌ای')
             ? $grid_value
-            : (class_exists('\\RMM\\I18n\\MultiLangManager') ? \\RMM\\I18n\\MultiLangManager::get_ui_string('grid_view') : __('نمایش شبکه‌ای', 'fondogh-online-menu'));
+            : (class_exists('\\RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('grid_view') : __('نمایش شبکه‌ای', 'fondogh-online-menu'));
         $list_label = ($list_value !== '' && $list_value !== 'لیستی')
             ? $list_value
             : (class_exists('\\RMM\\I18n\\MultiLangManager') ? \\RMM\\I18n\\MultiLangManager::get_ui_string('list_view') : __('نمایش لیستی', 'fondogh-online-menu'));
