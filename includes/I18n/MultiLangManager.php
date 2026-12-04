@@ -27,7 +27,6 @@ class MultiLangManager {
     public static function get_all_languages() {
         return [
             'fa' => [
-                'categories_title'   => 'دسته‌بندی‌ها',
                 'code'      => 'fa',
                 'name'      => __('فارسی', 'fondogh-online-menu'),
                 'native'    => 'فارسی',
@@ -36,7 +35,6 @@ class MultiLangManager {
                 'locale'    => 'fa_IR',
             ],
             'en' => [
-                'categories_title'   => 'Categories',
                 'code'      => 'en',
                 'name'      => __('انگلیسی', 'fondogh-online-menu'),
                 'native'    => 'English',
@@ -45,7 +43,6 @@ class MultiLangManager {
                 'locale'    => 'en_US',
             ],
             'ar' => [
-                'categories_title'   => 'الفئات',
                 'code'      => 'ar',
                 'name'      => __('عربی', 'fondogh-online-menu'),
                 'native'    => 'العربية',
@@ -54,7 +51,6 @@ class MultiLangManager {
                 'locale'    => 'ar',
             ],
             'tr' => [
-                'categories_title'   => 'Kategoriler',
                 'code'      => 'tr',
                 'name'      => __('ترکی', 'fondogh-online-menu'),
                 'native'    => 'Türkçe',
@@ -63,7 +59,6 @@ class MultiLangManager {
                 'locale'    => 'tr_TR',
             ],
             'fr' => [
-                'categories_title'   => 'Catégories',
                 'code'      => 'fr',
                 'name'      => __('فرانسوی', 'fondogh-online-menu'),
                 'native'    => 'Français',
@@ -72,7 +67,6 @@ class MultiLangManager {
                 'locale'    => 'fr_FR',
             ],
             'de' => [
-                'categories_title'   => 'Kategorien',
                 'code'      => 'de',
                 'name'      => __('آلمانی', 'fondogh-online-menu'),
                 'native'    => 'Deutsch',
@@ -81,7 +75,6 @@ class MultiLangManager {
                 'locale'    => 'de_DE',
             ],
             'ru' => [
-                'categories_title'   => 'Категории',
                 'code'      => 'ru',
                 'name'      => __('روسی', 'fondogh-online-menu'),
                 'native'    => 'Русский',
@@ -90,7 +83,6 @@ class MultiLangManager {
                 'locale'    => 'ru_RU',
             ],
             'zh' => [
-                'categories_title'   => '分类',
                 'code'      => 'zh',
                 'name'      => __('چینی', 'fondogh-online-menu'),
                 'native'    => '中文',
