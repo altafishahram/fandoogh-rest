@@ -153,20 +153,43 @@ class FoodOrder {
                 continue;
             }
 
-            $max = 0;
-            $prioritized_ids = get_posts([
+            $category_product_ids = get_posts([
                 'post_type'      => 'product',
                 'post_status'    => ['publish', 'private', 'draft', 'pending'],
                 'posts_per_page' => -1,
                 'fields'         => 'ids',
-                'meta_key'       => $meta_key,
-                'orderby'        => 'meta_value_num',
-                'order'          => 'DESC',
+                'orderby'        => ['menu_order' => 'ASC', 'title' => 'ASC'],
+                'order'          => 'ASC',
+                'tax_query'      => [[
+                    'taxonomy' => 'product_cat',
+                    'field'    => 'term_id',
+                    'terms'    => $term_id,
+                ]],
                 'no_found_rows'  => true,
             ]);
 
-            if (!empty($prioritized_ids)) {
-                $max = absint(get_post_meta($prioritized_ids[0], $meta_key, true));
+            $max = 0;
+            foreach ($category_product_ids as $category_product_id) {
+                if (absint($category_product_id) === absint($object_id)) {
+                    continue;
+                }
+
+                $saved_priority = get_post_meta($category_product_id, $meta_key, true);
+                if ($saved_priority !== '' && is_numeric($saved_priority)) {
+                    $max = max($max, absint($saved_priority));
+                }
+            }
+
+            // Initialize legacy items first, then append the newly assigned item.
+            foreach ($category_product_ids as $category_product_id) {
+                if (absint($category_product_id) === absint($object_id)) {
+                    continue;
+                }
+
+                $saved_priority = get_post_meta($category_product_id, $meta_key, true);
+                if ($saved_priority === '' || !is_numeric($saved_priority) || absint($saved_priority) < 1) {
+                    update_post_meta($category_product_id, $meta_key, ++$max);
+                }
             }
 
             update_post_meta($object_id, $meta_key, $max + 1);
