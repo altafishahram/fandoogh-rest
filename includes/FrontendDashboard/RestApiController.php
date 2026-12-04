@@ -921,10 +921,15 @@ class RestApiController {
         }
 
         \RMM\Menu\FoodOrder::save_category_order($category_id, $clean_ids);
+        $refresh_request = new \WP_REST_Request('GET', '/rmm/v1/portal/category-foods');
+        $refresh_request->set_param('category_id', $category_id);
+        $refresh_response = $this->get_category_foods($refresh_request);
+        $refresh_data = ($refresh_response instanceof \WP_REST_Response) ? $refresh_response->get_data() : [];
+
         return rest_ensure_response([
             'success'  => true,
             'message'  => __('اولویت نمایش غذاهای این دسته ذخیره شد.', 'fondogh-online-menu'),
-            'products' => $this->get_category_foods(new \WP_REST_Request('GET', '/rmm/v1/portal/category-foods', ['category_id' => $category_id]))->get_data()['products'] ?? [],
+            'products' => $refresh_data['products'] ?? [],
         ]);
     }
 
