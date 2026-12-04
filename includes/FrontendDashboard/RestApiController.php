@@ -22,7 +22,7 @@ class RestApiController {
      | stats / products / categories / branches (read) | can_view |
      | toggle-stock / update-price | can_manage_inventory |
      | save-product / delete-product | can_manage_menu |
-     | reorder-categories / save-category / delete-category | can_manage_categories |
+     | reorder-categories / reorder-foods / save-category / delete-category | can_manage_categories |
      | save-branch | can_manage_branches |
      | live-orders / order-receipt | can_view_orders |
      | update-order-status | can_update_orders |
@@ -78,6 +78,19 @@ class RestApiController {
             'methods'             => 'GET',
             'callback'            => [$this, 'get_categories'],
             'permission_callback' => [$this, 'can_view'],
+        ]);
+
+        // Category-scoped food priority management (Global managers only)
+        register_rest_route(self::NAMESPACE, '/portal/category-foods', [
+            'methods'             => 'GET',
+            'callback'            => [$this, 'get_category_foods'],
+            'permission_callback' => [$this, 'can_manage_categories'],
+        ]);
+
+        register_rest_route(self::NAMESPACE, '/portal/reorder-foods', [
+            'methods'             => 'POST',
+            'callback'            => [$this, 'reorder_foods'],
+            'permission_callback' => [$this, 'can_manage_categories'],
         ]);
 
         // Reorder Categories (Prioritization - Global managers only)
@@ -489,6 +502,7 @@ class RestApiController {
                 'gallery'       => $gallery_urls,
                 'categories'    => $cats,
                 'category_id'   => !empty($cat_ids) ? $cat_ids[0] : 0,
+                'category_ids'  => array_values(array_map('absint', $cat_ids)),
                 'regular_price' => $clean_reg_price,
                 'sale_price'    => $clean_sale_price,
                 'stock_status'  => $stock_status,
@@ -848,9 +862,76 @@ class RestApiController {
     }
 
     /**
+     * Get foods assigned to one category in their saved priority order.
+     */
+    public function get_category_foods(\WP_REST_Request $request) {
+        $category_id = absint($request->get_param('category_id'));
+        if (!$category_id || !term_exists($category_id, 'product_cat')) {
+            return new \\WP_Error('rmm_invalid_category', __('دسته‌بندی انتخاب‌شده معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        $product_ids = \\RMM\\Menu\\FoodOrder::get_ordered_product_ids($category_id);
+        $items = [];
+        foreach ($product_ids as $product_id) {
+            $product = wc_get_product($product_id);
+            if (!$product) {
+                continue;
+            }
+            $items[] = [
+                'id'       => absint($product_id),
+                'name'     => $product->get_name(),
+                'image'    => wp_get_attachment_image_url($product->get_image_id(), 'thumbnail') ?: wc_placeholder_img_src(),
+                'priority' => absint(get_post_meta($product_id, \\RMM\\Menu\\FoodOrder::meta_key($category_id), true)),
+            ];
+        }
+
+        return rest_ensure_response([
+            'success'     => true,
+            'category_id' => $category_id,
+            'products'    => $items,
+        ]);
+    }
+
+    /**
+     * Save the complete priority order for a single category.
+     */
+    public function reorder_foods(\\WP_REST_Request $request) {
+        $category_id = absint($request->get_param('category_id'));
+        $product_ids = $request->get_param('product_ids');
+
+        if (!$category_id || !term_exists($category_id, 'product_cat') || !is_array($product_ids)) {
+            return new \\WP_Error('rmm_invalid_food_order', __('اطلاعات اولویت‌بندی غذاها معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        $expected_ids = \\RMM\\Menu\\FoodOrder::get_ordered_product_ids($category_id);
+        $clean_ids = [];
+        foreach ($product_ids as $product_id) {
+            $product_id = absint($product_id);
+            if ($product_id && !in_array($product_id, $clean_ids, true)) {
+                $clean_ids[] = $product_id;
+            }
+        }
+
+        $expected_sorted = $expected_ids;
+        $submitted_sorted = $clean_ids;
+        sort($expected_sorted);
+        sort($submitted_sorted);
+        if (empty($expected_ids) || $expected_sorted !== $submitted_sorted) {
+            return new \\WP_Error('rmm_food_order_mismatch', __('فهرست غذاهای این دسته تغییر کرده است. صفحه را تازه‌سازی و دوباره تلاش کنید.', 'fondogh-online-menu'), ['status' => 409]);
+        }
+
+        \\RMM\\Menu\\FoodOrder::save_category_order($category_id, $clean_ids);
+        return rest_ensure_response([
+            'success'  => true,
+            'message'  => __('اولویت نمایش غذاهای این دسته ذخیره شد.', 'fondogh-online-menu'),
+            'products' => $this->get_category_foods(new \\WP_REST_Request('GET', '/rmm/v1/portal/category-foods', ['category_id' => $category_id]))->get_data()['products'] ?? [],
+        ]);
+    }
+
+    /**
      * Reorder Product Categories (Save Priority List)
      */
-    public function reorder_categories(\WP_REST_Request $request) {
+    public function reorder_categories(\\WP_REST_Request $request) {
         $category_ids = $request->get_param('category_ids');
         if (!is_array($category_ids)) {
             return new \WP_Error('rmm_invalid_data', __('اطلاعات دسته‌بندی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
