@@ -10,7 +10,7 @@ class LocalizedWidgetLayoutTest extends TestCase {
 
         $this->assertNotFalse($widget);
         $this->assertNotFalse($dictionary);
-        $this->assertStringContainsString("get_ui_string('categories_title', $active_lang)", $widget);
+        $this->assertStringContainsString("get_ui_string('categories_title', \$active_lang)", $widget);
         $this->assertStringContainsString("get_ui_string('all_categories', $active_lang)", $widget);
         $this->assertStringContainsString("'categories_title'   => 'Categories'", $dictionary);
         $this->assertStringContainsString("'categories_title'   => 'الفئات'", $dictionary);
