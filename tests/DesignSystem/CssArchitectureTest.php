@@ -266,4 +266,32 @@ class CssArchitectureTest extends TestCase {
         $this->assertStringContainsString('var(--rmm-text-secondary, #334155)', $portal);
         $this->assertStringContainsString('var(--rmm-danger, #ef4444)', $portal);
     }
+
+    public function test_portal_categories_uses_dedicated_tab_with_portal_styles() {
+        $root = dirname(__DIR__, 2);
+        $portalView = file_get_contents($root . '/includes/FrontendDashboard/Views/portal-app.php');
+        $portalCss  = file_get_contents($root . '/assets/css/portal-pwa.css');
+        $portalJs   = file_get_contents($root . '/assets/js/portal-pwa.js');
+
+        $this->assertNotFalse($portalView);
+        $this->assertNotFalse($portalCss);
+        $this->assertNotFalse($portalJs);
+
+        $this->assertStringContainsString('<section id="tab-categories" class="rmm-tab-content">', $portalView);
+        $this->assertStringContainsString('id="rmm-sidebar-cats-btn" data-tab="categories"', $portalView);
+        $this->assertStringContainsString('id="rmm-mobile-cats-btn" data-tab="categories"', $portalView);
+        $this->assertStringContainsString('id="rmm-drawer-cats-btn" data-tab="categories"', $portalView);
+        $this->assertStringNotContainsString('id="rmm-category-modal"', $portalView);
+        $this->assertStringNotContainsString('id="rmm-category-edit-modal"', $portalView);
+
+        $this->assertStringContainsString('.rmm-categories-workspace', $portalCss);
+        $this->assertStringContainsString('.rmm-categories-list-panel', $portalCss);
+        $this->assertStringContainsString('.rmm-categories-editor-panel', $portalCss);
+        $this->assertStringContainsString('.rmm-categories-editor-wrap.is-mobile-open', $portalCss);
+
+        $this->assertStringContainsString("tab === 'categories'", $portalJs);
+        $this->assertStringContainsString("e.key === 'Escape'", $portalJs);
+        $this->assertStringContainsString("var file = this.files[0];", $portalJs);
+        $this->assertStringContainsString("this.value = '';", $portalJs);
+    }
 }

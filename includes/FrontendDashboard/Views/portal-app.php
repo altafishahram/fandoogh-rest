@@ -193,7 +193,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                     </button>
 
                     <?php if ($can_manage_categories) : ?>
-                        <button type="button" class="rmm-side-btn" id="rmm-sidebar-cats-btn">
+                        <button type="button" class="rmm-side-btn" id="rmm-sidebar-cats-btn" data-tab="categories">
                             <span class="rmm-side-icon">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
                             </span>
@@ -247,7 +247,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             <span>📱</span> <span><?php _e('میزها و QR Code', 'fondogh-online-menu'); ?></span>
                         </button>
                         <?php if ($can_manage_categories) : ?>
-                            <button type="button" class="rmm-drawer-item" id="rmm-drawer-cats-btn">
+                            <button type="button" class="rmm-drawer-item" id="rmm-drawer-cats-btn" data-tab="categories">
                                 <span>🗂️</span> <span><?php _e('مدیریت و اولویت دسته‌بندی‌ها', 'fondogh-online-menu'); ?></span>
                             </button>
                         <?php endif; ?>
@@ -434,7 +434,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             </div>
 
                             <?php if ($can_manage_categories) : ?>
-                                <button id="rmm-manage-categories-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button">
+                                <button id="rmm-manage-categories-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button" data-tab="categories">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
                                     <span><?php _e('مدیریت دسته‌ها', 'fondogh-online-menu'); ?></span>
                                 </button>
@@ -603,6 +603,149 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                 </section>
                 <?php endif; ?>
 
+                <?php if ($can_manage_categories) : ?>
+                <!-- TAB: CATEGORIES MANAGEMENT & ORDERING (Split View on Desktop, Sheet Editor on Mobile) -->
+                <section id="tab-categories" class="rmm-tab-content">
+                    <div class="rmm-section-header">
+                        <div>
+                            <h2><?php _e('مدیریت و اولویت‌بندی دسته‌بندی‌ها', 'fondogh-online-menu'); ?></h2>
+                            <p><?php _e('تعیین ترتیب نمایش دسته‌ها در منوی مشتری، افزودن دسته‌بندی و ویرایش تصویر و ترجمه‌ها', 'fondogh-online-menu'); ?></p>
+                        </div>
+                        <div class="rmm-cat-tab-actions">
+                            <button type="button" class="rmm-btn-secondary" id="rmm-save-cat-order-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                <span><?php _e('ذخیره ترتیب اولویت‌ها', 'fondogh-online-menu'); ?></span>
+                            </button>
+                            <button type="button" class="rmm-btn-primary" id="rmm-create-new-cat-btn">
+                                <span class="btn-icon">+</span>
+                                <span><?php _e('افزودن دسته‌بندی جدید', 'fondogh-online-menu'); ?></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rmm-cat-priority-alert">
+                        <span class="rmm-alert-icon">💡</span>
+                        <div>
+                            <strong><?php _e('راهنمای اولویت‌بندی منو:', 'fondogh-online-menu'); ?></strong>
+                            <?php _e('با دکمه‌های ▲ و ▼ در هر ردیف، ترتیب نمایش دسته‌بندی‌ها را در منوی آنلاین مشتری تنظیم کنید. با کلیک روی «ویرایش» هر دسته، مشخصات آن در پنل کناری (یا فرم پایین در موبایل) باز می‌شود.', 'fondogh-online-menu'); ?>
+                        </div>
+                    </div>
+
+                    <div class="rmm-categories-workspace">
+                        <!-- Categories Ordered List -->
+                        <div class="rmm-categories-list-panel">
+                            <div class="rmm-cat-panel-header">
+                                <h3><?php _e('فهرست دسته‌بندی‌ها', 'fondogh-online-menu'); ?></h3>
+                                <span id="rmm-cats-total-pill" class="rmm-cat-item-count">0 <?php _e('دسته', 'fondogh-online-menu'); ?></span>
+                            </div>
+
+                            <div id="rmm-category-list-container" class="rmm-category-list-container rmm-category-list-tab">
+                                <div class="rmm-loading-state"><?php _e('در حال بارگذاری دسته‌بندی‌ها...', 'fondogh-online-menu'); ?></div>
+                            </div>
+                        </div>
+
+                        <!-- Inline Category Inspector (Desktop) / Bottom Sheet (Mobile) -->
+                        <div id="rmm-category-editor-wrap" class="rmm-categories-editor-wrap">
+                            <div class="rmm-categories-editor-panel" role="region" aria-labelledby="rmm-cat-edit-modal-title">
+                                <button class="rmm-modal-close-btn rmm-cat-mobile-close-btn" id="rmm-close-cat-edit-modal-btn" type="button" aria-label="<?php esc_attr_e('بستن فرم', 'fondogh-online-menu'); ?>">&times;</button>
+
+                                <div class="rmm-cat-editor-header">
+                                    <div class="modal-header-icon">🏷️</div>
+                                    <div>
+                                        <h3 id="rmm-cat-edit-modal-title" class="rmm-modal-title"><?php _e('تعریف دسته‌بندی جدید', 'fondogh-online-menu'); ?></h3>
+                                        <p class="rmm-modal-desc"><?php _e('مشخصات، تصویر شاخص و ترجمه‌های هوشمند دسته', 'fondogh-online-menu'); ?></p>
+                                    </div>
+                                </div>
+
+                                <form id="rmm-category-form" class="rmm-modal-form">
+                                    <input type="hidden" id="rmm-cat-form-id" value="0">
+                                    <input type="hidden" id="rmm-cat-form-thumb-id" value="0">
+
+                                    <div class="rmm-form-card">
+                                        <div class="rmm-form-group">
+                                            <label for="rmm-cat-form-name"><?php _e('نام دسته‌بندی (فارسی / زبان اصلی) *', 'fondogh-online-menu'); ?></label>
+                                            <input type="text" id="rmm-cat-form-name" required placeholder="<?php _e('مثلاً: پیتزا و پیش‌غذا', 'fondogh-online-menu'); ?>">
+                                        </div>
+
+                                        <div class="rmm-form-group">
+                                            <label for="rmm-cat-form-desc"><?php _e('توضیح کوتاه دسته‌بندی (اختیاری)', 'fondogh-online-menu'); ?></label>
+                                            <textarea id="rmm-cat-form-desc" rows="2" placeholder="<?php _e('توضیح کوتاه برای نمایش در بالای منو...', 'fondogh-online-menu'); ?>"></textarea>
+                                        </div>
+
+                                        <div class="rmm-form-group">
+                                            <label for="rmm-cat-form-order"><?php _e('اولویت نمایش در منو (رتبه عددی)', 'fondogh-online-menu'); ?></label>
+                                            <input type="number" id="rmm-cat-form-order" min="1" placeholder="<?php _e('مثلاً: ۱ برای اولویت اول و نمایش در بالای منو', 'fondogh-online-menu'); ?>">
+                                            <span class="rmm-field-hint"><?php _e('عدد کمتر به معنی اولویت بالاتر و نمایش در ابتدای منوی آنلاین است.', 'fondogh-online-menu'); ?></span>
+                                        </div>
+
+                                        <div class="rmm-form-group">
+                                            <label><?php _e('تصویر شاخص دسته‌بندی (تبدیل خودکار به WebP)', 'fondogh-online-menu'); ?></label>
+                                            <div class="rmm-image-dropzone" id="rmm-cat-image-dropzone">
+                                                <input type="file" id="rmm-cat-image-file-input" accept="image/*" style="display:none;">
+                                                <div class="dropzone-empty" id="rmm-cat-dropzone-empty">
+                                                    <span class="dropzone-icon">🖼️</span>
+                                                    <p class="dropzone-text"><strong><?php _e('کلیک کنید', 'fondogh-online-menu'); ?></strong> <?php _e('یا تصویر دسته‌بندی را به اینجا بکشید', 'fondogh-online-menu'); ?></p>
+                                                    <span class="dropzone-upload-btn">📷 <?php _e('انتخاب و آپلود تصویر دسته', 'fondogh-online-menu'); ?></span>
+                                                    <span class="dropzone-hint"><?php _e('فرمت‌های JPG، PNG یا WebP - با فشرده‌سازی خودکار', 'fondogh-online-menu'); ?></span>
+                                                </div>
+                                                <div class="dropzone-preview" id="rmm-cat-dropzone-preview" style="display:none;">
+                                                    <img src="" id="rmm-cat-preview-img" alt="پیش‌نمایش تصویر دسته">
+                                                    <div class="dropzone-preview-actions">
+                                                        <button type="button" class="rmm-btn-mini rmm-btn-change-image" id="rmm-cat-change-img-btn">🔄 <?php _e('تغییر تصویر', 'fondogh-online-menu'); ?></button>
+                                                        <button type="button" class="dropzone-remove-btn" id="rmm-cat-remove-img-btn" title="<?php _e('حذف تصویر', 'fondogh-online-menu'); ?>">🗑️ <?php _e('حذف تصویر', 'fondogh-online-menu'); ?></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <?php if (!empty($trans_langs)) : ?>
+                                        <div class="rmm-form-card rmm-ai-card">
+                                            <div class="rmm-ai-header">
+                                                <div>
+                                                    <h4 class="rmm-form-card-title rmm-no-margin">✨ <?php _e('ترجمه چندزبانه هوشمند دسته', 'fondogh-online-menu'); ?></h4>
+                                                    <p class="rmm-ai-subtitle"><?php _e('با یک کلیک نام و توضیحات دسته‌بندی را به تمام زبان‌ها ترجمه کنید.', 'fondogh-online-menu'); ?></p>
+                                                </div>
+                                                <button type="button" id="rmm-cat-ai-translate-btn" class="rmm-btn-ai">
+                                                    <span class="ai-sparkle">✨</span>
+                                                    <span class="ai-btn-text"><?php _e('ترجمه خودکار با هوش مصنوعی', 'fondogh-online-menu'); ?></span>
+                                                    <span class="ai-btn-loader" style="display:none;">⏳</span>
+                                                </button>
+                                            </div>
+
+                                            <div class="rmm-translations-grid rmm-mt-14">
+                                                <?php foreach ($trans_langs as $lang_code => $l_data) : ?>
+                                                    <div class="rmm-lang-box" data-lang="<?php echo esc_attr($lang_code); ?>">
+                                                        <div class="rmm-lang-box-header">
+                                                            <span class="rmm-lang-flag"><?php echo esc_html($l_data['flag']); ?></span>
+                                                            <strong><?php echo esc_html($l_data['native']); ?> (<?php echo esc_html($l_data['name']); ?>)</strong>
+                                                        </div>
+                                                        <div class="rmm-form-group rmm-mt-8">
+                                                            <input type="text" class="rmm-cat-trans-name" data-lang="<?php echo esc_attr($lang_code); ?>" placeholder="<?php printf(__('نام دسته به %s...', 'fondogh-online-menu'), $l_data['native']); ?>">
+                                                        </div>
+                                                        <div class="rmm-form-group rmm-mt-6">
+                                                            <input type="text" class="rmm-cat-trans-desc" data-lang="<?php echo esc_attr($lang_code); ?>" placeholder="<?php printf(__('توضیح کوتاه به %s...', 'fondogh-online-menu'), $l_data['native']); ?>">
+                                                        </div>
+                                                    </div>
+                                                <?php endforeach; ?>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <div class="rmm-modal-actions rmm-cat-editor-actions">
+                                        <button type="button" class="rmm-btn-secondary" id="rmm-cancel-cat-btn"><?php _e('انصراف / جدید', 'fondogh-online-menu'); ?></button>
+                                        <button type="submit" class="rmm-btn-primary rmm-btn-save-modal" id="rmm-save-cat-btn">
+                                            <span>💾</span>
+                                            <span><?php _e('ذخیره دسته‌بندی', 'fondogh-online-menu'); ?></span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <?php endif; ?>
+
             </main>
         </div>
 
@@ -625,7 +768,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         <span class="tab-label-text"><?php _e('میزها', 'fondogh-online-menu'); ?></span>
                     </button>
                     <?php if ($can_manage_categories) : ?>
-                        <button type="button" class="rmm-tab-btn" id="rmm-mobile-cats-btn" data-nav-action="categories" aria-label="<?php esc_attr_e('دسته‌ها', 'fondogh-online-menu'); ?>">
+                        <button type="button" class="rmm-tab-btn" id="rmm-mobile-cats-btn" data-tab="categories" aria-label="<?php esc_attr_e('دسته‌ها', 'fondogh-online-menu'); ?>">
                             <span class="tab-icon-wrap">
                                 <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
                             </span>
@@ -911,143 +1054,6 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
             </form>
         </div>
     </div>
-
-    <?php if ($can_manage_categories) : ?>
-    <!-- MODAL: CATEGORY MANAGER LIST -->
-    <div id="rmm-category-modal" class="rmm-modal-backdrop" style="display:none;">
-        <div class="rmm-modal-box rmm-modal-box-md">
-            <button class="rmm-modal-close-btn" id="rmm-close-cat-modal-btn" type="button" aria-label="Close modal">&times;</button>
-            <div class="rmm-modal-header">
-                <div class="modal-header-icon">🗂️</div>
-                <div>
-                    <h3 class="rmm-modal-title"><?php _e('مدیریت و اولویت‌بندی دسته‌بندی‌ها', 'fondogh-online-menu'); ?></h3>
-                    <p class="rmm-modal-desc"><?php _e('تعیین ترتیب نمایش دسته‌ها در منوی مشتری، افزودن دسته‌بندی و ویرایش ترجمه‌ها', 'fondogh-online-menu'); ?></p>
-                </div>
-            </div>
-
-            <div class="rmm-cat-priority-alert">
-                <span class="rmm-alert-icon">💡</span>
-                <div>
-                    <strong><?php _e('راهنمای اولویت‌بندی منو:', 'fondogh-online-menu'); ?></strong>
-                    <?php _e('با دکمه‌های ▲ و ▼ در هر ردیف، ترتیب نمایش دسته‌بندی‌ها را در منوی آنلاین مشتری تنظیم کنید. تغییرات فوراً ذخیره می‌شوند.', 'fondogh-online-menu'); ?>
-                </div>
-            </div>
-
-            <div class="rmm-cat-modal-toolbar">
-                <button type="button" class="rmm-btn-primary" id="rmm-create-new-cat-btn">
-                    <span>+</span>
-                    <span><?php _e('افزودن دسته‌بندی جدید', 'fondogh-online-menu'); ?></span>
-                </button>
-                <button type="button" class="rmm-btn-secondary" id="rmm-save-cat-order-btn">
-                    <span>💾</span>
-                    <span><?php _e('ذخیره ترتیب اولویت‌ها', 'fondogh-online-menu'); ?></span>
-                </button>
-            </div>
-
-            <div id="rmm-category-list-container" class="rmm-category-list-container">
-                <div class="rmm-loading-state"><?php _e('در حال بارگذاری دسته‌بندی‌ها...', 'fondogh-online-menu'); ?></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL: ADD / EDIT CATEGORY -->
-    <div id="rmm-category-edit-modal" class="rmm-modal-backdrop" style="display:none;">
-        <div class="rmm-modal-box rmm-modal-box-sm">
-            <button class="rmm-modal-close-btn" id="rmm-close-cat-edit-modal-btn" type="button" aria-label="Close modal">&times;</button>
-            <div class="rmm-modal-header">
-                <div class="modal-header-icon">🏷️</div>
-                <div>
-                    <h3 id="rmm-cat-edit-modal-title" class="rmm-modal-title"><?php _e('تعریف دسته‌بندی غذا', 'fondogh-online-menu'); ?></h3>
-                    <p class="rmm-modal-desc"><?php _e('مشخصات، تصویر شاخص و ترجمه‌های هوشمند دسته', 'fondogh-online-menu'); ?></p>
-                </div>
-            </div>
-
-            <form id="rmm-category-form" class="rmm-modal-form">
-                <input type="hidden" id="rmm-cat-form-id" value="0">
-                <input type="hidden" id="rmm-cat-form-thumb-id" value="0">
-
-                <div class="rmm-form-card">
-                    <div class="rmm-form-group">
-                        <label for="rmm-cat-form-name"><?php _e('نام دسته‌بندی (فارسی / زبان اصلی) *', 'fondogh-online-menu'); ?></label>
-                        <input type="text" id="rmm-cat-form-name" required placeholder="<?php _e('مثلاً: پیتزا و پیش‌غذا', 'fondogh-online-menu'); ?>">
-                    </div>
-
-                    <div class="rmm-form-group">
-                        <label for="rmm-cat-form-desc"><?php _e('توضیح کوتاه دسته‌بندی (اختیاری)', 'fondogh-online-menu'); ?></label>
-                        <textarea id="rmm-cat-form-desc" rows="2" placeholder="<?php _e('توضیح کوتاه برای نمایش در بالای منو...', 'fondogh-online-menu'); ?>"></textarea>
-                    </div>
-
-                    <div class="rmm-form-group">
-                        <label for="rmm-cat-form-order"><?php _e('اولویت نمایش در منو (رتبه عددی)', 'fondogh-online-menu'); ?></label>
-                        <input type="number" id="rmm-cat-form-order" min="1" placeholder="<?php _e('مثلاً: ۱ برای اولویت اول و نمایش در بالای منو', 'fondogh-online-menu'); ?>">
-                        <span class="rmm-field-hint"><?php _e('عدد کمتر به معنی اولویت بالاتر و نمایش در ابتدای منوی آنلاین است.', 'fondogh-online-menu'); ?></span>
-                    </div>
-
-                    <div class="rmm-form-group">
-                        <label><?php _e('تصویر شاخص دسته‌بندی (تبدیل خودکار به WebP)', 'fondogh-online-menu'); ?></label>
-                        <div class="rmm-image-dropzone" id="rmm-cat-image-dropzone">
-                            <input type="file" id="rmm-cat-image-file-input" accept="image/*" style="display:none;">
-                            <div class="dropzone-empty" id="rmm-cat-dropzone-empty">
-                                <span class="dropzone-icon">🖼️</span>
-                                <p class="dropzone-text"><strong><?php _e('کلیک کنید', 'fondogh-online-menu'); ?></strong> <?php _e('یا تصویر دسته‌بندی را به اینجا بکشید', 'fondogh-online-menu'); ?></p>
-                                <span class="dropzone-upload-btn">📷 <?php _e('انتخاب و آپلود تصویر دسته', 'fondogh-online-menu'); ?></span>
-                                <span class="dropzone-hint"><?php _e('فرمت‌های JPG، PNG یا WebP - با فشرده‌سازی خودکار', 'fondogh-online-menu'); ?></span>
-                            </div>
-                            <div class="dropzone-preview" id="rmm-cat-dropzone-preview" style="display:none;">
-                                <img src="" id="rmm-cat-preview-img" alt="پیش‌نمایش تصویر دسته">
-                                <div class="dropzone-preview-actions">
-                                    <button type="button" class="rmm-btn-mini rmm-btn-change-image" id="rmm-cat-change-img-btn">🔄 <?php _e('تغییر تصویر', 'fondogh-online-menu'); ?></button>
-                                    <button type="button" class="dropzone-remove-btn" id="rmm-cat-remove-img-btn" title="<?php _e('حذف تصویر', 'fondogh-online-menu'); ?>">🗑️ <?php _e('حذف تصویر', 'fondogh-online-menu'); ?></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <?php if (!empty($trans_langs)) : ?>
-                    <div class="rmm-form-card rmm-ai-card">
-                        <div class="rmm-ai-header">
-                            <div>
-                                <h4 class="rmm-form-card-title rmm-no-margin">✨ <?php _e('ترجمه چندزبانه هوشمند دسته', 'fondogh-online-menu'); ?></h4>
-                                <p class="rmm-ai-subtitle"><?php _e('با یک کلیک نام و توضیحات دسته‌بندی را به تمام زبان‌ها ترجمه کنید.', 'fondogh-online-menu'); ?></p>
-                            </div>
-                            <button type="button" id="rmm-cat-ai-translate-btn" class="rmm-btn-ai">
-                                <span class="ai-sparkle">✨</span>
-                                <span class="ai-btn-text"><?php _e('ترجمه خودکار با هوش مصنوعی', 'fondogh-online-menu'); ?></span>
-                                <span class="ai-btn-loader" style="display:none;">⏳</span>
-                            </button>
-                        </div>
-
-                        <div class="rmm-translations-grid rmm-mt-14">
-                            <?php foreach ($trans_langs as $lang_code => $l_data) : ?>
-                                <div class="rmm-lang-box" data-lang="<?php echo esc_attr($lang_code); ?>">
-                                    <div class="rmm-lang-box-header">
-                                        <span class="rmm-lang-flag"><?php echo esc_html($l_data['flag']); ?></span>
-                                        <strong><?php echo esc_html($l_data['native']); ?> (<?php echo esc_html($l_data['name']); ?>)</strong>
-                                    </div>
-                                    <div class="rmm-form-group rmm-mt-8">
-                                        <input type="text" class="rmm-cat-trans-name" data-lang="<?php echo esc_attr($lang_code); ?>" placeholder="<?php printf(__('نام دسته به %s...', 'fondogh-online-menu'), $l_data['native']); ?>">
-                                    </div>
-                                    <div class="rmm-form-group rmm-mt-6">
-                                        <input type="text" class="rmm-cat-trans-desc" data-lang="<?php echo esc_attr($lang_code); ?>" placeholder="<?php printf(__('توضیح کوتاه به %s...', 'fondogh-online-menu'), $l_data['native']); ?>">
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-                <div class="rmm-modal-actions">
-                    <button type="button" class="rmm-btn-secondary" id="rmm-cancel-cat-btn"><?php _e('انصراف', 'fondogh-online-menu'); ?></button>
-                    <button type="submit" class="rmm-btn-primary rmm-btn-save-modal" id="rmm-save-cat-btn">
-                        <span>💾</span>
-                        <span><?php _e('ذخیره دسته‌بندی', 'fondogh-online-menu'); ?></span>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-    <?php endif; ?>
 
     <!-- MODAL: ADD / EDIT BRANCH -->
     <div id="rmm-branch-modal" class="rmm-modal-backdrop" style="display:none;">

@@ -2414,13 +2414,20 @@ body.rmm-portal-body {
     border-radius: 5px;
 }
 
-/* Category Manager Modal */
+/* Category Management Tab (Split View on Desktop, Sheet Editor on Mobile) */
+.rmm-cat-tab-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
 .rmm-cat-priority-alert {
     background: var(--rmm-primary-soft);
     border: 1px solid rgba(13, 148, 136, 0.25);
     border-radius: 12px;
     padding: 11px 14px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -2433,36 +2440,101 @@ body.rmm-portal-body {
     color: var(--rmm-primary);
 }
 
-.rmm-cat-modal-toolbar {
-    margin-bottom: 14px;
+.rmm-categories-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.rmm-categories-list-panel,
+.rmm-categories-editor-panel {
+    background: var(--rmm-card-bg);
+    border: 1px solid var(--rmm-card-border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--rmm-glass-shadow);
+}
+
+.rmm-categories-editor-wrap {
+    position: sticky;
+    top: 84px;
+}
+
+.rmm-categories-editor-panel {
+    position: relative;
+}
+
+.rmm-cat-panel-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
+    justify-content: space-between;
     gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--rmm-card-border-subtle);
+}
+
+.rmm-cat-panel-header h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--rmm-text);
+}
+
+.rmm-cat-editor-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rmm-card-border-subtle);
+}
+
+.rmm-cat-editor-header .modal-header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.rmm-cat-mobile-close-btn {
+    display: none;
 }
 
 .rmm-category-list-container {
-    max-height: 54vh;
-    overflow-y: auto;
-    overflow-x: hidden;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 2px;
+}
+
+.rmm-cat-empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--rmm-text-muted);
+    font-size: 13px;
+    border: 1px dashed var(--rmm-card-border);
+    border-radius: 12px;
+    background: var(--rmm-bg-tertiary);
 }
 
 .rmm-cat-item-card {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 14px;
+    padding: 12px 14px;
     background: var(--rmm-bg-tertiary);
     border: 1px solid var(--rmm-card-border);
     border-radius: 12px;
     gap: 12px;
     width: 100%;
     min-width: 0;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rmm-cat-item-card.is-selected {
+    border-color: var(--rmm-primary);
+    background: var(--rmm-primary-soft);
+    box-shadow: 0 0 0 2px var(--rmm-input-focus-ring);
 }
 
 .rmm-cat-order-col {
@@ -2485,6 +2557,11 @@ body.rmm-portal-body {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.rmm-btn-order-move:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
 }
 
 .rmm-btn-order-move:hover:not(:disabled) {
@@ -2550,6 +2627,7 @@ body.rmm-portal-body {
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
+    flex-wrap: wrap;
 }
 
 .rmm-cat-item-count {
@@ -2582,10 +2660,28 @@ body.rmm-portal-body {
     color: var(--rmm-primary);
 }
 
-.rmm-btn-cat-action.delete:hover {
+.rmm-btn-cat-action.delete:hover,
+.rmm-btn-cat-action.confirm-yes {
     background: var(--rmm-danger-bg);
     color: var(--rmm-danger, #ef4444);
     border-color: var(--rmm-danger, #ef4444);
+}
+
+.rmm-btn-cat-action.confirm-yes:hover {
+    background: var(--rmm-danger, #ef4444);
+    color: #ffffff;
+}
+
+.rmm-cat-inline-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rmm-cat-confirm-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--rmm-danger, #ef4444);
 }
 
 /* Mobile Slide-over Drawer */
@@ -3324,7 +3420,7 @@ body.rmm-portal-body {
 }
 
 /* Mobile refinement: float the hybrid navigation with breathing room on every edge.
-   Keep the category manager dialog centered in the usable area above that navigation. */
+   Categories tab collapses into a single column and opens its editor as a bottom sheet. */
 @media (max-width: 959px) {
     .rmm-portal-nav {
         inset-inline: 12px;
@@ -3334,20 +3430,47 @@ body.rmm-portal-body {
         padding: 0;
     }
 
-    #rmm-category-modal.rmm-modal-backdrop {
-        z-index: 940;
-        align-items: center;
-        justify-content: center;
-        padding: 16px 14px calc(88px + env(safe-area-inset-bottom, 0px));
+    .rmm-categories-workspace {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    #rmm-category-modal .rmm-modal-box {
+    .rmm-categories-list-panel {
+        padding: 14px;
+    }
+
+    .rmm-categories-editor-wrap {
+        display: none;
+        position: fixed;
+        inset: 0;
+        top: 0;
+        z-index: 10050;
+        background: rgba(15, 23, 42, 0.58);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .rmm-categories-editor-wrap.is-mobile-open {
+        display: flex;
+    }
+
+    .rmm-categories-editor-panel {
         width: 100%;
-        max-width: 680px;
-        max-height: calc(100dvh - 112px - env(safe-area-inset-bottom, 0px));
-        border-radius: 20px;
+        max-height: 90dvh;
         overflow-y: auto;
         overscroll-behavior: contain;
+        border-radius: 22px 22px 0 0;
+        padding: 20px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+        animation: rmmSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rmm-cat-mobile-close-btn {
+        display: flex;
+    }
+
+    .rmm-cat-editor-header {
+        padding-left: 42px;
     }
 }
 

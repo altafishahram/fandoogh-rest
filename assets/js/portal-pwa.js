@@ -92,6 +92,8 @@
         pageSize: 10,
         orders: [],
         activeTab: config.default_tab || 'menu',
+        selectedCategoryId: null,
+        pendingDeleteCatId: null,
         connectionOnline: navigator.onLine !== false
     };
 
@@ -140,8 +142,6 @@
             btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
         });
         if (portalNav) portalNav.classList.toggle('is-menu-active', tab === 'menu');
-        var categoryAction = document.getElementById('rmm-mobile-cats-btn');
-        if (categoryAction) categoryAction.classList.remove('active');
         scheduleMobileNavIndicator();
     }
 
@@ -291,6 +291,9 @@
     // 4. Unified Tab Navigation (Desktop Sidebar + Mobile Bottom Nav + Mobile Drawer)
     function switchTab(tab) {
         if (!tab) return;
+        if (tab === 'categories') {
+            if (!config.can_manage_categories) return;
+        }
         var target = document.getElementById('tab-' + tab);
         if (!target) return;
 
@@ -307,11 +310,15 @@
             fetchProducts();
         } else if (tab === 'orders') {
             fetchOrders();
+        } else if (tab === 'categories' && config.can_manage_categories) {
+            renderCategoryList();
+            syncDefaultCategoryInspector();
+            fetchCategories();
         }
     }
 
     document.addEventListener('click', function (e) {
-        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab]');
+        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab], .rmm-btn-manage-cats[data-tab]');
         if (tabTrigger) {
             e.preventDefault();
             var tab = tabTrigger.getAttribute('data-tab');
@@ -1188,8 +1195,9 @@
                 }
 
                 renderCategoryChips();
-                if (catModal && catModal.style.display === 'flex') {
+                if (state.activeTab === 'categories') {
                     renderCategoryList();
+                    syncDefaultCategoryInspector();
                 }
             }
         });
@@ -1745,19 +1753,14 @@
         });
     }
 
-    // 15. Category Management & AI Translation
-    var catModal = document.getElementById('rmm-category-modal');
-    var catEditModal = document.getElementById('rmm-category-edit-modal');
-    var manageCatsBtn = document.getElementById('rmm-manage-categories-btn');
-    var sidebarCatsBtn = document.getElementById('rmm-sidebar-cats-btn');
-    var drawerCatsBtn = document.getElementById('rmm-drawer-cats-btn');
-    var mobileCatsBtn = document.getElementById('rmm-mobile-cats-btn');
-    var closeCatModalBtn = document.getElementById('rmm-close-cat-modal-btn');
+    // 15. Category Management & AI Translation (Tab Split-View + Mobile Bottom Sheet)
+    var catEditorWrap = document.getElementById('rmm-category-editor-wrap');
     var closeCatEditModalBtn = document.getElementById('rmm-close-cat-edit-modal-btn');
     var cancelCatBtn = document.getElementById('rmm-cancel-cat-btn');
     var createNewCatBtn = document.getElementById('rmm-create-new-cat-btn');
     var saveCatOrderBtn = document.getElementById('rmm-save-cat-order-btn');
     var catListContainer = document.getElementById('rmm-category-list-container');
+    var catsTotalPill = document.getElementById('rmm-cats-total-pill');
     var catForm = document.getElementById('rmm-category-form');
     var catAiTranslateBtn = document.getElementById('rmm-cat-ai-translate-btn');
 
@@ -1769,49 +1772,69 @@
     var catRemoveImgBtn = document.getElementById('rmm-cat-remove-img-btn');
     var catThumbIdInput = document.getElementById('rmm-cat-form-thumb-id');
 
-    function openCategoryManagerModal() {
-        closeMobileDrawer();
-        if (!config.can_manage_categories) return;
-        if (catModal) {
-            catModal.style.display = 'flex';
-            if (mobileCatsBtn) mobileCatsBtn.classList.add('active');
-            var menuAction = portalNav ? portalNav.querySelector('.rmm-nav-fab-btn') : null;
-            if (menuAction) menuAction.classList.remove('active');
-            if (portalNav) portalNav.classList.remove('is-menu-active');
-            scheduleMobileNavIndicator();
-            renderCategoryList();
+    function closeCategoryMobileEditor() {
+        if (catEditorWrap) {
+            catEditorWrap.classList.remove('is-mobile-open');
         }
     }
 
-    function closeCategoryManagerModal() {
-        if (catModal) catModal.style.display = 'none';
-        syncMobileNavActiveState(state.activeTab);
-    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && catEditorWrap && catEditorWrap.classList.contains('is-mobile-open')) {
+            closeCategoryMobileEditor();
+        }
+    });
 
-    if (manageCatsBtn) manageCatsBtn.addEventListener('click', openCategoryManagerModal);
-    if (sidebarCatsBtn) sidebarCatsBtn.addEventListener('click', openCategoryManagerModal);
-    if (drawerCatsBtn) drawerCatsBtn.addEventListener('click', openCategoryManagerModal);
-    if (mobileCatsBtn) mobileCatsBtn.addEventListener('click', openCategoryManagerModal);
+    function syncDefaultCategoryInspector() {
+        if (!config.can_manage_categories || !catForm) return;
+        if (state.selectedCategoryId === 0) return;
+
+        var selected = null;
+        if (state.selectedCategoryId) {
+            selected = state.categories.find(function (c) { return c.id == state.selectedCategoryId; }) || null;
+        }
+        if (!selected && state.categories.length) {
+            selected = state.categories[0];
+        }
+        populateCategoryEditor(selected, false);
+    }
 
     function renderCategoryList() {
         if (!catListContainer) return;
+        var total = state.categories ? state.categories.length : 0;
+        if (catsTotalPill) {
+            catsTotalPill.textContent = total.toLocaleString('fa-IR') + ' دسته';
+        }
+
         if (!state.categories || !state.categories.length) {
-            catListContainer.innerHTML = '<div style="text-align:center; padding:30px; color:var(--rmm-text-muted);">هنوز هیچ دسته‌بندی ایجاد نشده است.</div>';
+            catListContainer.innerHTML = '<div class="rmm-cat-empty-state">هنوز هیچ دسته‌بندی ایجاد نشده است. از دکمه «افزودن دسته‌بندی جدید» یا فرم کناری استفاده کنید.</div>';
             return;
         }
 
         var html = '';
-        var total = state.categories.length;
         state.categories.forEach(function (cat, index) {
             var thumbSrc = cat.thumbnail_url || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23cbd5e1\'%3E%3Cpath d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z\'/%3E%3C/svg%3E';
             var isFirst = (index === 0);
             var isLast = (index === total - 1);
+            var isSelected = (state.selectedCategoryId == cat.id);
+            var isConfirmingDelete = (state.pendingDeleteCatId == cat.id);
 
-            html += '<div class="rmm-cat-item-card" data-id="' + escapeHtml(cat.id) + '" data-index="' + index + '">' +
+            var actionsHtml = '<span class="rmm-cat-item-count">' + escapeHtml(cat.count || 0) + ' غذا</span>';
+            if (isConfirmingDelete) {
+                actionsHtml += '<span class="rmm-cat-inline-confirm">' +
+                    '<span class="rmm-cat-confirm-label">حذف شود؟</span>' +
+                    '<button type="button" class="rmm-btn-cat-action confirm-yes rmm-confirm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">بله</button>' +
+                    '<button type="button" class="rmm-btn-cat-action rmm-cancel-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">لغو</button>' +
+                    '</span>';
+            } else {
+                actionsHtml += '<button type="button" class="rmm-btn-cat-action edit rmm-edit-cat-btn" data-id="' + escapeHtml(cat.id) + '">✏️ ویرایش</button>' +
+                    '<button type="button" class="rmm-btn-cat-action delete rmm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">🗑️ حذف</button>';
+            }
+
+            html += '<div class="rmm-cat-item-card' + (isSelected ? ' is-selected' : '') + '" data-id="' + escapeHtml(cat.id) + '" data-index="' + index + '">' +
                 '<div class="rmm-cat-order-col">' +
-                '<button type="button" class="rmm-btn-order-move rmm-btn-order-up" data-id="' + escapeHtml(cat.id) + '" title="انتقال به بالا" ' + (isFirst ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : '') + '>▲</button>' +
+                '<button type="button" class="rmm-btn-order-move rmm-btn-order-up" data-id="' + escapeHtml(cat.id) + '" title="انتقال به بالا" ' + (isFirst ? 'disabled' : '') + '>▲</button>' +
                 '<span class="rmm-cat-order-num">#' + (index + 1) + '</span>' +
-                '<button type="button" class="rmm-btn-order-move rmm-btn-order-down" data-id="' + escapeHtml(cat.id) + '" title="انتقال به پایین" ' + (isLast ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : '') + '>▼</button>' +
+                '<button type="button" class="rmm-btn-order-move rmm-btn-order-down" data-id="' + escapeHtml(cat.id) + '" title="انتقال به پایین" ' + (isLast ? 'disabled' : '') + '>▼</button>' +
                 '</div>' +
                 '<div class="rmm-cat-item-info">' +
                 '<img src="' + escapeHtml(thumbSrc) + '" class="rmm-cat-item-thumb" alt="' + escapeHtml(cat.name) + '">' +
@@ -1820,11 +1843,7 @@
                 (cat.description ? '<p>' + escapeHtml(cat.description) + '</p>' : '') +
                 '</div>' +
                 '</div>' +
-                '<div class="rmm-cat-item-actions">' +
-                '<span class="rmm-cat-item-count">' + escapeHtml(cat.count || 0) + ' غذا</span>' +
-                '<button type="button" class="rmm-btn-cat-action edit rmm-edit-cat-btn" data-id="' + escapeHtml(cat.id) + '">✏️ ویرایش</button>' +
-                '<button type="button" class="rmm-btn-cat-action delete rmm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">🗑️ حذف</button>' +
-                '</div>' +
+                '<div class="rmm-cat-item-actions">' + actionsHtml + '</div>' +
                 '</div>';
         });
 
@@ -1843,6 +1862,7 @@
                 if (res.categories && res.categories.length) {
                     state.categories = res.categories;
                     renderCategoryChips();
+                    renderCategoryList();
                 }
             } else {
                 showToast('خطا در ذخیره‌سازی اولویت دسته‌بندی‌ها!', 'error');
@@ -1858,19 +1878,20 @@
         });
     }
 
-    function openCategoryEditModal(cat) {
-        if (!config.can_manage_categories || !catEditModal) return;
+    function populateCategoryEditor(cat, openMobileSheet) {
+        if (!config.can_manage_categories || !catForm) return;
         var idEl = document.getElementById('rmm-cat-form-id');
         var nameEl = document.getElementById('rmm-cat-form-name');
         var descEl = document.getElementById('rmm-cat-form-desc');
         var titleEl = document.getElementById('rmm-cat-edit-modal-title');
+        var orderEl = document.getElementById('rmm-cat-form-order');
 
         if (cat) {
+            state.selectedCategoryId = cat.id;
             titleEl.textContent = 'ویرایش دسته‌بندی: ' + cat.name;
             idEl.value = cat.id;
             nameEl.value = cat.name;
             descEl.value = cat.description || '';
-            var orderEl = document.getElementById('rmm-cat-form-order');
             if (orderEl) orderEl.value = cat.priority || cat.order || '';
             catThumbIdInput.value = cat.thumbnail_id || 0;
 
@@ -1894,12 +1915,12 @@
                 inp.value = (trans[lang] && trans[lang].desc) ? trans[lang].desc : '';
             });
         } else {
+            state.selectedCategoryId = 0;
             titleEl.textContent = 'تعریف دسته‌بندی جدید';
             idEl.value = 0;
             nameEl.value = '';
             descEl.value = '';
-            var orderElNew = document.getElementById('rmm-cat-form-order');
-            if (orderElNew) orderElNew.value = (state.categories ? state.categories.length + 1 : 1);
+            if (orderEl) orderEl.value = (state.categories ? state.categories.length + 1 : 1);
             catThumbIdInput.value = 0;
             catPreviewImg.src = '';
             catDropzoneEmpty.style.display = 'flex';
@@ -1910,15 +1931,38 @@
             });
         }
 
-        catEditModal.style.display = 'flex';
+        renderCategoryList();
+
+        if (openMobileSheet && catEditorWrap) {
+            if (window.innerWidth <= 959) {
+                catEditorWrap.classList.add('is-mobile-open');
+            }
+            if (nameEl) {
+                setTimeout(function () { nameEl.focus(); }, 60);
+            }
+        }
     }
 
-    if (closeCatModalBtn) closeCatModalBtn.addEventListener('click', closeCategoryManagerModal);
-    if (catModal) catModal.addEventListener('click', function (e) { if (e.target === this) closeCategoryManagerModal(); });
-    if (createNewCatBtn) createNewCatBtn.addEventListener('click', function () { openCategoryEditModal(null); });
-    if (closeCatEditModalBtn) closeCatEditModalBtn.addEventListener('click', function () { if (catEditModal) catEditModal.style.display = 'none'; });
-    if (cancelCatBtn) cancelCatBtn.addEventListener('click', function () { if (catEditModal) catEditModal.style.display = 'none'; });
-    if (catEditModal) catEditModal.addEventListener('click', function (e) { if (e.target === this) catEditModal.style.display = 'none'; });
+    if (createNewCatBtn) {
+        createNewCatBtn.addEventListener('click', function () {
+            populateCategoryEditor(null, true);
+        });
+    }
+    if (closeCatEditModalBtn) closeCatEditModalBtn.addEventListener('click', closeCategoryMobileEditor);
+    if (cancelCatBtn) {
+        cancelCatBtn.addEventListener('click', function () {
+            if (window.innerWidth <= 959) {
+                closeCategoryMobileEditor();
+            } else {
+                populateCategoryEditor(null, false);
+            }
+        });
+    }
+    if (catEditorWrap) {
+        catEditorWrap.addEventListener('click', function (e) {
+            if (e.target === this) closeCategoryMobileEditor();
+        });
+    }
 
     document.addEventListener('click', function (e) {
         var upBtn = e.target.closest('.rmm-btn-order-up');
@@ -1951,20 +1995,36 @@
 
         var editBtn = e.target.closest('.rmm-edit-cat-btn');
         if (editBtn) {
+            state.pendingDeleteCatId = null;
             var editCatId = parseInt(editBtn.getAttribute('data-id'), 10);
             var found = state.categories.find(function (c) { return c.id == editCatId; });
-            if (found) openCategoryEditModal(found);
+            if (found) populateCategoryEditor(found, true);
             return;
         }
 
         var delBtn = e.target.closest('.rmm-delete-cat-btn');
         if (delBtn) {
-            var delCatId = parseInt(delBtn.getAttribute('data-id'), 10);
-            if (!confirm('آیا از حذف این دسته‌بندی اطمینان دارید؟ غذاهای این دسته بدون دسته‌بندی خواهند شد.')) {
-                return;
-            }
+            state.pendingDeleteCatId = parseInt(delBtn.getAttribute('data-id'), 10);
+            renderCategoryList();
+            return;
+        }
+
+        var cancelDelBtn = e.target.closest('.rmm-cancel-delete-cat-btn');
+        if (cancelDelBtn) {
+            state.pendingDeleteCatId = null;
+            renderCategoryList();
+            return;
+        }
+
+        var confirmDelBtn = e.target.closest('.rmm-confirm-delete-cat-btn');
+        if (confirmDelBtn) {
+            var delCatId = parseInt(confirmDelBtn.getAttribute('data-id'), 10);
+            state.pendingDeleteCatId = null;
             apiRequest('delete-category', 'POST', { id: delCatId }).then(function (res) {
                 if (res && res.success) {
+                    if (state.selectedCategoryId == delCatId) {
+                        state.selectedCategoryId = null;
+                    }
                     showToast('دسته‌بندی با موفقیت حذف شد.', 'success');
                     fetchCategories();
                     fetchProducts();
@@ -2008,7 +2068,9 @@
 
         catImageFileInput.addEventListener('change', function () {
             if (this.files && this.files.length) {
-                uploadCategoryImage(this.files[0]);
+                var file = this.files[0];
+                this.value = '';
+                uploadCategoryImage(file);
             }
         });
     }
@@ -2155,8 +2217,11 @@
                 order: catOrderVal
             }).then(function (res) {
                 if (res && res.success) {
+                    if (res.category && res.category.id) {
+                        state.selectedCategoryId = res.category.id;
+                    }
                     showToast(res.message || 'دسته‌بندی با موفقیت ذخیره شد.', 'success');
-                    catEditModal.style.display = 'none';
+                    closeCategoryMobileEditor();
                     fetchCategories();
                     fetchProducts();
                 } else {
@@ -2332,8 +2397,7 @@
             closeQuickPriceModal();
             closeMobileDrawer();
             closeAllRowDropdowns();
-            if (catEditModal) catEditModal.style.display = 'none';
-            if (catModal) closeCategoryManagerModal();
+            closeCategoryMobileEditor();
             if (branchModal) branchModal.style.display = 'none';
         }
     });
