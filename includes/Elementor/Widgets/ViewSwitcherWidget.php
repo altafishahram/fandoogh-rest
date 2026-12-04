@@ -62,7 +62,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control('grid_label', [
             'label' => __('عنوان حالت شبکه‌ای', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::TEXT,
-            'default' => __('شبکه‌ای', 'fondogh-online-menu'),
+            'default' => '',
+            'placeholder' => __('خالی بگذارید تا ترجمه زبان فعال استفاده شود', 'fondogh-online-menu'),
             'label_block' => true,
         ]);
 
@@ -76,7 +77,8 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control('list_label', [
             'label' => __('عنوان حالت لیستی', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::TEXT,
-            'default' => __('لیستی', 'fondogh-online-menu'),
+            'default' => '',
+            'placeholder' => __('خالی بگذارید تا ترجمه زبان فعال استفاده شود', 'fondogh-online-menu'),
             'label_block' => true,
         ]);
 
@@ -630,8 +632,14 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $settings = $this->get_settings_for_display();
         $target_selector = !empty($settings['target_selector']) ? trim($settings['target_selector']) : '.rmm-menu-widget-wrapper';
         $default_view = (($settings['default_view'] ?? 'grid') === 'list') ? 'list' : 'grid';
-        $grid_label = !empty($settings['grid_label']) ? $settings['grid_label'] : __('شبکه‌ای', 'fondogh-online-menu');
-        $list_label = !empty($settings['list_label']) ? $settings['list_label'] : __('لیستی', 'fondogh-online-menu');
+        $grid_value = trim((string) ($settings['grid_label'] ?? ''));
+        $list_value = trim((string) ($settings['list_label'] ?? ''));
+        $grid_label = ($grid_value !== '' && $grid_value !== 'شبکه‌ای')
+            ? $grid_value
+            : (class_exists('\\RMM\\I18n\\MultiLangManager') ? \\RMM\\I18n\\MultiLangManager::get_ui_string('grid_view') : __('نمایش شبکه‌ای', 'fondogh-online-menu'));
+        $list_label = ($list_value !== '' && $list_value !== 'لیستی')
+            ? $list_value
+            : (class_exists('\\RMM\\I18n\\MultiLangManager') ? \\RMM\\I18n\\MultiLangManager::get_ui_string('list_view') : __('نمایش لیستی', 'fondogh-online-menu'));
         $show_grid_label = ($settings['show_grid_label'] ?? 'yes') === 'yes';
         $show_list_label = ($settings['show_list_label'] ?? 'yes') === 'yes';
         $show_grid_icon = ($settings['show_grid_icon'] ?? 'yes') === 'yes';
