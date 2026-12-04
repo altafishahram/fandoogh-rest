@@ -342,3 +342,21 @@ body.rmm-catsheet-lock {
         transform: none;
     }
 }
+
+/* Category Sheet follows the selected menu language independently of the menu widget. */
+body.rmm-rtl .rmm-catsheet-panel,
+body.rmm-rtl .rmm-catsheet-trigger {
+    direction: rtl;
+    text-align: start;
+}
+
+body.rmm-ltr .rmm-catsheet-panel,
+body.rmm-ltr .rmm-catsheet-trigger {
+    direction: ltr;
+    text-align: start;
+}
+
+body.rmm-rtl .rmm-catsheet-card,
+body.rmm-ltr .rmm-catsheet-card {
+    text-align: center;
+}
