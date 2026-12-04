@@ -325,7 +325,7 @@
     }
 
     document.addEventListener('click', function (e) {
-        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab], .rmm-btn-manage-cats[data-tab]');
+        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab], .rmm-btn-manage-cats[data-tab], #tab-food-order [data-tab]');
         if (tabTrigger) {
             e.preventDefault();
             var tab = tabTrigger.getAttribute('data-tab');
