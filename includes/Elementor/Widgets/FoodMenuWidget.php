@@ -579,6 +579,18 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'food_title_margin',
+            [
+                'label'      => __('فاصله اطراف عنوان غذا', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card .rmm-food-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -620,6 +632,35 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'selector' => '{{WRAPPER}} .rmm-food-card .rmm-food-price, {{WRAPPER}} .rmm-food-card .rmm-food-price .woocommerce-Price-amount',
             
             'global' => [],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'food_price_padding',
+            [
+                'label'      => __('فاصله داخلی کادر قیمت', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card .rmm-food-price' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'food_price_row_gap',
+            [
+                'label'      => __('فاصله بین قیمت و نشان تخفیف', 'fondogh-online-menu'),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range'      => [
+                    'px' => ['min' => 0, 'max' => 30],
+                    'em' => ['min' => 0, 'max' => 2],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .rmm-food-card .rmm-food-price' => 'gap: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-food-card .rmm-card-price-badge-row' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
             ]
         );
 

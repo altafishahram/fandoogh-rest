@@ -1159,3 +1159,99 @@ body.dark-theme .rmm-food-loop-load-more-btn:hover{
     margin: 0;
     -webkit-appearance: none;
 }
+
+/* Responsive product-card content: keep long titles and sale prices inside the card. */
+.rmm-view-list .rmm-card-details {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.rmm-view-list .rmm-food-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.rmm-food-card .rmm-card-price-badge-row {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.rmm-food-card .rmm-food-price {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.rmm-food-card .rmm-food-price .woocommerce-Price-amount,
+.rmm-food-card .rmm-food-price .woocommerce-Price-amount bdi,
+.rmm-food-card .rmm-food-price del,
+.rmm-food-card .rmm-food-price ins {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.rmm-view-list .rmm-card-price-badge-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.rmm-view-list .rmm-card-price-badge-row .rmm-food-price {
+    padding: 3px 6px;
+    gap: 4px;
+    font-size: clamp(11px, 2.8vw, 14px);
+}
+
+/* Follow the active menu language: Persian and Arabic are RTL; other locales are LTR. */
+body.rmm-rtl .rmm-food-card,
+body.rmm-rtl .rmm-food-card .rmm-card-details,
+body.rmm-rtl .rmm-food-card .rmm-food-title,
+body.rmm-rtl .rmm-food-card .rmm-food-desc,
+body.rmm-rtl .rmm-food-card .rmm-food-ingredients,
+body.rmm-rtl .rmm-category-header,
+body.rmm-rtl .rmm-category-nav-wrapper,
+body.rmm-rtl .rmm-cat-pill,
+body.rmm-rtl .rmm-catsheet-panel,
+body.rmm-rtl .rmm-catsheet-trigger,
+body.rmm-rtl .rmm-view-switcher {
+    direction: rtl;
+    text-align: start;
+}
+
+body.rmm-ltr .rmm-food-card,
+body.rmm-ltr .rmm-food-card .rmm-card-details,
+body.rmm-ltr .rmm-food-card .rmm-food-title,
+body.rmm-ltr .rmm-food-card .rmm-food-desc,
+body.rmm-ltr .rmm-food-card .rmm-food-ingredients,
+body.rmm-ltr .rmm-category-header,
+body.rmm-ltr .rmm-category-nav-wrapper,
+body.rmm-ltr .rmm-cat-pill,
+body.rmm-ltr .rmm-catsheet-panel,
+body.rmm-ltr .rmm-catsheet-trigger,
+body.rmm-ltr .rmm-view-switcher {
+    direction: ltr;
+    text-align: start;
+}
+
+body.rmm-rtl .rmm-card-price-badge-row {
+    direction: rtl;
+}
+
+body.rmm-ltr .rmm-card-price-badge-row {
+    direction: ltr;
+}
+
+body.rmm-rtl .rmm-catsheet-card,
+body.rmm-ltr .rmm-catsheet-card {
+    text-align: center;
+}
