@@ -3480,3 +3480,126 @@ body.rmm-portal-body {
         padding-inline: 0;
     }
 }
+
+
+/* Category-scoped food priority manager */
+.rmm-food-priority-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid var(--rmm-card-border);
+    border-radius: 14px;
+    background: var(--rmm-card-bg);
+}
+.rmm-food-priority-toolbar .rmm-form-group {
+    flex: 1 1 320px;
+    max-width: 520px;
+    margin: 0;
+}
+.rmm-food-priority-toolbar select {
+    width: 100%;
+    min-height: 42px;
+}
+.rmm-food-priority-panel {
+    padding: 18px;
+    border: 1px solid var(--rmm-card-border);
+    border-radius: 16px;
+    background: var(--rmm-card-bg);
+    box-shadow: var(--rmm-glass-shadow);
+}
+.rmm-food-priority-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+}
+.rmm-food-priority-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--rmm-card-border);
+    border-radius: 12px;
+    background: var(--rmm-card-bg);
+}
+.rmm-food-priority-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.rmm-food-priority-controls .rmm-btn-order-move {
+    width: 30px;
+    height: 26px;
+}
+.rmm-food-priority-number {
+    color: var(--rmm-primary);
+    font-size: 12px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+.rmm-food-priority-info {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+}
+.rmm-food-priority-thumb {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: var(--rmm-bg-tertiary);
+}
+.rmm-food-priority-name {
+    overflow: hidden;
+    color: var(--rmm-text);
+    font-size: 13px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.rmm-food-priority-rank {
+    color: var(--rmm-text-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+@media (max-width: 959px) {
+    .rmm-food-priority-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 14px;
+    }
+    .rmm-food-priority-toolbar .rmm-form-group {
+        max-width: none;
+    }
+    .rmm-food-priority-toolbar > button {
+        width: 100%;
+        min-height: 42px;
+    }
+    .rmm-food-priority-panel {
+        padding: 14px;
+    }
+    .rmm-food-priority-item {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 9px;
+        padding: 9px;
+    }
+    .rmm-food-priority-controls .rmm-btn-order-move {
+        width: 28px;
+        height: 24px;
+    }
+    .rmm-food-priority-thumb {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+    }
+    .rmm-food-priority-rank {
+        display: none;
+    }
+}
