@@ -835,7 +835,7 @@ class FoodLoopWidget extends Widget_Base {
             if (class_exists('\RMM\Menu\FoodOrder')) {
                 $all_products = \RMM\Menu\FoodOrder::sort_products($all_products, $priority_category_id);
             }
-            $max_pages = max(1, (int) ceil(count($all_products) / $per_page));
+            $max_pages = min(50, max(1, (int) ceil(count($all_products) / $per_page)));
             $products = array_slice($all_products, 0, $per_page);
         } else {
             $results = function_exists('wc_get_products') ? wc_get_products($args) : null;
@@ -1012,7 +1012,7 @@ class FoodLoopWidget extends Widget_Base {
             if (class_exists('\RMM\Menu\FoodOrder')) {
                 $all_products = \RMM\Menu\FoodOrder::sort_products($all_products, $priority_category_id);
             }
-            $max_pages = max(1, (int) ceil(count($all_products) / $per_page));
+            $max_pages = min(50, max(1, (int) ceil(count($all_products) / $per_page)));
             $products = array_slice($all_products, ($page - 1) * $per_page, $per_page);
             $branch_inventory = [];
             if ($branch_id && class_exists('\RMM\Branches\InventoryRepository') && !empty($products)) {
