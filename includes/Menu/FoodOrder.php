@@ -141,7 +141,12 @@ class FoodOrder {
             return;
         }
 
-        foreach ((array) $terms as $term_id) {
+        $assigned_term_ids = wp_get_object_terms($object_id, 'product_cat', ['fields' => 'ids']);
+        if (is_wp_error($assigned_term_ids) || empty($assigned_term_ids)) {
+            return;
+        }
+
+        foreach ((array) $assigned_term_ids as $term_id) {
             $term_id = absint($term_id);
             if (!$term_id || !term_exists($term_id, 'product_cat')) {
                 continue;
