@@ -260,7 +260,7 @@ class RestApiController {
      * @return array
      */
     private function add_branch_order_query_filter(array $args, $branch_id) {
-        $order_util = '\\Automattic\\WooCommerce\\Utilities\\OrderUtil';
+        $order_util = '\Automattic\WooCommerce\Utilities\OrderUtil';
         $hpos_enabled = class_exists($order_util)
             && method_exists($order_util, 'custom_orders_table_usage_is_enabled')
             && call_user_func([$order_util, 'custom_orders_table_usage_is_enabled']);
@@ -867,10 +867,10 @@ class RestApiController {
     public function get_category_foods(\WP_REST_Request $request) {
         $category_id = absint($request->get_param('category_id'));
         if (!$category_id || !term_exists($category_id, 'product_cat')) {
-            return new \\WP_Error('rmm_invalid_category', __('دسته‌بندی انتخاب‌شده معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
+            return new \WP_Error('rmm_invalid_category', __('دسته‌بندی انتخاب‌شده معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
         }
 
-        $product_ids = \\RMM\\Menu\\FoodOrder::get_ordered_product_ids($category_id);
+        $product_ids = \RMM\Menu\FoodOrder::get_ordered_product_ids($category_id);
         $items = [];
         foreach ($product_ids as $product_id) {
             $product = wc_get_product($product_id);
@@ -881,7 +881,7 @@ class RestApiController {
                 'id'       => absint($product_id),
                 'name'     => $product->get_name(),
                 'image'    => wp_get_attachment_image_url($product->get_image_id(), 'thumbnail') ?: wc_placeholder_img_src(),
-                'priority' => absint(get_post_meta($product_id, \\RMM\\Menu\\FoodOrder::meta_key($category_id), true)),
+                'priority' => absint(get_post_meta($product_id, \RMM\Menu\FoodOrder::meta_key($category_id), true)),
             ];
         }
 
@@ -895,15 +895,15 @@ class RestApiController {
     /**
      * Save the complete priority order for a single category.
      */
-    public function reorder_foods(\\WP_REST_Request $request) {
+    public function reorder_foods(\WP_REST_Request $request) {
         $category_id = absint($request->get_param('category_id'));
         $product_ids = $request->get_param('product_ids');
 
         if (!$category_id || !term_exists($category_id, 'product_cat') || !is_array($product_ids)) {
-            return new \\WP_Error('rmm_invalid_food_order', __('اطلاعات اولویت‌بندی غذاها معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
+            return new \WP_Error('rmm_invalid_food_order', __('اطلاعات اولویت‌بندی غذاها معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
         }
 
-        $expected_ids = \\RMM\\Menu\\FoodOrder::get_ordered_product_ids($category_id);
+        $expected_ids = \RMM\Menu\FoodOrder::get_ordered_product_ids($category_id);
         $clean_ids = [];
         foreach ($product_ids as $product_id) {
             $product_id = absint($product_id);
@@ -917,21 +917,21 @@ class RestApiController {
         sort($expected_sorted);
         sort($submitted_sorted);
         if (empty($expected_ids) || $expected_sorted !== $submitted_sorted) {
-            return new \\WP_Error('rmm_food_order_mismatch', __('فهرست غذاهای این دسته تغییر کرده است. صفحه را تازه‌سازی و دوباره تلاش کنید.', 'fondogh-online-menu'), ['status' => 409]);
+            return new \WP_Error('rmm_food_order_mismatch', __('فهرست غذاهای این دسته تغییر کرده است. صفحه را تازه‌سازی و دوباره تلاش کنید.', 'fondogh-online-menu'), ['status' => 409]);
         }
 
-        \\RMM\\Menu\\FoodOrder::save_category_order($category_id, $clean_ids);
+        \RMM\Menu\FoodOrder::save_category_order($category_id, $clean_ids);
         return rest_ensure_response([
             'success'  => true,
             'message'  => __('اولویت نمایش غذاهای این دسته ذخیره شد.', 'fondogh-online-menu'),
-            'products' => $this->get_category_foods(new \\WP_REST_Request('GET', '/rmm/v1/portal/category-foods', ['category_id' => $category_id]))->get_data()['products'] ?? [],
+            'products' => $this->get_category_foods(new \WP_REST_Request('GET', '/rmm/v1/portal/category-foods', ['category_id' => $category_id]))->get_data()['products'] ?? [],
         ]);
     }
 
     /**
      * Reorder Product Categories (Save Priority List)
      */
-    public function reorder_categories(\\WP_REST_Request $request) {
+    public function reorder_categories(\WP_REST_Request $request) {
         $category_ids = $request->get_param('category_ids');
         if (!is_array($category_ids)) {
             return new \WP_Error('rmm_invalid_data', __('اطلاعات دسته‌بندی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
