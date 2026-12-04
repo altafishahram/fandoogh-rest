@@ -2471,6 +2471,9 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         $c_id = $cat->term_id;
                         if (empty($products_by_cat[$c_id])) continue;
                         $cat_foods = $products_by_cat[$c_id];
+                        if (class_exists('\RMM\Menu\FoodOrder')) {
+                            $cat_foods = \RMM\Menu\FoodOrder::sort_products($cat_foods, $c_id);
+                        }
 
                         $cat_name = $cat->name;
                         if (class_exists('\RMM\I18n\MultiLangManager') && $active_lang !== 'fa') {

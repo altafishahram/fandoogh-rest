@@ -291,7 +291,7 @@
     // 4. Unified Tab Navigation (Desktop Sidebar + Mobile Bottom Nav + Mobile Drawer)
     function switchTab(tab) {
         if (!tab) return;
-        if (tab === 'categories') {
+        if (tab === 'categories' || tab === 'food-order') {
             if (!config.can_manage_categories) return;
         }
         var target = document.getElementById('tab-' + tab);
@@ -314,11 +314,18 @@
             renderCategoryList();
             syncDefaultCategoryInspector();
             fetchCategories();
+        } else if (tab === 'food-order' && config.can_manage_categories) {
+            fetchCategories().then(function (categories) {
+                if (foodPriorityCategorySelect && !foodPriorityCategorySelect.value && categories && categories.length) {
+                    foodPriorityCategorySelect.value = String(categories[0].id);
+                }
+                fetchFoodPriorityProducts();
+            });
         }
     }
 
     document.addEventListener('click', function (e) {
-        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab], .rmm-btn-manage-cats[data-tab]');
+        var tabTrigger = e.target.closest('.rmm-side-btn[data-tab], .rmm-portal-nav .rmm-tab-btn[data-tab], .rmm-drawer-item[data-tab], .rmm-btn-manage-cats[data-tab], #tab-food-order [data-tab]');
         if (tabTrigger) {
             e.preventDefault();
             var tab = tabTrigger.getAttribute('data-tab');
@@ -1181,8 +1188,8 @@
     var categorySelect = document.getElementById('rmm-food-form-category');
 
     function fetchCategories() {
-        if (!config.can_view_catalog) return;
-        apiRequest('categories', 'GET').then(function (res) {
+        if (!config.can_view_catalog) return Promise.resolve([]);
+        return apiRequest('categories', 'GET').then(function (res) {
             if (res && res.success && res.categories) {
                 state.categories = res.categories;
 
@@ -1194,12 +1201,26 @@
                     categorySelect.innerHTML = html;
                 }
 
+                if (foodPriorityCategorySelect) {
+                    var selectedPriorityCategory = foodPriorityCategorySelect.value;
+                    var priorityOptions = '<option value="">-- انتخاب دسته‌بندی --</option>';
+                    res.categories.forEach(function (cat) {
+                        priorityOptions += '<option value="' + escapeHtml(cat.id) + '">' + escapeHtml(cat.name) + '</option>';
+                    });
+                    foodPriorityCategorySelect.innerHTML = priorityOptions;
+                    if (selectedPriorityCategory && res.categories.some(function (cat) { return String(cat.id) === String(selectedPriorityCategory); })) {
+                        foodPriorityCategorySelect.value = selectedPriorityCategory;
+                    }
+                }
+
                 renderCategoryChips();
                 if (state.activeTab === 'categories') {
                     renderCategoryList();
                     syncDefaultCategoryInspector();
                 }
+                return res.categories;
             }
+            return [];
         });
     }
 
@@ -1763,6 +1784,112 @@
     var catsTotalPill = document.getElementById('rmm-cats-total-pill');
     var catForm = document.getElementById('rmm-category-form');
     var catAiTranslateBtn = document.getElementById('rmm-cat-ai-translate-btn');
+
+    // Category-specific food ordering
+    var foodPriorityCategorySelect = document.getElementById('rmm-food-priority-category');
+    var foodPriorityList = document.getElementById('rmm-food-priority-list');
+    var foodPriorityCount = document.getElementById('rmm-food-priority-count');
+    var saveFoodPriorityBtn = document.getElementById('rmm-save-food-priority-btn');
+    var foodPriorityProducts = [];
+
+    function renderFoodPriorityProducts() {
+        if (!foodPriorityList) return;
+        if (foodPriorityCount) {
+            foodPriorityCount.textContent = foodPriorityProducts.length.toLocaleString('fa-IR') + ' غذا';
+        }
+        if (!foodPriorityProducts.length) {
+            foodPriorityList.innerHTML = '<div class="rmm-loading-state">در این دسته هنوز غذایی ثبت نشده است.</div>';
+            if (saveFoodPriorityBtn) saveFoodPriorityBtn.disabled = true;
+            return;
+        }
+
+        var html = '';
+        foodPriorityProducts.forEach(function (food, index) {
+            html += '<div class="rmm-food-priority-item" data-id="' + escapeHtml(food.id) + '">' +
+                '<div class="rmm-food-priority-controls">' +
+                    '<button type="button" class="rmm-btn-order-move rmm-food-priority-up" data-id="' + escapeHtml(food.id) + '" title="انتقال به بالا" ' + (index === 0 ? 'disabled' : '') + '>▲</button>' +
+                    '<span class="rmm-food-priority-number">' + (index + 1).toLocaleString('fa-IR') + '</span>' +
+                    '<button type="button" class="rmm-btn-order-move rmm-food-priority-down" data-id="' + escapeHtml(food.id) + '" title="انتقال به پایین" ' + (index === foodPriorityProducts.length - 1 ? 'disabled' : '') + '>▼</button>' +
+                '</div>' +
+                '<div class="rmm-food-priority-info">' +
+                    '<img class="rmm-food-priority-thumb" src="' + escapeHtml(food.image || '') + '" alt="" loading="lazy">' +
+                    '<span class="rmm-food-priority-name">' + escapeHtml(food.name) + '</span>' +
+                '</div>' +
+                '<span class="rmm-food-priority-rank">اولویت ' + (index + 1).toLocaleString('fa-IR') + '</span>' +
+            '</div>';
+        });
+        foodPriorityList.innerHTML = html;
+        if (saveFoodPriorityBtn) saveFoodPriorityBtn.disabled = false;
+    }
+
+    function fetchFoodPriorityProducts() {
+        if (!foodPriorityCategorySelect || !foodPriorityList) return;
+        var categoryId = parseInt(foodPriorityCategorySelect.value, 10) || 0;
+        if (!categoryId) {
+            foodPriorityProducts = [];
+            renderFoodPriorityProducts();
+            foodPriorityList.innerHTML = '<div class="rmm-loading-state">برای مشاهده غذاها، یک دسته‌بندی انتخاب کنید.</div>';
+            return;
+        }
+
+        foodPriorityList.innerHTML = '<div class="rmm-loading-state">در حال بارگذاری غذاهای دسته...</div>';
+        if (saveFoodPriorityBtn) saveFoodPriorityBtn.disabled = true;
+        apiRequest('category-foods', 'GET', { category_id: categoryId }).then(function (res) {
+            if (parseInt(foodPriorityCategorySelect.value, 10) !== categoryId) return;
+            if (res && res.success && Array.isArray(res.products)) {
+                foodPriorityProducts = res.products;
+                renderFoodPriorityProducts();
+            } else {
+                foodPriorityProducts = [];
+                foodPriorityList.innerHTML = '<div class="rmm-loading-state">دریافت فهرست غذاها با خطا مواجه شد.</div>';
+            }
+        });
+    }
+
+    function moveFoodPriorityProduct(productId, direction) {
+        var index = foodPriorityProducts.findIndex(function (food) { return String(food.id) === String(productId); });
+        var nextIndex = index + direction;
+        if (index < 0 || nextIndex < 0 || nextIndex >= foodPriorityProducts.length) return;
+        var moved = foodPriorityProducts.splice(index, 1)[0];
+        foodPriorityProducts.splice(nextIndex, 0, moved);
+        renderFoodPriorityProducts();
+    }
+
+    if (foodPriorityCategorySelect) {
+        foodPriorityCategorySelect.addEventListener('change', fetchFoodPriorityProducts);
+    }
+    if (foodPriorityList) {
+        foodPriorityList.addEventListener('click', function (event) {
+            var up = event.target.closest('.rmm-food-priority-up[data-id]');
+            var down = event.target.closest('.rmm-food-priority-down[data-id]');
+            if (up) moveFoodPriorityProduct(up.getAttribute('data-id'), -1);
+            if (down) moveFoodPriorityProduct(down.getAttribute('data-id'), 1);
+        });
+    }
+    if (saveFoodPriorityBtn) {
+        saveFoodPriorityBtn.addEventListener('click', function () {
+            var categoryId = parseInt(foodPriorityCategorySelect ? foodPriorityCategorySelect.value : 0, 10) || 0;
+            if (!categoryId || !foodPriorityProducts.length) return;
+            saveFoodPriorityBtn.disabled = true;
+            apiRequest('reorder-foods', 'POST', {
+                category_id: categoryId,
+                product_ids: foodPriorityProducts.map(function (food) { return food.id; })
+            }).then(function (res) {
+                if (res && res.success) {
+                    showToast(res.message || 'اولویت غذاهای این دسته ذخیره شد.', 'success');
+                    if (Array.isArray(res.products)) {
+                        foodPriorityProducts = res.products;
+                        renderFoodPriorityProducts();
+                    }
+                } else {
+                    showToast((res && res.message) ? res.message : 'ذخیره اولویت غذاها با خطا مواجه شد.', 'error');
+                    fetchFoodPriorityProducts();
+                }
+            }).finally(function () {
+                if (saveFoodPriorityBtn) saveFoodPriorityBtn.disabled = false;
+            });
+        });
+    }
 
     var catImageDropzone = document.getElementById('rmm-cat-image-dropzone');
     var catImageFileInput = document.getElementById('rmm-cat-image-file-input');

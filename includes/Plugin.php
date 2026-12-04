@@ -74,6 +74,9 @@ class Plugin {
         if (class_exists('RMM\Menu\FoodMeta')) {
             $this->modules['food_meta'] = new Menu\FoodMeta();
         }
+        if (class_exists('RMM\Menu\FoodOrder')) {
+            $this->modules['food_order'] = new Menu\FoodOrder();
+        }
         if (class_exists('RMM\Menu\ModifiersEngine')) {
             $this->modules['modifiers'] = new Menu\ModifiersEngine();
         }

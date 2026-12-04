@@ -812,13 +812,36 @@ class FoodLoopWidget extends Widget_Base {
             }
         }
 
+        $priority_category_id = 0;
+        if (!empty($cat_val)) {
+            $priority_term = is_numeric($cat_val)
+                ? get_term(absint($cat_val), 'product_cat')
+                : get_term_by('slug', sanitize_title($cat_val), 'product_cat');
+            if ($priority_term && !is_wp_error($priority_term)) {
+                $priority_category_id = absint($priority_term->term_id);
+            }
+        }
+
         if (($settings['only_in_stock'] ?? 'no') === 'yes') {
             $args['stock_status'] = 'instock';
         }
 
-        $results = function_exists('wc_get_products') ? wc_get_products($args) : null;
-        $products = ($results && is_object($results) && isset($results->products)) ? $results->products : [];
-        $max_pages = ($results && is_object($results) && isset($results->max_num_pages)) ? $results->max_num_pages : 1;
+        if ($priority_category_id) {
+            // Category-specific priorities must be applied before pagination.
+            $args['limit'] = -1;
+            $args['paginate'] = false;
+            $all_products = function_exists('wc_get_products') ? wc_get_products($args) : [];
+            $all_products = is_array($all_products) ? $all_products : [];
+            if (class_exists('\RMM\Menu\FoodOrder')) {
+                $all_products = \RMM\Menu\FoodOrder::sort_products($all_products, $priority_category_id);
+            }
+            $max_pages = min(50, max(1, (int) ceil(count($all_products) / $per_page)));
+            $products = array_slice($all_products, 0, $per_page);
+        } else {
+            $results = function_exists('wc_get_products') ? wc_get_products($args) : null;
+            $products = ($results && is_object($results) && isset($results->products)) ? $results->products : [];
+            $max_pages = ($results && is_object($results) && isset($results->max_num_pages)) ? $results->max_num_pages : 1;
+        }
 
         $branch_id = class_exists('\RMM\Branches\BranchContext') ? \RMM\Branches\BranchContext::get_active_branch_id() : 0;
         $branch_inventory = [];
@@ -956,6 +979,16 @@ class FoodLoopWidget extends Widget_Base {
             }
         }
 
+        $priority_category_id = 0;
+        if (!empty($category)) {
+            $priority_term = is_numeric($category)
+                ? get_term(absint($category), 'product_cat')
+                : get_term_by('slug', sanitize_title($category), 'product_cat');
+            if ($priority_term && !is_wp_error($priority_term)) {
+                $priority_category_id = absint($priority_term->term_id);
+            }
+        }
+
         if ($only_in_stock) {
             $args['stock_status'] = 'instock';
         }
@@ -969,6 +1002,38 @@ class FoodLoopWidget extends Widget_Base {
         ];
 
         $html = '';
+
+        if ($priority_category_id) {
+            // Fetch and sort the full category set before slicing the requested page.
+            $args['limit'] = -1;
+            $args['paginate'] = false;
+            $all_products = function_exists('wc_get_products') ? wc_get_products($args) : [];
+            $all_products = is_array($all_products) ? $all_products : [];
+            if (class_exists('\RMM\Menu\FoodOrder')) {
+                $all_products = \RMM\Menu\FoodOrder::sort_products($all_products, $priority_category_id);
+            }
+            $max_pages = min(50, max(1, (int) ceil(count($all_products) / $per_page)));
+            $products = array_slice($all_products, ($page - 1) * $per_page, $per_page);
+            $branch_inventory = [];
+            if ($branch_id && class_exists('\RMM\Branches\InventoryRepository') && !empty($products)) {
+                $product_ids = array_map(function ($product) { return $product->get_id(); }, $products);
+                $branch_inventory = \RMM\Branches\InventoryRepository::get_bulk_branch_inventory($branch_id, $product_ids);
+            }
+
+            ob_start();
+            foreach ($products as $product) {
+                self::render_card_html($product, $render_settings, $branch_id, $branch_inventory);
+            }
+            $html = ob_get_clean();
+
+            wp_send_json_success([
+                'html'      => $html,
+                'has_more'  => (trim($html) !== '' && $page < $max_pages),
+                'page'      => $page,
+                'max_pages' => $max_pages,
+            ]);
+        }
+
         $current_page = $page;
         $max_pages = 1;
         $attempts = 0;
