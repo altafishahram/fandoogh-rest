@@ -71,7 +71,7 @@ class CategorySheetWidget extends Widget_Base {
                 'label'       => __('متن دکمه', 'fondogh-online-menu'),
                 'type'        => Controls_Manager::TEXT,
                 'default'     => '',
-            'placeholder' => __('خالی بگذارید تا عنوان بر اساس زبان فعال نمایش داده شود', 'fondogh-online-menu'),
+                'placeholder' => __('خالی بگذارید تا عنوان بر اساس زبان فعال نمایش داده شود', 'fondogh-online-menu'),
                 'label_block' => true,
             ]
         );
@@ -168,7 +168,8 @@ class CategorySheetWidget extends Widget_Base {
             [
                 'label'       => __('عنوان شیت', 'fondogh-online-menu'),
                 'type'        => Controls_Manager::TEXT,
-                'default'     => __('دسته‌بندی‌ها', 'fondogh-online-menu'),
+                'default'     => '',
+                'placeholder' => __('خالی بگذارید تا عنوان بر اساس زبان فعال نمایش داده شود', 'fondogh-online-menu'),
                 'label_block' => true,
             ]
         );
@@ -1057,8 +1058,10 @@ class CategorySheetWidget extends Widget_Base {
         $uid             = 'rmm-catsheet-' . $this->get_id();
         $title_id        = $uid . '-title';
         $position        = !empty($settings['trigger_position']) ? $settings['trigger_position'] : 'inline';
-        $trigger_label   = !empty($settings['trigger_text']) ? $settings['trigger_text'] : \RMM\I18n\MultiLangManager::get_ui_string('categories_title', $active_lang);
-        $sheet_title     = !empty($settings['sheet_title']) ? $settings['sheet_title'] : \RMM\I18n\MultiLangManager::get_ui_string('categories_title', $active_lang);
+        $trigger_value   = trim((string) ($settings['trigger_text'] ?? ''));
+        $trigger_label   = ($trigger_value !== '' && $trigger_value !== 'دسته‌بندی‌ها') ? $trigger_value : \RMM\I18n\MultiLangManager::get_ui_string('categories_title', $active_lang);
+        $sheet_value     = trim((string) ($settings['sheet_title'] ?? ''));
+        $sheet_title     = ($sheet_value !== '' && $sheet_value !== 'دسته‌بندی‌ها') ? $sheet_value : \RMM\I18n\MultiLangManager::get_ui_string('categories_title', $active_lang);
         $show_title      = ($settings['show_sheet_title'] === 'yes');
         $show_secondary  = ($settings['show_secondary_label'] === 'yes');
         $close_on_select = ($settings['close_on_select'] === 'yes');
