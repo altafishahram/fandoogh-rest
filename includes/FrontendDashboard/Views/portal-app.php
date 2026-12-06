@@ -1146,6 +1146,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             <option value="global"><?php _e('پیروی از تنظیمات سراسری افزونه', 'fondogh-online-menu'); ?></option>
                             <option value="online_delivery"><?php _e('سفارش آنلاین و بیرون‌بر', 'fondogh-online-menu'); ?></option>
                             <option value="dine_in"><?php _e('سفارش سر میز با QR Code', 'fondogh-online-menu'); ?></option>
+                            <option value="counter_pickup"><?php _e('سفارش حضوری با پرداخت آنلاین و دریافت از کانتر', 'fondogh-online-menu'); ?></option>
                             <option value="view_only"><?php _e('کاتالوگ و فقط مشاهده منو (بدون سفارش)', 'fondogh-online-menu'); ?></option>
                         </select>
                     </div>
