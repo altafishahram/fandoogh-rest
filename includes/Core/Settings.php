@@ -118,7 +118,7 @@ class Settings {
 
     public function sanitize_settings($input) {
         $clean = [];
-        $clean['operation_mode']     = in_array($input['operation_mode'] ?? '', ['view_only', 'dine_in', 'online_delivery']) ? $input['operation_mode'] : 'online_delivery';
+        $clean['operation_mode']     = in_array($input['operation_mode'] ?? '', ['view_only', 'dine_in', 'online_delivery', 'counter_pickup'], true) ? $input['operation_mode'] : 'online_delivery';
         $clean['catalog_hide_price'] = isset($input['catalog_hide_price']) && $input['catalog_hide_price'] === 'yes' ? 'yes' : 'no';
         $clean['catalog_action_btn'] = sanitize_text_field($input['catalog_action_btn'] ?? 'whatsapp');
         $clean['whatsapp_number']    = preg_replace('/[^0-9]/', '', $input['whatsapp_number'] ?? '');
@@ -225,6 +225,12 @@ class Settings {
                                             <input type="radio" name="rmm_settings[operation_mode]" value="dine_in" <?php checked($mode, 'dine_in'); ?>>
                                             <strong><?php _e('سفارش حضوری سر میز با QR Code (Dine-in Table Ordering)', 'fondogh-online-menu'); ?></strong>
                                             <p class="description rmm-admin-inline-d10a493d"><?php _e('سفارش مستقیم سر میز؛ حذف فیلدهای آدرس پستی در تسویه‌حساب و ثبت خودکار شماره میز در سفارش.', 'fondogh-online-menu'); ?></p>
+                                        </label>
+
+                                        <label class="rmm-admin-inline-accceaef">
+                                            <input type="radio" name="rmm_settings[operation_mode]" value="counter_pickup" <?php checked($mode, 'counter_pickup'); ?>>
+                                            <strong><?php _e('سفارش حضوری با پرداخت آنلاین و دریافت از کانتر', 'fondogh-online-menu'); ?></strong>
+                                            <p class="description rmm-admin-inline-d10a493d"><?php _e('ورود اجباری مشتری با حساب کاربری، دریافت نام و تلفن از حساب، حذف نشانی ارسال و پرداخت فقط از طریق درگاه‌های آنلاین.', 'fondogh-online-menu'); ?></p>
                                         </label>
 
                                         <label class="rmm-admin-inline-306f7259">

@@ -501,7 +501,9 @@
         orders.forEach(function (order) {
             var typeBadge = (order.order_type === 'dine_in')
                 ? '<span class="rmm-order-type-badge rmm-type-dine_in">🍽️ میز ' + escapeHtml(order.table_number || '-') + '</span>'
-                : '<span class="rmm-order-type-badge rmm-type-delivery">🛵 بیرون‌بر</span>';
+                : (order.order_type === 'counter_pickup')
+                    ? '<span class="rmm-order-type-badge rmm-type-counter_pickup">🏪 دریافت از کانتر</span>'
+                    : '<span class="rmm-order-type-badge rmm-type-delivery">🛵 بیرون‌بر</span>';
 
             var itemsHtml = '';
             order.items.forEach(function (it) {
