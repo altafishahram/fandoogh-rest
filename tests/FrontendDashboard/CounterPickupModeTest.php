@@ -23,7 +23,7 @@ class CounterPickupModeTest extends TestCase {
 
         $this->assertStringContainsString("wc_get_page_permalink('myaccount')", $source);
         $this->assertStringContainsString("woocommerce_login_redirect", $source);
-        $this->assertStringContainsString("get_user_meta($user_id, 'billing_phone', true)", $source);
+        $this->assertStringContainsString("get_user_meta(\$user_id, 'billing_phone', true)", $source);
         $this->assertStringContainsString("rmm_counter_pickup_login_required", $source);
         $this->assertStringContainsString("woocommerce_store_api_checkout_update_order_from_request", $source);
     }
@@ -35,7 +35,7 @@ class CounterPickupModeTest extends TestCase {
         $this->assertStringContainsString("'bacs'", $source);
         $this->assertStringContainsString("'cheque'", $source);
         $this->assertStringContainsString("rmm_counter_pickup_excluded_payment_gateways", $source);
-        $this->assertStringContainsString("unset($gateways[$gateway_id])", $source);
+        $this->assertStringContainsString("unset(\$gateways[\$gateway_id])", $source);
     }
 
     public function test_counter_pickup_orders_are_explicit_and_unpaid_orders_do_not_reach_kitchen() {
@@ -45,7 +45,7 @@ class CounterPickupModeTest extends TestCase {
         $receipt = $this->source('includes/FrontendDashboard/Views/thermal-receipt.php');
 
         $this->assertStringContainsString("update_meta_data('_rmm_order_type', self::ORDER_TYPE)", $mode);
-        $this->assertStringContainsString("if ($order_type === 'counter_pickup' && !$order->is_paid())", $api);
+        $this->assertStringContainsString("if (\$order_type === 'counter_pickup' && !\$order->is_paid())", $api);
         $this->assertStringContainsString("order.order_type === 'counter_pickup'", $portal);
         $this->assertStringContainsString("دریافت از کانتر - پرداخت آنلاین", $receipt);
     }
