@@ -1687,6 +1687,11 @@ body.rmm-portal-body {
     color: var(--rmm-warning);
 }
 
+.rmm-type-counter_pickup {
+    background: var(--rmm-success-bg);
+    color: var(--rmm-success);
+}
+
 .rmm-card-items {
     border-top: 1px dashed var(--rmm-card-border);
     border-bottom: 1px dashed var(--rmm-card-border);
