@@ -53,6 +53,10 @@ class CounterPickupMode {
             $account_url = wp_login_url($checkout_url);
         }
 
+        $account_url = add_query_arg([
+            'redirect'    => $checkout_url,
+            'redirect_to' => $checkout_url,
+        ], $account_url);
         wp_safe_redirect($account_url);
         exit;
     }
@@ -116,7 +120,8 @@ class CounterPickupMode {
             $first = get_user_meta($user_id, 'billing_first_name', true);
             $last  = get_user_meta($user_id, 'billing_last_name', true);
             $name  = trim($first . ' ' . $last);
-            return $name !== '' ? $name : (get_userdata($user_id)->display_name ?? $value);
+            $user = get_userdata($user_id);
+            return $name !== '' ? $name : ($user ? $user->display_name : $value);
         }
 
         if ($input === 'billing_phone') {
