@@ -1116,6 +1116,10 @@ class RestApiController {
         $address      = sanitize_textarea_field($request->get_param('address'));
         $hours        = sanitize_text_field($request->get_param('hours'));
         $mode         = sanitize_key($request->get_param('mode') ?: 'global');
+        $allowed_modes = ['global', 'online_delivery', 'dine_in', 'counter_pickup', 'view_only'];
+        if (!in_array($mode, $allowed_modes, true)) {
+            return new \WP_Error('rmm_invalid_branch_mode', __('حالت کاری انتخاب‌شده برای شعبه معتبر نیست.', 'fondogh-online-menu'), ['status' => 400]);
+        }
         $is_open      = ($request->get_param('is_open') === '0' || $request->get_param('is_open') === false) ? '0' : '1';
         $min_order    = floatval($request->get_param('min_order') ?? 0);
         $tables_count = absint($request->get_param('tables_count') ?? 10);
