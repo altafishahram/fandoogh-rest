@@ -37,6 +37,10 @@ class CounterPickupMode {
         return \RMM\OperationModes\ModeManager::get_current_mode() === self::ORDER_TYPE;
     }
 
+    private function is_checkout_page() {
+        return function_exists('is_checkout') && is_checkout();
+    }
+
     /**
      * Keep checkout behind the site's existing WooCommerce account/login page.
      */
@@ -302,7 +306,7 @@ class CounterPickupMode {
     }
 
     public function relax_default_address_fields($fields) {
-        if (!self::is_active()) {
+        if (!self::is_active() || !$this->is_checkout_page()) {
             return $fields;
         }
 
@@ -317,7 +321,7 @@ class CounterPickupMode {
     }
 
     public function relax_country_locale($locale) {
-        if (!self::is_active() || !is_array($locale)) {
+        if (!self::is_active() || !$this->is_checkout_page() || !is_array($locale)) {
             return $locale;
         }
 
