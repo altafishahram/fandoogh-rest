@@ -11,11 +11,16 @@ class CounterPickupModeTest extends TestCase {
     public function test_counter_pickup_is_available_as_global_and_branch_mode() {
         $settings = $this->source('includes/Core/Settings.php');
         $branches = $this->source('includes/Branches/BranchTaxonomy.php');
+        $portal = $this->source('includes/FrontendDashboard/Views/portal-app.php');
+        $api = $this->source('includes/FrontendDashboard/RestApiController.php');
 
         $this->assertStringContainsString("'counter_pickup'", $settings);
         $this->assertStringContainsString("value=\"counter_pickup\"", $settings);
         $this->assertStringContainsString("'counter_pickup'", $branches);
         $this->assertStringContainsString("value=\"counter_pickup\"", $branches);
+        $this->assertStringContainsString("value=\"counter_pickup\"", $portal);
+        $this->assertStringContainsString("'counter_pickup'", $api);
+        $this->assertStringContainsString("rmm_invalid_branch_mode", $api);
     }
 
     public function test_counter_pickup_requires_existing_customer_authentication_and_profile() {
