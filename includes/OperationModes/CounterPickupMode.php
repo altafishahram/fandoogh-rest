@@ -20,6 +20,8 @@ class CounterPickupMode {
         add_action('template_redirect', [$this, 'redirect_guest_to_account'], 5);
         add_filter('woocommerce_login_redirect', [$this, 'restore_checkout_after_login'], 20, 2);
         add_filter('woocommerce_checkout_fields', [$this, 'filter_checkout_fields'], 30);
+        add_filter('woocommerce_cart_needs_shipping', [$this, 'disable_shipping'], 100);
+        add_filter('woocommerce_cart_needs_shipping_address', [$this, 'disable_shipping'], 100);
         add_filter('woocommerce_checkout_get_value', [$this, 'prefill_checkout_value'], 20, 2);
         add_filter('woocommerce_available_payment_gateways', [$this, 'filter_payment_gateways'], 100);
         add_action('woocommerce_checkout_process', [$this, 'validate_customer_profile']);
@@ -79,6 +81,10 @@ class CounterPickupMode {
      * Show only the customer's name and phone in classic checkout.
      * Email and saved billing details are copied from the account for gateways.
      */
+    public function disable_shipping($needs_shipping) {
+        return self::is_active() ? false : $needs_shipping;
+    }
+
     public function filter_checkout_fields($fields) {
         if (!self::is_active() || !is_user_logged_in()) {
             return $fields;
@@ -252,6 +258,10 @@ class CounterPickupMode {
             if (!is_user_logged_in()) {
                 $this->throw_store_api_login_error();
             }
+            $profile = $this->get_customer_profile();
+            if ($profile['name'] === '' || $profile['phone'] === '') {
+                $this->throw_store_api_profile_error();
+            }
             $this->apply_profile_to_order($order);
         }
     }
@@ -280,6 +290,14 @@ class CounterPickupMode {
                 __('برای ثبت سفارش دریافت از کانتر ابتدا وارد حساب کاربری شوید.', 'fondogh-online-menu'),
                 401
             );
+        }
+    }
+
+    private function throw_store_api_profile_error() {
+        $exception_class = '\\Automattic\\WooCommerce\\StoreApi\\Exceptions\\RouteException';
+        $message = __('برای ادامه، نام و شماره تلفن همراه را در اطلاعات حساب کاربری خود تکمیل کنید.', 'fondogh-online-menu');
+        if (class_exists($exception_class)) {
+            throw new $exception_class('rmm_counter_pickup_profile_required', $message, 400);
         }
     }
 
