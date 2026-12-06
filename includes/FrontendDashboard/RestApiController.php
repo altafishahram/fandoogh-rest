@@ -660,6 +660,12 @@ class RestApiController {
             $table_no = $order->get_meta('_rmm_table_number');
             $order_type = $order->get_meta('_rmm_order_type') ?: ($table_no ? 'dine_in' : 'delivery');
 
+            // Counter-pickup orders are paid online only. Never send an unpaid
+            // or payment-pending order to the kitchen queue.
+            if ($order_type === 'counter_pickup' && !$order->is_paid()) {
+                continue;
+            }
+
             $items = [];
             foreach ($order->get_items() as $item) {
                 $meta_display = [];
@@ -802,6 +808,7 @@ class RestApiController {
             'branch_name'   => ($branch && !is_wp_error($branch)) ? $branch->name : '',
             'branch_phone'  => $branch_id ? get_term_meta($branch_id, '_rmm_phone', true) : '',
             'table_number'  => $table_no,
+            'order_type'    => $order->get_meta('_rmm_order_type') ?: ($table_no ? 'dine_in' : 'delivery'),
             'customer_name' => $order->get_formatted_billing_full_name() ?: __('مشتری حضوری', 'fondogh-online-menu'),
             'phone'         => $order->get_billing_phone(),
             'notes'         => $order->get_customer_note(),
