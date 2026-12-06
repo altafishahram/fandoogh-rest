@@ -32,9 +32,7 @@ class CounterPickupMode {
     }
 
     public static function is_active() {
-        return function_exists('is_checkout')
-            && !is_admin()
-            && \RMM\OperationModes\ModeManager::get_current_mode() === self::ORDER_TYPE;
+        return \RMM\OperationModes\ModeManager::get_current_mode() === self::ORDER_TYPE;
     }
 
     /**
