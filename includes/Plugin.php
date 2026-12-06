@@ -68,6 +68,7 @@ class Plugin {
 
         // Operation Modes
         $this->modules['mode_mgr']    = new OperationModes\ModeManager();
+        $this->modules['counter_pickup'] = new OperationModes\CounterPickupMode();
         $this->modules['table_qr']    = new OperationModes\TableQRGenerator();
 
         // Phase 2 Modules (Conditional check so Phase 1 runs cleanly even before Phase 2 files are created)
