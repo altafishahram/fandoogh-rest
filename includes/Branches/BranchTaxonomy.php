@@ -73,6 +73,7 @@ class BranchTaxonomy {
                 <option value="global"><?php _e('پیروی از تنظیمات سراسری افزونه', 'fondogh-online-menu'); ?></option>
                 <option value="online_delivery"><?php _e('سفارش آنلاین و بیرون‌بر', 'fondogh-online-menu'); ?></option>
                 <option value="dine_in"><?php _e('سفارش سر میز با QR Code', 'fondogh-online-menu'); ?></option>
+                <option value="counter_pickup"><?php _e('سفارش حضوری با پرداخت آنلاین و دریافت از کانتر', 'fondogh-online-menu'); ?></option>
                 <option value="view_only"><?php _e('کاتالوگ و فقط مشاهده منو (بدون خرید)', 'fondogh-online-menu'); ?></option>
             </select>
         </div>
@@ -138,6 +139,7 @@ class BranchTaxonomy {
                     <option value="global" <?php selected($mode, 'global'); ?>><?php _e('پیروی از تنظیمات سراسری افزونه', 'fondogh-online-menu'); ?></option>
                     <option value="online_delivery" <?php selected($mode, 'online_delivery'); ?>><?php _e('سفارش آنلاین و بیرون‌بر', 'fondogh-online-menu'); ?></option>
                     <option value="dine_in" <?php selected($mode, 'dine_in'); ?>><?php _e('سفارش سر میز با QR Code', 'fondogh-online-menu'); ?></option>
+                    <option value="counter_pickup" <?php selected($mode, 'counter_pickup'); ?>><?php _e('سفارش حضوری با پرداخت آنلاین و دریافت از کانتر', 'fondogh-online-menu'); ?></option>
                     <option value="view_only" <?php selected($mode, 'view_only'); ?>><?php _e('کاتالوگ و فقط مشاهده منو (بدون خرید)', 'fondogh-online-menu'); ?></option>
                 </select>
             </td>
@@ -183,7 +185,11 @@ class BranchTaxonomy {
             update_term_meta($term_id, '_rmm_hours', sanitize_text_field($_POST['rmm_hours']));
         }
         if (isset($_POST['rmm_mode'])) {
-            update_term_meta($term_id, '_rmm_mode', sanitize_text_field($_POST['rmm_mode']));
+            $allowed_modes = ['global', 'online_delivery', 'dine_in', 'counter_pickup', 'view_only'];
+            $submitted_mode = sanitize_key(wp_unslash($_POST['rmm_mode']));
+            if (in_array($submitted_mode, $allowed_modes, true)) {
+                update_term_meta($term_id, '_rmm_mode', $submitted_mode);
+            }
         }
         if (isset($_POST['rmm_manager_id'])) {
             update_term_meta($term_id, '_rmm_manager_id', absint($_POST['rmm_manager_id']));
@@ -218,6 +224,7 @@ class BranchTaxonomy {
                 'global'          => __('سراسری', 'fondogh-online-menu'),
                 'online_delivery' => __('سفارش آنلاین', 'fondogh-online-menu'),
                 'dine_in'         => __('سر میز (Dine-in)', 'fondogh-online-menu'),
+                'counter_pickup'  => __('دریافت از کانتر', 'fondogh-online-menu'),
                 'view_only'       => __('کاتالوگ (فقط مشاهده)', 'fondogh-online-menu'),
             ];
             return esc_html($map[$mode] ?? $mode);
