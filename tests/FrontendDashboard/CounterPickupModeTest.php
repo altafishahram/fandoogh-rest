@@ -27,7 +27,7 @@ class CounterPickupModeTest extends TestCase {
         $this->assertStringContainsString("rmm_counter_pickup_login_required", $source);
         $this->assertStringContainsString("woocommerce_store_api_checkout_update_order_from_request", $source);
         $this->assertStringContainsString("private function is_checkout_page()", $source);
-        $this->assertStringContainsString("!$this->is_checkout_page()", $source);
+        $this->assertStringContainsString('!$this->is_checkout_page()', $source);
     }
 
     public function test_counter_pickup_excludes_standard_offline_gateways_without_allowlisting_online_gateways() {
