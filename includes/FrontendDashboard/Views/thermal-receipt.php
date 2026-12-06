@@ -24,12 +24,13 @@ $wc_order = $order_id ? wc_get_order($order_id) : null;
     <div id="receipt-content">
         <?php if ($wc_order) :
             $table_no      = $wc_order->get_meta('_rmm_table_number');
+            $order_type    = $wc_order->get_meta('_rmm_order_type') ?: ($table_no ? 'dine_in' : 'delivery');
             $branch_id     = $wc_order->get_meta('_rmm_order_branch_id');
             $branch        = $branch_id ? get_term($branch_id, \RMM\Branches\BranchTaxonomy::TAXONOMY) : null;
             $branch_name   = ($branch && !is_wp_error($branch)) ? $branch->name : '';
             $branch_phone  = $branch_id ? get_term_meta($branch_id, '_rmm_phone', true) : '';
             $note          = $wc_order->get_customer_note();
-            $address       = $wc_order->get_formatted_billing_address();
+            $address       = ($order_type === 'counter_pickup') ? '' : $wc_order->get_formatted_billing_address();
             $customer_name = $wc_order->get_formatted_billing_full_name() ?: __('مشتری حضوری', 'fondogh-online-menu');
             $currency      = function_exists('get_woocommerce_currency_symbol') ? get_woocommerce_currency_symbol() : 'تومان';
         ?>
@@ -42,6 +43,8 @@ $wc_order = $order_id ? wc_get_order($order_id) : null;
 
             <?php if ($table_no) : ?>
                 <div class="table-banner"><?php printf(esc_html__('میز شماره %s', 'fondogh-online-menu'), esc_html($table_no)); ?></div>
+            <?php elseif ($order_type === 'counter_pickup') : ?>
+                <div class="table-banner"><?php esc_html_e('دریافت از کانتر - پرداخت آنلاین', 'fondogh-online-menu'); ?></div>
             <?php endif; ?>
 
             <div class="meta-line">
