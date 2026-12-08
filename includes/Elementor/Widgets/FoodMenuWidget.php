@@ -2862,7 +2862,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 data-price="<?php echo esc_attr($cat_raw_price); ?>"
                                 data-image="<?php echo esc_url($cat_thumb_url); ?>">
                             <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
-                                <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
+                                <span class="rmm-modern-add-icon" aria-hidden="true"><?php $modern_icon_value = $settings['modern_add_icon']['value'] ?? '+'; echo (is_string($modern_icon_value) && trim($modern_icon_value) !== '' && !is_numeric(trim($modern_icon_value))) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
                             <?php else : ?>
                                 + <?php echo esc_html(class_exists('\\RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('add_to_list', $context_data['active_lang']) : __('افزودن به لیست', 'fondogh-online-menu')); ?>
                             <?php endif; ?>
@@ -2880,7 +2880,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         <?php if ($has_options) : ?>
                             <button class="rmm-btn-order rmm-open-modifiers-btn" aria-label="<?php echo esc_attr($context_data['str_options']); ?>" data-id="<?php echo esc_attr($p_id); ?>">
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
-                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
+                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php $modern_icon_value = $settings['modern_add_icon']['value'] ?? '+'; echo (is_string($modern_icon_value) && trim($modern_icon_value) !== '' && !is_numeric(trim($modern_icon_value))) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
                                 <?php else : ?>
                                     + <?php echo esc_html($context_data['str_options']); ?>
                                 <?php endif; ?>
@@ -2888,7 +2888,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         <?php else : ?>
                             <button class="rmm-btn-order rmm-quick-add-btn" aria-label="<?php echo esc_attr($context_data['str_add']); ?>" data-id="<?php echo esc_attr($p_id); ?>">
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
-                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
+                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php $modern_icon_value = $settings['modern_add_icon']['value'] ?? '+'; echo (is_string($modern_icon_value) && trim($modern_icon_value) !== '' && !is_numeric(trim($modern_icon_value))) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
                                 <?php else : ?>
                                     + <?php echo esc_html($context_data['str_add']); ?>
                                 <?php endif; ?>
