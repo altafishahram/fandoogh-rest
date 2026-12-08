@@ -1663,12 +1663,28 @@
             return 'rmm_catalog_list_' + branchId;
         }
 
+        var catalogListTtlMs = 60 * 60 * 1000;
+
         function loadCatalogList() {
             try {
-                var raw = localStorage.getItem(getCatalogStorageKey());
-                if (raw) {
-                    var parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) return parsed;
+                var storageKey = getCatalogStorageKey();
+                var raw = localStorage.getItem(storageKey);
+                if (!raw) return [];
+
+                var parsed = JSON.parse(raw);
+                // Migrate the previous array-only format and start its one-hour window now.
+                if (Array.isArray(parsed)) {
+                    saveCatalogList(parsed);
+                    return parsed;
+                }
+
+                if (parsed && Array.isArray(parsed.items)) {
+                    var lastActivity = parseInt(parsed.lastActivity, 10) || 0;
+                    if (!lastActivity || (Date.now() - lastActivity) >= catalogListTtlMs) {
+                        localStorage.removeItem(storageKey);
+                        return [];
+                    }
+                    return parsed.items;
                 }
             } catch (err) {}
             return [];
@@ -1676,7 +1692,10 @@
 
         function saveCatalogList(list) {
             try {
-                localStorage.setItem(getCatalogStorageKey(), JSON.stringify(list));
+                localStorage.setItem(getCatalogStorageKey(), JSON.stringify({
+                    items: list,
+                    lastActivity: Date.now()
+                }));
             } catch (err) {}
         }
 
@@ -2082,6 +2101,7 @@
         // Open Catalog Drawer when clicking floating bar
         $(document).on('click', '#rmm-catalog-open-drawer-btn, #rmm-catalog-floating-bar .rmm-floating-cart-btn', function (e) {
             e.preventDefault();
+            if (catalogList.length) saveCatalogList(catalogList);
             renderCatalogDrawerList();
             $('#rmm-catalog-drawer-backdrop').fadeIn(200);
             $('body, html').addClass('rmm-modal-open');
