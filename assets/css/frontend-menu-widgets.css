@@ -891,3 +891,77 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
         font-size: 14px;
     }
 }
+
+
+/* Floating add-to-cart confirmation and cart shortcut. */
+.rmm-added-to-cart-notice {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: 50%;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(560px, calc(100vw - 28px));
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 16px;
+    background: #17212b;
+    color: #fff;
+    box-shadow: 0 12px 36px rgba(0,0,0,.24);
+    direction: rtl;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translate(-50%, -18px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+}
+.rmm-added-to-cart-notice.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+.rmm-added-to-cart-message { flex: 1 1 auto; min-width: 0; font-weight: 600; }
+.rmm-added-to-cart-link {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 10px;
+    background: #f2c320;
+    color: #17212b !important;
+    font-weight: 800;
+    text-decoration: none !important;
+    white-space: nowrap;
+}
+.rmm-added-to-cart-close {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+@media (max-width: 480px) {
+    .rmm-added-to-cart-notice {
+        top: max(8px, env(safe-area-inset-top));
+        width: calc(100vw - 20px);
+        gap: 8px;
+        padding: 10px;
+        border-radius: 13px;
+        font-size: 12px;
+    }
+    .rmm-added-to-cart-link { padding: 8px 9px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rmm-added-to-cart-notice { transition: none; }
+}
