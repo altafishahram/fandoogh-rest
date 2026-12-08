@@ -222,6 +222,19 @@ class FoodLoopWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'card_visual_preset',
+            [
+                'label' => __('استایل ظاهری کارت غذا', 'fondogh-online-menu'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'classic',
+                'options' => [
+                    'classic' => __('استایل فعلی', 'fondogh-online-menu'),
+                    'modern' => __('کارت مدرن (نمونه جدید)', 'fondogh-online-menu'),
+                ],
+            ]
+        );
+
+        $this->add_control(
             'order_btn_icon',
             [
                 'label'   => __('آیکون دکمه سفارش', 'fondogh-online-menu'),
@@ -724,7 +737,8 @@ class FoodLoopWidget extends Widget_Base {
         $layout_class = 'rmm-layout-' . esc_attr($settings['card_style_type'] ?? 'vertical');
         $image_id    = $product->get_image_id();
         $image_url   = $image_id ? wp_get_attachment_image_url($image_id, 'medium_large') : '';
-        $card_class  = 'rmm-food-card ' . $layout_class . ($is_in_stock ? '' : ' rmm-out-of-stock');
+        $preset_class = (($settings['card_visual_preset'] ?? 'classic') === 'modern') ? ' rmm-card-preset-modern' : '';
+        $card_class  = 'rmm-food-card ' . $layout_class . $preset_class . ($is_in_stock ? '' : ' rmm-out-of-stock');
         $cat_ids     = wp_get_post_terms($prod_id, 'product_cat', ['fields' => 'ids']);
         $cat_attr    = is_wp_error($cat_ids) ? '' : implode(',', array_map('absint', (array) $cat_ids));
         $lower_title = function_exists('mb_strtolower') ? mb_strtolower($title, 'UTF-8') : strtolower($title);
@@ -899,6 +913,7 @@ class FoodLoopWidget extends Widget_Base {
                                 'order'            => $settings['order'] ?? 'ASC',
                                 'only_in_stock'    => $settings['only_in_stock'] ?? 'no',
                                 'card_style_type'  => $settings['card_style_type'] ?? 'vertical',
+                                'card_visual_preset' => $settings['card_visual_preset'] ?? 'classic',
                                 'details_btn_icon' => $serialize_icon($settings['details_btn_icon'] ?? []),
                                 'order_btn_icon'   => $serialize_icon($settings['order_btn_icon'] ?? []),
                             ])); ?>">
@@ -996,6 +1011,7 @@ class FoodLoopWidget extends Widget_Base {
         $branch_id = class_exists('\RMM\Branches\BranchContext') ? \RMM\Branches\BranchContext::get_active_branch_id() : 0;
         $render_settings = [
             'card_style_type'  => $card_layout,
+            'card_visual_preset' => (($query_data['card_visual_preset'] ?? 'classic') === 'modern') ? 'modern' : 'classic',
             'only_in_stock'    => $only_in_stock ? 'yes' : 'no',
             'details_btn_icon' => $details_btn_icon,
             'order_btn_icon'   => $order_btn_icon,
