@@ -756,3 +756,138 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
 .rmm-catalog-drawer-scope {
     display: contents;
 }
+
+
+/* Modern food-card preset: shared by standalone Food Card and Food Loop widgets. */
+.rmm-food-card.rmm-card-preset-modern {
+    box-sizing: border-box;
+    background: #fff;
+    color: #0f1722;
+    border: 1px solid #edf0f3;
+    border-radius: 22px;
+    padding: 14px;
+    gap: 14px;
+    box-shadow: 0 5px 18px rgba(15, 23, 34, .06);
+    overflow: hidden;
+}
+.rmm-food-card.rmm-card-preset-modern.rmm-layout-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.rmm-food-card.rmm-card-preset-modern.rmm-layout-horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-image-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    flex: 0 0 auto;
+}
+.rmm-food-card.rmm-card-preset-modern.rmm-layout-vertical .rmm-food-image-wrap {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.22 / 1;
+}
+.rmm-food-card.rmm-card-preset-modern.rmm-layout-horizontal .rmm-food-image-wrap {
+    width: 150px;
+    min-width: 150px;
+    height: 150px;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-image-wrap .rmm-food-img,
+.rmm-food-card.rmm-card-preset-modern .rmm-food-image-wrap .rmm-food-placeholder-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-info-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    gap: 8px;
+    padding: 0;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-title {
+    color: #0f1722;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 700;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 3.2em;
+    margin: 0;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-ingredients {
+    color: #718096;
+    font-size: 12.5px;
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    min-height: 3.6em;
+    margin: 0;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 6px;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-price {
+    display: inline-flex;
+    align-items: center;
+    background: #e3eef8;
+    color: #3a4658;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-btn-order {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+    background: #f2c320;
+    color: #1a1a1a;
+    box-shadow: 0 6px 14px rgba(242, 195, 32, .28);
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-btn-details {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 12px;
+}
+.rmm-food-card.rmm-card-preset-modern .rmm-food-meta-row {
+    margin-top: 6px;
+}
+@media (max-width: 767px) {
+    .rmm-food-card.rmm-card-preset-modern.rmm-layout-horizontal .rmm-food-image-wrap {
+        width: 112px;
+        min-width: 112px;
+        height: 112px;
+    }
+    .rmm-food-card.rmm-card-preset-modern {
+        gap: 12px;
+        padding: 10px;
+    }
+    .rmm-food-card.rmm-card-preset-modern .rmm-food-title {
+        font-size: 14px;
+    }
+}

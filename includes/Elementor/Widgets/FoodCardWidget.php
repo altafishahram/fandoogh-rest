@@ -95,6 +95,19 @@ class FoodCardWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'card_visual_preset',
+            [
+                'label' => __('استایل ظاهری کارت', 'fondogh-online-menu'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'classic',
+                'options' => [
+                    'classic' => __('استایل فعلی', 'fondogh-online-menu'),
+                    'modern' => __('کارت مدرن (نمونه جدید)', 'fondogh-online-menu'),
+                ],
+            ]
+        );
+
+        $this->add_control(
             'show_image',
             [
                 'label'        => __('نمایش تصویر غذا', 'fondogh-online-menu'),
@@ -755,7 +768,8 @@ class FoodCardWidget extends Widget_Base {
         }
 
         $layout_class = 'rmm-layout-' . esc_attr($settings['card_layout'] ?? 'vertical');
-        $card_classes = 'rmm-food-card rmm-food-card-standalone ' . $layout_class . ($is_in_stock ? '' : ' rmm-out-of-stock');
+        $preset_class = (($settings['card_visual_preset'] ?? 'classic') === 'modern') ? ' rmm-card-preset-modern' : '';
+        $card_classes = 'rmm-food-card rmm-food-card-standalone ' . $layout_class . $preset_class . ($is_in_stock ? '' : ' rmm-out-of-stock');
         $cat_ids      = $prod_id ? wp_get_post_terms($prod_id, 'product_cat', ['fields' => 'ids']) : [];
         $cat_attr     = is_wp_error($cat_ids) ? '' : implode(',', array_map('absint', (array) $cat_ids));
         $lower_title  = function_exists('mb_strtolower') ? mb_strtolower($title, 'UTF-8') : strtolower($title);
