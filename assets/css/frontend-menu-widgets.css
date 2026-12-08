@@ -1282,3 +1282,51 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
         font-size: 12px;
     }
 }
+
+
+/* TastyMenu Grid modern footer: keep price and icon-only action side by side. */
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-card-details {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-food-title,
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-food-desc,
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-food-ingredients,
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-food-meta-row {
+    flex: 0 0 100%;
+    width: 100%;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-card-price-badge-row {
+    order: 5;
+    flex: 1 1 0;
+    min-width: 0;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-card-action-row {
+    order: 5;
+    flex: 0 0 auto;
+    align-self: center;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    line-height: 1;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-modern-add-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 22px;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-modern-add-icon svg {
+    display: block;
+    width: 1em;
+    height: 1em;
+}
+.rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover {
+    transform: translateY(-1px);
+}
