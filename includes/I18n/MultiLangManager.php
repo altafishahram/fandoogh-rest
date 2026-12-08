@@ -835,6 +835,57 @@ class MultiLangManager {
     }
 
     /**
+     * Determine whether the current Elementor page contains a menu widget.
+     * The entrance language modal belongs to the restaurant menu only.
+     */
+    private function is_menu_page() {
+        if (!is_singular()) {
+            return false;
+        }
+
+        $post_id = get_queried_object_id();
+        if (!$post_id) {
+            return false;
+        }
+
+        $elementor_data = get_post_meta($post_id, '_elementor_data', true);
+        if (is_string($elementor_data)) {
+            $elementor_data = json_decode($elementor_data, true);
+        }
+
+        if (!is_array($elementor_data)) {
+            return false;
+        }
+
+        return $this->contains_menu_widget($elementor_data);
+    }
+
+    /**
+     * Recursively inspect Elementor sections, containers, and nested widgets.
+     */
+    private function contains_menu_widget($elements) {
+        $menu_widgets = ['rmm_food_menu_grid', 'rmm_food_loop', 'rmm_food_card'];
+
+        foreach ($elements as $element) {
+            if (!is_array($element)) {
+                continue;
+            }
+
+            if (($element['elType'] ?? '') === 'widget'
+                && in_array(($element['widgetType'] ?? ''), $menu_widgets, true)) {
+                return true;
+            }
+
+            if (!empty($element['elements']) && is_array($element['elements'])
+                && $this->contains_menu_widget($element['elements'])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Render Entrance Language Selection Popup Modal
      */
     public function render_entrance_popup() {
@@ -842,8 +893,8 @@ class MultiLangManager {
             return;
         }
 
-        // Only render on frontend
-        if (is_admin()) {
+        // Only render on frontend and on pages that actually contain a menu widget.
+        if (is_admin() || !$this->is_menu_page()) {
             return;
         }
 
