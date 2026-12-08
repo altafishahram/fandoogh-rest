@@ -1228,7 +1228,15 @@
 
     function openFoodModal(product) {
         if (!foodModal) return;
-        fetchCategories();
+        // Category options load asynchronously; apply the product's category only
+        // after the select has been populated, otherwise the value is lost.
+        fetchCategories().then(function () {
+            if (categorySelect) {
+                categorySelect.value = product && product.category_id
+                    ? String(product.category_id)
+                    : '0';
+            }
+        });
 
         var titleEl = document.getElementById('rmm-food-modal-title');
         var idEl = document.getElementById('rmm-food-form-id');
@@ -1268,10 +1276,6 @@
                 badgePreviewBox.style.display = 'inline-flex';
             } else if (badgePreviewBox) {
                 badgePreviewBox.style.display = 'none';
-            }
-
-            if (categorySelect && product.category_id) {
-                categorySelect.value = product.category_id;
             }
 
             var prodBranches = Array.isArray(product.branches) ? product.branches.map(function (b) { return parseInt(b, 10); }) : [];
