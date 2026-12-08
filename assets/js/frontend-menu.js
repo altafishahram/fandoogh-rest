@@ -161,7 +161,7 @@
 
             var cartLink = document.createElement('a');
             cartLink.className = 'rmm-added-to-cart-link';
-            cartLink.href = (window.rmmConfig && window.rmmConfig.cart_url) ? window.rmmConfig.cart_url : '/cart/';
+            cartLink.href = (window.rmmConfig && window.rmmConfig.cart_url) ? window.rmmConfig.cart_url : window.location.href;
             cartLink.textContent = 'مشاهده سبد خرید';
 
             var closeButton = document.createElement('button');
@@ -179,6 +179,20 @@
             notice.appendChild(cartLink);
             notice.appendChild(closeButton);
             document.body.appendChild(notice);
+
+            // Counter pickup must always retain a clear path to the cart,
+            // even when the page does not include the optional Elementor cart widget.
+            if (window.rmmConfig && window.rmmConfig.operation_mode === 'counter_pickup') {
+                var cartShortcut = document.getElementById('rmm-counter-pickup-cart-shortcut');
+                if (!cartShortcut) {
+                    cartShortcut = document.createElement('a');
+                    cartShortcut.id = 'rmm-counter-pickup-cart-shortcut';
+                    cartShortcut.className = 'rmm-counter-pickup-cart-shortcut';
+                    cartShortcut.textContent = 'مشاهده سبد خرید و ادامه سفارش';
+                    document.body.appendChild(cartShortcut);
+                }
+                cartShortcut.href = (window.rmmConfig.cart_url) ? window.rmmConfig.cart_url : window.location.href;
+            }
 
             window.requestAnimationFrame(function () {
                 notice.classList.add('is-visible');
