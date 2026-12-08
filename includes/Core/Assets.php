@@ -97,6 +97,11 @@ class Assets {
             'cart_url'            => function_exists('wc_get_cart_url') ? esc_url_raw(wc_get_cart_url()) : esc_url_raw(home_url('/')),
             'strings'         => $ui_strings
         ]);
+
+        // Keep menu interactions and cart feedback available on every frontend
+        // page where this plugin can render Elementor or shortcode content.
+        wp_enqueue_style('rmm-frontend-menu');
+        wp_enqueue_script('rmm-frontend-menu');
     }
 
     /**
