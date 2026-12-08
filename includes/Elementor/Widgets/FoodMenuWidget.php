@@ -2685,7 +2685,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $popup_id    = $context_data['popup_id'];
         $is_view_only= $context_data['is_view_only'];
         ?>
-        <div class="rmm-food-card rmm-layout-vertical<?php echo $card_visual_preset === 'modern' ? ' rmm-card-preset-modern' : ''; ?> <?php echo $in_stock ? 'in-stock' : 'out-of-stock'; ?> <?php echo ($card_action !== 'none') ? 'rmm-card-clickable' : ''; ?>" 
+        <div class="rmm-food-card rmm-layout-vertical<?php echo (($settings['card_visual_preset'] ?? 'classic') === 'modern') ? ' rmm-card-preset-modern' : ''; ?> <?php echo $in_stock ? 'in-stock' : 'out-of-stock'; ?> <?php echo ($card_action !== 'none') ? 'rmm-card-clickable' : ''; ?>" 
              data-id="<?php echo esc_attr($p_id); ?>" 
              data-cats="<?php echo esc_attr($cat_attr); ?>" 
              data-title="<?php echo esc_attr(mb_strtolower($food_title, 'UTF-8')); ?>"
