@@ -85,6 +85,21 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        // ==================== CARD VISUAL PRESET ==================== //
+        $this->add_control(
+            'card_visual_preset',
+            [
+                'label' => __('قالب ظاهری کارت (کلاسیک / مدرن)', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => 'classic',
+                'options' => [
+                    'classic' => __('کلاسیک (استایل فعلی)', 'fondogh-online-menu'),
+                    'modern' => __('مدرن (نمونه جدید)', 'fondogh-online-menu'),
+                ],
+                'description' => __('قالب ظاهری کارت‌های غذا را انتخاب کنید. حالت کلاسیک ظاهر فعلی منو را حفظ می‌کند.', 'fondogh-online-menu'),
+            ]
+        );
+
         // Responsive Columns for Grid Mode
         $this->add_responsive_control(
             'columns',
@@ -2388,8 +2403,9 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-        // Only the Modern Grid preset is supported. Legacy saved preset values are ignored.
+        // Keep the existing menu layout while allowing an independent card visual preset.
         $style = 'modern_grid';
+        $card_visual_preset = ($settings['card_visual_preset'] ?? 'classic') === 'modern' ? 'modern' : 'classic';
         $columns = $settings['columns'] ?? '3';
 
         $active_branch_id = \RMM\Branches\BranchContext::get_active_branch_id();
@@ -2669,7 +2685,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $popup_id    = $context_data['popup_id'];
         $is_view_only= $context_data['is_view_only'];
         ?>
-        <div class="rmm-food-card <?php echo $in_stock ? 'in-stock' : 'out-of-stock'; ?> <?php echo ($card_action !== 'none') ? 'rmm-card-clickable' : ''; ?>" 
+        <div class="rmm-food-card rmm-layout-vertical<?php echo (($settings['card_visual_preset'] ?? 'classic') === 'modern') ? ' rmm-card-preset-modern' : ''; ?> <?php echo $in_stock ? 'in-stock' : 'out-of-stock'; ?> <?php echo ($card_action !== 'none') ? 'rmm-card-clickable' : ''; ?>" 
              data-id="<?php echo esc_attr($p_id); ?>" 
              data-cats="<?php echo esc_attr($cat_attr); ?>" 
              data-title="<?php echo esc_attr(mb_strtolower($food_title, 'UTF-8')); ?>"

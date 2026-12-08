@@ -9,6 +9,8 @@ class FoodCardLoopWidgetControlsTest extends TestCase {
 
         $this->assertNotFalse($source);
         $this->assertStringContainsString("'card_max_width'", $source);
+        $this->assertStringContainsString("'card_visual_preset'", $source);
+        $this->assertStringContainsString('rmm-card-preset-modern', $source);
         $this->assertStringContainsString("'image_object_fit'", $source);
         $this->assertStringContainsString("'image_object_position'", $source);
         $this->assertStringContainsString("'image_border_radius'", $source);
@@ -25,6 +27,8 @@ class FoodCardLoopWidgetControlsTest extends TestCase {
 
         $this->assertNotFalse($source);
         $this->assertStringContainsString("'loop_image_height'", $source);
+        $this->assertStringContainsString("'card_visual_preset'", $source);
+        $this->assertStringContainsString('rmm-card-preset-modern', $source);
         $this->assertStringContainsString("'loop_image_object_fit'", $source);
         $this->assertStringContainsString("'loop_image_object_position'", $source);
         $this->assertStringContainsString("'loop_image_border_radius'", $source);
@@ -50,3 +54,5 @@ class FoodCardLoopWidgetControlsTest extends TestCase {
         $this->assertStringContainsString('class="rmm-btn-order', $loop);
     }
 }
+
+
