@@ -94,8 +94,14 @@ class Assets {
             'catalog_hide_price' => (\RMM\Core\Settings::get('catalog_hide_price', 'no') === 'yes'),
             'whatsapp_number'    => \RMM\Core\Settings::get('whatsapp_number', ''),
             'currency_symbol'    => function_exists('get_woocommerce_currency_symbol') ? get_woocommerce_currency_symbol() : 'تومان',
+            'cart_url'            => function_exists('wc_get_cart_url') ? esc_url_raw(wc_get_cart_url()) : esc_url_raw(home_url('/')),
             'strings'         => $ui_strings
         ]);
+
+        // Keep menu interactions and cart feedback available on every frontend
+        // page where this plugin can render Elementor or shortcode content.
+        wp_enqueue_style('rmm-frontend-menu');
+        wp_enqueue_script('rmm-frontend-menu');
     }
 
     /**
