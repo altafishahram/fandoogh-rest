@@ -418,7 +418,15 @@ class RestApiController {
             'total_orders'   => $total_orders,
             'pending_orders' => $pending_orders,
             'total_sales'    => $total_sales,
-            'currency'       => get_woocommerce_currency_symbol(),
+            // Return a plain UTF-8 symbol for the dashboard's textContent renderer.
+            'currency'       => html_entity_decode(
+                wp_specialchars_decode(
+                    stripslashes((string) get_woocommerce_currency_symbol()),
+                    ENT_QUOTES
+                ),
+                ENT_QUOTES | ENT_HTML5,
+                'UTF-8'
+            ),
             'branch_is_open' => $is_open,
         ]);
     }
