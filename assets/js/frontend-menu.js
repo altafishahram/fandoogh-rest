@@ -505,8 +505,13 @@
             if (!productId) return;
 
             var originalHtml = $btn.data('rmm-orig-html') || $btn.html();
+            var iconOnlyModernButton = $btn.closest('.rmm-food-card.rmm-card-preset-modern').length > 0;
             $btn.data('rmm-orig-html', originalHtml);
-            $btn.prop('disabled', true).text('⏳...');
+            if (iconOnlyModernButton) {
+                $btn.prop('disabled', true).addClass('rmm-icon-button-loading');
+            } else {
+                $btn.prop('disabled', true).text('⏳...');
+            }
 
             var useWcAjax = !!(window.rmmConfig && window.rmmConfig.wc_ajax_url);
             var payload = {
@@ -524,17 +529,28 @@
                 data: payload,
                 success: function (res) {
                     if (!res || res.error) {
-                        $btn.prop('disabled', false).text(t('error_adding', 'خطا در افزودن!'));
-                        setTimeout(function () {
-                            $btn.html(originalHtml);
-                        }, 1500);
+                        if (iconOnlyModernButton) {
+                            $btn.prop('disabled', false).removeClass('rmm-icon-button-loading');
+                        } else {
+                            $btn.prop('disabled', false).text(t('error_adding', 'خطا در افزودن!'));
+                            setTimeout(function () {
+                                $btn.html(originalHtml);
+                            }, 1500);
+                        }
                         return;
                     }
 
-                    $btn.prop('disabled', false).text('✓ ' + t('added_to_cart', 'اضافه شد'));
-                    setTimeout(function () {
-                        $btn.html(originalHtml);
-                    }, 1500);
+                    if (iconOnlyModernButton) {
+                        $btn.prop('disabled', false).removeClass('rmm-icon-button-loading').addClass('rmm-icon-button-added');
+                        window.setTimeout(function () {
+                            $btn.removeClass('rmm-icon-button-added');
+                        }, 1500);
+                    } else {
+                        $btn.prop('disabled', false).text('✓ ' + t('added_to_cart', 'اضافه شد'));
+                        setTimeout(function () {
+                            $btn.html(originalHtml);
+                        }, 1500);
+                    }
 
                     updateFloatingCart(res);
                     $(document.body).trigger('added_to_cart', [res.fragments || {}, res.cart_hash || '', $btn]);
@@ -1846,7 +1862,14 @@
                 var $btn = $(this);
                 var pid = String($btn.attr('data-id') || '');
                 var count = qtyById[pid] || 0;
-                if (count > 0) {
+                if ($btn.closest('.rmm-food-card.rmm-card-preset-modern').length) {
+                    // In the modern preset the button is strictly icon-only; never inject labels or quantities.
+                    if (count > 0) {
+                        $btn.addClass('in-list').attr('aria-label', t('in_list', 'در لیست'));
+                    } else {
+                        $btn.removeClass('in-list').attr('aria-label', t('add_to_list', 'افزودن به لیست'));
+                    }
+                } else if (count > 0) {
                     $btn.addClass('in-list').text('✓ ' + t('in_list', 'در لیست') + ' (' + count + ') +');
                 } else {
                     $btn.removeClass('in-list').text('+ ' + t('add_to_list', 'افزودن به لیست'));
@@ -1972,10 +1995,17 @@
             if ($triggerBtn && $triggerBtn.length && !$triggerBtn.hasClass('rmm-catalog-add-btn')) {
                 var orig = $triggerBtn.data('rmm-orig-html') || $triggerBtn.html();
                 $triggerBtn.data('rmm-orig-html', orig);
-                $triggerBtn.text('✓ ' + t('added_to_list', 'به لیست اضافه شد'));
-                setTimeout(function () {
-                    $triggerBtn.html(orig);
-                }, 1100);
+                if ($triggerBtn.closest('.rmm-food-card.rmm-card-preset-modern').length) {
+                    $triggerBtn.addClass('rmm-icon-button-added');
+                    setTimeout(function () {
+                        $triggerBtn.removeClass('rmm-icon-button-added');
+                    }, 1100);
+                } else {
+                    $triggerBtn.text('✓ ' + t('added_to_list', 'به لیست اضافه شد'));
+                    setTimeout(function () {
+                        $triggerBtn.html(orig);
+                    }, 1100);
+                }
             }
         }
 
