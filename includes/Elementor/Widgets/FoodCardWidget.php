@@ -95,19 +95,6 @@ class FoodCardWidget extends Widget_Base {
         );
 
         $this->add_control(
-            'card_visual_preset',
-            [
-                'label' => __('استایل ظاهری کارت', 'fondogh-online-menu'),
-                'type' => Controls_Manager::SELECT,
-                'default' => 'classic',
-                'options' => [
-                    'classic' => __('استایل فعلی', 'fondogh-online-menu'),
-                    'modern' => __('کارت مدرن (نمونه جدید)', 'fondogh-online-menu'),
-                ],
-            ]
-        );
-
-        $this->add_control(
             'show_image',
             [
                 'label'        => __('نمایش تصویر غذا', 'fondogh-online-menu'),
@@ -206,6 +193,30 @@ class FoodCardWidget extends Widget_Base {
                 'condition'   => [
                     'show_details_btn' => 'yes',
                 ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ==================== CARD VISUAL PRESET ==================== //
+        $this->start_controls_section(
+            'section_card_visual_preset',
+            [
+                'label' => __('قالب ظاهری کارت (کلاسیک / مدرن)', 'fondogh-online-menu'),
+            ]
+        );
+
+        $this->add_control(
+            'card_visual_preset',
+            [
+                'label' => __('انتخاب قالب کارت غذا', 'fondogh-online-menu'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'classic',
+                'options' => [
+                    'classic' => __('کلاسیک (استایل فعلی)', 'fondogh-online-menu'),
+                    'modern' => __('مدرن (نمونه جدید)', 'fondogh-online-menu'),
+                ],
+                'description' => __('برای مشاهده طرح جدید، گزینه «مدرن» را انتخاب و پیش‌نمایش را به‌روزرسانی کنید.', 'fondogh-online-menu'),
             ]
         );
 
