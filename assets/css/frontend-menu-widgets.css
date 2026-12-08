@@ -965,3 +965,42 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
 @media (prefers-reduced-motion: reduce) {
     .rmm-added-to-cart-notice { transition: none; }
 }
+
+
+/* Persistent cart shortcut for online-paid counter pickup mode. */
+.rmm-counter-pickup-cart-shortcut {
+    position: fixed;
+    right: 50%;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(520px, calc(100vw - 28px));
+    box-sizing: border-box;
+    padding: 14px 20px;
+    border-radius: 15px;
+    background: #17212b;
+    color: #fff !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.24);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none !important;
+    transform: translateX(50%);
+}
+.rmm-counter-pickup-cart-shortcut:hover,
+.rmm-counter-pickup-cart-shortcut:focus-visible {
+    background: #263746;
+    color: #fff !important;
+}
+@media (max-width: 480px) {
+    .rmm-counter-pickup-cart-shortcut {
+        bottom: max(10px, env(safe-area-inset-bottom));
+        width: calc(100vw - 20px);
+        padding: 12px 14px;
+        border-radius: 13px;
+        font-size: 13px;
+    }
+}
