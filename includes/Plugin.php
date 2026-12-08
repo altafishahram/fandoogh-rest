@@ -68,6 +68,7 @@ class Plugin {
 
         // Operation Modes
         $this->modules['mode_mgr']    = new OperationModes\ModeManager();
+        $this->modules['cart_expiry'] = new OperationModes\CartExpirationManager();
         $this->modules['counter_pickup'] = new OperationModes\CounterPickupMode();
         $this->modules['table_qr']    = new OperationModes\TableQRGenerator();
 
