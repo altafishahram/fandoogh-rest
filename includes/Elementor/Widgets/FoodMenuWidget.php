@@ -104,7 +104,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'modern_add_icon',
             [
                 'label' => __('آیکون دکمه افزودن در قالب مدرن', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::ICONS,
+                'type' => \Elementor\Controls_Manager::ICONS,
                 'default' => [
                     'value' => 'fas fa-plus',
                     'library' => 'fa-solid',
@@ -1037,33 +1037,33 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'section_style_modern_add_button',
             [
                 'label' => __('استایل دکمه افزودن (قالب مدرن)', 'fondogh-online-menu'),
-                'tab'   => \\Elementor\\Controls_Manager::TAB_STYLE,
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control('modern_add_button_bg', [
             'label' => __('رنگ پس‌زمینه دکمه', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'background-color: {{VALUE}};'],
         ]);
         $this->add_control('modern_add_button_icon_color', [
             'label' => __('رنگ آیکون', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'color: {{VALUE}};'],
         ]);
         $this->add_control('modern_add_button_hover_bg', [
             'label' => __('رنگ پس‌زمینه هنگام هاور', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover' => 'background-color: {{VALUE}};'],
         ]);
         $this->add_control('modern_add_button_hover_color', [
             'label' => __('رنگ آیکون هنگام هاور', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover' => 'color: {{VALUE}};'],
         ]);
         $this->add_responsive_control('modern_add_button_size', [
             'label' => __('ابعاد دکمه (عرض و ارتفاع)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::SLIDER,
+            'type' => \Elementor\Controls_Manager::SLIDER,
             'size_units' => ['px', 'em'],
             'range' => ['px' => ['min' => 24, 'max' => 100], 'em' => ['min' => 1, 'max' => 6]],
             'default' => ['unit' => 'px', 'size' => 44],
@@ -1071,7 +1071,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         ]);
         $this->add_responsive_control('modern_add_icon_size', [
             'label' => __('اندازه آیکون', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::SLIDER,
+            'type' => \Elementor\Controls_Manager::SLIDER,
             'size_units' => ['px', 'em'],
             'range' => ['px' => ['min' => 10, 'max' => 48], 'em' => ['min' => 0.5, 'max' => 3]],
             'default' => ['unit' => 'px', 'size' => 22],
@@ -1079,15 +1079,15 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         ]);
         $this->add_responsive_control('modern_add_button_radius', [
             'label' => __('گردی گوشه‌های دکمه', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::DIMENSIONS,
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
             'size_units' => ['px', '%'],
             'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
         ]);
-        $this->add_group_control(\\Elementor\\Group_Control_Border::get_type(), [
+        $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'modern_add_button_border',
             'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order',
         ]);
-        $this->add_group_control(\\Elementor\\Group_Control_Box_Shadow::get_type(), [
+        $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
             'name' => 'modern_add_button_shadow',
             'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order',
         ]);
@@ -2862,7 +2862,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 data-price="<?php echo esc_attr($cat_raw_price); ?>"
                                 data-image="<?php echo esc_url($cat_thumb_url); ?>">
                             <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
-                                <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \\Elementor\\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
+                                <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
                             <?php else : ?>
                                 + <?php echo esc_html(class_exists('\\RMM\\I18n\\MultiLangManager') ? \\RMM\\I18n\\MultiLangManager::get_ui_string('add_to_list', $context_data['active_lang']) : __('افزودن به لیست', 'fondogh-online-menu')); ?>
                             <?php endif; ?>
@@ -2880,7 +2880,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         <?php if ($has_options) : ?>
                             <button class="rmm-btn-order rmm-open-modifiers-btn" aria-label="<?php echo esc_attr($context_data['str_options']); ?>" data-id="<?php echo esc_attr($p_id); ?>">
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
-                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \\Elementor\\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
+                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
                                 <?php else : ?>
                                     + <?php echo esc_html($context_data['str_options']); ?>
                                 <?php endif; ?>
@@ -2888,7 +2888,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         <?php else : ?>
                             <button class="rmm-btn-order rmm-quick-add-btn" aria-label="<?php echo esc_attr($context_data['str_add']); ?>" data-id="<?php echo esc_attr($p_id); ?>">
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
-                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \\Elementor\\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
+                                    <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : '+'; ?></span>
                                 <?php else : ?>
                                     + <?php echo esc_html($context_data['str_add']); ?>
                                 <?php endif; ?>
