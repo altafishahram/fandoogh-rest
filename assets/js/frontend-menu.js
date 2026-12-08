@@ -141,6 +141,59 @@
             }
         });
 
+        // Show a responsive confirmation with a direct route to the WooCommerce cart.
+        var addedToCartNoticeTimer = null;
+
+        function showAddedToCartNotice() {
+            var existing = document.getElementById('rmm-added-to-cart-notice');
+            if (existing) existing.remove();
+            if (addedToCartNoticeTimer) window.clearTimeout(addedToCartNoticeTimer);
+
+            var notice = document.createElement('div');
+            notice.id = 'rmm-added-to-cart-notice';
+            notice.className = 'rmm-added-to-cart-notice';
+            notice.setAttribute('role', 'status');
+            notice.setAttribute('aria-live', 'polite');
+
+            var message = document.createElement('span');
+            message.className = 'rmm-added-to-cart-message';
+            message.textContent = 'غذا با موفقیت به سبد خرید اضافه شد.';
+
+            var cartLink = document.createElement('a');
+            cartLink.className = 'rmm-added-to-cart-link';
+            cartLink.href = (window.rmmConfig && window.rmmConfig.cart_url) ? window.rmmConfig.cart_url : '/cart/';
+            cartLink.textContent = 'مشاهده سبد خرید';
+
+            var closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.className = 'rmm-added-to-cart-close';
+            closeButton.setAttribute('aria-label', 'بستن پیام');
+            closeButton.textContent = '×';
+            closeButton.addEventListener('click', function () {
+                notice.classList.remove('is-visible');
+                window.setTimeout(function () { if (notice.parentNode) notice.remove(); }, 180);
+                if (addedToCartNoticeTimer) window.clearTimeout(addedToCartNoticeTimer);
+            });
+
+            notice.appendChild(message);
+            notice.appendChild(cartLink);
+            notice.appendChild(closeButton);
+            document.body.appendChild(notice);
+
+            window.requestAnimationFrame(function () {
+                notice.classList.add('is-visible');
+            });
+
+            addedToCartNoticeTimer = window.setTimeout(function () {
+                notice.classList.remove('is-visible');
+                window.setTimeout(function () { if (notice.parentNode) notice.remove(); }, 220);
+            }, 6000);
+        }
+
+        $(document.body).on('added_to_cart', function () {
+            showAddedToCartNotice();
+        });
+
         $(document.body).on('removed_from_cart updated_cart_totals', function (e, fragments) {
             if (fragments && typeof fragments === 'object') {
                 applyCartFragments(fragments);
