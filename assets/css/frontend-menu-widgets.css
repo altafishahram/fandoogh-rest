@@ -933,9 +933,9 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
     padding: 8px 13px;
     border-radius: 10px;
     background: #f2c320;
-    color: #17212b !important;
+    color: #17212b;
     font-weight: 800;
-    text-decoration: none !important;
+    text-decoration: none;
     white-space: nowrap;
 }
 .rmm-added-to-cart-close {
@@ -981,19 +981,19 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
     padding: 14px 20px;
     border-radius: 15px;
     background: #17212b;
-    color: #fff !important;
+    color: #fff;
     box-shadow: 0 10px 30px rgba(0,0,0,.24);
     font-size: 14px;
     font-weight: 800;
     line-height: 1.5;
     text-align: center;
-    text-decoration: none !important;
+    text-decoration: none;
     transform: translateX(50%);
 }
 .rmm-counter-pickup-cart-shortcut:hover,
 .rmm-counter-pickup-cart-shortcut:focus-visible {
     background: #263746;
-    color: #fff !important;
+    color: #fff;
 }
 @media (max-width: 480px) {
     .rmm-counter-pickup-cart-shortcut {
