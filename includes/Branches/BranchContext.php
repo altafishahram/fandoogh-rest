@@ -13,6 +13,7 @@ class BranchContext {
     public function __construct() {
         // Init branch context early
         add_action('init', [$this, 'init_branch_from_request'], 20);
+        add_action('wp', [$this, 'resolve_branch_from_page'], 1);
         add_action('rest_api_init', [$this, 'register_rest_endpoints']);
 
         // WooCommerce Price and Stock Filters
@@ -142,6 +143,60 @@ class BranchContext {
     }
 
     /**
+     * Resolve the branch from its assigned public page.
+     */
+    public function resolve_branch_from_page() {
+        if (!empty($_GET['branch']) || !is_singular('page')) {
+            return;
+        }
+
+        $page_id = absint(get_queried_object_id());
+        if (!$page_id) {
+            return;
+        }
+
+        $terms = get_terms([
+            'taxonomy'   => BranchTaxonomy::TAXONOMY,
+            'hide_empty' => false,
+            'number'     => 1,
+            'fields'     => 'ids',
+            'meta_query' => [[
+                'key'     => '_rmm_branch_page_id',
+                'value'   => $page_id,
+                'compare' => '=',
+            ]],
+        ]);
+
+        if (!empty($terms) && !is_wp_error($terms)) {
+            self::$current_branch_id = absint($terms[0]);
+        }
+    }
+
+    /**
+     * Return the public URL assigned to a branch, preserving table/language context.
+     */
+    public static function get_branch_page_url($branch_id, $extra_args = []) {
+        $page_id = absint(get_term_meta(absint($branch_id), '_rmm_branch_page_id', true));
+        if (!$page_id || get_post_status($page_id) !== 'publish') {
+            return '';
+        }
+
+        $url = get_permalink($page_id);
+        if (!$url) {
+            return '';
+        }
+
+        $args = is_array($extra_args) ? $extra_args : [];
+        foreach (['table', 'lang'] as $key) {
+            if (!isset($args[$key]) && isset($_GET[$key])) {
+                $args[$key] = sanitize_text_field(wp_unslash($_GET[$key]));
+            }
+        }
+
+        return !empty($args) ? add_query_arg($args, $url) : $url;
+    }
+
+    /**
      * REST Endpoints
      */
     public function register_rest_endpoints() {
@@ -190,17 +245,18 @@ class BranchContext {
         $inventory = InventoryRepository::get_branch_inventory($branch_id);
         $is_open   = get_term_meta($branch_id, '_rmm_is_open', true) !== '0';
         $mode      = self::get_branch_mode($branch_id);
+        $language  = \RMM\I18n\MultiLangManager::get_current_language();
 
         return rest_ensure_response([
             'success'   => true,
             'branch'    => [
                 'id'       => $branch->term_id,
-                'name'     => $branch->name,
+                'name'     => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'name', $language) ?: $branch->name,
                 'is_open'  => $is_open,
                 'mode'     => $mode,
                 'phone'    => get_term_meta($branch_id, '_rmm_phone', true),
-                'address'  => get_term_meta($branch_id, '_rmm_address', true),
-                'hours'    => get_term_meta($branch_id, '_rmm_hours', true),
+                'address'  => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'address', $language) ?: get_term_meta($branch_id, '_rmm_address', true),
+                'hours'    => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'hours', $language) ?: get_term_meta($branch_id, '_rmm_hours', true),
             ],
             'inventory' => $inventory,
         ]);

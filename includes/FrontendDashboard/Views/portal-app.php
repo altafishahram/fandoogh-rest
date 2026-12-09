@@ -41,6 +41,7 @@ if (!empty($branches)) {
 
 $all_enabled_langs = \RMM\I18n\MultiLangManager::get_enabled_languages();
 $trans_langs       = array_filter($all_enabled_langs, function ($k) { return $k !== 'fa'; }, ARRAY_FILTER_USE_KEY);
+$branch_pages      = get_pages(['post_status' => 'publish', 'sort_column' => 'post_title']);
 
 $login_error = isset($_GET['login_error']) ? wp_strip_all_tags(urldecode($_GET['login_error'])) : '';
 $site_name   = get_bloginfo('name') ?: __('رستوران فندق', 'fondogh-online-menu');
@@ -1141,6 +1142,48 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                     </div>
 
                     <div class="rmm-form-group">
+                        <label for="rmm-branch-form-page"><?php _e('برگه اختصاصی شعبه (طراحی با Elementor)', 'fondogh-online-menu'); ?></label>
+                        <select id="rmm-branch-form-page">
+                            <option value="0"><?php _e('بدون برگه اختصاصی؛ استفاده از لینک پیش‌فرض شعبه', 'fondogh-online-menu'); ?></option>
+                            <?php foreach ($branch_pages as $branch_page) : ?>
+                                <option value="<?php echo absint($branch_page->ID); ?>" data-url="<?php echo esc_url(get_permalink($branch_page->ID)); ?>"><?php echo esc_html($branch_page->post_title); ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <div class="rmm-branch-page-link-row">
+                            <a id="rmm-branch-page-link" href="#" target="_blank" rel="noopener" style="display:none;"><?php _e('مشاهده صفحه اختصاصی شعبه', 'fondogh-online-menu'); ?></a>
+                            <button type="button" class="rmm-btn-secondary" id="rmm-branch-copy-page-link" style="display:none;"><?php _e('کپی لینک', 'fondogh-online-menu'); ?></button>
+                        </div>
+                        <p class="description"><?php _e('ابتدا برگه را از بخش برگه‌های وردپرس بساز و با Elementor طراحی کن، سپس آن را به این شعبه اختصاص بده.', 'fondogh-online-menu'); ?></p>
+                    </div>
+
+                    <?php if (!empty($trans_langs)) : ?>
+                    <div class="rmm-form-group rmm-branch-translations">
+                        <label><?php _e('ترجمه اطلاعات شعبه', 'fondogh-online-menu'); ?></label>
+                        <p class="description"><?php _e('نام، آدرس و ساعات کاری را برای زبان‌های فعال به‌صورت دستی وارد کن یا از ترجمه خودکار کمک بگیر.', 'fondogh-online-menu'); ?></p>
+                        <div class="rmm-branch-translation-fields">
+                            <?php foreach ($trans_langs as $lang_code => $lang_data) : ?>
+                                <div class="rmm-branch-translation-row" data-lang="<?php echo esc_attr($lang_code); ?>">
+                                    <strong><?php echo esc_html($lang_data['native'] ?? $lang_data['name'] ?? $lang_code); ?></strong>
+                                    <div class="rmm-form-group">
+                                        <label for="rmm-branch-trans-name-<?php echo esc_attr($lang_code); ?>"><?php _e('نام شعبه', 'fondogh-online-menu'); ?></label>
+                                        <input type="text" id="rmm-branch-trans-name-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-name" data-field="name">
+                                    </div>
+                                    <div class="rmm-form-group">
+                                        <label for="rmm-branch-trans-address-<?php echo esc_attr($lang_code); ?>"><?php _e('آدرس شعبه', 'fondogh-online-menu'); ?></label>
+                                        <textarea id="rmm-branch-trans-address-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-address" data-field="address" rows="2"></textarea>
+                                    </div>
+                                    <div class="rmm-form-group">
+                                        <label for="rmm-branch-trans-hours-<?php echo esc_attr($lang_code); ?>"><?php _e('ساعات کاری', 'fondogh-online-menu'); ?></label>
+                                        <input type="text" id="rmm-branch-trans-hours-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-hours" data-field="hours">
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <button type="button" class="rmm-btn-secondary" id="rmm-branch-ai-translate-btn"><?php _e('ترجمه خودکار اطلاعات فارسی', 'fondogh-online-menu'); ?></button>
+                    </div>
+                    <?php endif; ?>
+
+                    <div class="rmm-form-group">
                         <label for="rmm-branch-form-mode"><?php _e('حالت کاری منوی این شعبه', 'fondogh-online-menu'); ?></label>
                         <select id="rmm-branch-form-mode">
                             <option value="global"><?php _e('پیروی از تنظیمات سراسری افزونه', 'fondogh-online-menu'); ?></option>
@@ -1189,6 +1232,9 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                 'is_open'      => $is_open,
                 'min_order'    => floatval(get_term_meta($b->term_id, '_rmm_min_order', true) ?: 0),
                 'tables_count' => absint(get_term_meta($b->term_id, '_rmm_tables_count', true) ?: 10),
+                'translations' => get_term_meta($b->term_id, '_rmm_translations', true) ?: [],
+                'page_id'      => absint(get_term_meta($b->term_id, '_rmm_branch_page_id', true)),
+                'page_url'     => \RMM\Branches\BranchContext::get_branch_page_url($b->term_id),
             ];
         }
     }

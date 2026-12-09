@@ -163,6 +163,14 @@ class RestApiController {
             'permission_callback' => [$this, 'can_manage_menu'],
         ]);
 
+        // Branch-specific translation endpoint: branch managers may translate branch details
+        // without requiring menu-edit permissions.
+        register_rest_route(self::NAMESPACE, '/portal/branch-ai-translate', [
+            'methods'             => 'POST',
+            'callback'            => [$this, 'handle_ai_translate'],
+            'permission_callback' => [$this, 'can_manage_branches'],
+        ]);
+
         // Upload Image endpoint (Featured & Gallery)
         register_rest_route(self::NAMESPACE, '/portal/upload-image', [
             'methods'             => 'POST',
@@ -1104,6 +1112,9 @@ class RestApiController {
                     'is_open'      => $is_open,
                     'min_order'    => floatval(get_term_meta($b->term_id, '_rmm_min_order', true) ?: 0),
                     'tables_count' => absint(get_term_meta($b->term_id, '_rmm_tables_count', true) ?: 10),
+                    'translations' => get_term_meta($b->term_id, '_rmm_translations', true) ?: [],
+                    'page_id'      => absint(get_term_meta($b->term_id, '_rmm_branch_page_id', true)),
+                    'page_url'     => \RMM\Branches\BranchContext::get_branch_page_url($b->term_id),
                 ];
             }
         }
@@ -1131,6 +1142,10 @@ class RestApiController {
         $is_open      = ($request->get_param('is_open') === '0' || $request->get_param('is_open') === false) ? '0' : '1';
         $min_order    = floatval($request->get_param('min_order') ?? 0);
         $tables_count = absint($request->get_param('tables_count') ?? 10);
+        $page_param   = $request->get_param('page_id');
+        $page_id      = ($page_param === null) ? absint(get_term_meta($branch_id, '_rmm_branch_page_id', true)) : absint($page_param);
+        $translations_param = $request->get_param('translations');
+        $translations = [];
 
         if (empty($name)) {
             return new \WP_Error('rmm_invalid_name', __('نام شعبه الزامی است.', 'fondogh-online-menu'), ['status' => 400]);
@@ -1138,6 +1153,29 @@ class RestApiController {
 
         if ($branch_id > 0 && !AuthController::user_can_access_branch($branch_id)) {
             return new \WP_Error('rmm_forbidden_branch', __('شما به این شعبه دسترسی ندارید.', 'fondogh-online-menu'), ['status' => 403]);
+        }
+
+        // Validate the selected page before creating or modifying the branch term.
+        if ($page_id > 0) {
+            $page = get_post($page_id);
+            if (!$page || $page->post_type !== 'page' || $page->post_status !== 'publish') {
+                return new \WP_Error('rmm_invalid_branch_page', __('برگه انتخاب‌شده معتبر یا منتشرشده نیست.', 'fondogh-online-menu'), ['status' => 400]);
+            }
+
+            $assigned_pages = get_terms([
+                'taxonomy'   => \RMM\Branches\BranchTaxonomy::TAXONOMY,
+                'hide_empty' => false,
+                'fields'     => 'ids',
+                'exclude'    => [$branch_id],
+                'meta_query' => [[
+                    'key'     => '_rmm_branch_page_id',
+                    'value'   => $page_id,
+                    'compare' => '=',
+                ]],
+            ]);
+            if (!empty($assigned_pages) && !is_wp_error($assigned_pages)) {
+                return new \WP_Error('rmm_branch_page_in_use', __('این برگه قبلاً به شعبه دیگری اختصاص داده شده است.', 'fondogh-online-menu'), ['status' => 409]);
+            }
         }
 
         if ($branch_id > 0) {
@@ -1163,6 +1201,28 @@ class RestApiController {
         update_term_meta($branch_id, '_rmm_min_order', $min_order);
         update_term_meta($branch_id, '_rmm_tables_count', $tables_count);
 
+        update_term_meta($branch_id, '_rmm_branch_page_id', $page_id);
+
+        $enabled_languages = array_keys(\RMM\I18n\MultiLangManager::get_enabled_languages());
+        if (is_array($translations_param)) {
+            foreach ($enabled_languages as $language) {
+                if ($language === 'fa' || empty($translations_param[$language]) || !is_array($translations_param[$language])) {
+                    continue;
+                }
+                $row = $translations_param[$language];
+                $translations[$language] = [
+                    'name'    => sanitize_text_field($row['name'] ?? ''),
+                    'address' => sanitize_textarea_field($row['address'] ?? ''),
+                    'hours'   => sanitize_text_field($row['hours'] ?? ''),
+                ];
+            }
+        }
+        if (is_array($translations_param)) {
+            update_term_meta($branch_id, '_rmm_translations', $translations);
+        } else {
+            $translations = get_term_meta($branch_id, '_rmm_translations', true) ?: [];
+        }
+
         $term = get_term($branch_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
 
         return rest_ensure_response([
@@ -1177,6 +1237,9 @@ class RestApiController {
                 'is_open'      => ($is_open === '1'),
                 'min_order'    => $min_order,
                 'tables_count' => $tables_count,
+                'translations' => $translations,
+                'page_id'      => $page_id,
+                'page_url'     => \RMM\Branches\BranchContext::get_branch_page_url($branch_id),
             ],
             'message' => __('اطلاعات شعبه با موفقیت ذخیره شد.', 'fondogh-online-menu'),
         ]);

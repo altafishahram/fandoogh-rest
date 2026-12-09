@@ -2375,6 +2375,133 @@
     var cancelBranchBtn = document.getElementById('rmm-cancel-branch-btn');
 
     var currentBranchData = null;
+    var branchPageSelect = document.getElementById('rmm-branch-form-page');
+    var branchPageLink = document.getElementById('rmm-branch-page-link');
+    var branchCopyPageLink = document.getElementById('rmm-branch-copy-page-link');
+    var branchAiTranslateBtn = document.getElementById('rmm-branch-ai-translate-btn');
+
+    function updateBranchPageLink() {
+        if (!branchPageSelect || !branchPageLink || !branchCopyPageLink) return;
+        var option = branchPageSelect.options[branchPageSelect.selectedIndex];
+        var url = option && option.getAttribute('data-url') ? option.getAttribute('data-url') : '';
+        if (url) {
+            branchPageLink.href = url;
+            branchPageLink.style.display = 'inline';
+            branchCopyPageLink.style.display = 'inline-block';
+            branchCopyPageLink.setAttribute('data-url', url);
+        } else {
+            branchPageLink.style.display = 'none';
+            branchCopyPageLink.style.display = 'none';
+            branchCopyPageLink.removeAttribute('data-url');
+        }
+    }
+
+    if (branchPageSelect) {
+        branchPageSelect.addEventListener('change', updateBranchPageLink);
+    }
+
+    if (branchCopyPageLink) {
+        branchCopyPageLink.addEventListener('click', function () {
+            var url = branchCopyPageLink.getAttribute('data-url') || '';
+            if (!url) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(function () {
+                    showToast('لینک صفحه شعبه کپی شد.', 'success');
+                }).catch(function () {
+                    showToast('کپی لینک انجام نشد؛ لینک را از نوار آدرس کپی کن.', 'error');
+                });
+            } else {
+                var helper = document.createElement('textarea');
+                helper.value = url;
+                helper.style.position = 'fixed';
+                helper.style.opacity = '0';
+                document.body.appendChild(helper);
+                helper.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('لینک صفحه شعبه کپی شد.', 'success');
+                } catch (e) {
+                    showToast('کپی لینک انجام نشد؛ لینک را دستی کپی کن.', 'error');
+                }
+                helper.remove();
+            }
+        });
+    }
+
+    function setBranchTranslations(translations) {
+        translations = translations || {};
+        document.querySelectorAll('.rmm-branch-translation-row').forEach(function (row) {
+            var lang = row.getAttribute('data-lang');
+            var values = translations[lang] || {};
+            ['name', 'address', 'hours'].forEach(function (field) {
+                var input = row.querySelector('.rmm-branch-trans-' + field);
+                if (input) input.value = values[field] || '';
+            });
+        });
+    }
+
+    function collectBranchTranslations() {
+        var translations = {};
+        document.querySelectorAll('.rmm-branch-translation-row').forEach(function (row) {
+            var lang = row.getAttribute('data-lang');
+            translations[lang] = {};
+            ['name', 'address', 'hours'].forEach(function (field) {
+                var input = row.querySelector('.rmm-branch-trans-' + field);
+                translations[lang][field] = input ? input.value.trim() : '';
+            });
+        });
+        return translations;
+    }
+
+    if (branchAiTranslateBtn) {
+        branchAiTranslateBtn.addEventListener('click', function () {
+            var source = {
+                name: document.getElementById('rmm-branch-form-name').value.trim(),
+                address: document.getElementById('rmm-branch-form-address').value.trim(),
+                hours: document.getElementById('rmm-branch-form-hours').value.trim()
+            };
+            if (!source.name && !source.address && !source.hours) {
+                showToast('ابتدا اطلاعات فارسی شعبه را وارد کن.', 'error');
+                return;
+            }
+
+            branchAiTranslateBtn.disabled = true;
+            var originalLabel = branchAiTranslateBtn.textContent;
+            branchAiTranslateBtn.textContent = 'در حال ترجمه...';
+            var rows = Array.prototype.slice.call(document.querySelectorAll('.rmm-branch-translation-row'));
+            var jobs = rows.map(function (row) {
+                var lang = row.getAttribute('data-lang');
+                return apiRequest('branch-ai-translate', 'POST', {
+                    texts: source,
+                    target_lang: lang
+                }).then(function (res) {
+                    if (!res || !res.success || !res.translated) {
+                        throw new Error((res && res.message) || 'ترجمه انجام نشد.');
+                    }
+                    ['name', 'address', 'hours'].forEach(function (field) {
+                        var input = row.querySelector('.rmm-branch-trans-' + field);
+                        if (input && res.translated[field]) input.value = res.translated[field];
+                    });
+                    return true;
+                });
+            });
+
+            Promise.allSettled(jobs).then(function (results) {
+                var failed = results.filter(function (result) { return result.status === 'rejected'; });
+                var succeeded = results.length - failed.length;
+                if (failed.length === 0) {
+                    showToast('ترجمه زبان‌های فعال انجام شد. برای ثبت نهایی، اطلاعات شعبه را ذخیره کن.', 'success');
+                } else if (succeeded > 0) {
+                    showToast('ترجمه بخشی از زبان‌ها انجام شد؛ موارد ناموفق را دستی تکمیل کن.', 'info');
+                } else {
+                    showToast(failed[0].reason && failed[0].reason.message ? failed[0].reason.message : 'ترجمه انجام نشد.', 'error');
+                }
+            }).finally(function () {
+                branchAiTranslateBtn.disabled = false;
+                branchAiTranslateBtn.textContent = originalLabel;
+            });
+        });
+    }
 
     if (state.branches && state.branches.length) {
         var preFound = state.branches.find(function (b) { return b.id == state.branchId; }) || state.branches[0];
@@ -2437,6 +2564,8 @@
             addrEl.value = branch.address || '';
             modeEl.value = branch.mode || 'global';
             openEl.checked = branch.is_open;
+            if (branchPageSelect) branchPageSelect.value = String(branch.page_id || 0);
+            setBranchTranslations(branch.translations || {});
         } else {
             titleEl.textContent = 'معرفی و ثبت شعبه جدید';
             idEl.value = 0;
@@ -2446,8 +2575,11 @@
             addrEl.value = '';
             modeEl.value = 'global';
             openEl.checked = true;
+            if (branchPageSelect) branchPageSelect.value = '0';
+            setBranchTranslations({});
         }
 
+        updateBranchPageLink();
         branchModal.style.display = 'flex';
     }
 
@@ -2485,6 +2617,8 @@
             var address = document.getElementById('rmm-branch-form-address').value.trim();
             var mode = document.getElementById('rmm-branch-form-mode').value;
             var isOpen = document.getElementById('rmm-branch-form-open').checked ? 1 : 0;
+            var pageId = branchPageSelect ? (parseInt(branchPageSelect.value, 10) || 0) : 0;
+            var translations = collectBranchTranslations();
 
             var saveBtn = document.getElementById('rmm-save-branch-btn');
             if (saveBtn) saveBtn.disabled = true;
@@ -2496,7 +2630,9 @@
                 hours: hours,
                 address: address,
                 mode: mode,
-                is_open: isOpen
+                is_open: isOpen,
+                page_id: pageId,
+                translations: translations
             }).then(function (res) {
                 if (res && res.success) {
                     showToast(res.message || 'اطلاعات شعبه با موفقیت ذخیره شد.', 'success');

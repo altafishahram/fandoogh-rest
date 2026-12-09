@@ -223,6 +223,28 @@ class MultiLangManager {
     }
 
     /**
+     * Get a translated field stored on a restaurant branch term.
+     *
+     * @param int         $branch_id Branch term ID.
+     * @param string      $field     name, address, or hours.
+     * @param string|null $lang      Language code.
+     * @return string
+     */
+    public static function get_branch_translation($branch_id, $field = 'name', $lang = null) {
+        $lang = $lang ?: self::get_current_language();
+        if ($lang === 'fa') {
+            return '';
+        }
+
+        $translations = get_term_meta(absint($branch_id), '_rmm_translations', true);
+        if (is_array($translations) && !empty($translations[$lang][$field])) {
+            return (string) $translations[$lang][$field];
+        }
+
+        return '';
+    }
+
+    /**
      * Get translated name for category / taxonomy term
      */
     public static function get_term_translation($term_id, $lang = null) {

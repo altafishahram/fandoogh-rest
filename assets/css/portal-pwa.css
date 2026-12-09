@@ -3608,3 +3608,26 @@ body.rmm-portal-body {
         display: none;
     }
 }
+
+/* Branch management: dedicated page link and multilingual branch fields. */
+.rmm-branch-page-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+.rmm-branch-translation-row {
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid var(--rmm-card-border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--rmm-card-bg, transparent);
+}
+.rmm-branch-translation-row > strong {
+    display: block;
+    margin-bottom: 10px;
+}
+.rmm-branch-translation-row .rmm-form-group:last-child {
+    margin-bottom: 0;
+}
