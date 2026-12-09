@@ -1149,7 +1149,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                 <option value="<?php echo absint($branch_page->ID); ?>" data-url="<?php echo esc_url(get_permalink($branch_page->ID)); ?>"><?php echo esc_html($branch_page->post_title); ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <div class="rmm-branch-page-link-row" style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                        <div class="rmm-branch-page-link-row">
                             <a id="rmm-branch-page-link" href="#" target="_blank" rel="noopener" style="display:none;"><?php _e('مشاهده صفحه اختصاصی شعبه', 'fondogh-online-menu'); ?></a>
                             <button type="button" class="rmm-btn-secondary" id="rmm-branch-copy-page-link" style="display:none;"><?php _e('کپی لینک', 'fondogh-online-menu'); ?></button>
                         </div>
@@ -1162,7 +1162,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         <p class="description"><?php _e('نام، آدرس و ساعات کاری را برای زبان‌های فعال به‌صورت دستی وارد کن یا از ترجمه خودکار کمک بگیر.', 'fondogh-online-menu'); ?></p>
                         <div class="rmm-branch-translation-fields">
                             <?php foreach ($trans_langs as $lang_code => $lang_data) : ?>
-                                <div class="rmm-branch-translation-row" data-lang="<?php echo esc_attr($lang_code); ?>" style="border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin:10px 0;">
+                                <div class="rmm-branch-translation-row" data-lang="<?php echo esc_attr($lang_code); ?>">
                                     <strong><?php echo esc_html($lang_data['native'] ?? $lang_data['name'] ?? $lang_code); ?></strong>
                                     <div class="rmm-form-group">
                                         <label for="rmm-branch-trans-name-<?php echo esc_attr($lang_code); ?>"><?php _e('نام شعبه', 'fondogh-online-menu'); ?></label>
