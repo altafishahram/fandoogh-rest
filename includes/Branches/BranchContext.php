@@ -245,17 +245,18 @@ class BranchContext {
         $inventory = InventoryRepository::get_branch_inventory($branch_id);
         $is_open   = get_term_meta($branch_id, '_rmm_is_open', true) !== '0';
         $mode      = self::get_branch_mode($branch_id);
+        $language  = \\RMM\\I18n\\MultiLangManager::get_current_language();
 
         return rest_ensure_response([
             'success'   => true,
             'branch'    => [
                 'id'       => $branch->term_id,
-                'name'     => $branch->name,
+                'name'     => \\RMM\\I18n\\MultiLangManager::get_branch_translation($branch_id, 'name', $language) ?: $branch->name,
                 'is_open'  => $is_open,
                 'mode'     => $mode,
                 'phone'    => get_term_meta($branch_id, '_rmm_phone', true),
-                'address'  => get_term_meta($branch_id, '_rmm_address', true),
-                'hours'    => get_term_meta($branch_id, '_rmm_hours', true),
+                'address'  => \\RMM\\I18n\\MultiLangManager::get_branch_translation($branch_id, 'address', $language) ?: get_term_meta($branch_id, '_rmm_address', true),
+                'hours'    => \\RMM\\I18n\\MultiLangManager::get_branch_translation($branch_id, 'hours', $language) ?: get_term_meta($branch_id, '_rmm_hours', true),
             ],
             'inventory' => $inventory,
         ]);
