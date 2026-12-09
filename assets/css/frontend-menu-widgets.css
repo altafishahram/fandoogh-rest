@@ -1299,6 +1299,12 @@ body.light-theme .rmm-theme-toggle-widget-wrap .rmm-label-night { display: inlin
     flex: 0 0 100%;
     width: 100%;
 }
+
+/* List layout: let title and description use their natural content height. */
+.rmm-menu-container.rmm-view-list .rmm-food-card.rmm-card-preset-modern .rmm-food-title,
+.rmm-menu-container.rmm-view-list .rmm-food-card.rmm-card-preset-modern .rmm-food-desc {
+    min-height: unset;
+}
 .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-card-price-badge-row {
     order: 5;
     flex: 1 1 0;
