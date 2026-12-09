@@ -570,6 +570,7 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         ]);
 
         $active_branch_id = \RMM\Branches\BranchContext::get_active_branch_id();
+        $current_lang = \RMM\I18n\MultiLangManager::get_current_language();
         $is_open = true;
         $branch_phone = '';
         $branch_hours = '';
@@ -577,7 +578,8 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         if ($active_branch_id) {
             $is_open = get_term_meta($active_branch_id, '_rmm_is_open', true) !== '0';
             $branch_phone = get_term_meta($active_branch_id, '_rmm_phone', true);
-            $branch_hours = get_term_meta($active_branch_id, '_rmm_hours', true);
+            $branch_hours = \RMM\I18n\MultiLangManager::get_branch_translation($active_branch_id, 'hours', $current_lang)
+                ?: get_term_meta($active_branch_id, '_rmm_hours', true);
         }
 
         $table_no = \RMM\OperationModes\ModeManager::get_current_table();
@@ -591,17 +593,22 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                         <select class="rmm-branch-dropdown" onchange="if(this.value){ window.location.href = this.value; }">
                             <?php foreach ($branches as $branch) : ?>
                                 <?php
-                                $url = add_query_arg('branch', $branch->term_id, remove_query_arg('branch'));
+                                $url = \RMM\Branches\BranchContext::get_branch_page_url($branch->term_id);
+                                if (!$url) {
+                                    $url = add_query_arg('branch', $branch->term_id, remove_query_arg('branch'));
+                                }
+                                $translated_name = \RMM\I18n\MultiLangManager::get_branch_translation($branch->term_id, 'name', $current_lang);
                                 ?>
                                 <option value="<?php echo esc_url($url); ?>" <?php selected($branch->term_id, $active_branch_id); ?>>
-                                    <?php echo esc_html($branch->name); ?>
+                                    <?php echo esc_html($translated_name ?: $branch->name); ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                 <?php elseif (!empty($branches)) : ?>
                     <div class="rmm-single-branch-name">
-                        📍 <strong><?php echo esc_html($branches[0]->name); ?></strong>
+                        <?php $single_name = \RMM\I18n\MultiLangManager::get_branch_translation($branches[0]->term_id, 'name', $current_lang); ?>
+                        📍 <strong><?php echo esc_html($single_name ?: $branches[0]->name); ?></strong>
                     </div>
                 <?php endif; ?>
 
