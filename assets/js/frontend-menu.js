@@ -1882,7 +1882,10 @@
                 var pid = String($btn.attr('data-id') || '');
                 var count = qtyById[pid] || 0;
                 if ($btn.closest('.rmm-food-card.rmm-card-preset-modern').length) {
-                    // In the modern preset the button is strictly icon-only; never inject labels or quantities.
+                    // Keep the modern button strictly icon-only, even if stale markup/scripts left a quantity text node.
+                    $btn.find('.rmm-modern-add-icon').contents().filter(function () {
+                        return this.nodeType === 3;
+                    }).remove();
                     if (count > 0) {
                         $btn.addClass('in-list').attr('aria-label', t('in_list', 'در لیست'));
                     } else {
