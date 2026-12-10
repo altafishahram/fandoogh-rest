@@ -445,24 +445,6 @@ class FoodModalWidget extends Widget_Base {
             ]
         );
 
-        $this->add_group_control(
-            Group_Control_Border::get_type(),
-            [
-                'name'     => 'modal_box_border',
-                'label'    => __('حاشیه پنجره پاپ‌آپ', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-content',
-            ]
-        );
-
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
-            [
-                'name'     => 'modal_box_shadow',
-                'label'    => __('سایه پنجره پاپ‌آپ', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-content',
-            ]
-        );
-
         $this->end_controls_section();
 
         // ==================== MODAL CONTENT & CONTROLS ==================== //
