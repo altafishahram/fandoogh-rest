@@ -105,7 +105,7 @@ class MultiLangManager {
         }
 
         // Always make sure default language is included
-        $default = \RMM\Core\Settings::get('default_language', 'fa');
+        $default = class_exists('RMM\\Elementor\\ElementorSettings') ? \RMM\Elementor\ElementorSettings::get_default_language() : \RMM\Core\Settings::get('default_language', 'fa');
         if (!in_array($default, $enabled_codes)) {
             array_unshift($enabled_codes, $default);
         }
@@ -164,7 +164,7 @@ class MultiLangManager {
         }
 
         // 4. Default from plugin settings
-        $default = \RMM\Core\Settings::get('default_language', 'fa');
+        $default = class_exists('RMM\\Elementor\\ElementorSettings') ? \RMM\Elementor\ElementorSettings::get_default_language() : \RMM\Core\Settings::get('default_language', 'fa');
         self::$current_lang = in_array($default, $enabled) ? $default : ($enabled[0] ?? 'fa');
         return self::$current_lang;
     }
