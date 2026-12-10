@@ -788,8 +788,6 @@ class FoodLoopWidget extends Widget_Base {
                             <?php
                             if (!empty($settings['details_btn_icon']['value'])) {
                                 Icons_Manager::render_icon($settings['details_btn_icon'], ['aria-hidden' => 'true']);
-                            } else {
-                                echo '<i class="fas fa-eye" aria-hidden="true"></i>';
                             }
                             ?>
                         </button>
