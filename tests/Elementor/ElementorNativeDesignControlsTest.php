@@ -97,4 +97,18 @@ class ElementorNativeDesignControlsTest extends TestCase {
             }
         }
     }
+
+    public function test_theme_toggle_supports_a_fixed_label_and_preserves_dynamic_fallback() {
+        $root = dirname(__DIR__, 2);
+        $widget = file_get_contents($root . '/includes/Elementor/Widgets/ThemeToggleWidget.php');
+        $script = file_get_contents($root . '/assets/js/frontend-menu.js');
+
+        $this->assertNotFalse($widget);
+        $this->assertNotFalse($script);
+        $this->assertStringContainsString("'static_label'", $widget);
+        $this->assertStringContainsString("if ($static_label !== '')", $widget);
+        $this->assertStringContainsString("elseif ($show_label)", $widget);
+        $this->assertStringContainsString("hasElementorStateIcons", $script);
+        $this->assertStringContainsString("if ($icon.length && !hasElementorStateIcons)", $script);
+    }
 }
