@@ -33,6 +33,13 @@ class Assets {
         );
 
         wp_register_style(
+            'rmm-elementor-defaults',
+            RMM_PLUGIN_URL . 'assets/css/elementor-defaults.css',
+            ['rmm-frontend-menu-base'],
+            RMM_VERSION
+        );
+
+        wp_register_style(
             'rmm-frontend-menu-widgets',
             RMM_PLUGIN_URL . 'assets/css/frontend-menu-widgets.css',
             ['rmm-elementor-defaults'],
