@@ -287,8 +287,31 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'badge_border',
-                'label'    => __('حاشیه شمارنده', 'fondogh-online-menu'),
+                'label'    => __('حاشیه شمارنده (روز)', 'fondogh-online-menu'),
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-cart-badge-count',
+            ]
+        );
+
+        $this->$this->add_control(
+            'badge_border_color',
+            [
+                'label'     => __('حاشیه شمارنده - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-cart-badge-count' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_badge_border_color',
+            [
+                'label'     => __('حاشیه شمارنده - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-cart-badge-count, body.dark-theme {{WRAPPER}} .rmm-cart-badge-count' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
@@ -465,8 +488,31 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'cart_button_border',
-                'label'    => __('حاشیه دکمه سبد', 'fondogh-online-menu'),
+                'label'    => __('حاشیه دکمه سبد (روز)', 'fondogh-online-menu'),
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-floating-cart-btn',
+            ]
+        );
+
+        $this->$this->add_control(
+            'cart_button_border_color',
+            [
+                'label'     => __('حاشیه دکمه سبد - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_cart_button_border_color',
+            [
+                'label'     => __('حاشیه دکمه سبد - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
