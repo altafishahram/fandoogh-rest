@@ -40,7 +40,16 @@
                     } else {
                         icon = isLight ? '🌗' : '🌓';
                     }
-                    $b.find('.rmm-theme-icon').text(icon);
+                    // Elementor theme-toggle widgets render both custom SVG/icon states.
+                    // Never replace that markup with the legacy emoji when the theme changes.
+                    var $icon = $b.find('.rmm-theme-icon');
+                    var hasElementorStateIcons = $b.find('.rmm-icon-day, .rmm-icon-night').length > 0;
+                    if ($icon.length && !hasElementorStateIcons) {
+                        $icon.text(icon);
+                    }
+
+                    // Keep the legacy dynamic text behavior, but do not touch Elementor's
+                    // separately rendered day/night labels or its optional fixed label.
                     var $t = $b.find('.rmm-theme-text');
                     if ($t.length) {
                         $t.text(isLight ? 'حالت شب' : 'حالت روز');

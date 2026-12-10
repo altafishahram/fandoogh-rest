@@ -97,4 +97,21 @@ class ElementorNativeDesignControlsTest extends TestCase {
             }
         }
     }
+
+    public function test_language_switcher_supports_a_fixed_trigger_label_and_keeps_dynamic_fallback() {
+        $root = dirname(__DIR__, 2);
+        $language_widget = file_get_contents($root . '/includes/Elementor/Widgets/LanguageSwitcherWidget.php');
+        $theme_widget = file_get_contents($root . '/includes/Elementor/Widgets/ThemeToggleWidget.php');
+        $script = file_get_contents($root . '/assets/js/frontend-menu.js');
+
+        $this->assertNotFalse($language_widget);
+        $this->assertNotFalse($theme_widget);
+        $this->assertNotFalse($script);
+        $this->assertStringContainsString("'static_label'", $language_widget);
+        $this->assertStringContainsString('$trigger_label = ($static_label !== \'\') ? $static_label : $curr_label;', $language_widget);
+        $this->assertStringContainsString('esc_html($trigger_label)', $language_widget);
+        $this->assertStringNotContainsString("'static_label'", $theme_widget);
+        $this->assertStringContainsString('hasElementorStateIcons', $script);
+        $this->assertStringContainsString('if ($icon.length && !hasElementorStateIcons)', $script);
+    }
 }
