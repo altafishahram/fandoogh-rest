@@ -2795,7 +2795,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                             <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
                                 <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : ''; ?></span>
                             <?php else : ?>
-                                + <?php echo esc_html(class_exists('\\RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('add_to_list', $context_data['active_lang']) : __('افزودن به لیست', 'fondogh-online-menu')); ?>
+                                <?php if (!empty($settings['classic_add_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html(class_exists('\\RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('add_to_list', $context_data['active_lang']) : __('افزودن به لیست', 'fondogh-online-menu')); ?>
                             <?php endif; ?>
                         </button>
                         <?php if ($action_btn === 'whatsapp' && $whatsapp) : ?>
