@@ -159,6 +159,17 @@ class ThemeToggleWidget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'static_label',
+            [
+                'label'       => __('متن ثابت نمایشگر (اختیاری)', 'fondogh-online-menu'),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => '',
+                'placeholder' => __('مثلاً تغییر حالت نمایش', 'fondogh-online-menu'),
+                'description' => __('در صورت وارد کردن متن، در هر دو حالت روز و شب ثابت می‌ماند. اگر خالی باشد، متن روز و شب به شکل فعلی تغییر می‌کند.', 'fondogh-online-menu'),
+            ]
+        );
+
         $this->add_responsive_control(
             'align',
             [
@@ -590,7 +601,8 @@ class ThemeToggleWidget extends Widget_Base {
         $settings     = $this->get_settings_for_display();
         $style        = $settings['design_style'] ?? 'inline_circle';
         $floating_pos = $settings['floating_pos'] ?? 'bottom_left';
-        $show_label   = ($settings['show_label'] === 'yes');
+        $static_label = trim((string) ($settings['static_label'] ?? ''));
+        $show_label   = ($settings['show_label'] === 'yes') || ($static_label !== '');
         $use_custom   = ($settings['use_custom_icons'] === 'yes');
 
         wp_enqueue_style('rmm-frontend-menu');
@@ -621,7 +633,9 @@ class ThemeToggleWidget extends Widget_Base {
                     <?php endif; ?>
                 </span>
 
-                <?php if ($show_label) : ?>
+                <?php if ($static_label !== '') : ?>
+                    <span class="rmm-theme-label rmm-label-static"><?php echo esc_html($static_label); ?></span>
+                <?php elseif ($show_label) : ?>
                     <span class="rmm-theme-label rmm-label-day"><?php echo esc_html($settings['label_light'] ?? __('روز', 'fondogh-online-menu')); ?></span>
                     <span class="rmm-theme-label rmm-label-night"><?php echo esc_html($settings['label_dark'] ?? __('شب', 'fondogh-online-menu')); ?></span>
                 <?php endif; ?>
