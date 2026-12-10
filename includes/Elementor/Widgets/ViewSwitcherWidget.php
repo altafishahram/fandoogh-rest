@@ -228,8 +228,31 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'switcher_border',
+            'exclude'   => ['color'],
             'selector' => '{{WRAPPER}} .rmm-view-switcher',
         ]);
+
+        $this->$this->add_control(
+            'switcher_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-view-switcher' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+$this->add_control(
+            'dark_switcher_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-view-switcher, body.dark-theme {{WRAPPER}} .rmm-view-switcher' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
 
         $this->add_responsive_control('switcher_radius', [
             'label' => __('گردی گوشه‌های کادر', 'fondogh-online-menu'),
@@ -348,8 +371,31 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'button_border',
+            'exclude'   => ['color'],
             'selector' => '{{WRAPPER}} .rmm-view-btn',
         ]);
+
+        $this->$this->add_control(
+            'button_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-view-btn' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+$this->add_control(
+            'dark_button_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn, body.dark-theme {{WRAPPER}} .rmm-view-btn' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
 
         $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
             'name' => 'button_shadow',
@@ -404,8 +450,31 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'button_hover_border',
+            'exclude'   => ['color'],
             'selector' => '{{WRAPPER}} .rmm-view-btn:hover',
         ]);
+
+        $this->$this->add_control(
+            'button_hover_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-view-btn:hover' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+$this->add_control(
+            'dark_button_hover_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn:hover, body.dark-theme {{WRAPPER}} .rmm-view-btn:hover' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
 
         $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
             'name' => 'button_hover_shadow',
@@ -457,8 +526,31 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'button_active_border',
+            'exclude'   => ['color'],
             'selector' => '{{WRAPPER}} .rmm-view-btn.is-active',
         ]);
+
+        $this->$this->add_control(
+            'button_active_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-view-btn.is-active' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+$this->add_control(
+            'dark_button_active_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.is-active, body.dark-theme {{WRAPPER}} .rmm-view-btn.is-active' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
 
         $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
             'name' => 'button_active_shadow',
