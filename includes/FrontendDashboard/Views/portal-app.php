@@ -1132,13 +1132,23 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         </div>
                         <div class="rmm-form-group">
                             <label for="rmm-branch-form-hours"><?php _e('ساعات کاری شعبه', 'fondogh-online-menu'); ?></label>
-                            <input type="text" id="rmm-branch-form-hours" placeholder="۱۲:۰۰ الی ۲۴:۰۰">
+                            <textarea id="rmm-branch-form-hours" rows="3" placeholder="۱۲:۰۰ الی ۲۴:۰۰"></textarea>
                         </div>
                     </div>
 
                     <div class="rmm-form-group">
                         <label for="rmm-branch-form-address"><?php _e('آدرس پستی دقیق شعبه', 'fondogh-online-menu'); ?></label>
                         <textarea id="rmm-branch-form-address" rows="2" placeholder="<?php _e('تهران، تجریش، خیابان...', 'fondogh-online-menu'); ?>"></textarea>
+                    </div>
+
+                    <div class="rmm-form-group">
+                        <label for="rmm-branch-form-branch-style"><?php _e('سبک فعالیت شعبه', 'fondogh-online-menu'); ?></label>
+                        <textarea id="rmm-branch-form-branch-style" rows="3" placeholder="<?php esc_attr_e('مثلاً: رستوران سنتی، کافه، فست‌فود و...', 'fondogh-online-menu'); ?>"></textarea>
+                    </div>
+
+                    <div class="rmm-form-group">
+                        <label for="rmm-branch-form-short-description"><?php _e('توضیحات کوتاه شعبه', 'fondogh-online-menu'); ?></label>
+                        <textarea id="rmm-branch-form-short-description" rows="3"></textarea>
                     </div>
 
                     <div class="rmm-form-group">
@@ -1159,7 +1169,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                     <?php if (!empty($trans_langs)) : ?>
                     <div class="rmm-form-group rmm-branch-translations">
                         <label><?php _e('ترجمه اطلاعات شعبه', 'fondogh-online-menu'); ?></label>
-                        <p class="description"><?php _e('نام، آدرس و ساعات کاری را برای زبان‌های فعال به‌صورت دستی وارد کن یا از ترجمه خودکار کمک بگیر.', 'fondogh-online-menu'); ?></p>
+                        <p class="description"><?php _e('محتوای کادرهای اطلاعات شعبه را برای زبان‌های فعال وارد کن یا از ترجمه خودکار کمک بگیر؛ عنوان فیلدها ثابت می‌ماند.', 'fondogh-online-menu'); ?></p>
                         <div class="rmm-branch-translation-fields">
                             <?php foreach ($trans_langs as $lang_code => $lang_data) : ?>
                                 <div class="rmm-branch-translation-row" data-lang="<?php echo esc_attr($lang_code); ?>">
@@ -1174,7 +1184,15 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                     </div>
                                     <div class="rmm-form-group">
                                         <label for="rmm-branch-trans-hours-<?php echo esc_attr($lang_code); ?>"><?php _e('ساعات کاری', 'fondogh-online-menu'); ?></label>
-                                        <input type="text" id="rmm-branch-trans-hours-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-hours" data-field="hours">
+                                        <textarea id="rmm-branch-trans-hours-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-hours" data-field="hours" rows="3"></textarea>
+                                    </div>
+                                    <div class="rmm-form-group">
+                                        <label for="rmm-branch-trans-branch_style-<?php echo esc_attr($lang_code); ?>"><?php _e('سبک فعالیت شعبه', 'fondogh-online-menu'); ?></label>
+                                        <textarea id="rmm-branch-trans-branch_style-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-branch_style" data-field="branch_style" rows="3"></textarea>
+                                    </div>
+                                    <div class="rmm-form-group">
+                                        <label for="rmm-branch-trans-short_description-<?php echo esc_attr($lang_code); ?>"><?php _e('توضیحات کوتاه شعبه', 'fondogh-online-menu'); ?></label>
+                                        <textarea id="rmm-branch-trans-short_description-<?php echo esc_attr($lang_code); ?>" class="rmm-branch-trans-short_description" data-field="short_description" rows="3"></textarea>
                                     </div>
                                 </div>
                             <?php endforeach; ?>
@@ -1228,6 +1246,8 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                 'phone'        => get_term_meta($b->term_id, '_rmm_phone', true) ?: '',
                 'address'      => get_term_meta($b->term_id, '_rmm_address', true) ?: '',
                 'hours'        => get_term_meta($b->term_id, '_rmm_hours', true) ?: '',
+                'branch_style' => get_term_meta($b->term_id, '_rmm_branch_style', true) ?: '',
+                'short_description' => get_term_meta($b->term_id, '_rmm_short_description', true) ?: '',
                 'mode'         => get_term_meta($b->term_id, '_rmm_mode', true) ?: 'global',
                 'is_open'      => $is_open,
                 'min_order'    => floatval(get_term_meta($b->term_id, '_rmm_min_order', true) ?: 0),

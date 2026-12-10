@@ -1108,6 +1108,8 @@ class RestApiController {
                     'phone'        => get_term_meta($b->term_id, '_rmm_phone', true) ?: '',
                     'address'      => get_term_meta($b->term_id, '_rmm_address', true) ?: '',
                     'hours'        => get_term_meta($b->term_id, '_rmm_hours', true) ?: '',
+                    'branch_style' => get_term_meta($b->term_id, '_rmm_branch_style', true) ?: '',
+                    'short_description' => get_term_meta($b->term_id, '_rmm_short_description', true) ?: '',
                     'mode'         => get_term_meta($b->term_id, '_rmm_mode', true) ?: 'global',
                     'is_open'      => $is_open,
                     'min_order'    => floatval(get_term_meta($b->term_id, '_rmm_min_order', true) ?: 0),
@@ -1133,7 +1135,9 @@ class RestApiController {
         $name         = sanitize_text_field($request->get_param('name'));
         $phone        = sanitize_text_field($request->get_param('phone'));
         $address      = sanitize_textarea_field($request->get_param('address'));
-        $hours        = sanitize_text_field($request->get_param('hours'));
+        $hours        = sanitize_textarea_field($request->get_param('hours'));
+        $branch_style = sanitize_textarea_field($request->get_param('branch_style'));
+        $short_description = sanitize_textarea_field($request->get_param('short_description'));
         $mode         = sanitize_key($request->get_param('mode') ?: 'global');
         $allowed_modes = ['global', 'online_delivery', 'dine_in', 'counter_pickup', 'view_only'];
         if (!in_array($mode, $allowed_modes, true)) {
@@ -1196,6 +1200,8 @@ class RestApiController {
         update_term_meta($branch_id, '_rmm_phone', $phone);
         update_term_meta($branch_id, '_rmm_address', $address);
         update_term_meta($branch_id, '_rmm_hours', $hours);
+        update_term_meta($branch_id, '_rmm_branch_style', $branch_style);
+        update_term_meta($branch_id, '_rmm_short_description', $short_description);
         update_term_meta($branch_id, '_rmm_mode', $mode);
         update_term_meta($branch_id, '_rmm_is_open', $is_open);
         update_term_meta($branch_id, '_rmm_min_order', $min_order);
@@ -1213,7 +1219,9 @@ class RestApiController {
                 $translations[$language] = [
                     'name'    => sanitize_text_field($row['name'] ?? ''),
                     'address' => sanitize_textarea_field($row['address'] ?? ''),
-                    'hours'   => sanitize_text_field($row['hours'] ?? ''),
+                    'hours'             => sanitize_textarea_field($row['hours'] ?? ''),
+                    'branch_style'      => sanitize_textarea_field($row['branch_style'] ?? ''),
+                    'short_description' => sanitize_textarea_field($row['short_description'] ?? ''),
                 ];
             }
         }
@@ -1233,6 +1241,8 @@ class RestApiController {
                 'phone'        => $phone,
                 'address'      => $address,
                 'hours'        => $hours,
+                'branch_style' => $branch_style,
+                'short_description' => $short_description,
                 'mode'         => $mode,
                 'is_open'      => ($is_open === '1'),
                 'min_order'    => $min_order,

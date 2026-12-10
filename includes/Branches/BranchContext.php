@@ -257,6 +257,8 @@ class BranchContext {
                 'phone'    => get_term_meta($branch_id, '_rmm_phone', true),
                 'address'  => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'address', $language) ?: get_term_meta($branch_id, '_rmm_address', true),
                 'hours'    => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'hours', $language) ?: get_term_meta($branch_id, '_rmm_hours', true),
+                'branch_style' => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'branch_style', $language) ?: get_term_meta($branch_id, '_rmm_branch_style', true),
+                'short_description' => \RMM\I18n\MultiLangManager::get_branch_translation($branch_id, 'short_description', $language) ?: get_term_meta($branch_id, '_rmm_short_description', true),
             ],
             'inventory' => $inventory,
         ]);
