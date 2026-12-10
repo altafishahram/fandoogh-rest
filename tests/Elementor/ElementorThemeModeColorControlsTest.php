@@ -117,7 +117,7 @@ class ElementorThemeModeColorControlsTest extends TestCase {
 
             foreach ($matches as $match) {
                 $block = $match[1];
-                if (strpos($block, "'name' => $mode . '_border'") !== false) {
+                if (strpos($block, "'name' => \$mode . '_border'") !== false) {
                     $this->assertStringContainsString('$this->add_control($mode . \'_border_color\'', $source);
                     $this->assertStringContainsString('$this->add_control(\'dark_\' . $mode . \'_border_color\'', $source);
                     continue;
