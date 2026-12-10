@@ -621,8 +621,6 @@ class SearchBarWidget extends Widget_Base {
                         <?php
                         if (!empty($settings['clear_icon']['value'])) {
                             Icons_Manager::render_icon($settings['clear_icon'], ['aria-hidden' => 'true']);
-                        } else {
-                            echo '&times;';
                         }
                         ?>
                     </button>
