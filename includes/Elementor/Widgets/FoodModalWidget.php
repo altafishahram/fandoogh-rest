@@ -338,10 +338,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'close_button_bg',
             [
-                'label'     => __('پس‌زمینه دکمه بستن', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه بستن (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-close' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-close' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_close_button_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه بستن (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close, body.dark-theme {{WRAPPER}} .rmm-modal-close' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -350,10 +361,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'close_button_color',
             [
-                'label'     => __('رنگ آیکون دکمه بستن', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون دکمه بستن (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-close' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-close' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_close_button_color',
+            [
+                'label'     => __('رنگ آیکون دکمه بستن (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close, body.dark-theme {{WRAPPER}} .rmm-modal-close' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
             ]
@@ -362,10 +384,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'close_button_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه بستن هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه بستن هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-close:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-close:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_close_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه بستن هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close:hover, body.dark-theme {{WRAPPER}} .rmm-modal-close:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -374,10 +407,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'close_button_hover_color',
             [
-                'label'     => __('رنگ آیکون بستن هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون بستن هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-close:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-close:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_close_button_hover_color',
+            [
+                'label'     => __('رنگ آیکون بستن هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close:hover, body.dark-theme {{WRAPPER}} .rmm-modal-close:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
             ]
@@ -398,24 +442,6 @@ class FoodModalWidget extends Widget_Base {
                 'name'     => 'close_button_shadow',
                 'label'    => __('سایه دکمه بستن', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-close',
-            ]
-        );
-
-        $this->add_group_control(
-            Group_Control_Border::get_type(),
-            [
-                'name'     => 'modal_box_border',
-                'label'    => __('حاشیه پنجره پاپ‌آپ', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-content',
-            ]
-        );
-
-        $this->add_group_control(
-            Group_Control_Box_Shadow::get_type(),
-            [
-                'name'     => 'modal_box_shadow',
-                'label'    => __('سایه پنجره پاپ‌آپ', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-content',
             ]
         );
 
@@ -508,10 +534,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'quantity_bg',
             [
-                'label'     => __('پس‌زمینه کنترل تعداد', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه کنترل تعداد (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-qty-stepper' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-qty-stepper' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_quantity_bg',
+            [
+                'label'     => __('پس‌زمینه کنترل تعداد (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-qty-stepper, body.dark-theme {{WRAPPER}} .rmm-qty-stepper' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -520,10 +557,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'quantity_text_color',
             [
-                'label'     => __('رنگ متن کنترل تعداد', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن کنترل تعداد (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-qty-stepper, {{WRAPPER}} .rmm-qty-btn, {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-qty-stepper, body.light-theme {{WRAPPER}} .rmm-qty-btn, body.light-theme {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_quantity_text_color',
+            [
+                'label'     => __('رنگ متن کنترل تعداد (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-qty-stepper, body.dark-theme {{WRAPPER}} .rmm-qty-stepper, body:not(.light-theme) {{WRAPPER}} .rmm-qty-btn, body.dark-theme {{WRAPPER}} .rmm-qty-btn, body:not(.light-theme) {{WRAPPER}} .rmm-qty-val, body.dark-theme {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -630,10 +678,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'order_button_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه سفارش هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه سفارش هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-add-cart:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-add-cart:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_order_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه سفارش هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart:hover, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -642,10 +701,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'order_button_hover_text',
             [
-                'label'     => __('رنگ متن دکمه سفارش هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه سفارش هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-add-cart:hover' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-add-cart:hover' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_order_button_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه سفارش هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart:hover, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart:hover' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -654,10 +724,21 @@ class FoodModalWidget extends Widget_Base {
         $this->add_control(
             'order_button_focus_ring',
             [
-                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه سفارش', 'fondogh-online-menu'),
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه سفارش (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-modal-add-cart:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                    'body.light-theme {{WRAPPER}} .rmm-modal-add-cart:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_order_button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه سفارش (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart:focus-visible, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
             ]

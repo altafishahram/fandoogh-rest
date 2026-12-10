@@ -521,10 +521,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'trigger_bg',
             [
-                'label'     => __('پس‌زمینه', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-trigger' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_trigger_bg',
+            [
+                'label'     => __('پس‌زمینه (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -533,10 +544,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'trigger_color',
             [
-                'label'     => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن و آیکون (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-trigger' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_trigger_color',
+            [
+                'label'     => __('رنگ متن و آیکون (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -554,10 +576,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'trigger_bg_hover',
             [
-                'label'     => __('پس‌زمینه', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_trigger_bg_hover',
+            [
+                'label'     => __('پس‌زمینه (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger:hover, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -566,10 +599,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'trigger_color_hover',
             [
-                'label'     => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن و آیکون (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger:hover' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_trigger_color_hover',
+            [
+                'label'     => __('رنگ متن و آیکون (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger:hover, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger:hover' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -578,10 +622,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'trigger_border_color_hover',
             [
-                'label'     => __('رنگ حاشیه', 'fondogh-online-menu'),
+                'label'     => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'border-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger:hover' => 'border-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_trigger_border_color_hover',
+            [
+                'label'     => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger:hover, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger:hover' => 'border-color: {{VALUE}};',
                 ],
             
             ]
@@ -625,10 +680,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'panel_bg',
             [
-                'label'     => __('پس‌زمینه شیت', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه شیت (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-panel' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-panel' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_panel_bg',
+            [
+                'label'     => __('پس‌زمینه شیت (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-panel, body.dark-theme {{WRAPPER}} .rmm-catsheet-panel' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -637,10 +703,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'backdrop_color',
             [
-                'label'     => __('رنگ پرده پشت شیت', 'fondogh-online-menu'),
+                'label'     => __('رنگ پرده پشت شیت (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-backdrop' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-backdrop' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_backdrop_color',
+            [
+                'label'     => __('رنگ پرده پشت شیت (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-backdrop, body.dark-theme {{WRAPPER}} .rmm-catsheet-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -706,10 +783,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'sheet_title_color',
             [
-                'label'     => __('رنگ عنوان', 'fondogh-online-menu'),
+                'label'     => __('رنگ عنوان (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-title' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-title' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_sheet_title_color',
+            [
+                'label'     => __('رنگ عنوان (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-title, body.dark-theme {{WRAPPER}} .rmm-catsheet-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -727,11 +815,23 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'close_color',
             [
-                'label'     => __('رنگ آیکون بستن', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون بستن (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-close' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .rmm-catsheet-handle' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-close' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-handle' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_close_color',
+            [
+                'label'     => __('رنگ آیکون بستن (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-close, body.dark-theme {{WRAPPER}} .rmm-catsheet-close' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-handle, body.dark-theme {{WRAPPER}} .rmm-catsheet-handle' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -790,10 +890,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_bg',
             [
-                'label'     => __('پس‌زمینه کارت', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه کارت (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_bg',
+            [
+                'label'     => __('پس‌زمینه کارت (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card, body.dark-theme {{WRAPPER}} .rmm-catsheet-card' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -802,10 +913,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_border_color',
             [
-                'label'     => __('رنگ حاشیه کارت', 'fondogh-online-menu'),
+                'label'     => __('رنگ حاشیه کارت (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card' => 'border-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card' => 'border-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_border_color',
+            [
+                'label'     => __('رنگ حاشیه کارت (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card, body.dark-theme {{WRAPPER}} .rmm-catsheet-card' => 'border-color: {{VALUE}};',
                 ],
             
             ]
@@ -839,10 +961,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_hover_bg',
             [
-                'label'     => __('پس‌زمینه کارت هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه کارت هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_hover_bg',
+            [
+                'label'     => __('پس‌زمینه کارت هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card:hover, body.dark-theme {{WRAPPER}} .rmm-catsheet-card:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -851,10 +984,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_hover_text',
             [
-                'label'     => __('رنگ متن کارت هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن کارت هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card:hover' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card:hover' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_hover_text',
+            [
+                'label'     => __('رنگ متن کارت هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card:hover, body.dark-theme {{WRAPPER}} .rmm-catsheet-card:hover' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -863,10 +1007,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_focus_bg',
             [
-                'label'     => __('پس‌زمینه کارت هنگام فوکوس', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه کارت هنگام فوکوس (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_focus_bg',
+            [
+                'label'     => __('پس‌زمینه کارت هنگام فوکوس (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card:focus-visible, body.dark-theme {{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -875,10 +1030,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_focus_text',
             [
-                'label'     => __('رنگ متن کارت هنگام فوکوس', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن کارت هنگام فوکوس (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_focus_text',
+            [
+                'label'     => __('رنگ متن کارت هنگام فوکوس (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card:focus-visible, body.dark-theme {{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -887,10 +1053,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_active_bg',
             [
-                'label'     => __('پس‌زمینه کارت فعال', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه کارت فعال (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card.is-active' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card.is-active' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_active_bg',
+            [
+                'label'     => __('پس‌زمینه کارت فعال (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card.is-active, body.dark-theme {{WRAPPER}} .rmm-catsheet-card.is-active' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
                 ],
             
             ]
@@ -899,10 +1076,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_active_text',
             [
-                'label'     => __('رنگ متن کارت فعال', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن کارت فعال (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card.is-active' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card.is-active' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_active_text',
+            [
+                'label'     => __('رنگ متن کارت فعال (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card.is-active, body.dark-theme {{WRAPPER}} .rmm-catsheet-card.is-active' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -920,10 +1108,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'media_bg',
             [
-                'label'     => __('پس‌زمینه دایره تصویر', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دایره تصویر (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-media' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-media' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_media_bg',
+            [
+                'label'     => __('پس‌زمینه دایره تصویر (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-media, body.dark-theme {{WRAPPER}} .rmm-catsheet-media' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -932,10 +1131,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'media_color',
             [
-                'label'     => __('رنگ آیکون دسته', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون دسته (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-media' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-media' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_media_color',
+            [
+                'label'     => __('رنگ آیکون دسته (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-media, body.dark-theme {{WRAPPER}} .rmm-catsheet-media' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -963,10 +1173,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_label_color',
             [
-                'label'     => __('رنگ نام دسته', 'fondogh-online-menu'),
+                'label'     => __('رنگ نام دسته (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-label' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-label' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_label_color',
+            [
+                'label'     => __('رنگ نام دسته (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-label, body.dark-theme {{WRAPPER}} .rmm-catsheet-label' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -975,10 +1196,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_label_active_color',
             [
-                'label'     => __('رنگ نام دسته فعال', 'fondogh-online-menu'),
+                'label'     => __('رنگ نام دسته فعال (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-card.is-active .rmm-catsheet-label' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-card.is-active .rmm-catsheet-label' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_label_active_color',
+            [
+                'label'     => __('رنگ نام دسته فعال (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-card.is-active .rmm-catsheet-label, body.dark-theme {{WRAPPER}} .rmm-catsheet-card.is-active .rmm-catsheet-label' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -997,10 +1229,21 @@ class CategorySheetWidget extends Widget_Base {
         $this->add_control(
             'card_sub_color',
             [
-                'label'     => __('رنگ نام زبان دوم', 'fondogh-online-menu'),
+                'label'     => __('رنگ نام زبان دوم (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-catsheet-sub' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-catsheet-sub' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_card_sub_color',
+            [
+                'label'     => __('رنگ نام زبان دوم (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-sub, body.dark-theme {{WRAPPER}} .rmm-catsheet-sub' => 'color: {{VALUE}};',
                 ],
             
             ]

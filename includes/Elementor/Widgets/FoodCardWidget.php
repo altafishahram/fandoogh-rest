@@ -503,10 +503,22 @@ class FoodCardWidget extends Widget_Base {
         $this->add_control(
             'order_button_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه سفارش در هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه سفارش در هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, body.light-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => ['show_order_btn' => 'yes'],
+            
+            ]
+        );
+
+        $this->add_control('dark_order_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه سفارش در هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'background-color: {{VALUE}};',
                 ],
                 'condition' => ['show_order_btn' => 'yes'],
             
@@ -516,10 +528,22 @@ class FoodCardWidget extends Widget_Base {
         $this->add_control(
             'order_button_hover_text',
             [
-                'label'     => __('رنگ متن دکمه سفارش در هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه سفارش در هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, body.light-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+                'condition' => ['show_order_btn' => 'yes'],
+            
+            ]
+        );
+
+        $this->add_control('dark_order_button_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه سفارش در هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:hover, body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order:focus-visible' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
                 'condition' => ['show_order_btn' => 'yes'],
             

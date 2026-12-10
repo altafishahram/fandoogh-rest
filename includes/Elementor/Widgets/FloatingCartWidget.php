@@ -87,10 +87,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'cart_bar_bg',
             [
-                'label'     => __('رنگ پس‌زمینه نوار سبد', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه نوار سبد (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-floating-cart-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_cart_bar_bg',
+            [
+                'label'     => __('رنگ پس‌زمینه نوار سبد (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -148,10 +159,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'cart_bar_text_color',
             [
-                'label'     => __('رنگ متن و مبلغ', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن و مبلغ (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-floating-cart-btn, {{WRAPPER}} .rmm-cart-total' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn, body.light-theme {{WRAPPER}} .rmm-cart-total' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_cart_bar_text_color',
+            [
+                'label'     => __('رنگ متن و مبلغ (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn, body:not(.light-theme) {{WRAPPER}} .rmm-cart-total, body.dark-theme {{WRAPPER}} .rmm-cart-total' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -179,10 +201,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'badge_bg_color',
             [
-                'label'     => __('رنگ پس‌زمینه شمارنده', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه شمارنده (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cart-badge-count' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-cart-badge-count' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_badge_bg_color',
+            [
+                'label'     => __('رنگ پس‌زمینه شمارنده (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-cart-badge-count, body.dark-theme {{WRAPPER}} .rmm-cart-badge-count' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -191,10 +224,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'badge_text_color',
             [
-                'label'     => __('رنگ عدد شمارنده', 'fondogh-online-menu'),
+                'label'     => __('رنگ عدد شمارنده (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cart-badge-count' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-cart-badge-count' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_badge_text_color',
+            [
+                'label'     => __('رنگ عدد شمارنده (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-cart-badge-count, body.dark-theme {{WRAPPER}} .rmm-cart-badge-count' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -351,10 +395,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'cart_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-floating-cart-btn:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_cart_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn:hover, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -363,10 +418,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'cart_hover_text',
             [
-                'label'     => __('رنگ متن دکمه هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-floating-cart-btn:hover, {{WRAPPER}} .rmm-floating-cart-btn:hover .rmm-cart-total' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn:hover, body.light-theme {{WRAPPER}} .rmm-floating-cart-btn:hover .rmm-cart-total' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_cart_hover_text',
+            [
+                'label'     => __('رنگ متن دکمه هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn:hover, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn:hover, body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn:hover .rmm-cart-total, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn:hover .rmm-cart-total' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -375,10 +441,21 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'cart_focus_ring',
             [
-                'label'     => __('رنگ فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('رنگ فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-floating-cart-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                    'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_cart_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn:focus-visible, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
             ]
@@ -407,9 +484,17 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'cart_arrow_color',
             [
-                'label' => __('رنگ آیکون انتهای نوار', 'fondogh-online-menu'),
+                'label' => __('رنگ آیکون انتهای نوار (روز)', 'fondogh-online-menu'),
                 'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => ['{{WRAPPER}} .rmm-cart-arrow' => 'color: {{VALUE}};'],
+                'selectors' => ['body.light-theme {{WRAPPER}} .rmm-cart-arrow' => 'color: {{VALUE}};'],
+            ]
+        );
+
+        $this->add_control('dark_cart_arrow_color',
+            [
+                'label' => __('رنگ آیکون انتهای نوار (شب)', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-cart-arrow, body.dark-theme {{WRAPPER}} .rmm-cart-arrow' => 'color: {{VALUE}};'],
             ]
         );
 

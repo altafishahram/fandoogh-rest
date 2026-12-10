@@ -186,11 +186,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_text_color',
             [
-                'label'     => __('رنگ متن دکمه', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-trigger-btn' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_button_text_color',
+            [
+                'label'     => __('رنگ متن دکمه (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#ffffff',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -199,11 +211,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_bg_color',
             [
-                'label'     => __('رنگ پس‌زمینه دکمه', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه دکمه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#8b1e28',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-trigger-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_button_bg_color',
+            [
+                'label'     => __('رنگ پس‌زمینه دکمه (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#8b1e28',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -290,11 +314,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'icon_color',
             [
-                'label'     => __('رنگ آیکون کره زمین', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون کره زمین (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#eab308',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-icon-globe' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-icon-globe' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_icon_color',
+            [
+                'label'     => __('رنگ آیکون کره زمین (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#eab308',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-icon-globe, body.dark-theme {{WRAPPER}} .rmm-lang-icon-globe' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -303,10 +339,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn:hover, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -315,10 +362,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_hover_color',
             [
-                'label'     => __('رنگ متن دکمه هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_button_hover_color',
+            [
+                'label'     => __('رنگ متن دکمه هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn:hover, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -327,10 +385,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'button_focus_ring',
             [
-                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه', 'fondogh-online-menu'),
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-trigger-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn:focus-visible, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
             ]
@@ -369,11 +438,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'dropdown_bg_color',
             [
-                'label'     => __('رنگ پس‌زمینه منو', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه منو (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-panel' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-panel' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_dropdown_bg_color',
+            [
+                'label'     => __('رنگ پس‌زمینه منو (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#ffffff',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-panel, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-panel' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -450,11 +531,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'active_item_bg',
             [
-                'label'     => __('رنگ پس‌زمینه زبان فعال', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه زبان فعال (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#fef3c7',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_active_item_bg',
+            [
+                'label'     => __('رنگ پس‌زمینه زبان فعال (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#fef3c7',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item.is-active, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -463,11 +556,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'active_item_color',
             [
-                'label'     => __('رنگ متن زبان فعال', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن زبان فعال (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#0f172a',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_active_item_color',
+            [
+                'label'     => __('رنگ متن زبان فعال (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#0f172a',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item.is-active, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -476,11 +581,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'active_checkmark_color',
             [
-                'label'     => __('رنگ تیک انتخاب (✓)', 'fondogh-online-menu'),
+                'label'     => __('رنگ تیک انتخاب (✓) (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#991b1b',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-check-icon' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-check-icon' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_active_checkmark_color',
+            [
+                'label'     => __('رنگ تیک انتخاب (✓) (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#991b1b',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-check-icon, body.dark-theme {{WRAPPER}} .rmm-lang-check-icon' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -499,11 +616,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'item_text_color',
             [
-                'label'     => __('رنگ متن زبان‌ها', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن زبان‌ها (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#334155',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active)' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active)' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_item_text_color',
+            [
+                'label'     => __('رنگ متن زبان‌ها (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#334155',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active), body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active)' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -512,11 +641,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'item_hover_bg',
             [
-                'label'     => __('رنگ پس‌زمینه هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#f8fafc',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_item_hover_bg',
+            [
+                'label'     => __('رنگ پس‌زمینه هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#f8fafc',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -525,11 +666,23 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'item_hover_color',
             [
-                'label'     => __('رنگ متن هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'default'   => '#0284c7',
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_item_hover_color',
+            [
+                'label'     => __('رنگ متن هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'default'   => '#0284c7',
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -604,10 +757,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'item_focus_bg',
             [
-                'label'     => __('پس‌زمینه گزینه هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه گزینه هنگام فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_item_focus_bg',
+            [
+                'label'     => __('پس‌زمینه گزینه هنگام فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item:focus-visible, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -616,10 +780,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'item_focus_color',
             [
-                'label'     => __('رنگ متن گزینه هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن گزینه هنگام فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_item_focus_color',
+            [
+                'label'     => __('رنگ متن گزینه هنگام فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-item:focus-visible, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -695,10 +870,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_bg',
             [
-                'label'     => __('پس‌زمینه دکمه زبان', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه زبان (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه زبان (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item:not(.is-active), body.dark-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -707,10 +893,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_text_color',
             [
-                'label'     => __('رنگ متن دکمه زبان', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه زبان (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_text_color',
+            [
+                'label'     => __('رنگ متن دکمه زبان (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item:not(.is-active), body.dark-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -719,10 +916,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه زبان هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه زبان هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه زبان هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover, body.dark-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -731,10 +939,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_hover_color',
             [
-                'label'     => __('رنگ متن دکمه زبان هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن دکمه زبان هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_hover_color',
+            [
+                'label'     => __('رنگ متن دکمه زبان هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover, body.dark-theme {{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -743,10 +962,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_active_bg',
             [
-                'label'     => __('پس‌زمینه زبان فعال', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه زبان فعال (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item.is-active' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_active_bg',
+            [
+                'label'     => __('پس‌زمینه زبان فعال (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item.is-active, body.dark-theme {{WRAPPER}} .rmm-lang-pill-item.is-active' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -755,10 +985,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_active_color',
             [
-                'label'     => __('رنگ متن زبان فعال', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن زبان فعال (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item.is-active' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_active_color',
+            [
+                'label'     => __('رنگ متن زبان فعال (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item.is-active, body.dark-theme {{WRAPPER}} .rmm-lang-pill-item.is-active' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -767,10 +1008,21 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'pill_focus_ring',
             [
-                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه زبان', 'fondogh-online-menu'),
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه زبان (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-lang-pill-item:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                    'body.light-theme {{WRAPPER}} .rmm-lang-pill-item:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه زبان (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item:focus-visible, body.dark-theme {{WRAPPER}} .rmm-lang-pill-item:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
             ]

@@ -369,10 +369,21 @@ class CategoryBarWidget extends Widget_Base {
         $this->add_control(
             'pill_focus_bg',
             [
-                'label'     => __('پس‌زمینه هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه هنگام فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cat-pill:focus-visible' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-cat-pill:focus-visible' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_focus_bg',
+            [
+                'label'     => __('پس‌زمینه هنگام فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill:focus-visible, body.dark-theme {{WRAPPER}} .rmm-cat-pill:focus-visible' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -381,10 +392,21 @@ class CategoryBarWidget extends Widget_Base {
         $this->add_control(
             'pill_focus_text',
             [
-                'label'     => __('رنگ متن هنگام فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن هنگام فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-cat-pill:focus-visible' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-cat-pill:focus-visible' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_pill_focus_text',
+            [
+                'label'     => __('رنگ متن هنگام فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill:focus-visible, body.dark-theme {{WRAPPER}} .rmm-cat-pill:focus-visible' => 'color: {{VALUE}};',
                 ],
             
             ]

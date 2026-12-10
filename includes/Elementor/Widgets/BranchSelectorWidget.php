@@ -130,10 +130,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'header_bg_color',
             [
-                'label'     => __('رنگ پس‌زمینه هدر', 'fondogh-online-menu'),
+                'label'     => __('رنگ پس‌زمینه هدر (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-branch-header-bar' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-branch-header-bar' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_header_bg_color',
+            [
+                'label'     => __('رنگ پس‌زمینه هدر (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-header-bar, body.dark-theme {{WRAPPER}} .rmm-branch-header-bar' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -227,10 +238,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'picker_bg_color',
             [
-                'label'     => __('پس‌زمینه باکس انتخاب شعبه', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه باکس انتخاب شعبه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-branch-picker' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-branch-picker' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_picker_bg_color',
+            [
+                'label'     => __('پس‌زمینه باکس انتخاب شعبه (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-picker, body.dark-theme {{WRAPPER}} .rmm-branch-picker' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -239,10 +261,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'picker_text_color',
             [
-                'label'     => __('رنگ متن نام شعبه', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن نام شعبه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-branch-dropdown, body.light-theme {{WRAPPER}} .rmm-single-branch-name' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_picker_text_color',
+            [
+                'label'     => __('رنگ متن نام شعبه (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-dropdown, body.dark-theme {{WRAPPER}} .rmm-branch-dropdown, body:not(.light-theme) {{WRAPPER}} .rmm-single-branch-name, body.dark-theme {{WRAPPER}} .rmm-single-branch-name' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -325,10 +358,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'picker_hover_bg',
             [
-                'label'     => __('پس‌زمینه انتخابگر هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه انتخابگر هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_picker_hover_bg',
+            [
+                'label'     => __('پس‌زمینه انتخابگر هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-picker:hover, body.dark-theme {{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -337,10 +381,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'picker_focus_border',
             [
-                'label'     => __('رنگ حاشیه انتخابگر هنگام فوکوس', 'fondogh-online-menu'),
+                'label'     => __('رنگ حاشیه انتخابگر هنگام فوکوس (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_picker_focus_border',
+            [
+                'label'     => __('رنگ حاشیه انتخابگر هنگام فوکوس (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-picker:focus-within, body.dark-theme {{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
                 ],
             
             ]
@@ -358,10 +413,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'picker_focus_ring',
             [
-                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید انتخابگر', 'fondogh-online-menu'),
+                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید انتخابگر (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                    'body.light-theme {{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_picker_focus_ring',
+            [
+                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید انتخابگر (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-dropdown:focus-visible, body.dark-theme {{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
             ]
@@ -390,10 +456,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'table_bg_color',
             [
-                'label'     => __('پس‌زمینه شماره میز', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه شماره میز (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-table-indicator' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-table-indicator' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_table_bg_color',
+            [
+                'label'     => __('پس‌زمینه شماره میز (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-table-indicator, body.dark-theme {{WRAPPER}} .rmm-table-indicator' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -402,10 +479,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'table_text_color',
             [
-                'label'     => __('رنگ متن شماره میز', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن شماره میز (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-table-indicator' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-table-indicator' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_table_text_color',
+            [
+                'label'     => __('رنگ متن شماره میز (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-table-indicator, body.dark-theme {{WRAPPER}} .rmm-table-indicator' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -479,10 +567,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'status_open_bg',
             [
-                'label'     => __('پس‌زمینه شعبه باز', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه شعبه باز (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-status-pill.open' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-status-pill.open' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_status_open_bg',
+            [
+                'label'     => __('پس‌زمینه شعبه باز (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-status-pill.open, body.dark-theme {{WRAPPER}} .rmm-status-pill.open' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -491,10 +590,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'status_open_color',
             [
-                'label'     => __('رنگ متن شعبه باز', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن شعبه باز (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_status_open_color',
+            [
+                'label'     => __('رنگ متن شعبه باز (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-status-pill.open, body.dark-theme {{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -512,10 +622,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'status_closed_bg',
             [
-                'label'     => __('پس‌زمینه شعبه بسته', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه شعبه بسته (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_status_closed_bg',
+            [
+                'label'     => __('پس‌زمینه شعبه بسته (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-status-pill.closed, body.dark-theme {{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -524,10 +645,21 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
         $this->add_control(
             'status_closed_color',
             [
-                'label'     => __('رنگ متن شعبه بسته', 'fondogh-online-menu'),
+                'label'     => __('رنگ متن شعبه بسته (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_status_closed_color',
+            [
+                'label'     => __('رنگ متن شعبه بسته (شب)', 'fondogh-online-menu'),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-status-pill.closed, body.dark-theme {{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
                 ],
             
             ]

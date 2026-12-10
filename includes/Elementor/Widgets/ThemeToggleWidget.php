@@ -522,10 +522,21 @@ class ThemeToggleWidget extends Widget_Base {
         $this->add_control(
             'button_focus_ring',
             [
-                'label'     => __('رنگ فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('رنگ فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                    'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
             ]
