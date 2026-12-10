@@ -555,35 +555,35 @@ class FoodCardWidget extends Widget_Base {
             [
                 'name'      => 'order_button_border',
                 'label'     => __('حاشیه دکمه سفارش (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order',
                 'condition' => ['show_order_btn' => 'yes'],
             ]
         );
 
-        $this->$this->add_control(
-            'order_button_border_color',
-            [
-                'label'     => __('حاشیه دکمه سفارش - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order' => 'border-color: {{VALUE}};',
-                ],
-                'condition' => ['show_order_btn' => 'yes'],
-            ]
-        );
+        $this->add_control(
+                    'order_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order' => 'border-color: {{VALUE}};',
+                        ],
+                        'condition' => ['show_order_btn' => 'yes'],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_order_button_border_color',
-            [
-                'label'     => __('حاشیه دکمه سفارش - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order' => 'border-color: {{VALUE}};',
-                ],
-                'condition' => ['show_order_btn' => 'yes'],
-            ]
-        );
+        $this->add_control(
+                    'dark_order_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone .rmm-btn-order' => 'border-color: {{VALUE}};',
+                        ],
+                        'condition' => ['show_order_btn' => 'yes'],
+                    ]
+                );
 
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
