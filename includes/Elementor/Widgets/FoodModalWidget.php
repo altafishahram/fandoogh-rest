@@ -890,8 +890,6 @@ class FoodModalWidget extends Widget_Base {
                         <?php
                         if (!empty($settings['close_icon']['value'])) {
                             Icons_Manager::render_icon($settings['close_icon'], ['aria-hidden' => 'true']);
-                        } else {
-                            echo '&times;';
                         }
                         ?>
                     </button>
