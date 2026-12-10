@@ -106,7 +106,7 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertNotFalse($widget);
         $this->assertNotFalse($script);
         $this->assertStringContainsString("'static_label'", $widget);
-        $this->assertStringContainsString("if ($static_label !== '')", $widget);
+        $this->assertStringContainsString('if ($static_label !== \'\')', $widget);
         $this->assertStringContainsString("elseif ($show_label)", $widget);
         $this->assertStringContainsString("hasElementorStateIcons", $script);
         $this->assertStringContainsString("if ($icon.length && !hasElementorStateIcons)", $script);
