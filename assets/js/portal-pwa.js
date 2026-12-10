@@ -2480,21 +2480,30 @@
                     if (!res || !res.success || !res.translated) {
                         throw new Error((res && res.message) || 'ترجمه انجام نشد.');
                     }
+                    var missingFields = [];
                     ['name', 'address', 'hours', 'branch_style', 'short_description'].forEach(function (field) {
                         var input = row.querySelector('.rmm-branch-trans-' + field);
-                        if (input && res.translated[field]) input.value = res.translated[field];
+                        if (!input || !source[field]) return;
+                        if (res.translated[field]) {
+                            input.value = res.translated[field];
+                        } else {
+                            missingFields.push(field);
+                        }
                     });
-                    return true;
+                    return { partial: missingFields.length > 0, missingFields: missingFields };
                 });
             });
 
             Promise.allSettled(jobs).then(function (results) {
                 var failed = results.filter(function (result) { return result.status === 'rejected'; });
+                var partial = results.some(function (result) {
+                    return result.status === 'fulfilled' && result.value && result.value.partial;
+                });
                 var succeeded = results.length - failed.length;
-                if (failed.length === 0) {
+                if (failed.length === 0 && !partial) {
                     showToast('ترجمه زبان‌های فعال انجام شد. برای ثبت نهایی، اطلاعات شعبه را ذخیره کن.', 'success');
                 } else if (succeeded > 0) {
-                    showToast('ترجمه بخشی از زبان‌ها انجام شد؛ موارد ناموفق را دستی تکمیل کن.', 'info');
+                    showToast('بعضی فیلدها ترجمه نشدند یا بخشی از زبان‌ها ناموفق بود؛ موارد خالی را بررسی و دستی تکمیل کن.', 'info');
                 } else {
                     showToast(failed[0].reason && failed[0].reason.message ? failed[0].reason.message : 'ترجمه انجام نشد.', 'error');
                 }
