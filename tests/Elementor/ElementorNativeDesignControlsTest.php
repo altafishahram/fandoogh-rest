@@ -65,6 +65,7 @@ class ElementorNativeDesignControlsTest extends TestCase {
             'FoodCardWidget.php' => ['placeholder_icon', 'chef_badge_icon', 'calorie_icon'],
             'FoodLoopWidget.php' => ['placeholder_icon'],
             'FoodModalWidget.php' => ['placeholder_icon'],
+            'FoodMenuWidget.php' => ['modern_add_icon', 'classic_add_icon'],
         ];
 
         foreach ($required as $file => $controls) {
