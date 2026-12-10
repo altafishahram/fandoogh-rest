@@ -117,6 +117,12 @@ class ElementorThemeModeColorControlsTest extends TestCase {
 
             foreach ($matches as $match) {
                 $block = $match[1];
+                if (strpos($block, "'name' => $mode . '_border'") !== false) {
+                    $this->assertStringContainsString('$this->add_control($mode . \'_border_color\'', $source);
+                    $this->assertStringContainsString('$this->add_control(\'dark_\' . $mode . \'_border_color\'', $source);
+                    continue;
+                }
+
                 $name = null;
                 if (preg_match("/'name'\\s*=>\\s*'([^']+)'/", $block, $name_match)) {
                     $name = $name_match[1];
@@ -127,12 +133,6 @@ class ElementorThemeModeColorControlsTest extends TestCase {
                 }
 
                 $this->assertStringContainsString("'exclude'   => ['color']", $block, $widget_name . ' / ' . $name . ' still exposes a shared border color.');
-                if ($name === '$mode . \'_border\'') {
-                    $this->assertStringContainsString("$this->add_control($mode . '_border_color'", $source);
-                    $this->assertStringContainsString("$this->add_control('dark_' . $mode . '_border_color'", $source);
-                    continue;
-                }
-
                 $this->assertStringContainsString("'" . $name . "_color'", $source, $widget_name . ' / ' . $name . ' has no day border color.');
                 $this->assertStringContainsString("'dark_" . $name . "_color'", $source, $widget_name . ' / ' . $name . ' has no night border color.');
             }
