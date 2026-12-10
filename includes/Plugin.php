@@ -109,11 +109,6 @@ class Plugin {
         if (class_exists('RMM\Elementor\TemplateLibrary\TemplateManager')) {
             $this->modules['templates'] = new Elementor\TemplateLibrary\TemplateManager();
         }
-
-        // Phase 6 Module (Design System Studio & Engine)
-        if (class_exists('RMM\DesignSystem\DesignSystem')) {
-            $this->modules['design_system'] = new DesignSystem\DesignSystem();
-        }
     }
 
     /**

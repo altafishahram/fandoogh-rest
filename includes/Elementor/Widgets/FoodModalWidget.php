@@ -89,6 +89,15 @@ class FoodModalWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'placeholder_icon',
+            [
+                'label' => __('آیکون جایگزین تصویر پاپ‌آپ', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-utensils', 'library' => 'fa-solid'],
+            ]
+        );
+
+        $this->add_control(
             'show_calories_badge',
             [
                 'label'        => __('نمایش برچسب کالری', 'fondogh-online-menu'),
@@ -155,7 +164,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-backdrop, {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -169,7 +177,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-backdrop, body.dark-theme {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -337,7 +344,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-close' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -350,7 +356,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-close' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -363,7 +368,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-close:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -376,7 +380,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-close:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -434,7 +437,6 @@ class FoodModalWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی عنوان غذا', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-title',
             
-            'global' => [],
             ]
         );
 
@@ -445,7 +447,6 @@ class FoodModalWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی توضیحات غذا', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-desc',
             
-            'global' => [],
             ]
         );
 
@@ -456,7 +457,6 @@ class FoodModalWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-price',
             
-            'global' => [],
             ]
         );
 
@@ -514,7 +514,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-qty-stepper' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -527,7 +526,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-qty-stepper, {{WRAPPER}} .rmm-qty-btn, {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -580,7 +578,6 @@ class FoodModalWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی دکمه سفارش', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-modal-add-cart',
             
-            'global' => [],
             ]
         );
 
@@ -639,7 +636,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-add-cart:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -652,7 +648,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-add-cart:hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -665,7 +660,6 @@ class FoodModalWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-modal-add-cart:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -690,7 +684,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-content, {{WRAPPER}} .rmm-modal-content' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -704,7 +697,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-title, {{WRAPPER}} .rmm-modal-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -718,7 +710,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-desc, {{WRAPPER}} .rmm-modal-desc' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -732,7 +723,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-price, {{WRAPPER}} .rmm-modal-price' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -746,7 +736,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-add-cart, {{WRAPPER}} .rmm-modal-add-cart' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -760,7 +749,6 @@ class FoodModalWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-modal-add-cart, {{WRAPPER}} .rmm-modal-add-cart' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -801,7 +789,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-content, body.dark-theme {{WRAPPER}} .rmm-modal-content' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -815,7 +802,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-title, body.dark-theme {{WRAPPER}} .rmm-modal-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -829,7 +815,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-desc, body.dark-theme {{WRAPPER}} .rmm-modal-desc' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -843,7 +828,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-price, body.dark-theme {{WRAPPER}} .rmm-modal-price' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -857,7 +841,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -871,7 +854,6 @@ class FoodModalWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -917,8 +899,6 @@ class FoodModalWidget extends Widget_Base {
                         <?php
                         if (!empty($settings['close_icon']['value'])) {
                             Icons_Manager::render_icon($settings['close_icon'], ['aria-hidden' => 'true']);
-                        } else {
-                            echo '&times;';
                         }
                         ?>
                     </button>
@@ -926,7 +906,7 @@ class FoodModalWidget extends Widget_Base {
                     <div class="rmm-modal-banner rmm-modal-style-02">
                         <img class="rmm-modal-image rmm-modal-style-03" id="<?php echo esc_attr($image_id); ?>" src="" alt="" style="display:none;">
                         <div class="rmm-modal-image-placeholder rmm-modal-style-04">
-                            <i class="fas fa-utensils fa-3x" aria-hidden="true"></i>
+                            <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
                         </div>
                     </div>
 

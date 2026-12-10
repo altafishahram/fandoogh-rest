@@ -73,6 +73,47 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'show_branch_icon',
+            [
+                'label' => __('نمایش آیکون شعبه', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'default' => 'yes',
+                'return_value' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'branch_icon',
+            [
+                'label' => __('آیکون شعبه', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-map-marker-alt', 'library' => 'fa-solid'],
+                'condition' => ['show_branch_icon' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
+            'show_table_icon',
+            [
+                'label' => __('نمایش آیکون شماره میز', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'default' => 'yes',
+                'return_value' => 'yes',
+                'condition' => ['show_table' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
+            'table_icon',
+            [
+                'label' => __('آیکون شماره میز', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-utensils', 'library' => 'fa-solid'],
+                'condition' => ['show_table' => 'yes', 'show_table_icon' => 'yes'],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ==================== STYLE TAB ==================== //
@@ -95,7 +136,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-branch-header-bar' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -193,7 +233,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-branch-picker' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -206,7 +245,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -217,7 +255,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی نام شعبه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-branch-dropdown, {{WRAPPER}} .rmm-single-branch-name',
             
-            'global' => [],
             ]
         );
 
@@ -294,7 +331,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-branch-picker:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -307,7 +343,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-branch-picker:focus-within' => 'border-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -329,7 +364,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-branch-dropdown:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -362,7 +396,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-table-indicator' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -375,7 +408,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-table-indicator' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -386,7 +418,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی شماره میز', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-table-indicator',
             
-            'global' => [],
             ]
         );
 
@@ -454,7 +485,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-status-pill.open' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -467,7 +497,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-status-pill.open' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -489,7 +518,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-status-pill.closed' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -502,7 +530,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-status-pill.closed' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -513,7 +540,6 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی وضعیت شعبه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-status-pill',
             
-            'global' => [],
             ]
         );
 
@@ -589,7 +615,7 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 <!-- Branch Selector Dropdown -->
                 <?php if (!empty($branches) && count($branches) > 1) : ?>
                     <div class="rmm-branch-picker">
-                        <span class="rmm-branch-icon">📍</span>
+                        <span class="rmm-branch-icon"><?php if (($settings['show_branch_icon'] ?? 'yes') === 'yes' && !empty($settings['branch_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['branch_icon'], ['aria-hidden' => 'true']); } ?></span>
                         <select class="rmm-branch-dropdown" onchange="if(this.value){ window.location.href = this.value; }">
                             <?php foreach ($branches as $branch) : ?>
                                 <?php
@@ -608,14 +634,14 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
                 <?php elseif (!empty($branches)) : ?>
                     <div class="rmm-single-branch-name">
                         <?php $single_name = \RMM\I18n\MultiLangManager::get_branch_translation($branches[0]->term_id, 'name', $current_lang); ?>
-                        📍 <strong><?php echo esc_html($single_name ?: $branches[0]->name); ?></strong>
+                        <?php if (($settings['show_branch_icon'] ?? 'yes') === 'yes' && !empty($settings['branch_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['branch_icon'], ['aria-hidden' => 'true']); } ?> <strong><?php echo esc_html($single_name ?: $branches[0]->name); ?></strong>
                     </div>
                 <?php endif; ?>
 
                 <!-- Table Dine-in Badge -->
                 <?php if ($settings['show_table'] === 'yes' && $table_no > 0) : ?>
                     <div class="rmm-table-indicator">
-                        🍽️ <?php printf(esc_html__('میز شماره %d', 'fondogh-online-menu'), $table_no); ?>
+                        <?php if (($settings['show_table_icon'] ?? 'yes') === 'yes' && !empty($settings['table_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['table_icon'], ['aria-hidden' => 'true']); } ?> <?php printf(esc_html__('میز شماره %d', 'fondogh-online-menu'), $table_no); ?>
                     </div>
                 <?php endif; ?>
 

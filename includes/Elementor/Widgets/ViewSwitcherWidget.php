@@ -215,7 +215,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-switcher' => 'background-color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
@@ -248,7 +247,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'name' => 'button_typography',
             'selector' => '{{WRAPPER}} .rmm-view-btn',
         
-            'global' => [],
         ]);
 
         $this->add_responsive_control('button_width', [
@@ -310,7 +308,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn' => 'color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_control('button_background', [
@@ -320,7 +317,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn' => 'background-color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
@@ -350,7 +346,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn:hover' => 'color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_control('button_hover_background', [
@@ -360,7 +355,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn:hover' => 'background-color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
@@ -387,7 +381,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn.is-active' => 'color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_control('button_active_background', [
@@ -397,7 +390,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn.is-active' => 'background-color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
@@ -452,7 +444,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_control('icon_hover_color', [
@@ -465,7 +456,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_control('icon_active_color', [
@@ -478,7 +468,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 '{{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->end_controls_section();
@@ -501,7 +490,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
             'name' => $mode . '_typography',
             'selector' => $selector,
         
-            'global' => [],
         ]);
 
         $this->add_responsive_control($mode . '_width', [
@@ -562,7 +550,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 $selector => 'color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_control($mode . '_background', [
@@ -572,7 +559,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 $selector => 'background-color: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
@@ -622,7 +608,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                 $icon_selector . ' svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
-            'global' => [],
         ]);
 
         $this->end_controls_section();
@@ -661,8 +646,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                             <?php
                             if (!empty($grid_icon['value'])) {
                                 \Elementor\Icons_Manager::render_icon($grid_icon, ['aria-hidden' => 'true']);
-                            } else {
-                                echo '⊞';
                             }
                             ?>
                         </span>
@@ -676,8 +659,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                             <?php
                             if (!empty($list_icon['value'])) {
                                 \Elementor\Icons_Manager::render_icon($list_icon, ['aria-hidden' => 'true']);
-                            } else {
-                                echo '☰';
                             }
                             ?>
                         </span>

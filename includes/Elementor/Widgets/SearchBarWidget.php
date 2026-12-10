@@ -182,7 +182,6 @@ class SearchBarWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی متن', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-menu-search-field',
             
-            'global' => [],
             ]
         );
 
@@ -287,7 +286,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-menu-search-field:hover' => 'border-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -300,7 +298,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-menu-search-field:focus' => 'border-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -313,7 +310,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-menu-search-field:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -367,7 +363,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-search-clear-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -380,7 +375,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-search-clear-btn' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -393,7 +387,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -406,7 +399,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -419,7 +411,6 @@ class SearchBarWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-search-clear-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -460,7 +451,6 @@ class SearchBarWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-menu-search-field, {{WRAPPER}} .rmm-menu-search-field' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -474,7 +464,6 @@ class SearchBarWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-menu-search-field, {{WRAPPER}} .rmm-menu-search-field' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -488,7 +477,6 @@ class SearchBarWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-menu-search-field::placeholder, {{WRAPPER}} .rmm-menu-search-field::placeholder' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -502,7 +490,6 @@ class SearchBarWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-search-icon, {{WRAPPER}} .rmm-search-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -543,7 +530,6 @@ class SearchBarWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field, body.dark-theme {{WRAPPER}} .rmm-menu-search-field' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -557,7 +543,6 @@ class SearchBarWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field, body.dark-theme {{WRAPPER}} .rmm-menu-search-field' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -571,7 +556,6 @@ class SearchBarWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field::placeholder, body.dark-theme {{WRAPPER}} .rmm-menu-search-field::placeholder' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -585,7 +569,6 @@ class SearchBarWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-search-icon, body.dark-theme {{WRAPPER}} .rmm-search-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -628,8 +611,6 @@ class SearchBarWidget extends Widget_Base {
                         <?php
                         if (!empty($settings['search_icon']['value'])) {
                             Icons_Manager::render_icon($settings['search_icon'], ['aria-hidden' => 'true']);
-                        } else {
-                            echo '<i class="fas fa-search" aria-hidden="true"></i>';
                         }
                         ?>
                     </span>
@@ -640,8 +621,6 @@ class SearchBarWidget extends Widget_Base {
                         <?php
                         if (!empty($settings['clear_icon']['value'])) {
                             Icons_Manager::render_icon($settings['clear_icon'], ['aria-hidden' => 'true']);
-                        } else {
-                            echo '&times;';
                         }
                         ?>
                     </button>

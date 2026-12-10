@@ -135,6 +135,34 @@ class FoodCardWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'placeholder_icon',
+            [
+                'label' => __('آیکون جایگزین تصویر غذا', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-utensils', 'library' => 'fa-solid'],
+            ]
+        );
+
+        $this->add_control(
+            'chef_badge_icon',
+            [
+                'label' => __('آیکون نشان پیشنهاد سرآشپز', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-star', 'library' => 'fa-solid'],
+            ]
+        );
+
+        $this->add_control(
+            'calorie_icon',
+            [
+                'label' => __('آیکون کالری', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-fire', 'library' => 'fa-solid'],
+                'condition' => ['show_calories' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
             'show_order_btn',
             [
                 'label'        => __('نمایش دکمه افزودن / سفارش', 'fondogh-online-menu'),
@@ -422,7 +450,6 @@ class FoodCardWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی عنوان غذا', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-title',
             
-            'global' => [],
             ]
         );
 
@@ -436,7 +463,6 @@ class FoodCardWidget extends Widget_Base {
                     'show_description' => 'yes',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -447,7 +473,6 @@ class FoodCardWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی قیمت', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount',
             
-            'global' => [],
             ]
         );
 
@@ -461,7 +486,6 @@ class FoodCardWidget extends Widget_Base {
                     'show_order_btn' => 'yes',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -486,7 +510,6 @@ class FoodCardWidget extends Widget_Base {
                 ],
                 'condition' => ['show_order_btn' => 'yes'],
             
-            'global' => [],
             ]
         );
 
@@ -500,7 +523,6 @@ class FoodCardWidget extends Widget_Base {
                 ],
                 'condition' => ['show_order_btn' => 'yes'],
             
-            'global' => [],
             ]
         );
 
@@ -545,7 +567,6 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-card-standalone, {{WRAPPER}} .rmm-food-card-standalone' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -559,7 +580,6 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-title, {{WRAPPER}} .rmm-food-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -573,7 +593,6 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-ingredients, {{WRAPPER}} .rmm-food-ingredients' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -587,7 +606,6 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, {{WRAPPER}} .rmm-food-price bdi, {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -601,7 +619,6 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-btn-order, {{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -615,7 +632,6 @@ class FoodCardWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-btn-order, {{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -656,7 +672,6 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-card-standalone, body.dark-theme {{WRAPPER}} .rmm-food-card-standalone' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -670,7 +685,6 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-title, body.dark-theme {{WRAPPER}} .rmm-food-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -684,7 +698,6 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-ingredients, body.dark-theme {{WRAPPER}} .rmm-food-ingredients' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -698,7 +711,6 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-food-price, body.dark-theme {{WRAPPER}} .rmm-food-price, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount, body:not(.light-theme) {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body.dark-theme {{WRAPPER}} .rmm-food-price .woocommerce-Price-amount *, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi, body.dark-theme {{WRAPPER}} .rmm-food-price bdi, body:not(.light-theme) {{WRAPPER}} .rmm-food-price bdi *, body.dark-theme {{WRAPPER}} .rmm-food-price bdi *' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -712,7 +724,6 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-btn-order' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -726,7 +737,6 @@ class FoodCardWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-btn-order' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -795,14 +805,14 @@ class FoodCardWidget extends Widget_Base {
                         <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($title); ?>" class="rmm-food-img" loading="lazy">
                     <?php else : ?>
                         <div class="rmm-food-placeholder-img rmm-card-style-01">
-                            <i class="fas fa-utensils fa-2x" aria-hidden="true"></i>
+                            <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
                         </div>
                     <?php endif; ?>
 
                     <?php if ($settings['show_badges'] === 'yes') : ?>
                         <div class="rmm-badges-container rmm-card-style-02">
                             <span class="rmm-badge rmm-badge-special rmm-card-style-03">
-                                <i class="fas fa-star" aria-hidden="true"></i> <?php esc_html_e('پیشنهاد سرآشپز', 'fondogh-online-menu'); ?>
+                                <?php if (!empty($settings['chef_badge_icon']['value'])) { Icons_Manager::render_icon($settings['chef_badge_icon'], ['aria-hidden' => 'true']); } ?> <?php esc_html_e('پیشنهاد سرآشپز', 'fondogh-online-menu'); ?>
                             </span>
                         </div>
                     <?php endif; ?>
@@ -823,7 +833,7 @@ class FoodCardWidget extends Widget_Base {
 
                     <?php if ($settings['show_calories'] === 'yes' && !empty($calories)) : ?>
                         <div class="rmm-food-meta-row rmm-card-style-06">
-                            <span class="rmm-meta-calorie"><i class="fas fa-fire" aria-hidden="true"></i> <?php echo esc_html($calories); ?></span>
+                            <span class="rmm-meta-calorie"><?php if (!empty($settings['calorie_icon']['value'])) { Icons_Manager::render_icon($settings['calorie_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($calories); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -839,8 +849,6 @@ class FoodCardWidget extends Widget_Base {
                                 <?php
                                 if (!empty($settings['details_btn_icon']['value'])) {
                                     Icons_Manager::render_icon($settings['details_btn_icon'], ['aria-hidden' => 'true']);
-                                } else {
-                                    echo '<i class="fas fa-eye" aria-hidden="true"></i>';
                                 }
                                 ?>
                             </button>

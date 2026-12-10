@@ -278,7 +278,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'show_label' => 'yes',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -319,7 +318,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -333,7 +331,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -350,7 +347,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'show_label' => 'yes',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -379,7 +375,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -392,7 +387,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -406,7 +400,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body.light-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -431,7 +424,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -445,7 +437,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -462,7 +453,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'show_label' => 'yes',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -491,7 +481,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -504,7 +493,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -518,7 +506,6 @@ class ThemeToggleWidget extends Widget_Base {
                     'body:not(.light-theme) {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label, body.dark-theme {{WRAPPER}} .rmm-theme-toggle-widget-btn:hover .rmm-theme-label' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -541,7 +528,6 @@ class ThemeToggleWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-theme-toggle-widget-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -622,12 +608,12 @@ class ThemeToggleWidget extends Widget_Base {
                     title="<?php esc_attr_e('تغییر تم (روز / شب)', 'fondogh-online-menu'); ?>">
                 
                 <span class="rmm-theme-icon rmm-theme-icon-wrap" aria-hidden="true">
-                    <?php if ($use_custom && !empty($settings['icon_light']['value']) && !empty($settings['icon_dark']['value'])) : ?>
+                    <?php if ($use_custom) : ?>
                         <span class="rmm-icon-day">
-                            <?php Icons_Manager::render_icon($settings['icon_light'], ['aria-hidden' => 'true']); ?>
+                            <?php if (!empty($settings['icon_light']['value'])) { Icons_Manager::render_icon($settings['icon_light'], ['aria-hidden' => 'true']); } ?>
                         </span>
                         <span class="rmm-icon-night">
-                            <?php Icons_Manager::render_icon($settings['icon_dark'], ['aria-hidden' => 'true']); ?>
+                            <?php if (!empty($settings['icon_dark']['value'])) { Icons_Manager::render_icon($settings['icon_dark'], ['aria-hidden' => 'true']); } ?>
                         </span>
                     <?php else : ?>
                         <span class="rmm-icon-day"><i class="fas fa-sun" aria-hidden="true"></i></span>

@@ -68,6 +68,16 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'globe_icon',
+            [
+                'label' => __('آیکون انتخاب زبان', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-globe', 'library' => 'fa-solid'],
+                'condition' => ['show_globe_icon' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
             'show_flag',
             [
                 'label'        => __('نمایش پرچم کشورها', 'fondogh-online-menu'),
@@ -87,6 +97,16 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'condition'    => [
                     'display_mode' => 'dropdown',
                 ],
+            ]
+        );
+
+        $this->add_control(
+            'arrow_icon',
+            [
+                'label' => __('آیکون فلش دراپ‌دان', 'fondogh-online-menu'),
+                'type' => \Elementor\Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-chevron-down', 'library' => 'fa-solid'],
+                'condition' => ['display_mode' => 'dropdown', 'show_arrow' => 'yes'],
             ]
         );
 
@@ -148,7 +168,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی دکمه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-lang-trigger-btn',
             
-            'global' => [],
             ]
         );
 
@@ -162,7 +181,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -176,7 +194,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -268,7 +285,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-icon-globe' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -281,7 +297,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -294,7 +309,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -307,7 +321,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -351,7 +364,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-panel' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -433,7 +445,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -447,7 +458,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -461,7 +471,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-check-icon' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -485,7 +494,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active)' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -499,7 +507,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -513,7 +520,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -524,7 +530,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی گزینه‌های زبان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-lang-dropdown-item',
             
-            'global' => [],
             ]
         );
 
@@ -593,7 +598,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -606,7 +610,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -630,7 +633,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی زبان‌ها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-lang-pill-item',
             
-            'global' => [],
             ]
         );
 
@@ -687,7 +689,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -700,7 +701,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -713,7 +713,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -726,7 +725,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -739,7 +737,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -752,7 +749,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -765,7 +761,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -819,11 +814,11 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                         <?php endif; ?>
 
                         <?php if ($show_globe) : ?>
-                            <span class="rmm-lang-icon rmm-lang-icon-globe">🌐</span>
+                            <span class="rmm-lang-icon rmm-lang-icon-globe"><?php if (!empty($settings['globe_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['globe_icon'], ['aria-hidden' => 'true']); } ?></span>
                         <?php endif; ?>
 
                         <?php if ($show_arrow) : ?>
-                            <span class="rmm-lang-chevron">▾</span>
+                            <span class="rmm-lang-chevron"><?php if (!empty($settings['arrow_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['arrow_icon'], ['aria-hidden' => 'true']); } ?></span>
                         <?php endif; ?>
                     </button>
 
