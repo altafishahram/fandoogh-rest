@@ -64,8 +64,16 @@ class BranchTaxonomy {
             <textarea name="rmm_address" id="rmm_address" rows="3"></textarea>
         </div>
         <div class="form-field">
-            <label for="rmm_hours"><?php _e('ساعات کاری (مثلاً: ۱۲:۰۰ الی ۲۴:۰۰)', 'fondogh-online-menu'); ?></label>
-            <input type="text" name="rmm_hours" id="rmm_hours" placeholder="۱۲:۰۰ الی ۲۴:۰۰">
+            <label for="rmm_hours"><?php _e('ساعات کاری شعبه', 'fondogh-online-menu'); ?></label>
+            <textarea name="rmm_hours" id="rmm_hours" rows="3" placeholder="۱۲:۰۰ الی ۲۴:۰۰"></textarea>
+        </div>
+        <div class="form-field">
+            <label for="rmm_branch_style"><?php _e('سبک فعالیت شعبه', 'fondogh-online-menu'); ?></label>
+            <textarea name="rmm_branch_style" id="rmm_branch_style" rows="3"></textarea>
+        </div>
+        <div class="form-field">
+            <label for="rmm_short_description"><?php _e('توضیحات کوتاه شعبه', 'fondogh-online-menu'); ?></label>
+            <textarea name="rmm_short_description" id="rmm_short_description" rows="3"></textarea>
         </div>
         <div class="form-field">
             <label for="rmm_mode"><?php _e('حالت کاری منوی این شعبه', 'fondogh-online-menu'); ?></label>
@@ -102,6 +110,8 @@ class BranchTaxonomy {
         $phone       = get_term_meta($term->term_id, '_rmm_phone', true);
         $address     = get_term_meta($term->term_id, '_rmm_address', true);
         $hours       = get_term_meta($term->term_id, '_rmm_hours', true);
+        $branch_style = get_term_meta($term->term_id, '_rmm_branch_style', true);
+        $short_description = get_term_meta($term->term_id, '_rmm_short_description', true);
         $mode        = get_term_meta($term->term_id, '_rmm_mode', true) ?: 'global';
         $manager_id  = get_term_meta($term->term_id, '_rmm_manager_id', true);
         $min_order   = get_term_meta($term->term_id, '_rmm_min_order', true) ?: '0';
@@ -129,8 +139,16 @@ class BranchTaxonomy {
             <td><textarea name="rmm_address" id="rmm_address" rows="3"><?php echo esc_textarea($address); ?></textarea></td>
         </tr>
         <tr class="form-field">
-            <th scope="row"><label for="rmm_hours"><?php _e('ساعات کاری', 'fondogh-online-menu'); ?></label></th>
-            <td><input type="text" name="rmm_hours" id="rmm_hours" value="<?php echo esc_attr($hours); ?>"></td>
+            <th scope="row"><label for="rmm_hours"><?php _e('ساعات کاری شعبه', 'fondogh-online-menu'); ?></label></th>
+            <td><textarea name="rmm_hours" id="rmm_hours" rows="3"><?php echo esc_textarea($hours); ?></textarea></td>
+        </tr>
+        <tr class="form-field">
+            <th scope="row"><label for="rmm_branch_style"><?php _e('سبک فعالیت شعبه', 'fondogh-online-menu'); ?></label></th>
+            <td><textarea name="rmm_branch_style" id="rmm_branch_style" rows="3"><?php echo esc_textarea($branch_style); ?></textarea></td>
+        </tr>
+        <tr class="form-field">
+            <th scope="row"><label for="rmm_short_description"><?php _e('توضیحات کوتاه شعبه', 'fondogh-online-menu'); ?></label></th>
+            <td><textarea name="rmm_short_description" id="rmm_short_description" rows="3"><?php echo esc_textarea($short_description); ?></textarea></td>
         </tr>
         <tr class="form-field">
             <th scope="row"><label for="rmm_mode"><?php _e('حالت کاری منوی این شعبه', 'fondogh-online-menu'); ?></label></th>
@@ -182,7 +200,13 @@ class BranchTaxonomy {
             update_term_meta($term_id, '_rmm_address', sanitize_textarea_field($_POST['rmm_address']));
         }
         if (isset($_POST['rmm_hours'])) {
-            update_term_meta($term_id, '_rmm_hours', sanitize_text_field($_POST['rmm_hours']));
+            update_term_meta($term_id, '_rmm_hours', sanitize_textarea_field(wp_unslash($_POST['rmm_hours'])));
+        }
+        if (isset($_POST['rmm_branch_style'])) {
+            update_term_meta($term_id, '_rmm_branch_style', sanitize_textarea_field(wp_unslash($_POST['rmm_branch_style'])));
+        }
+        if (isset($_POST['rmm_short_description'])) {
+            update_term_meta($term_id, '_rmm_short_description', sanitize_textarea_field(wp_unslash($_POST['rmm_short_description'])));
         }
         if (isset($_POST['rmm_mode'])) {
             $allowed_modes = ['global', 'online_delivery', 'dine_in', 'counter_pickup', 'view_only'];
