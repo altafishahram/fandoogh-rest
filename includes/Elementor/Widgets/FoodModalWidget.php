@@ -431,10 +431,33 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'close_button_border',
-                'label'    => __('حاشیه دکمه بستن', 'fondogh-online-menu'),
+                'label'    => __('حاشیه دکمه بستن (روز)', 'fondogh-online-menu'),
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-modal-close',
             ]
         );
+
+        $this->add_control(
+                    'close_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-modal-close' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_close_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close, body.dark-theme {{WRAPPER}} .rmm-modal-close' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
@@ -581,10 +604,33 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'quantity_border',
-                'label'    => __('حاشیه کنترل تعداد', 'fondogh-online-menu'),
+                'label'    => __('حاشیه کنترل تعداد (روز)', 'fondogh-online-menu'),
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-qty-stepper',
             ]
         );
+
+        $this->add_control(
+                    'quantity_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-qty-stepper' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_quantity_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-qty-stepper, body.dark-theme {{WRAPPER}} .rmm-qty-stepper' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'order_button_icon_size',
@@ -661,10 +707,33 @@ class FoodModalWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'order_button_border',
-                'label'    => __('حاشیه دکمه سفارش', 'fondogh-online-menu'),
+                'label'    => __('حاشیه دکمه سفارش (روز)', 'fondogh-online-menu'),
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-modal-add-cart',
             ]
         );
+
+        $this->add_control(
+                    'order_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-modal-add-cart' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_order_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-modal-add-cart, body.dark-theme {{WRAPPER}} .rmm-modal-add-cart' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),

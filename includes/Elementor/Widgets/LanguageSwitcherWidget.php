@@ -237,9 +237,32 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'button_border',
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-lang-trigger-btn',
             ]
         );
+
+        $this->add_control(
+                    'button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'button_border_radius',
@@ -486,9 +509,32 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'dropdown_border',
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-lang-dropdown-panel',
             ]
         );
+
+        $this->add_control(
+                    'dropdown_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-lang-dropdown-panel' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_dropdown_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-lang-dropdown-panel, body.dark-theme {{WRAPPER}} .rmm-lang-dropdown-panel' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'dropdown_border_radius',
@@ -1032,10 +1078,33 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'pill_border',
-                'label'    => __('حاشیه دکمه‌های زبان', 'fondogh-online-menu'),
+                'label'    => __('حاشیه دکمه‌های زبان (روز)', 'fondogh-online-menu'),
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-lang-pill-item',
             ]
         );
+
+        $this->add_control(
+                    'pill_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-lang-pill-item' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_pill_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-lang-pill-item, body.dark-theme {{WRAPPER}} .rmm-lang-pill-item' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->end_controls_section();
     }

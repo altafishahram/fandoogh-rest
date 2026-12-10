@@ -511,10 +511,33 @@ class FoodLoopWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'loop_order_button_border',
-                'label'    => __('حاشیه دکمه سفارش', 'fondogh-online-menu'),
+                'label'    => __('حاشیه دکمه سفارش (روز)', 'fondogh-online-menu'),
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order',
             ]
         );
+
+        $this->add_control(
+                    'loop_order_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
+
+        $this->add_control(
+                    'dark_loop_order_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-food-loop-grid .rmm-btn-order' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
