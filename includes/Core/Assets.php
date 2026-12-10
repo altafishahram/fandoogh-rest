@@ -77,8 +77,7 @@ class Assets {
         $branch_mode = \RMM\Branches\BranchContext::get_branch_mode($active_branch_id);
         $curr_lang = class_exists('RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_current_language() : 'fa';
         $ui_strings = class_exists('RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_all_ui_strings($curr_lang) : [];
-        $ds_settings = class_exists('RMM\\DesignSystem\\SettingsPage') ? \RMM\DesignSystem\SettingsPage::get_settings() : [];
-        $default_theme = $ds_settings['default_theme'] ?? 'dark';
+        $default_theme = class_exists('RMM\\Elementor\\ElementorSettings') ? \RMM\Elementor\ElementorSettings::get_default_theme() : 'dark';
 
         wp_localize_script('rmm-frontend-menu', 'rmmConfig', [
             'ajax_url'        => admin_url('admin-ajax.php'),
