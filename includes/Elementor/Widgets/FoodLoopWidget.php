@@ -245,6 +245,15 @@ class FoodLoopWidget extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'placeholder_icon',
+            [
+                'label' => __('آیکون جایگزین تصویر غذا', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-utensils', 'library' => 'fa-solid'],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ==================== CARD VISUAL PRESET ==================== //
@@ -744,7 +753,7 @@ class FoodLoopWidget extends Widget_Base {
                     <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($title); ?>" class="rmm-food-img" loading="lazy">
                 <?php else : ?>
                     <div class="rmm-food-placeholder-img rmm-loop-style-01">
-                        <i class="fas fa-utensils fa-2x" aria-hidden="true"></i>
+                        <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
                     </div>
                 <?php endif; ?>
             </div>
