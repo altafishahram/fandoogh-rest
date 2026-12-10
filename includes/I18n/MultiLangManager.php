@@ -226,7 +226,7 @@ class MultiLangManager {
      * Get a translated field stored on a restaurant branch term.
      *
      * @param int         $branch_id Branch term ID.
-     * @param string      $field     name, address, or hours.
+     * @param string      $field     Any translatable branch content field (name, address, hours, branch_style, short_description).
      * @param string|null $lang      Language code.
      * @return string
      */
@@ -237,8 +237,11 @@ class MultiLangManager {
         }
 
         $translations = get_term_meta(absint($branch_id), '_rmm_translations', true);
-        if (is_array($translations) && !empty($translations[$lang][$field])) {
-            return (string) $translations[$lang][$field];
+        if (is_array($translations) && isset($translations[$lang][$field]) && is_scalar($translations[$lang][$field])) {
+            $translated = trim((string) $translations[$lang][$field]);
+            if ($translated !== '') {
+                return $translated;
+            }
         }
 
         return '';
