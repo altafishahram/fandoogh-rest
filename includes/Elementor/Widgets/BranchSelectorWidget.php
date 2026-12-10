@@ -154,7 +154,30 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'header_border',
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-branch-header-bar',
+            ]
+        );
+
+        $this->$this->add_control(
+            'header_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-branch-header-bar' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_header_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-header-bar, body.dark-theme {{WRAPPER}} .rmm-branch-header-bar' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
@@ -295,7 +318,30 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'picker_border',
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-branch-picker',
+            ]
+        );
+
+        $this->$this->add_control(
+            'picker_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-branch-picker' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_picker_border_color',
+            [
+                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-branch-picker, body.dark-theme {{WRAPPER}} .rmm-branch-picker' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
@@ -541,8 +587,31 @@ class BranchSelectorWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'table_badge_border',
-                'label'    => __('حاشیه نشان شماره میز', 'fondogh-online-menu'),
+                'label'    => __('حاشیه نشان شماره میز (روز)', 'fondogh-online-menu'),
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-table-indicator',
+            ]
+        );
+
+        $this->$this->add_control(
+            'table_badge_border_color',
+            [
+                'label'     => __('حاشیه نشان شماره میز - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-table-indicator' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_table_badge_border_color',
+            [
+                'label'     => __('حاشیه نشان شماره میز - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-table-indicator, body.dark-theme {{WRAPPER}} .rmm-table-indicator' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
