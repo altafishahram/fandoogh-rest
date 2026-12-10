@@ -151,7 +151,7 @@ class AiTranslator {
         ];
         $target_name = $lang_names[$target_lang] ?? $target_lang;
 
-        $prompt  = "You are a professional restaurant menu translator. Translate the following restaurant food information into {$target_name}. Preserve food appetite appeal, tone, and culinary terms accurately.\n";
+        $prompt  = "You are a professional restaurant information translator. Translate the following Persian (Farsi) restaurant branch information into {$target_name}. Preserve addresses, opening hours, proper names, and business descriptions accurately; do not invent or omit details.\n";
         $prompt .= "Return ONLY a valid JSON object matching the exact keys provided, with no extra text or markdown formatting.\n";
         $prompt .= "Input JSON:\n" . wp_json_encode($texts, JSON_UNESCAPED_UNICODE);
 
