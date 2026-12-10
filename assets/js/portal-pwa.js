@@ -2433,7 +2433,7 @@
         document.querySelectorAll('.rmm-branch-translation-row').forEach(function (row) {
             var lang = row.getAttribute('data-lang');
             var values = translations[lang] || {};
-            ['name', 'address', 'hours'].forEach(function (field) {
+            ['name', 'address', 'hours', 'branch_style', 'short_description'].forEach(function (field) {
                 var input = row.querySelector('.rmm-branch-trans-' + field);
                 if (input) input.value = values[field] || '';
             });
@@ -2445,7 +2445,7 @@
         document.querySelectorAll('.rmm-branch-translation-row').forEach(function (row) {
             var lang = row.getAttribute('data-lang');
             translations[lang] = {};
-            ['name', 'address', 'hours'].forEach(function (field) {
+            ['name', 'address', 'hours', 'branch_style', 'short_description'].forEach(function (field) {
                 var input = row.querySelector('.rmm-branch-trans-' + field);
                 translations[lang][field] = input ? input.value.trim() : '';
             });
@@ -2458,9 +2458,11 @@
             var source = {
                 name: document.getElementById('rmm-branch-form-name').value.trim(),
                 address: document.getElementById('rmm-branch-form-address').value.trim(),
-                hours: document.getElementById('rmm-branch-form-hours').value.trim()
+                hours: document.getElementById('rmm-branch-form-hours').value.trim(),
+                branch_style: document.getElementById('rmm-branch-form-branch-style').value.trim(),
+                short_description: document.getElementById('rmm-branch-form-short-description').value.trim()
             };
-            if (!source.name && !source.address && !source.hours) {
+            if (!source.name && !source.address && !source.hours && !source.branch_style && !source.short_description) {
                 showToast('ابتدا اطلاعات فارسی شعبه را وارد کن.', 'error');
                 return;
             }
@@ -2478,7 +2480,7 @@
                     if (!res || !res.success || !res.translated) {
                         throw new Error((res && res.message) || 'ترجمه انجام نشد.');
                     }
-                    ['name', 'address', 'hours'].forEach(function (field) {
+                    ['name', 'address', 'hours', 'branch_style', 'short_description'].forEach(function (field) {
                         var input = row.querySelector('.rmm-branch-trans-' + field);
                         if (input && res.translated[field]) input.value = res.translated[field];
                     });
@@ -2550,6 +2552,8 @@
         var nameEl = document.getElementById('rmm-branch-form-name');
         var phoneEl = document.getElementById('rmm-branch-form-phone');
         var hoursEl = document.getElementById('rmm-branch-form-hours');
+        var styleEl = document.getElementById('rmm-branch-form-branch-style');
+        var shortDescriptionEl = document.getElementById('rmm-branch-form-short-description');
         var addrEl = document.getElementById('rmm-branch-form-address');
         var modeEl = document.getElementById('rmm-branch-form-mode');
         var openEl = document.getElementById('rmm-branch-form-open');
@@ -2561,6 +2565,8 @@
             nameEl.value = branch.name;
             phoneEl.value = branch.phone || '';
             hoursEl.value = branch.hours || '';
+            styleEl.value = branch.branch_style || '';
+            shortDescriptionEl.value = branch.short_description || '';
             addrEl.value = branch.address || '';
             modeEl.value = branch.mode || 'global';
             openEl.checked = branch.is_open;
@@ -2572,6 +2578,8 @@
             nameEl.value = '';
             phoneEl.value = '';
             hoursEl.value = '';
+            styleEl.value = '';
+            shortDescriptionEl.value = '';
             addrEl.value = '';
             modeEl.value = 'global';
             openEl.checked = true;
@@ -2614,6 +2622,8 @@
             var name = document.getElementById('rmm-branch-form-name').value.trim();
             var phone = document.getElementById('rmm-branch-form-phone').value.trim();
             var hours = document.getElementById('rmm-branch-form-hours').value.trim();
+            var branchStyle = document.getElementById('rmm-branch-form-branch-style').value.trim();
+            var shortDescription = document.getElementById('rmm-branch-form-short-description').value.trim();
             var address = document.getElementById('rmm-branch-form-address').value.trim();
             var mode = document.getElementById('rmm-branch-form-mode').value;
             var isOpen = document.getElementById('rmm-branch-form-open').checked ? 1 : 0;
@@ -2628,6 +2638,8 @@
                 name: name,
                 phone: phone,
                 hours: hours,
+                branch_style: branchStyle,
+                short_description: shortDescription,
                 address: address,
                 mode: mode,
                 is_open: isOpen,
