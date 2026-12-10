@@ -86,4 +86,56 @@ class ElementorThemeModeColorControlsTest extends TestCase {
         $this->assertStringContainsString("'name'     => 'light_box_shadow'", $source);
         $this->assertStringContainsString("'name'     => 'dark_box_shadow'", $source);
     }
+
+    public function test_shared_border_group_controls_use_one_geometry_control_and_day_night_color_overrides() {
+        $root = dirname(__DIR__, 2);
+        $widgets = [
+            'BranchSelectorWidget',
+            'CategoryBarWidget',
+            'CategorySheetWidget',
+            'FloatingCartWidget',
+            'FoodCardWidget',
+            'FoodLoopWidget',
+            'FoodMenuWidget',
+            'FoodModalWidget',
+            'LanguageSwitcherWidget',
+            'SearchBarWidget',
+            'ThemeToggleWidget',
+            'ViewSwitcherWidget',
+        ];
+
+        foreach ($widgets as $widget_name) {
+            $source = file_get_contents($root . '/includes/Elementor/Widgets/' . $widget_name . '.php');
+            $this->assertNotFalse($source);
+
+            preg_match_all(
+                '/add_group_control\\(\\s*(?:\\\\Elementor\\\\)?Group_Control_Border::get_type\\(\\)\\s*,\\s*\\[(.*?)\\]\\s*\\);/s',
+                $source,
+                $matches,
+                PREG_SET_ORDER
+            );
+
+            foreach ($matches as $match) {
+                $block = $match[1];
+                $name = null;
+                if (preg_match("/'name'\\s*=>\\s*'([^']+)'/", $block, $name_match)) {
+                    $name = $name_match[1];
+                }
+
+                if (!$name || strpos($block, 'body.light-theme') !== false || strpos($block, 'body:not(.light-theme)') !== false || preg_match('/(^|_)(light|dark)(_|$)/', $name)) {
+                    continue;
+                }
+
+                $this->assertStringContainsString("'exclude'   => ['color']", $block, $widget_name . ' / ' . $name . ' still exposes a shared border color.');
+                if ($name === '$mode . \'_border\'') {
+                    $this->assertStringContainsString("$this->add_control($mode . '_border_color'", $source);
+                    $this->assertStringContainsString("$this->add_control('dark_' . $mode . '_border_color'", $source);
+                    continue;
+                }
+
+                $this->assertStringContainsString("'" . $name . "_color'", $source, $widget_name . ' / ' . $name . ' has no day border color.');
+                $this->assertStringContainsString("'dark_" . $name . "_color'", $source, $widget_name . ' / ' . $name . ' has no night border color.');
+            }
+        }
+    }
 }
