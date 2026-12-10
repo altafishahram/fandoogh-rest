@@ -58,6 +58,18 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'static_label',
+            [
+                'label'       => __('متن ثابت دکمه انتخاب زبان (اختیاری)', 'fondogh-online-menu'),
+                'type'        => \\Elementor\\Controls_Manager::TEXT,
+                'default'     => '',
+                'placeholder' => __('مثلاً انتخاب زبان', 'fondogh-online-menu'),
+                'description' => __('اگر این فیلد پر باشد، متن دکمه در همه زبان‌ها ثابت می‌ماند؛ در صورت خالی بودن، نام زبان فعال نمایش داده می‌شود.', 'fondogh-online-menu'),
+                'condition'   => ['display_mode' => 'dropdown'],
+            ]
+        );
+
+        $this->add_control(
             'show_globe_icon',
             [
                 'label'        => __('نمایش آیکون کره زمین (Globe)', 'fondogh-online-menu'),
@@ -793,6 +805,8 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
 
         $format = $settings['lang_name_format'] ?? 'native';
         $curr_label = ($format === 'code') ? strtoupper($current_lang) : (($format === 'name') ? $curr_data['name'] : $curr_data['native']);
+        $static_label = trim((string) ($settings['static_label'] ?? ''));
+        $trigger_label = ($static_label !== '') ? $static_label : $curr_label;
 
         $show_globe = ($settings['show_globe_icon'] === 'yes');
         $show_flag  = ($settings['show_flag'] === 'yes');
@@ -807,7 +821,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             <?php if ($mode === 'dropdown') : ?>
                 <div class="rmm-lang-dropdown-component" data-current="<?php echo esc_attr($current_lang); ?>">
                     <button type="button" class="rmm-lang-trigger-btn" aria-haspopup="true" aria-expanded="false" title="<?php esc_attr_e('انتخاب زبان منو', 'fondogh-online-menu'); ?>">
-                        <span class="rmm-lang-btn-text"><?php echo esc_html($curr_label); ?></span>
+                        <span class="rmm-lang-btn-text"><?php echo esc_html($trigger_label); ?></span>
 
                         <?php if ($show_flag) : ?>
                             <span class="rmm-lang-icon rmm-lang-flag-icon"><?php echo esc_html($curr_data['flag']); ?></span>
