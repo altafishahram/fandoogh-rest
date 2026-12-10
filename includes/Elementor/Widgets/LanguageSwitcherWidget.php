@@ -61,7 +61,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             'static_label',
             [
                 'label'       => __('متن ثابت دکمه انتخاب زبان (اختیاری)', 'fondogh-online-menu'),
-                'type'        => \\Elementor\\Controls_Manager::TEXT,
+                'type'        => \Elementor\Controls_Manager::TEXT,
                 'default'     => '',
                 'placeholder' => __('مثلاً انتخاب زبان', 'fondogh-online-menu'),
                 'description' => __('اگر این فیلد پر باشد، متن دکمه در همه زبان‌ها ثابت می‌ماند؛ در صورت خالی بودن، نام زبان فعال نمایش داده می‌شود.', 'fondogh-online-menu'),
