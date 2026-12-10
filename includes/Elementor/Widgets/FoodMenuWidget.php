@@ -400,32 +400,32 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'card_border',
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-food-card',
             ]
         );
 
-        $this->$this->add_control(
-            'card_border_color',
-            [
-                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-food-card' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'card_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-food-card' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_card_border_color',
-            [
-                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-food-card, body.dark-theme {{WRAPPER}} .rmm-food-card' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_card_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-food-card, body.dark-theme {{WRAPPER}} .rmm-food-card' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'card_border_radius',
@@ -1256,31 +1256,31 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         ]);
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'modern_add_button_border',
-            'exclude'   => ['color'],
+            'exclude' => ['color'],
             'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order',
         ]);
 
-        $this->$this->add_control(
-            'modern_add_button_border_color',
-            [
-                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'modern_add_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_modern_add_button_border_color',
-            [
-                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_modern_add_button_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
         $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
             'name' => 'modern_add_button_shadow',
             'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order',
@@ -1348,32 +1348,32 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_box_border',
                 'label'    => __('حاشیه کادر پاپ‌آپ (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-modal-box',
             ]
         );
 
-        $this->$this->add_control(
-            'modal_box_border_color',
-            [
-                'label'     => __('حاشیه کادر پاپ‌آپ - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-box' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'modal_box_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-modal-box' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_modal_box_border_color',
-            [
-                'label'     => __('حاشیه کادر پاپ‌آپ - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-box, body.dark-theme {{WRAPPER}} .rmm-modal-box' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_modal_box_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-modal-box, body.dark-theme {{WRAPPER}} .rmm-modal-box' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'modal_box_radius',
@@ -1713,32 +1713,32 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_section_border',
                 'label'    => __('حاشیه کادر بخش‌ها (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-modal-section-box',
             ]
         );
 
-        $this->$this->add_control(
-            'modal_section_border_color',
-            [
-                'label'     => __('حاشیه کادر بخش‌ها - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-section-box' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'modal_section_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-modal-section-box' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_modal_section_border_color',
-            [
-                'label'     => __('حاشیه کادر بخش‌ها - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-section-box, body.dark-theme {{WRAPPER}} .rmm-modal-section-box' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_modal_section_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-modal-section-box, body.dark-theme {{WRAPPER}} .rmm-modal-section-box' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'modal_section_radius',
@@ -2177,32 +2177,32 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_box_border',
                 'label'    => __('حاشیه کادر پاپ‌آپ (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
             ]
         );
 
-        $this->$this->add_control(
-            'catalog_box_border_color',
-            [
-                'label'     => __('حاشیه کادر پاپ‌آپ - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'catalog_box_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_catalog_box_border_color',
-            [
-                'label'     => __('حاشیه کادر پاپ‌آپ - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_catalog_box_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'catalog_box_radius',
@@ -2364,32 +2364,32 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_item_border',
                 'label'    => __('حاشیه کارت آیتم (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card',
             ]
         );
 
-        $this->$this->add_control(
-            'catalog_item_border_color',
-            [
-                'label'     => __('حاشیه کارت آیتم - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'catalog_item_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_catalog_item_border_color',
-            [
-                'label'     => __('حاشیه کارت آیتم - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_catalog_item_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_responsive_control(
             'catalog_item_radius',
@@ -2985,32 +2985,32 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'cat_header_border',
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-category-header',
             ]
         );
 
-        $this->$this->add_control(
-            'cat_header_border_color',
-            [
-                'label'     => __('رنگ حاشیه - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-category-header' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'cat_header_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-category-header' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_cat_header_border_color',
-            [
-                'label'     => __('رنگ حاشیه - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-category-header, body.dark-theme {{WRAPPER}} .rmm-category-header' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_cat_header_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-category-header, body.dark-theme {{WRAPPER}} .rmm-category-header' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_group_control(
             \Elementor\Group_Control_Box_Shadow::get_type(),
