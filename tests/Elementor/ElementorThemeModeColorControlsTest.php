@@ -132,7 +132,7 @@ class ElementorThemeModeColorControlsTest extends TestCase {
                     continue;
                 }
 
-                $this->assertStringContainsString("'exclude'   => ['color']", $block, $widget_name . ' / ' . $name . ' still exposes a shared border color.');
+                $this->assertStringContainsString("'exclude' => ['color']", $block, $widget_name . ' / ' . $name . ' still exposes a shared border color.');
                 $this->assertStringContainsString("'" . $name . "_color'", $source, $widget_name . ' / ' . $name . ' has no day border color.');
                 $this->assertStringContainsString("'dark_" . $name . "_color'", $source, $widget_name . ' / ' . $name . ' has no night border color.');
             }
