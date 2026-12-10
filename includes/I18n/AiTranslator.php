@@ -93,7 +93,7 @@ class AiTranslator {
             return $mymemory_res;
         }
 
-        return new \\WP_Error('rmm_translate_failed', __('ترجمه از هیچ‌یک از سرویس‌های فعال دریافت نشد. اتصال خروجی سرور به سرویس‌های ترجمه را بررسی کنید.', 'fondogh-online-menu'));
+        return new \WP_Error('rmm_translate_failed', __('ترجمه از هیچ‌یک از سرویس‌های فعال دریافت نشد. اتصال خروجی سرور به سرویس‌های ترجمه را بررسی کنید.', 'fondogh-online-menu'));
     }
 
     /**
