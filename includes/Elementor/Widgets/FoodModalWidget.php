@@ -89,6 +89,15 @@ class FoodModalWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'placeholder_icon',
+            [
+                'label' => __('آیکون جایگزین تصویر پاپ‌آپ', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-utensils', 'library' => 'fa-solid'],
+            ]
+        );
+
+        $this->add_control(
             'show_calories_badge',
             [
                 'label'        => __('نمایش برچسب کالری', 'fondogh-online-menu'),
@@ -897,7 +906,7 @@ class FoodModalWidget extends Widget_Base {
                     <div class="rmm-modal-banner rmm-modal-style-02">
                         <img class="rmm-modal-image rmm-modal-style-03" id="<?php echo esc_attr($image_id); ?>" src="" alt="" style="display:none;">
                         <div class="rmm-modal-image-placeholder rmm-modal-style-04">
-                            <i class="fas fa-utensils fa-3x" aria-hidden="true"></i>
+                            <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
                         </div>
                     </div>
 
