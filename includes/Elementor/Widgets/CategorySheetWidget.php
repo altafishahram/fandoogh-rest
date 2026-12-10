@@ -1112,8 +1112,6 @@ class CategorySheetWidget extends Widget_Base {
                                     <?php
                                     if (!empty($settings['all_icon']['value'])) {
                                         Icons_Manager::render_icon($settings['all_icon'], ['aria-hidden' => 'true']);
-                                    } else {
-                                        echo '<i class="fas fa-utensils" aria-hidden="true"></i>';
                                     }
                                     ?>
                                 </span>
@@ -1153,9 +1151,7 @@ class CategorySheetWidget extends Widget_Base {
                                              alt=""
                                              loading="lazy">
                                     <?php elseif (!empty($settings['default_cat_icon']['value'])) : ?>
-                                        <?php Icons_Manager::render_icon($settings['default_cat_icon'], ['aria-hidden' => 'true']); ?>
-                                    <?php else : ?>
-                                        <i class="fas fa-bowl-food" aria-hidden="true"></i>
+                                        <?php Icons_Manager::render_icon($settings['default_cat_icon'], ['aria-hidden' => 'true']);
                                     <?php endif; ?>
                                 </span>
                                 <span class="rmm-catsheet-label"><?php echo esc_html($title); ?></span>
