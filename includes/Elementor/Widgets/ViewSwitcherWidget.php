@@ -752,7 +752,24 @@ $this->add_control(
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => $mode . '_border',
+            'exclude' => ['color'],
             'selector' => $selector,
+        ]);
+
+        $this->add_control($mode . '_border_color', [
+            'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.light-theme ' . $selector => 'border-color: {{VALUE}};',
+            ],
+        ]);
+
+        $this->add_control('dark_' . $mode . '_border_color', [
+            'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) ' . $selector . ', body.dark-theme ' . $selector => 'border-color: {{VALUE}};',
+            ],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
