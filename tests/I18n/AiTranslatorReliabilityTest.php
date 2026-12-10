@@ -9,9 +9,15 @@ class AiTranslatorReliabilityTest extends TestCase {
         $source = file_get_contents($root . '/includes/I18n/AiTranslator.php');
 
         $this->assertNotFalse($source);
-        $this->assertStringContainsString("'q'      => $text", $source);
-        $this->assertStringContainsString("wp_safe_remote_get($url", $source);
-        $this->assertStringNotContainsString("wp_safe_remote_post($url", $source);
+        $googleStart = strpos($source, 'private static function translate_with_google_free');
+        $googleEnd = strpos($source, 'private static function translate_with_mymemory', $googleStart);
+        $this->assertNotFalse($googleStart);
+        $this->assertNotFalse($googleEnd);
+        $googleMethod = substr($source, $googleStart, $googleEnd - $googleStart);
+
+        $this->assertStringContainsString("'q'      => $text", $googleMethod);
+        $this->assertStringContainsString('wp_safe_remote_get($url', $googleMethod);
+        $this->assertStringNotContainsString('wp_safe_remote_post($url', $googleMethod);
     }
 
     public function test_partial_provider_results_are_filled_by_fallback_services() {
