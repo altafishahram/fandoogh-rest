@@ -661,8 +661,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                             <?php
                             if (!empty($grid_icon['value'])) {
                                 \Elementor\Icons_Manager::render_icon($grid_icon, ['aria-hidden' => 'true']);
-                            } else {
-                                echo '⊞';
                             }
                             ?>
                         </span>
@@ -676,8 +674,6 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                             <?php
                             if (!empty($list_icon['value'])) {
                                 \Elementor\Icons_Manager::render_icon($list_icon, ['aria-hidden' => 'true']);
-                            } else {
-                                echo '☰';
                             }
                             ?>
                         </span>
