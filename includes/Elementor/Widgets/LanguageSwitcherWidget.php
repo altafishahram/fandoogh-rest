@@ -148,7 +148,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی دکمه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-lang-trigger-btn',
             
-            'global' => [],
             ]
         );
 
@@ -162,7 +161,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -176,7 +174,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -268,7 +265,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-icon-globe' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -281,7 +277,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -294,7 +289,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn:hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -307,7 +301,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-trigger-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 3px;',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -351,7 +344,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-panel' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -433,7 +425,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -447,7 +438,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item.is-active' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -461,7 +451,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-check-icon' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -485,7 +474,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active)' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -499,7 +487,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -513,7 +500,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -524,7 +510,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی گزینه‌های زبان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-lang-dropdown-item',
             
-            'global' => [],
             ]
         );
 
@@ -593,7 +578,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -606,7 +590,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-dropdown-item:focus-visible' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -630,7 +613,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                 'label'    => __('تایپوگرافی زبان‌ها', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-lang-pill-item',
             
-            'global' => [],
             ]
         );
 
@@ -687,7 +669,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -700,7 +681,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active)' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -713,7 +693,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -726,7 +705,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:not(.is-active):hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -739,7 +717,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -752,7 +729,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item.is-active' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -765,7 +741,6 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .rmm-lang-pill-item:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
-            'global' => [],
             ]
         );
 

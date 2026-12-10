@@ -439,7 +439,6 @@ class CategorySheetWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی دکمه', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-trigger',
             
-            'global' => [],
             ]
         );
 
@@ -528,7 +527,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-trigger' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -541,7 +539,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-trigger' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -563,7 +560,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -576,7 +572,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -589,7 +584,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-trigger:hover' => 'border-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -637,7 +631,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-panel' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -650,7 +643,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -708,7 +700,6 @@ class CategorySheetWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی عنوان', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-title',
             
-            'global' => [],
             ]
         );
 
@@ -721,7 +712,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-title' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -744,7 +734,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-handle' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -807,7 +796,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -820,7 +808,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card' => 'border-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -858,7 +845,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card:hover' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -871,7 +857,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card:hover' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -884,7 +869,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -897,7 +881,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card:focus-visible' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -910,7 +893,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card.is-active' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -923,7 +905,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card.is-active' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -945,7 +926,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-media' => 'background-color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -958,7 +938,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-media' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -978,7 +957,6 @@ class CategorySheetWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی نام دسته', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-label',
             
-            'global' => [],
             ]
         );
 
@@ -991,7 +969,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-label' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -1004,7 +981,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-card.is-active .rmm-catsheet-label' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -1015,7 +991,6 @@ class CategorySheetWidget extends Widget_Base {
                 'label'    => __('تایپوگرافی نام زبان دوم', 'fondogh-online-menu'),
                 'selector' => '{{WRAPPER}} .rmm-catsheet-sub',
             
-            'global' => [],
             ]
         );
 
@@ -1028,7 +1003,6 @@ class CategorySheetWidget extends Widget_Base {
                     '{{WRAPPER}} .rmm-catsheet-sub' => 'color: {{VALUE}};',
                 ],
             
-            'global' => [],
             ]
         );
 
@@ -1138,6 +1112,8 @@ class CategorySheetWidget extends Widget_Base {
                                     <?php
                                     if (!empty($settings['all_icon']['value'])) {
                                         Icons_Manager::render_icon($settings['all_icon'], ['aria-hidden' => 'true']);
+                                    } else {
+                                        echo '<i class="fas fa-utensils" aria-hidden="true"></i>';
                                     }
                                     ?>
                                 </span>
@@ -1177,7 +1153,9 @@ class CategorySheetWidget extends Widget_Base {
                                              alt=""
                                              loading="lazy">
                                     <?php elseif (!empty($settings['default_cat_icon']['value'])) : ?>
-                                        <?php Icons_Manager::render_icon($settings['default_cat_icon'], ['aria-hidden' => 'true']);
+                                        <?php Icons_Manager::render_icon($settings['default_cat_icon'], ['aria-hidden' => 'true']); ?>
+                                    <?php else : ?>
+                                        <i class="fas fa-bowl-food" aria-hidden="true"></i>
                                     <?php endif; ?>
                                 </span>
                                 <span class="rmm-catsheet-label"><?php echo esc_html($title); ?></span>
