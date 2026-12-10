@@ -36,8 +36,8 @@ class AiTranslator {
             }
         }
 
-        $provider = \\RMM\\Core\\Settings::get('ai_translate_provider', 'google_free');
-        $api_key  = \\RMM\\Core\\Settings::get('gemini_api_key', '');
+        $provider = \RMM\Core\Settings::get('ai_translate_provider', 'google_free');
+        $api_key  = \RMM\Core\Settings::get('gemini_api_key', '');
 
         $translated = [];
         $last_error = null;
