@@ -201,8 +201,31 @@ class CategoryBarWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'container_border',
-                'label'    => __('حاشیه کانتینر', 'fondogh-online-menu'),
+                'label'    => __('حاشیه کانتینر (روز)', 'fondogh-online-menu'),
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-category-nav-wrapper',
+            ]
+        );
+
+        $this->$this->add_control(
+            'container_border_color',
+            [
+                'label'     => __('حاشیه کانتینر - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-category-nav-wrapper' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_container_border_color',
+            [
+                'label'     => __('حاشیه کانتینر - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-category-nav-wrapper, body.dark-theme {{WRAPPER}} .rmm-category-nav-wrapper' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
@@ -352,8 +375,31 @@ class CategoryBarWidget extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name'     => 'pill_border',
-                'label'    => __('حاشیه دکمه‌ها', 'fondogh-online-menu'),
+                'label'    => __('حاشیه دکمه‌ها (روز)', 'fondogh-online-menu'),
+                'exclude'   => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-cat-pill',
+            ]
+        );
+
+        $this->$this->add_control(
+            'pill_border_color',
+            [
+                'label'     => __('حاشیه دکمه‌ها - رنگ (روز)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-cat-pill' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->$this->add_control(
+            'dark_pill_border_color',
+            [
+                'label'     => __('حاشیه دکمه‌ها - رنگ (شب)', 'fondogh-online-menu'),
+                'type'      => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-cat-pill, body.dark-theme {{WRAPPER}} .rmm-cat-pill' => 'border-color: {{VALUE}};',
+                ],
             ]
         );
 
