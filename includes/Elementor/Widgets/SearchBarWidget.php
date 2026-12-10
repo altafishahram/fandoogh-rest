@@ -628,8 +628,6 @@ class SearchBarWidget extends Widget_Base {
                         <?php
                         if (!empty($settings['search_icon']['value'])) {
                             Icons_Manager::render_icon($settings['search_icon'], ['aria-hidden' => 'true']);
-                        } else {
-                            echo '<i class="fas fa-search" aria-hidden="true"></i>';
                         }
                         ?>
                     </span>
