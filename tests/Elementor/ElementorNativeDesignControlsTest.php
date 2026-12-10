@@ -1,0 +1,79 @@
+<?php
+
+use PHPUnit\\Framework\\TestCase;
+
+class ElementorNativeDesignControlsTest extends TestCase {
+
+    public function test_design_system_is_not_booted_or_enqueued() {
+        $root = dirname(__DIR__, 2);
+        $plugin = file_get_contents($root . '/includes/Plugin.php');
+        $assets = file_get_contents($root . '/includes/Core/Assets.php');
+
+        $this->assertNotFalse($plugin);
+        $this->assertNotFalse($assets);
+        $this->assertStringNotContainsString('DesignSystem\\\\DesignSystem', $plugin);
+        $this->assertStringNotContainsString('DesignSystem\\\\SettingsPage', $assets);
+        $this->assertStringContainsString('ElementorSettings::get_default_theme()', $assets);
+        $this->assertStringContainsString('assets/css/elementor-defaults.css', $assets);
+    }
+
+    public function test_every_registered_widget_exposes_elementor_style_controls_and_global_tokens() {
+        $root = dirname(__DIR__, 2);
+        $widgets = [
+            'BranchSelectorWidget',
+            'CategoryBarWidget',
+            'CategorySheetWidget',
+            'FloatingCartWidget',
+            'FoodCardWidget',
+            'FoodLoopWidget',
+            'FoodMenuWidget',
+            'FoodModalWidget',
+            'LanguageSwitcherWidget',
+            'SearchBarWidget',
+            'ThemeToggleWidget',
+            'ViewSwitcherWidget',
+        ];
+
+        foreach ($widgets as $widget_name) {
+            $source = file_get_contents($root . '/includes/Elementor/Widgets/' . $widget_name . '.php');
+            $this->assertNotFalse($source, $widget_name . ' source is missing.');
+            $this->assertStringContainsString('TAB_STYLE', $source, $widget_name . ' has no Style tab.');
+            $this->assertStringNotContainsString("'global' => []", $source, $widget_name . ' disables Elementor global styles.');
+        }
+    }
+
+    public function test_elementor_defaults_page_contains_only_theme_and_language_defaults() {
+        $root = dirname(__DIR__, 2);
+        $settings = file_get_contents($root . '/includes/Elementor/ElementorSettings.php');
+        $assets = file_get_contents($root . '/assets/css/elementor-defaults.css');
+
+        $this->assertNotFalse($settings);
+        $this->assertNotFalse($assets);
+        $this->assertStringContainsString("'default_theme'", $settings);
+        $this->assertStringContainsString("'default_language'", $settings);
+        $this->assertStringNotContainsString('TokenSchema', $settings);
+        $this->assertStringNotContainsString('CssCompiler', $settings);
+        $this->assertStringContainsString('[data-theme="dark"]', $assets);
+    }
+
+    public function test_clearing_an_elementor_icon_does_not_restore_a_hardcoded_fallback() {
+        $root = dirname(__DIR__, 2);
+        $checks = [
+            'CategoryBarWidget.php' => ['fa-utensils', 'fa-bowl-food'],
+            'CategorySheetWidget.php' => ['fa-utensils', 'fa-bowl-food'],
+            'FoodCardWidget.php' => ['fa-eye'],
+            'FoodLoopWidget.php' => ['fa-eye'],
+            'FoodModalWidget.php' => ["echo '&times;'"],
+            'SearchBarWidget.php' => ['fa-search'],
+            'ViewSwitcherWidget.php' => ["echo '⊞'", "echo '☰'"],
+        ];
+
+        foreach ($checks as $file => $forbidden) {
+            $source = file_get_contents($root . '/includes/Elementor/Widgets/' . $file);
+            $this->assertNotFalse($source);
+            foreach ($forbidden as $fragment) {
+                $this->assertStringNotContainsString($fragment, $source, $file . ' restores a hardcoded icon after the Elementor icon is cleared.');
+            }
+        }
+    }
+}
