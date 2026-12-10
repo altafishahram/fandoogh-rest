@@ -56,6 +56,26 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertStringContainsString('[data-theme="dark"]', $assets);
     }
 
+    public function test_widgets_expose_controls_for_their_remaining_interface_icons() {
+        $root = dirname(__DIR__, 2);
+        $required = [
+            'BranchSelectorWidget.php' => ['branch_icon', 'table_icon', 'show_branch_icon', 'show_table_icon'],
+            'FloatingCartWidget.php' => ['cart_arrow_icon', 'show_cart_arrow', 'cart_arrow_size', 'cart_arrow_color'],
+            'LanguageSwitcherWidget.php' => ['globe_icon', 'arrow_icon'],
+            'FoodCardWidget.php' => ['placeholder_icon', 'chef_badge_icon', 'calorie_icon'],
+            'FoodLoopWidget.php' => ['placeholder_icon'],
+            'FoodModalWidget.php' => ['placeholder_icon'],
+        ];
+
+        foreach ($required as $file => $controls) {
+            $source = file_get_contents($root . '/includes/Elementor/Widgets/' . $file);
+            $this->assertNotFalse($source);
+            foreach ($controls as $control) {
+                $this->assertStringContainsString("'" . $control . "'", $source, $file . ' is missing icon control ' . $control . '.');
+            }
+        }
+    }
+
     public function test_clearing_an_elementor_icon_does_not_restore_a_hardcoded_fallback() {
         $root = dirname(__DIR__, 2);
         $checks = [
