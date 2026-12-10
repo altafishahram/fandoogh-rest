@@ -59,12 +59,12 @@ class ElementorNativeDesignControlsTest extends TestCase {
     public function test_clearing_an_elementor_icon_does_not_restore_a_hardcoded_fallback() {
         $root = dirname(__DIR__, 2);
         $checks = [
-            'CategoryBarWidget.php' => ['fa-utensils', 'fa-bowl-food'],
-            'CategorySheetWidget.php' => ['fa-utensils', 'fa-bowl-food'],
-            'FoodCardWidget.php' => ['fa-eye'],
-            'FoodLoopWidget.php' => ['fa-eye'],
+            'CategoryBarWidget.php' => ["echo '<i class=\"fas fa-utensils\"", "<i class=\"fas fa-bowl-food\""],
+            'CategorySheetWidget.php' => ["echo '<i class=\"fas fa-utensils\"", "<i class=\"fas fa-bowl-food\""],
+            'FoodCardWidget.php' => ["echo '<i class=\"fas fa-eye\""],
+            'FoodLoopWidget.php' => ["echo '<i class=\"fas fa-eye\""],
             'FoodModalWidget.php' => ["echo '&times;'"],
-            'SearchBarWidget.php' => ['fa-search'],
+            'SearchBarWidget.php' => ["echo '<i class=\"fas fa-search\""],
             'ViewSwitcherWidget.php' => ["echo '⊞'", "echo '☰'"],
         ];
 
