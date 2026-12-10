@@ -52,6 +52,26 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'show_cart_arrow',
+            [
+                'label' => __('نمایش آیکون انتهای نوار', 'fondogh-online-menu'),
+                'type' => \Elementor\\Controls_Manager::SWITCHER,
+                'default' => 'yes',
+                'return_value' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'cart_arrow_icon',
+            [
+                'label' => __('آیکون انتهای نوار سبد', 'fondogh-online-menu'),
+                'type' => \Elementor\\Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-arrow-right', 'library' => 'fa-solid'],
+                'condition' => ['show_cart_arrow' => 'yes'],
+            ]
+        );
+
         $this->end_controls_section();
 
         // ==================== STYLE TAB ==================== //
@@ -373,6 +393,26 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'cart_arrow_size',
+            [
+                'label' => __('اندازه آیکون انتهای نوار', 'fondogh-online-menu'),
+                'type' => \Elementor\\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range' => ['px' => ['min' => 8, 'max' => 48], 'em' => ['min' => 0.5, 'max' => 3]],
+                'selectors' => ['{{WRAPPER}} .rmm-cart-arrow' => 'font-size: {{SIZE}}{{UNIT}};'],
+            ]
+        );
+
+        $this->add_control(
+            'cart_arrow_color',
+            [
+                'label' => __('رنگ آیکون انتهای نوار', 'fondogh-online-menu'),
+                'type' => \Elementor\\Controls_Manager::COLOR,
+                'selectors' => ['{{WRAPPER}} .rmm-cart-arrow' => 'color: {{VALUE}};'],
+            ]
+        );
+
         $this->end_controls_section();
     }
 
@@ -395,7 +435,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                     </div>
                     <div class="rmm-cart-right">
                         <span class="rmm-cart-total" id="rmm-catalog-total">0</span>
-                        <span class="rmm-cart-arrow">&#9650;</span>
+                        <?php if (($settings['show_cart_arrow'] ?? 'yes') === 'yes' && !empty($settings['cart_arrow_icon']['value'])) : ?><span class="rmm-cart-arrow"><?php \Elementor\\Icons_Manager::render_icon($settings['cart_arrow_icon'], ['aria-hidden' => 'true']); ?></span><?php endif; ?>
                     </div>
                 </button>
             </div>
@@ -417,7 +457,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
                 </div>
                 <div class="rmm-cart-right">
                     <span class="rmm-cart-total" id="rmm-cart-total"><?php echo wp_kses_post($total); ?></span>
-                    <span class="rmm-cart-arrow">&rarr;</span>
+                    <?php if (($settings['show_cart_arrow'] ?? 'yes') === 'yes' && !empty($settings['cart_arrow_icon']['value'])) : ?><span class="rmm-cart-arrow"><?php \Elementor\\Icons_Manager::render_icon($settings['cart_arrow_icon'], ['aria-hidden' => 'true']); ?></span><?php endif; ?>
                 </div>
             </a>
         </div>
