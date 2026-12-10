@@ -209,10 +209,19 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control('switcher_background', [
-            'label' => __('رنگ پس‌زمینه کادر', 'fondogh-online-menu'),
+            'label' => __('رنگ پس‌زمینه کادر (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-switcher' => 'background-color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-switcher' => 'background-color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_switcher_background', [
+            'label' => __('رنگ پس‌زمینه کادر (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-switcher, body.dark-theme {{WRAPPER}} .rmm-view-switcher' => 'background-color: {{VALUE}};',
             ],
         
         ]);
@@ -302,19 +311,37 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control('button_text_color', [
-            'label' => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+            'label' => __('رنگ متن و آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn' => 'color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_button_text_color', [
+            'label' => __('رنگ متن و آیکون (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn, body.dark-theme {{WRAPPER}} .rmm-view-btn' => 'color: {{VALUE}};',
             ],
         
         ]);
 
         $this->add_control('button_background', [
-            'label' => __('پس‌زمینه دکمه', 'fondogh-online-menu'),
+            'label' => __('پس‌زمینه دکمه (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn' => 'background-color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn' => 'background-color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_button_background', [
+            'label' => __('پس‌زمینه دکمه (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn, body.dark-theme {{WRAPPER}} .rmm-view-btn' => 'background-color: {{VALUE}};',
             ],
         
         ]);
@@ -340,19 +367,37 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control('button_hover_text_color', [
-            'label' => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+            'label' => __('رنگ متن و آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn:hover' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn:hover' => 'color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_button_hover_text_color', [
+            'label' => __('رنگ متن و آیکون (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn:hover, body.dark-theme {{WRAPPER}} .rmm-view-btn:hover' => 'color: {{VALUE}};',
             ],
         
         ]);
 
         $this->add_control('button_hover_background', [
-            'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
+            'label' => __('رنگ پس‌زمینه (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn:hover' => 'background-color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn:hover' => 'background-color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_button_hover_background', [
+            'label' => __('رنگ پس‌زمینه (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn:hover, body.dark-theme {{WRAPPER}} .rmm-view-btn:hover' => 'background-color: {{VALUE}};',
             ],
         
         ]);
@@ -375,19 +420,37 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control('button_active_text_color', [
-            'label' => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+            'label' => __('رنگ متن و آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn.is-active' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.is-active' => 'color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_button_active_text_color', [
+            'label' => __('رنگ متن و آیکون (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.is-active, body.dark-theme {{WRAPPER}} .rmm-view-btn.is-active' => 'color: {{VALUE}};',
             ],
         
         ]);
 
         $this->add_control('button_active_background', [
-            'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
+            'label' => __('رنگ پس‌زمینه (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn.is-active' => 'background-color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.is-active' => 'background-color: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_button_active_background', [
+            'label' => __('رنگ پس‌زمینه (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.is-active, body.dark-theme {{WRAPPER}} .rmm-view-btn.is-active' => 'background-color: {{VALUE}};',
             ],
         
         ]);
@@ -437,35 +500,69 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control('icon_color', [
-            'label' => __('رنگ آیکون', 'fondogh-online-menu'),
+            'label' => __('رنگ آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn .rmm-view-icon' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn .rmm-view-icon' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_icon_color', [
+            'label' => __('رنگ آیکون (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn .rmm-view-icon, body.dark-theme {{WRAPPER}} .rmm-view-btn .rmm-view-icon' => 'color: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn .rmm-view-icon svg, body.dark-theme {{WRAPPER}} .rmm-view-btn .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
         ]);
 
         $this->add_control('icon_hover_color', [
-            'label' => __('رنگ آیکون در هاور', 'fondogh-online-menu'),
+            'label' => __('رنگ آیکون در هاور (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_icon_hover_color', [
+            'label' => __('رنگ آیکون در هاور (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon svg, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon' => 'color: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon svg, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list:hover .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
         ]);
 
         $this->add_control('icon_active_color', [
-            'label' => __('رنگ آیکون در حالت فعال', 'fondogh-online-menu'),
+            'label' => __('رنگ آیکون در حالت فعال (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+            ],
+        
+        ]);
+
+        $this->add_control('dark_icon_active_color', [
+            'label' => __('رنگ آیکون در حالت فعال (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon svg, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-grid.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon' => 'color: {{VALUE}};',
+                'body:not(.light-theme) {{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon svg, body.dark-theme {{WRAPPER}} .rmm-view-btn.rmm-btn-list.is-active .rmm-view-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
         
         ]);
