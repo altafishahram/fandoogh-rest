@@ -608,12 +608,12 @@ class ThemeToggleWidget extends Widget_Base {
                     title="<?php esc_attr_e('تغییر تم (روز / شب)', 'fondogh-online-menu'); ?>">
                 
                 <span class="rmm-theme-icon rmm-theme-icon-wrap" aria-hidden="true">
-                    <?php if ($use_custom && !empty($settings['icon_light']['value']) && !empty($settings['icon_dark']['value'])) : ?>
+                    <?php if ($use_custom) : ?>
                         <span class="rmm-icon-day">
-                            <?php Icons_Manager::render_icon($settings['icon_light'], ['aria-hidden' => 'true']); ?>
+                            <?php if (!empty($settings['icon_light']['value'])) { Icons_Manager::render_icon($settings['icon_light'], ['aria-hidden' => 'true']); } ?>
                         </span>
                         <span class="rmm-icon-night">
-                            <?php Icons_Manager::render_icon($settings['icon_dark'], ['aria-hidden' => 'true']); ?>
+                            <?php if (!empty($settings['icon_dark']['value'])) { Icons_Manager::render_icon($settings['icon_dark'], ['aria-hidden' => 'true']); } ?>
                         </span>
                     <?php else : ?>
                         <span class="rmm-icon-day"><i class="fas fa-sun" aria-hidden="true"></i></span>
