@@ -71,7 +71,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             'globe_icon',
             [
                 'label' => __('آیکون انتخاب زبان', 'fondogh-online-menu'),
-                'type' => \Elementor\\Controls_Manager::ICONS,
+                'type' => \Elementor\Controls_Manager::ICONS,
                 'default' => ['value' => 'fas fa-globe', 'library' => 'fa-solid'],
                 'condition' => ['show_globe_icon' => 'yes'],
             ]
@@ -104,7 +104,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             'arrow_icon',
             [
                 'label' => __('آیکون فلش دراپ‌دان', 'fondogh-online-menu'),
-                'type' => \Elementor\\Controls_Manager::ICONS,
+                'type' => \Elementor\Controls_Manager::ICONS,
                 'default' => ['value' => 'fas fa-chevron-down', 'library' => 'fa-solid'],
                 'condition' => ['display_mode' => 'dropdown', 'show_arrow' => 'yes'],
             ]
@@ -814,11 +814,11 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                         <?php endif; ?>
 
                         <?php if ($show_globe) : ?>
-                            <span class="rmm-lang-icon rmm-lang-icon-globe"><?php if (!empty($settings['globe_icon']['value'])) { \Elementor\\Icons_Manager::render_icon($settings['globe_icon'], ['aria-hidden' => 'true']); } ?></span>
+                            <span class="rmm-lang-icon rmm-lang-icon-globe"><?php if (!empty($settings['globe_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['globe_icon'], ['aria-hidden' => 'true']); } ?></span>
                         <?php endif; ?>
 
                         <?php if ($show_arrow) : ?>
-                            <span class="rmm-lang-chevron"><?php if (!empty($settings['arrow_icon']['value'])) { \Elementor\\Icons_Manager::render_icon($settings['arrow_icon'], ['aria-hidden' => 'true']); } ?></span>
+                            <span class="rmm-lang-chevron"><?php if (!empty($settings['arrow_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['arrow_icon'], ['aria-hidden' => 'true']); } ?></span>
                         <?php endif; ?>
                     </button>
 
