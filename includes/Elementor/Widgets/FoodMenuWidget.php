@@ -119,7 +119,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'classic_add_icon',
             [
                 'label' => __('آیکون دکمه افزودن در قالب کلاسیک', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::ICONS,
+                'type' => \Elementor\\Controls_Manager::ICONS,
                 'default' => ['value' => 'fas fa-plus', 'library' => 'fa-solid'],
                 'condition' => ['card_visual_preset' => 'classic'],
             ]
