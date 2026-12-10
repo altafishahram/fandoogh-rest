@@ -1,6 +1,9 @@
 <?php
 namespace RMM\Elementor;
 
+use RMM\Core\Settings as CoreSettings;
+use RMM\I18n\MultiLangManager;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -24,12 +27,12 @@ class ElementorSettings {
             $saved = [];
         }
 
-        $legacy_language = class_exists('RMM\\Core\\Settings')
-            ? \\RMM\\Core\\Settings::get('default_language', 'fa')
+        $legacy_language = class_exists(CoreSettings::class)
+            ? CoreSettings::get('default_language', 'fa')
             : 'fa';
 
-        $languages = class_exists('RMM\\I18n\\MultiLangManager')
-            ? \\RMM\\I18n\\MultiLangManager::get_all_languages()
+        $languages = class_exists(MultiLangManager::class)
+            ? MultiLangManager::get_all_languages()
             : ['fa' => ['native' => 'فارسی'], 'en' => ['native' => 'English']];
 
         $theme = isset($saved['default_theme']) ? sanitize_key($saved['default_theme']) : 'dark';
@@ -49,13 +52,11 @@ class ElementorSettings {
     }
 
     public static function get_default_theme() {
-        $settings = self::get_settings();
-        return $settings['default_theme'];
+        return self::get_settings()['default_theme'];
     }
 
     public static function get_default_language() {
-        $settings = self::get_settings();
-        return $settings['default_language'];
+        return self::get_settings()['default_language'];
     }
 
     public function register_menu() {
@@ -104,7 +105,7 @@ class ElementorSettings {
 
     public function sanitize_settings($input) {
         $input = is_array($input) ? $input : [];
-        $languages = \\RMM\\I18n\\MultiLangManager::get_all_languages();
+        $languages = MultiLangManager::get_all_languages();
 
         $theme = isset($input['default_theme']) ? sanitize_key($input['default_theme']) : 'dark';
         $language = isset($input['default_language']) ? sanitize_key($input['default_language']) : 'fa';
@@ -127,7 +128,7 @@ class ElementorSettings {
 
     public function render_language_field() {
         $settings = self::get_settings();
-        $languages = \\RMM\\I18n\\MultiLangManager::get_all_languages();
+        $languages = MultiLangManager::get_all_languages();
         ?>
         <select name="<?php echo esc_attr(self::OPTION_KEY); ?>[default_language]">
             <?php foreach ($languages as $code => $language) : ?>
