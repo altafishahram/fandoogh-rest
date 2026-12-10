@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) {
 class ElementorIntegration {
 
     public function __construct() {
+        new ElementorSettings();
         add_action('elementor/elements/categories_registered', [$this, 'register_category']);
         add_action('elementor/widgets/register', [$this, 'register_widgets']);
         add_action('elementor/dynamic_tags/register', [$this, 'register_dynamic_tags']);
