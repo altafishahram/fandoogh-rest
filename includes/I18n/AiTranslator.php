@@ -36,35 +36,103 @@ class AiTranslator {
             }
         }
 
-        $provider = \RMM\Core\Settings::get('ai_translate_provider', 'google_free');
-        $api_key  = \RMM\Core\Settings::get('gemini_api_key', '');
+        $provider = \\RMM\\Core\\Settings::get('ai_translate_provider', 'google_free');
+        $api_key  = \\RMM\\Core\\Settings::get('gemini_api_key', '');
 
+        $translated = [];
         $last_error = null;
 
+        // Use Gemini when configured, but keep incomplete fields eligible for fallback.
         if ($provider === 'gemini' && !empty($api_key)) {
             $result = self::translate_with_gemini($texts, $target_lang, $api_key);
-            if (!is_wp_error($result) && !empty($result)) {
-                return $result;
-            }
-            if (is_wp_error($result)) {
+            if (is_array($result)) {
+                $translated = self::merge_translation_results($texts, $translated, $result);
+            } elseif (is_wp_error($result)) {
                 $last_error = $result;
             }
         }
 
-        // Primary Free Fallback: Google Translate service (via POST)
-        $google_res = self::translate_with_google_free($texts, $target_lang);
-        if (!is_wp_error($google_res) && !empty($google_res)) {
-            return $google_res;
+        // Google Translate is the primary free provider. Only retry fields that
+        // Gemini did not translate successfully.
+        $remaining = self::get_untranslated_texts($texts, $translated);
+        $google_res = null;
+        if (!empty($remaining)) {
+            $google_res = self::translate_with_google_free($remaining, $target_lang);
+            if (is_array($google_res)) {
+                $translated = self::merge_translation_results($texts, $translated, $google_res);
+            }
         }
 
-        // Secondary Free Fallback: MyMemory API
-        $mymemory_res = self::translate_with_mymemory($texts, $target_lang);
-        if (!is_wp_error($mymemory_res) && !empty($mymemory_res)) {
+        // MyMemory fills any fields still missing after the first two providers.
+        $remaining = self::get_untranslated_texts($texts, $translated);
+        $mymemory_res = null;
+        if (!empty($remaining)) {
+            $mymemory_res = self::translate_with_mymemory($remaining, $target_lang);
+            if (is_array($mymemory_res)) {
+                $translated = self::merge_translation_results($texts, $translated, $mymemory_res);
+            }
+        }
+
+        $non_empty_source_count = count(array_filter($texts, static function ($value) {
+            return is_string($value) && trim($value) !== '';
+        }));
+        $successful_count = $non_empty_source_count - count(self::get_untranslated_texts($texts, $translated));
+
+        if ($successful_count > 0) {
+            return $translated;
+        }
+
+        // Return a useful provider error rather than silently returning source text.
+        if ($last_error) {
+            return $last_error;
+        }
+        if (is_wp_error($google_res)) {
+            return $google_res;
+        }
+        if (is_wp_error($mymemory_res)) {
             return $mymemory_res;
         }
 
-        // Return the most descriptive error instead of silently returning Persian text
-        return $last_error ?: (is_wp_error($google_res) ? $google_res : new \WP_Error('rmm_translate_failed', __('خطا در برقراری ارتباط با سرویس‌های ترجمه هوشمند. لطفاً اتصال اینترنت سرور یا کلید هوش مصنوعی را بررسی کنید.', 'fondogh-online-menu')));
+        return new \\WP_Error('rmm_translate_failed', __('ترجمه از هیچ‌یک از سرویس‌های فعال دریافت نشد. اتصال خروجی سرور به سرویس‌های ترجمه را بررسی کنید.', 'fondogh-online-menu'));
+    }
+
+    /**
+     * Keep successful provider values and ignore empty/invalid responses.
+     */
+    private static function merge_translation_results($source, $current, $incoming) {
+        foreach ($source as $key => $text) {
+            if (!is_string($text) || trim($text) === '') {
+                $current[$key] = '';
+                continue;
+            }
+
+            $value = $incoming[$key] ?? '';
+            if (is_scalar($value) && trim((string) $value) !== '') {
+                $current[$key] = trim((string) $value);
+            } elseif (!isset($current[$key])) {
+                $current[$key] = '';
+            }
+        }
+
+        return $current;
+    }
+
+    /**
+     * Return only non-empty source fields that still lack a translated value.
+     */
+    private static function get_untranslated_texts($source, $translated) {
+        $remaining = [];
+        foreach ($source as $key => $text) {
+            if (!is_string($text) || trim($text) === '') {
+                continue;
+            }
+            $value = $translated[$key] ?? '';
+            if (!is_scalar($value) || trim((string) $value) === '') {
+                $remaining[$key] = $text;
+            }
+        }
+
+        return $remaining;
     }
 
     /**
@@ -161,20 +229,22 @@ class AiTranslator {
                 continue;
             }
 
-            $url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' . rawurlencode($target_lang) . '&dt=t';
+            $url = add_query_arg([
+                'client' => 'gtx',
+                'sl'     => 'auto',
+                'tl'     => $target_lang,
+                'dt'     => 't',
+                'q'      => $text,
+            ], 'https://translate.googleapis.com/translate_a/single');
 
-            $response = wp_safe_remote_post($url, [
-                'timeout' => 12,
+            $response = wp_safe_remote_get($url, [
+                'timeout' => 20,
                 'redirection' => 0,
                 'reject_unsafe_urls' => true,
                 'sslverify' => true,
                 'limit_response_size' => 1048576,
                 'headers' => [
-                    'User-Agent'   => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                    'Content-Type' => 'application/x-www-form-urlencoded; charset=UTF-8',
-                ],
-                'body'    => [
-                    'q' => $text,
+                    'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
                 ],
             ]);
 
