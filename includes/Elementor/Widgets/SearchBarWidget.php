@@ -280,10 +280,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'input_hover_border_color',
             [
-                'label'     => __('رنگ حاشیه هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ حاشیه هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-search-field:hover' => 'border-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-menu-search-field:hover' => 'border-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_input_hover_border_color',
+            [
+                'label'     => __('رنگ حاشیه هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field:hover, body.dark-theme {{WRAPPER}} .rmm-menu-search-field:hover' => 'border-color: {{VALUE}};',
                 ],
             
             ]
@@ -292,10 +303,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'input_focus_border_color',
             [
-                'label'     => __('رنگ حاشیه هنگام فوکوس', 'fondogh-online-menu'),
+                'label'     => __('رنگ حاشیه هنگام فوکوس (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-search-field:focus' => 'border-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-menu-search-field:focus' => 'border-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_input_focus_border_color',
+            [
+                'label'     => __('رنگ حاشیه هنگام فوکوس (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field:focus, body.dark-theme {{WRAPPER}} .rmm-menu-search-field:focus' => 'border-color: {{VALUE}};',
                 ],
             
             ]
@@ -304,10 +326,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'input_focus_ring_color',
             [
-                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید', 'fondogh-online-menu'),
+                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-menu-search-field:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                    'body.light-theme {{WRAPPER}} .rmm-menu-search-field:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_input_focus_ring_color',
+            [
+                'label'     => __('رنگ حلقه فوکوس صفحه‌کلید (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-menu-search-field:focus-visible, body.dark-theme {{WRAPPER}} .rmm-menu-search-field:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
             ]
@@ -357,10 +390,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'clear_button_bg',
             [
-                'label'     => __('پس‌زمینه دکمه پاک‌کردن', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه پاک‌کردن (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-search-clear-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-search-clear-btn' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_clear_button_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه پاک‌کردن (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-search-clear-btn, body.dark-theme {{WRAPPER}} .rmm-search-clear-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -369,10 +413,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'clear_button_color',
             [
-                'label'     => __('رنگ آیکون پاک‌کردن', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون پاک‌کردن (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-search-clear-btn' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-search-clear-btn' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_clear_button_color',
+            [
+                'label'     => __('رنگ آیکون پاک‌کردن (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-search-clear-btn, body.dark-theme {{WRAPPER}} .rmm-search-clear-btn' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
             ]
@@ -381,10 +436,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'clear_button_hover_bg',
             [
-                'label'     => __('پس‌زمینه دکمه پاک‌کردن هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('پس‌زمینه دکمه پاک‌کردن هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-search-clear-btn:hover' => 'background-color: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_clear_button_hover_bg',
+            [
+                'label'     => __('پس‌زمینه دکمه پاک‌کردن هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-search-clear-btn:hover, body.dark-theme {{WRAPPER}} .rmm-search-clear-btn:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -393,10 +459,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'clear_button_hover_color',
             [
-                'label'     => __('رنگ آیکون پاک‌کردن هنگام هاور', 'fondogh-online-menu'),
+                'label'     => __('رنگ آیکون پاک‌کردن هنگام هاور (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-search-clear-btn:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    'body.light-theme {{WRAPPER}} .rmm-search-clear-btn:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_clear_button_hover_color',
+            [
+                'label'     => __('رنگ آیکون پاک‌کردن هنگام هاور (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-search-clear-btn:hover, body.dark-theme {{WRAPPER}} .rmm-search-clear-btn:hover' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             
             ]
@@ -405,10 +482,21 @@ class SearchBarWidget extends Widget_Base {
         $this->add_control(
             'clear_button_focus_ring',
             [
-                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه پاک‌کردن', 'fondogh-online-menu'),
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه پاک‌کردن (روز)', 'fondogh-online-menu'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-search-clear-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                    'body.light-theme {{WRAPPER}} .rmm-search-clear-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
+                ],
+            
+            ]
+        );
+
+        $this->add_control('dark_clear_button_focus_ring',
+            [
+                'label'     => __('رنگ فوکوس صفحه‌کلید دکمه پاک‌کردن (شب)', 'fondogh-online-menu'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-search-clear-btn:focus-visible, body.dark-theme {{WRAPPER}} .rmm-search-clear-btn:focus-visible' => 'outline: 2px solid {{VALUE}}; outline-offset: 2px;',
                 ],
             
             ]
