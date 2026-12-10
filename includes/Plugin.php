@@ -88,6 +88,9 @@ class Plugin {
         if (class_exists('RMM\I18n\MultiLangManager')) {
             $this->modules['multilang'] = new I18n\MultiLangManager();
         }
+        if (class_exists('RMM\Branches\BranchInfoShortcode')) {
+            $this->modules['branch_info_shortcode'] = new Branches\BranchInfoShortcode();
+        }
 
         // Phase 3 Modules (Frontend Dashboard)
         if (class_exists('RMM\FrontendDashboard\PortalRouter')) {
