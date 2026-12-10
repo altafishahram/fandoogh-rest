@@ -108,7 +108,8 @@ class Plugin {
         // Phase 5 Modules (Template Library)
         if (class_exists('RMM\Elementor\TemplateLibrary\TemplateManager')) {
             $this->modules['templates'] = new Elementor\TemplateLibrary\TemplateManager();
-        }    }
+        }
+    }
 
     /**
      * Access a loaded module by key
