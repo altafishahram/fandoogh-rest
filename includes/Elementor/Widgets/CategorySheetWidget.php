@@ -651,33 +651,33 @@ class CategorySheetWidget extends Widget_Base {
             [
                 'name'      => 'trigger_border',
                 'label'     => __('حاشیه دکمه (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-catsheet-trigger',
                 'separator' => 'before',
             ]
         );
 
-        $this->$this->add_control(
-            'trigger_border_color',
-            [
-                'label'     => __('حاشیه دکمه - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'trigger_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_trigger_border_color',
-            [
-                'label'     => __('حاشیه دکمه - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_trigger_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-trigger, body.dark-theme {{WRAPPER}} .rmm-catsheet-trigger' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
@@ -771,32 +771,32 @@ class CategorySheetWidget extends Widget_Base {
             [
                 'name'     => 'panel_border',
                 'label'    => __('حاشیه شیت (روز)', 'fondogh-online-menu'),
-                'exclude'   => ['color'],
+                'exclude' => ['color'],
                 'selector' => '{{WRAPPER}} .rmm-catsheet-panel',
             ]
         );
 
-        $this->$this->add_control(
-            'panel_border_color',
-            [
-                'label'     => __('حاشیه شیت - رنگ (روز)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catsheet-panel' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'panel_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body.light-theme {{WRAPPER}} .rmm-catsheet-panel' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
-        $this->$this->add_control(
-            'dark_panel_border_color',
-            [
-                'label'     => __('حاشیه شیت - رنگ (شب)', 'fondogh-online-menu'),
-                'type'      => \\Elementor\\Controls_Manager::COLOR,
-                'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-panel, body.dark-theme {{WRAPPER}} .rmm-catsheet-panel' => 'border-color: {{VALUE}};',
-                ],
-            ]
-        );
+        $this->add_control(
+                    'dark_panel_border_color',
+                    [
+                        'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
+                        'type' => \Elementor\Controls_Manager::COLOR,
+                        'selectors' => [
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-catsheet-panel, body.dark-theme {{WRAPPER}} .rmm-catsheet-panel' => 'border-color: {{VALUE}};',
+                        ],
+                    ]
+                );
 
         $this->add_group_control(
             Group_Control_Box_Shadow::get_type(),
