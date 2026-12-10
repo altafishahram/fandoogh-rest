@@ -115,6 +115,16 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'classic_add_icon',
+            [
+                'label' => __('آیکون دکمه افزودن در قالب کلاسیک', 'fondogh-online-menu'),
+                'type' => \\Elementor\\Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-plus', 'library' => 'fa-solid'],
+                'condition' => ['card_visual_preset' => 'classic'],
+            ]
+        );
+
         // Responsive Columns for Grid Mode
         $this->add_responsive_control(
             'columns',
@@ -2803,7 +2813,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
                                     <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : ''; ?></span>
                                 <?php else : ?>
-                                    + <?php echo esc_html($context_data['str_options']); ?>
+                                    <?php if (!empty($settings['classic_add_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($context_data['str_options']); ?>
                                 <?php endif; ?>
                             </button>
                         <?php else : ?>
@@ -2811,7 +2821,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
                                     <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : ''; ?></span>
                                 <?php else : ?>
-                                    + <?php echo esc_html($context_data['str_add']); ?>
+                                    <?php if (!empty($settings['classic_add_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($context_data['str_add']); ?>
                                 <?php endif; ?>
                             </button>
                         <?php endif; ?>
