@@ -135,6 +135,34 @@ class FoodCardWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'placeholder_icon',
+            [
+                'label' => __('آیکون جایگزین تصویر غذا', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-utensils', 'library' => 'fa-solid'],
+            ]
+        );
+
+        $this->add_control(
+            'chef_badge_icon',
+            [
+                'label' => __('آیکون نشان پیشنهاد سرآشپز', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-star', 'library' => 'fa-solid'],
+            ]
+        );
+
+        $this->add_control(
+            'calorie_icon',
+            [
+                'label' => __('آیکون کالری', 'fondogh-online-menu'),
+                'type' => Controls_Manager::ICONS,
+                'default' => ['value' => 'fas fa-fire', 'library' => 'fa-solid'],
+                'condition' => ['show_calories' => 'yes'],
+            ]
+        );
+
+        $this->add_control(
             'show_order_btn',
             [
                 'label'        => __('نمایش دکمه افزودن / سفارش', 'fondogh-online-menu'),
@@ -777,14 +805,14 @@ class FoodCardWidget extends Widget_Base {
                         <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($title); ?>" class="rmm-food-img" loading="lazy">
                     <?php else : ?>
                         <div class="rmm-food-placeholder-img rmm-card-style-01">
-                            <i class="fas fa-utensils fa-2x" aria-hidden="true"></i>
+                            <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
                         </div>
                     <?php endif; ?>
 
                     <?php if ($settings['show_badges'] === 'yes') : ?>
                         <div class="rmm-badges-container rmm-card-style-02">
                             <span class="rmm-badge rmm-badge-special rmm-card-style-03">
-                                <i class="fas fa-star" aria-hidden="true"></i> <?php esc_html_e('پیشنهاد سرآشپز', 'fondogh-online-menu'); ?>
+                                <?php if (!empty($settings['chef_badge_icon']['value'])) { Icons_Manager::render_icon($settings['chef_badge_icon'], ['aria-hidden' => 'true']); } ?> <?php esc_html_e('پیشنهاد سرآشپز', 'fondogh-online-menu'); ?>
                             </span>
                         </div>
                     <?php endif; ?>
@@ -805,7 +833,7 @@ class FoodCardWidget extends Widget_Base {
 
                     <?php if ($settings['show_calories'] === 'yes' && !empty($calories)) : ?>
                         <div class="rmm-food-meta-row rmm-card-style-06">
-                            <span class="rmm-meta-calorie"><i class="fas fa-fire" aria-hidden="true"></i> <?php echo esc_html($calories); ?></span>
+                            <span class="rmm-meta-calorie"><?php if (!empty($settings['calorie_icon']['value'])) { Icons_Manager::render_icon($settings['calorie_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($calories); ?></span>
                         </div>
                     <?php endif; ?>
                 </div>
