@@ -3,7 +3,7 @@
  * Plugin Name: منو آنلاین فندق (Fondogh Online Menu)
  * Plugin URI:  https://fondogh-menu.ir
  * Description: افزونه جامع و هوشمند مدیریت منوی آنلاین و سفارش‌گیری رستوران و کافه بر پایه ووکامرس و المنتور (چندشعبه‌ای، چندزبانه، پنل اختصاصی فرانت‌اند PWA، کاتالوگ، سفارش سر میز و دریافت از کانتر).
- * Version:     1.4.4
+ * Version:     1.4.5
  * Author:      تیم منو آنلاین فندق
  * Author URI:  https://fondogh-menu.ir
  * Text Domain: fondogh-online-menu
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
 
 // Define Plugin Constants safely
 if (!defined('RMM_VERSION')) {
-    define('RMM_VERSION', '1.4.4');
+    define('RMM_VERSION', '1.4.5');
 }
 if (!defined('RMM_PLUGIN_FILE')) {
     define('RMM_PLUGIN_FILE', __FILE__);
