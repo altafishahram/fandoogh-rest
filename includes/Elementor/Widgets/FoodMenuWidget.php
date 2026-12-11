@@ -3270,7 +3270,83 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'update_post_term_cache' => true,
         ];
 
-        $query = new \WP_Query($args);
+        // Restrict the product query to the active branch while keeping products
+        // with no branch assignment available as shared menu items.
+        if ($active_branch_id > 0 && taxonomy_exists('rmm_branch')) {
+            global $wpdb;
+
+            $args['rmm_branch_filter_id'] = absint($active_branch_id);
+
+            $branch_query_filter = static function ($where, $wp_query) use ($wpdb) {
+                $branch_id = absint($wp_query->get('rmm_branch_filter_id'));
+                if (!$branch_id) {
+                    return $where;
+                }
+
+                $meta_assigned = $wpdb->prepare(
+                    "EXISTS (
+                        SELECT 1
+                        FROM {$wpdb->postmeta} rmm_branch_pm_assigned
+                        WHERE rmm_branch_pm_assigned.post_id = {$wpdb->posts}.ID
+                          AND rmm_branch_pm_assigned.meta_key = %s
+                          AND rmm_branch_pm_assigned.meta_value NOT IN ('', 'a:0:{}', '0')
+                    )",
+                    '_rmm_branches'
+                );
+
+                $meta_matches = $wpdb->prepare(
+                    "EXISTS (
+                        SELECT 1
+                        FROM {$wpdb->postmeta} rmm_branch_pm_match
+                        WHERE rmm_branch_pm_match.post_id = {$wpdb->posts}.ID
+                          AND rmm_branch_pm_match.meta_key = %s
+                          AND (
+                              rmm_branch_pm_match.meta_value LIKE %s
+                              OR rmm_branch_pm_match.meta_value LIKE %s
+                              OR rmm_branch_pm_match.meta_value = %s
+                          )
+                    )",
+                    '_rmm_branches',
+                    '%i:' . $branch_id . ';%',
+                    '%s:' . strlen((string) $branch_id) . ':"' . $branch_id . '";%',
+                    (string) $branch_id
+                );
+
+                $taxonomy_assigned = $wpdb->prepare(
+                    "EXISTS (
+                        SELECT 1
+                        FROM {$wpdb->term_relationships} rmm_branch_tr
+                        INNER JOIN {$wpdb->term_taxonomy} rmm_branch_tt
+                            ON rmm_branch_tt.term_taxonomy_id = rmm_branch_tr.term_taxonomy_id
+                        WHERE rmm_branch_tr.object_id = {$wpdb->posts}.ID
+                          AND rmm_branch_tt.taxonomy = %s
+                    )",
+                    'rmm_branch'
+                );
+
+                $taxonomy_matches = $wpdb->prepare(
+                    "EXISTS (
+                        SELECT 1
+                        FROM {$wpdb->term_relationships} rmm_branch_tr_match
+                        INNER JOIN {$wpdb->term_taxonomy} rmm_branch_tt_match
+                            ON rmm_branch_tt_match.term_taxonomy_id = rmm_branch_tr_match.term_taxonomy_id
+                        WHERE rmm_branch_tr_match.object_id = {$wpdb->posts}.ID
+                          AND rmm_branch_tt_match.taxonomy = %s
+                          AND rmm_branch_tt_match.term_id = %d
+                    )",
+                    'rmm_branch',
+                    $branch_id
+                );
+
+                return $where . " AND ((NOT {$meta_assigned} AND NOT {$taxonomy_assigned}) OR {$meta_matches} OR {$taxonomy_matches})";
+            };
+
+            add_filter('posts_where', $branch_query_filter, 10, 2);
+            $query = new \WP_Query($args);
+            remove_filter('posts_where', $branch_query_filter, 10);
+        } else {
+            $query = new \WP_Query($args);
+        }
         if (!$query->have_posts()) {
             echo '<p class="rmm-no-foods">' . esc_html__('هیچ غذایی در این منو یافت نشد.', 'fondogh-online-menu') . '</p>';
             return;
