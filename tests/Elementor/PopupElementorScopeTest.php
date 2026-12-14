@@ -19,6 +19,7 @@ class PopupElementorScopeTest extends TestCase {
         $this->assertStringContainsString('applyCatalogElementorContext($drawer);', $script);
         $this->assertStringContainsString('rmm-catalog-drawer-scope', $script);
         $this->assertStringContainsString('rmm-modal-elementor-scope', $script);
+        $this->assertStringContainsString('.elementor-element[data-widget_type^="rmm_"]', $script);
     }
 
     public function test_inline_popup_widgets_keep_their_own_elementor_wrapper() {
