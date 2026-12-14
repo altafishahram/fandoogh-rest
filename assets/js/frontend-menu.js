@@ -292,6 +292,13 @@
                 );
                 $m = $('#rmm-modifiers-modal');
             }
+            // Re-attach the active Elementor widget scope to the body-level modal.
+            // Elementor generates this widget's style rules under:
+            // .elementor-<page> .elementor-element-<widget> .rmm-modal-*
+            // The modal is rendered under <body>, so without this scope none of
+            // the Food Menu widget's per-instance modal controls can match it.
+            applyModalElementorContext($m);
+
             return {
                 modal: $m,
                 modalContent: $m.find('#rmm-modal-content')
@@ -1331,6 +1338,9 @@
                 );
                 $lb = $('#rmm-lightbox-modal');
             }
+            // The lightbox is also portaled to body; restore the originating
+            // Food Menu widget scope so its Elementor rules remain applicable.
+            applyModalElementorContext($lb);
             return $lb;
         }
 
@@ -1713,14 +1723,24 @@
 
         function getCatalogElementorContext($element) {
             if (!$element || !$element.length) return null;
-            var $menuWrapper = $element.closest('.rmm-menu-widget-wrapper');
-            if (!$menuWrapper.length) return null;
 
-            var $widgetWrapper = $menuWrapper.closest('.elementor-element');
+            // Resolve the actual Fandoogh Elementor widget that owns the clicked
+            // trigger. This supports Food Menu, Food Card, Loop and standalone
+            // widgets instead of requiring a menu-wrapper ancestor.
+            var $widgetWrapper = $element.closest('.elementor-element[data-widget_type^="rmm_"]');
+
+            // Backward-compatible fallback for older Elementor markup.
+            if (!$widgetWrapper.length) {
+                var $menuWrapper = $element.closest('.rmm-menu-widget-wrapper');
+                if ($menuWrapper.length) {
+                    $widgetWrapper = $menuWrapper.closest('.elementor-element');
+                }
+            }
+
             var $pageWrapper = $widgetWrapper.closest('.elementor');
             if (!$widgetWrapper.length || !$pageWrapper.length) return null;
 
-            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\s+/).filter(function (className) {
+            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\\s+/).filter(function (className) {
                 return /^elementor-element-[a-z0-9_-]+$/i.test(className);
             });
             var pageClasses = String($pageWrapper.attr('class') || '').split(/\s+/);
@@ -1759,6 +1779,38 @@
             $scope.attr(
                 'class',
                 'rmm-catalog-drawer-scope ' +
+                    activeCatalogElementorContext.pageClass +
+                    ' elementor-element ' +
+                    activeCatalogElementorContext.widgetClasses.join(' ')
+            );
+        }
+
+        /**
+         * Keep Elementor's generated widget selectors active for the global
+         * food-details modal after it is moved outside the menu widget.
+         *
+         * The scope wrapper intentionally carries the original page and widget
+         * classes. This preserves responsive, light/dark and per-widget styles
+         * without copying styles, changing CSS specificity, or affecting other
+         * Elementor widgets on the page.
+         */
+        function applyModalElementorContext($modal) {
+            if (!$modal || !$modal.length) return;
+
+            if (!activeCatalogElementorContext) {
+                rememberCatalogElementorContext($('.rmm-menu-widget-wrapper').first());
+            }
+            if (!activeCatalogElementorContext) return;
+
+            var $scope = $modal.parent('.rmm-modal-elementor-scope');
+            if (!$scope.length) {
+                $modal.wrap('<div class="rmm-modal-elementor-scope"></div>');
+                $scope = $modal.parent('.rmm-modal-elementor-scope');
+            }
+
+            $scope.attr(
+                'class',
+                'rmm-modal-elementor-scope ' +
                     activeCatalogElementorContext.pageClass +
                     ' elementor-element ' +
                     activeCatalogElementorContext.widgetClasses.join(' ')
