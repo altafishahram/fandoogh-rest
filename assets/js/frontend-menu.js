@@ -1723,14 +1723,24 @@
 
         function getCatalogElementorContext($element) {
             if (!$element || !$element.length) return null;
-            var $menuWrapper = $element.closest('.rmm-menu-widget-wrapper');
-            if (!$menuWrapper.length) return null;
 
-            var $widgetWrapper = $menuWrapper.closest('.elementor-element');
+            // Resolve the actual Fandoogh Elementor widget that owns the clicked
+            // trigger. This supports Food Menu, Food Card, Loop and standalone
+            // widgets instead of requiring a menu-wrapper ancestor.
+            var $widgetWrapper = $element.closest('.elementor-element[data-widget_type^="rmm_"]');
+
+            // Backward-compatible fallback for older Elementor markup.
+            if (!$widgetWrapper.length) {
+                var $menuWrapper = $element.closest('.rmm-menu-widget-wrapper');
+                if ($menuWrapper.length) {
+                    $widgetWrapper = $menuWrapper.closest('.elementor-element');
+                }
+            }
+
             var $pageWrapper = $widgetWrapper.closest('.elementor');
             if (!$widgetWrapper.length || !$pageWrapper.length) return null;
 
-            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\s+/).filter(function (className) {
+            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\\s+/).filter(function (className) {
                 return /^elementor-element-[a-z0-9_-]+$/i.test(className);
             });
             var pageClasses = String($pageWrapper.attr('class') || '').split(/\s+/);
