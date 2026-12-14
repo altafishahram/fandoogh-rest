@@ -1338,6 +1338,9 @@
                 );
                 $lb = $('#rmm-lightbox-modal');
             }
+            // The lightbox is also portaled to body; restore the originating
+            // Food Menu widget scope so its Elementor rules remain applicable.
+            applyModalElementorContext($lb);
             return $lb;
         }
 
