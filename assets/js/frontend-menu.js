@@ -16,16 +16,37 @@
 
     $(document).ready(function () {
 
-        // Apply language direction only to explicitly tagged external Elementor elements.
-        // The document/body direction is intentionally left untouched.
-        (function applySelectedElementLanguageDirection() {
+        // Apply the active menu language direction only to Elementor elements
+        // explicitly tagged with the custom-language-direction CSS class.
+        // Never modify html/body direction. Re-run after Elementor/AJAX inserts widgets.
+        function applySelectedElementLanguageDirection() {
             var direction = (window.rmmConfig && window.rmmConfig.active_direction === 'rtl') ? 'rtl' : 'ltr';
+            if (document.body.classList.contains('rmm-rtl')) direction = 'rtl';
+            if (document.body.classList.contains('rmm-ltr')) direction = 'ltr';
+
             document.querySelectorAll('.custom-language-direction').forEach(function (element) {
-                element.setAttribute('dir', direction);
-                element.classList.remove('rmm-selected-direction-rtl', 'rmm-selected-direction-ltr');
-                element.classList.add(direction === 'rtl' ? 'rmm-selected-direction-rtl' : 'rmm-selected-direction-ltr');
+                if (element.getAttribute('dir') !== direction) {
+                    element.setAttribute('dir', direction);
+                }
+                element.classList.toggle('rmm-selected-direction-rtl', direction === 'rtl');
+                element.classList.toggle('rmm-selected-direction-ltr', direction === 'ltr');
             });
-        })();
+        }
+
+        applySelectedElementLanguageDirection();
+        window.addEventListener('pageshow', applySelectedElementLanguageDirection);
+        document.addEventListener('rmm:language-changed', applySelectedElementLanguageDirection);
+        document.addEventListener('rmm-language-changed', applySelectedElementLanguageDirection);
+
+        if (window.MutationObserver && document.body) {
+            var selectedDirectionObserver = new MutationObserver(function (mutations) {
+                var hasNewElements = mutations.some(function (mutation) {
+                    return mutation.addedNodes && mutation.addedNodes.length > 0;
+                });
+                if (hasNewElements) applySelectedElementLanguageDirection();
+            });
+            selectedDirectionObserver.observe(document.body, { childList: true, subtree: true });
+        }
 
         // 0. Day / Night Theme Engine (Persistent via LocalStorage with configurable default)
         function initThemeEngine() {

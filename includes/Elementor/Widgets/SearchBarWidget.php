@@ -272,7 +272,7 @@ class SearchBarWidget extends Widget_Base {
                     'em' => ['min' => 0, 'max' => 3, 'step' => 0.1],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .rmm-search-icon' => 'right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .rmm-search-icon' => 'inset-inline-start: {{SIZE}}{{UNIT}}; inset-inline-end: auto;',
                 ],
             ]
         );
