@@ -362,7 +362,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         // Independent responsive placement for each icon around the language label.
         foreach ([
             'globe_icon_position' => ['label' => __('جایگاه آیکون کره زمین', 'fondogh-online-menu'), 'selector' => '.rmm-lang-icon-globe'],
-            'flag_icon_position'  => ['label' => __('جایگاه آیکون پرچم', 'fondogh-online-menu'), 'selector' => '.rmm-lang-flag-icon, .rmm-lang-flag-mini'],
+            'flag_icon_position'  => ['label' => __('جایگاه آیکون پرچم', 'fondogh-online-menu'), 'selector' => '{{WRAPPER}} .rmm-lang-flag-icon, {{WRAPPER}} .rmm-lang-flag-mini'],
             'arrow_icon_position' => ['label' => __('جایگاه آیکون فلش', 'fondogh-online-menu'), 'selector' => '.rmm-lang-chevron'],
         ] as $control_name => $config) {
             $this->add_responsive_control($control_name, [
@@ -374,7 +374,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                     '1' => __('سمت چپ متن', 'fondogh-online-menu'),
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} ' . $config['selector'] => 'order: {{VALUE}};',
+                    $config['selector'] => 'order: {{VALUE}};',
                 ],
             ]);
         }
