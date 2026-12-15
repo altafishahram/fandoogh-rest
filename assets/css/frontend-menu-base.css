@@ -1090,3 +1090,15 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
     justify-content: center;
 }
 
+
+
+/* Selective language direction: only elements explicitly assigned this class in Elementor. */
+.custom-language-direction[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+.custom-language-direction[dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+}
