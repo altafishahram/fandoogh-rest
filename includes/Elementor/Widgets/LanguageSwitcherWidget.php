@@ -359,6 +359,76 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        // Independent responsive placement for each icon around the language label.
+        foreach ([
+            'globe_icon_position' => ['label' => __('جایگاه آیکون کره زمین', 'fondogh-online-menu'), 'selector' => '{{WRAPPER}} .rmm-lang-icon-globe'],
+            'flag_icon_position'  => ['label' => __('جایگاه آیکون پرچم', 'fondogh-online-menu'), 'selector' => '{{WRAPPER}} .rmm-lang-flag-icon, {{WRAPPER}} .rmm-lang-flag-mini'],
+            'arrow_icon_position' => ['label' => __('جایگاه آیکون فلش', 'fondogh-online-menu'), 'selector' => '{{WRAPPER}} .rmm-lang-chevron'],
+        ] as $control_name => $config) {
+            $this->add_responsive_control($control_name, [
+                'label' => $config['label'],
+                'type' => \Elementor\Controls_Manager::SELECT,
+                'default' => '3',
+                'options' => [
+                    '3' => __('سمت راست متن', 'fondogh-online-menu'),
+                    '1' => __('سمت چپ متن', 'fondogh-online-menu'),
+                ],
+                'selectors' => [
+                    $config['selector'] => 'order: {{VALUE}};',
+                ],
+            ]);
+        }
+
+        // Responsive icon sizing and independent icon colors for light/dark and hover states.
+        $this->add_responsive_control('globe_icon_size', [
+            'label' => __('اندازه آیکون کره زمین', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em'],
+            'range' => ['px' => ['min' => 10, 'max' => 40], 'em' => ['min' => 0.6, 'max' => 2.5, 'step' => 0.1]],
+            'selectors' => [
+                '{{WRAPPER}} .rmm-lang-icon-globe' => 'font-size: {{SIZE}}{{UNIT}};',
+                '{{WRAPPER}} .rmm-lang-icon-globe svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+        $this->add_responsive_control('flag_icon_size', [
+            'label' => __('اندازه آیکون پرچم', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em'],
+            'range' => ['px' => ['min' => 10, 'max' => 40], 'em' => ['min' => 0.6, 'max' => 2.5, 'step' => 0.1]],
+            'selectors' => [
+                '{{WRAPPER}} .rmm-lang-flag-icon, {{WRAPPER}} .rmm-lang-flag-mini' => 'font-size: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+        $this->add_responsive_control('arrow_icon_size', [
+            'label' => __('اندازه آیکون فلش', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em'],
+            'range' => ['px' => ['min' => 8, 'max' => 32], 'em' => ['min' => 0.6, 'max' => 2, 'step' => 0.1]],
+            'selectors' => [
+                '{{WRAPPER}} .rmm-lang-chevron' => 'font-size: {{SIZE}}{{UNIT}};',
+            ],
+        ]);
+        foreach ([
+            'globe_icon_color' => ['label' => __('رنگ آیکون کره زمین (روز)', 'fondogh-online-menu'), 'selector' => 'body.light-theme {{WRAPPER}} .rmm-lang-icon-globe'],
+            'dark_globe_icon_color' => ['label' => __('رنگ آیکون کره زمین (شب)', 'fondogh-online-menu'), 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-lang-icon-globe, body.dark-theme {{WRAPPER}} .rmm-lang-icon-globe'],
+            'flag_icon_color' => ['label' => __('رنگ آیکون پرچم (روز)', 'fondogh-online-menu'), 'selector' => 'body.light-theme {{WRAPPER}} .rmm-lang-flag-icon, body.light-theme {{WRAPPER}} .rmm-lang-flag-mini'],
+            'dark_flag_icon_color' => ['label' => __('رنگ آیکون پرچم (شب)', 'fondogh-online-menu'), 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-lang-flag-icon, body:not(.light-theme) {{WRAPPER}} .rmm-lang-flag-mini, body.dark-theme {{WRAPPER}} .rmm-lang-flag-icon, body.dark-theme {{WRAPPER}} .rmm-lang-flag-mini'],
+            'arrow_icon_color' => ['label' => __('رنگ آیکون فلش (روز)', 'fondogh-online-menu'), 'selector' => 'body.light-theme {{WRAPPER}} .rmm-lang-chevron'],
+            'dark_arrow_icon_color' => ['label' => __('رنگ آیکون فلش (شب)', 'fondogh-online-menu'), 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-lang-chevron, body.dark-theme {{WRAPPER}} .rmm-lang-chevron'],
+            'globe_icon_hover_color' => ['label' => __('رنگ کره زمین هنگام هاور (روز)', 'fondogh-online-menu'), 'selector' => 'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-icon-globe'],
+            'dark_globe_icon_hover_color' => ['label' => __('رنگ کره زمین هنگام هاور (شب)', 'fondogh-online-menu'), 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-icon-globe, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-icon-globe'],
+            'flag_icon_hover_color' => ['label' => __('رنگ پرچم هنگام هاور (روز)', 'fondogh-online-menu'), 'selector' => 'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-flag-icon'],
+            'dark_flag_icon_hover_color' => ['label' => __('رنگ پرچم هنگام هاور (شب)', 'fondogh-online-menu'), 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-flag-icon, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-flag-icon'],
+            'arrow_icon_hover_color' => ['label' => __('رنگ فلش هنگام هاور (روز)', 'fondogh-online-menu'), 'selector' => 'body.light-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-chevron'],
+            'dark_arrow_icon_hover_color' => ['label' => __('رنگ فلش هنگام هاور (شب)', 'fondogh-online-menu'), 'selector' => 'body:not(.light-theme) {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-chevron, body.dark-theme {{WRAPPER}} .rmm-lang-trigger-btn:hover .rmm-lang-chevron'],
+        ] as $control_name => $config) {
+            $this->add_control($control_name, [
+                'label' => $config['label'],
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [$config['selector'] => 'color: {{VALUE}}; fill: {{VALUE}};'],
+            ]);
+        }
+
         $this->add_control(
             'button_hover_bg',
             [
@@ -1138,10 +1208,10 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
         wp_enqueue_style('rmm-frontend-menu');
         wp_enqueue_script('rmm-frontend-menu');
         ?>
-        <div class="rmm-lang-widget-wrap">
+        <div class="rmm-lang-widget-wrap" dir="<?php echo in_array(strtolower(substr($current_lang, 0, 2)), ['fa', 'ar', 'ur', 'he'], true) ? 'rtl' : 'ltr'; ?>">
             <?php if ($mode === 'dropdown') : ?>
                 <div class="rmm-lang-dropdown-component" data-current="<?php echo esc_attr($current_lang); ?>">
-                    <button type="button" class="rmm-lang-trigger-btn" aria-haspopup="true" aria-expanded="false" title="<?php esc_attr_e('انتخاب زبان منو', 'fondogh-online-menu'); ?>">
+                    <button type="button" class="rmm-lang-trigger-btn" dir="<?php echo in_array(strtolower(substr($current_lang, 0, 2)), ['fa', 'ar', 'ur', 'he'], true) ? 'rtl' : 'ltr'; ?>" aria-haspopup="true" aria-expanded="false" title="<?php esc_attr_e('انتخاب زبان منو', 'fondogh-online-menu'); ?>">
                         <span class="rmm-lang-btn-text"><?php echo esc_html($trigger_label); ?></span>
 
                         <?php if ($show_flag) : ?>
@@ -1250,7 +1320,7 @@ class LanguageSwitcherWidget extends \Elementor\Widget_Base {
                             <?php if ($show_flag) : ?>
                                 <span class="rmm-lang-flag-mini"><?php echo esc_html($data['flag']); ?></span>
                             <?php endif; ?>
-                            <span><?php echo esc_html($label); ?></span>
+                            <span class="rmm-lang-item-label"><?php echo esc_html($label); ?></span>
                         </a>
                     <?php endforeach; ?>
                 </div>

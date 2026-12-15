@@ -565,6 +565,8 @@
 
 .rmm-lang-trigger-btn {
     display: inline-flex;
+    flex-direction: row;
+    direction: ltr;
     align-items: center;
     gap: 8px;
     cursor: pointer;
@@ -590,25 +592,38 @@
 
 .rmm-lang-btn-text {
     font-weight: 700;
+    order: 2;
+    direction: inherit;
 }
 
 .rmm-lang-icon-globe {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 18px;
     line-height: 1;
     color: #fbbf24;
 }
 
 .rmm-lang-flag-icon {
+    order: 3;
     font-size: 16px;
     line-height: 1;
 }
 
 .rmm-lang-chevron {
+    order: 1;
+    display: inline-flex;
+    align-items: center;
     font-size: 12px;
     transition: transform 0.25s ease;
     opacity: 0.85;
     margin-right: 2px;
 }
+
+.rmm-lang-chevron svg { width: 1em; height: 1em; }
+.rmm-lang-icon-globe svg { width: 1em; height: 1em; }
 
 .rmm-lang-dropdown-component.is-open .rmm-lang-chevron {
     transform: rotate(180deg);
@@ -648,6 +663,8 @@
 
 .rmm-lang-dropdown-panel .rmm-lang-dropdown-item {
     display: flex;
+    flex-direction: row;
+    direction: ltr;
     align-items: center;
     gap: 10px;
     padding: 10px 14px;
@@ -685,9 +702,12 @@
 
 .rmm-lang-item-label {
     flex: 1;
+    order: 2;
+    direction: inherit;
 }
 
 .rmm-lang-flag-mini {
+    order: 3;
     font-size: 16px;
     line-height: 1;
 }
@@ -702,6 +722,8 @@
 
 .rmm-lang-pills-component .rmm-lang-pill-item {
     display: inline-flex;
+    flex-direction: row;
+    direction: ltr;
     align-items: center;
     gap: 6px;
     padding: 6px 14px;
