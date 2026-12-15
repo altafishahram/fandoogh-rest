@@ -441,6 +441,45 @@ class Settings {
                         </table>
                     </div>
 
+                    <!-- Developer documentation: selective direction and plugin shortcodes -->
+                    <div class="rmm-admin-inline-acb3fb7c">
+                        <h2><?php _e('۵. راهنمای طراح سایت و شورت‌کدهای افزونه', 'fondogh-online-menu'); ?></h2>
+
+                        <h3><?php _e('تغییر جهت انتخابی المان‌ها هنگام تغییر زبان', 'fondogh-online-menu'); ?></h3>
+                        <p><?php _e('برای هماهنگ کردن یک المان خارج از افزونه با زبان انتخاب‌شده، در ویرایشگر Elementor همان المان را انتخاب کنید و از مسیر پیشرفته ← کلاس‌های CSS، کلاس زیر را بدون نقطه وارد کنید:', 'fondogh-online-menu'); ?></p>
+                        <p><code>custom-language-direction</code></p>
+                        <p><?php _e('پس از تغییر زبان از ویجت انتخاب زبان، فقط المان‌هایی که این کلاس را دارند به‌صورت خودکار تغییر جهت می‌دهند. فارسی و عربی راست‌چین (RTL) و سایر زبان‌های فعال چپ‌چین (LTR) می‌شوند. جهت کل سایت و المان‌های فاقد این کلاس تغییر نمی‌کند. محتوای داخلی المان نیز جهت را به ارث می‌برد.', 'fondogh-online-menu'); ?></p>
+                        <p class="description"><?php _e('نکته برای طراح: این کلاس جهت نوشتار و تراز متن را کنترل می‌کند. اگر چیدمان پیچیده‌ای مانند ترتیب اختصاصی ستون‌ها یا موقعیت‌دهی دستی دارید، ممکن است لازم باشد استایل همان المان را جداگانه در Elementor تنظیم کنید.', 'fondogh-online-menu'); ?></p>
+
+                        <hr>
+                        <h3><?php _e('فهرست شورت‌کدهای اختصاصی افزونه', 'fondogh-online-menu'); ?></h3>
+                        <table class="widefat striped">
+                            <thead><tr><th><?php _e('شورت‌کد', 'fondogh-online-menu'); ?></th><th><?php _e('کاربرد و نمونه استفاده', 'fondogh-online-menu'); ?></th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>[rmm_branch_info]</code></td>
+                                    <td>
+                                        <?php _e('نمایش اطلاعات شعبه فعال؛ در صورت نبود شعبه فعال، خروجی خالی است.', 'fondogh-online-menu'); ?><br>
+                                        <code>[rmm_branch_info id="12"]</code> — <?php _e('نمایش اطلاعات شعبه با شناسه ۱۲.', 'fondogh-online-menu'); ?><br>
+                                        <code>[rmm_branch_info branch_id="12"]</code> — <?php _e('روش جایگزین تعیین شناسه شعبه.', 'fondogh-online-menu'); ?><br>
+                                        <code>[rmm_branch_info fields="name,phone,address,hours,branch_style,short_description"]</code> — <?php _e('تعیین فیلدهای قابل نمایش؛ فیلدها با کاما جدا می‌شوند.', 'fondogh-online-menu'); ?><br>
+                                        <code>[rmm_branch_info class="my-branch-info"]</code> — <?php _e('افزودن کلاس CSS سفارشی به ظرف خروجی.', 'fondogh-online-menu'); ?><br>
+                                        <span class="description"><?php _e('فیلدهای مجاز: name، phone، address، hours، branch_style، short_description. می‌توان id، fields و class را با هم ترکیب کرد.', 'fondogh-online-menu'); ?></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><code>[fondogh_portal]</code></td>
+                                    <td><?php _e('نمایش متن و دکمه ورود به پیشخوان مستقل رستوران. آدرس مقصد از نامک پیشخوان در تنظیمات افزونه خوانده می‌شود.', 'fondogh-online-menu'); ?></td>
+                                </tr>
+                                <tr>
+                                    <td><code>[restaurant_dashboard]</code></td>
+                                    <td><?php _e('نام جایگزین شورت‌کد پیشخوان؛ دقیقاً همان خروجی [fondogh_portal] را نمایش می‌دهد.', 'fondogh-online-menu'); ?></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="description"><?php _e('این فهرست شامل شورت‌کدهای ثبت‌شده توسط خود افزونه است. ویجت‌های Elementor افزونه از پنل ویجت‌های Elementor قابل افزودن هستند و شورت‌کد محسوب نمی‌شوند.', 'fondogh-online-menu'); ?></p>
+                    </div>
+
                     <?php submit_button(__('ذخیره و به‌روزرسانی تنظیمات', 'fondogh-online-menu'), 'primary', 'submit', true, [
                         'style' => 'border-radius: 8px; font-weight: bold; padding: 6px 24px; font-size: 15px;'
                     ]); ?>
