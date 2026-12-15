@@ -16,6 +16,17 @@
 
     $(document).ready(function () {
 
+        // Apply language direction only to explicitly tagged external Elementor elements.
+        // The document/body direction is intentionally left untouched.
+        (function applySelectedElementLanguageDirection() {
+            var direction = (window.rmmConfig && window.rmmConfig.active_direction === 'rtl') ? 'rtl' : 'ltr';
+            document.querySelectorAll('.custom-language-direction').forEach(function (element) {
+                element.setAttribute('dir', direction);
+                element.classList.remove('rmm-selected-direction-rtl', 'rmm-selected-direction-ltr');
+                element.classList.add(direction === 'rtl' ? 'rmm-selected-direction-rtl' : 'rmm-selected-direction-ltr');
+            });
+        })();
+
         // 0. Day / Night Theme Engine (Persistent via LocalStorage with configurable default)
         function initThemeEngine() {
             var defaultTheme = (window.rmmConfig && window.rmmConfig.default_theme) ? window.rmmConfig.default_theme : 'dark';
