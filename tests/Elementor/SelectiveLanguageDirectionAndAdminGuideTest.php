@@ -1,6 +1,6 @@
 <?php
 
-use PHPUnit\\Framework\\TestCase;
+use PHPUnit\Framework\TestCase;
 
 class SelectiveLanguageDirectionAndAdminGuideTest extends TestCase {
     public function test_only_tagged_external_elements_receive_active_language_direction() {
