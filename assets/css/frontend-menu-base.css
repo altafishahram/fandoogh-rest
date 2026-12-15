@@ -171,18 +171,23 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
 
 
 /* LIVE SEARCH */
-.rmm-live-search-bar[dir="ltr"] .rmm-search-icon { left: 14px; right: auto; }
-.rmm-live-search-bar[dir="ltr"] .rmm-menu-search-field { direction: ltr; text-align: left; padding-left: 42px; padding-right: 44px; }
-.rmm-live-search-bar[dir="ltr"] .rmm-search-clear-btn { left: auto; right: 12px; }
-.rmm-live-search-bar[dir="rtl"] .rmm-menu-search-field { direction: rtl; text-align: right; }
 .rmm-live-search-bar {
     position: relative;
     margin-bottom: 24px;
 }
+.rmm-live-search-bar[dir="ltr"] .rmm-menu-search-field {
+    direction: ltr;
+    text-align: left;
+}
+.rmm-live-search-bar[dir="rtl"] .rmm-menu-search-field {
+    direction: rtl;
+    text-align: right;
+}
 
 .rmm-search-icon {
     position: absolute;
-    right: 14px;
+    inset-inline-start: 14px;
+    inset-inline-end: auto;
     top: 50%;
     transform: translateY(-50%);
     font-size: 16px;
@@ -191,7 +196,9 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
 
 .rmm-menu-search-field {
     width: 100%;
-    padding: 12px 42px 12px 16px;
+    padding: 12px 16px;
+    padding-inline-start: 42px;
+    padding-inline-end: 44px;
     border-radius: var(--rmm-ds-search-radius, 12px);
     border: 1.5px solid var(--rmm-ds-search-border, #e2e8f0);
     font-size: 14px;
@@ -211,7 +218,8 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
 .rmm-search-clear-btn {
     position: absolute;
     top: 50%;
-    left: 12px;
+    inset-inline-end: 12px;
+    inset-inline-start: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1092,13 +1100,15 @@ body.admin-bar .rmm-category-nav-wrapper.rmm-sticky-bar {
 
 
 
-/* Selective language direction: only elements explicitly assigned this class in Elementor. */
-.custom-language-direction[dir="rtl"] {
+/* Selective language direction: only Elementor elements explicitly assigned this class. */
+.custom-language-direction[dir="rtl"],
+.custom-language-direction[dir="rtl"] * {
     direction: rtl;
     text-align: right;
 }
 
-.custom-language-direction[dir="ltr"] {
+.custom-language-direction[dir="ltr"],
+.custom-language-direction[dir="ltr"] * {
     direction: ltr;
     text-align: left;
 }
