@@ -464,7 +464,7 @@ class MultiLangManager {
             'en' => [
                 'categories_title'   => 'Categories',
                 'all_categories'    => 'All Categories',
-                'search_placeholder'=> 'Search food...',
+                'search_placeholder'=> 'Search dishes...',
                 'digital_menu'      => 'Digital Menu',
                 'minutes'           => 'mins',
                 'calories'          => 'kcal',
