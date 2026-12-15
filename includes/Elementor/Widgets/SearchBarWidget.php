@@ -693,7 +693,7 @@ class SearchBarWidget extends Widget_Base {
         wp_enqueue_script('rmm-frontend-menu');
         ?>
         <div class="rmm-search-widget-container">
-            <div class="rmm-standalone-search-wrap rmm-live-search-bar">
+            <div class="rmm-standalone-search-wrap rmm-live-search-bar" dir="<?php echo in_array(strtolower(substr($active_lang, 0, 2)), ['fa', 'ar', 'ur', 'he'], true) ? 'rtl' : 'ltr'; ?>">
                 <?php if ($show_icon) : ?>
                     <span class="rmm-search-icon" aria-hidden="true">
                         <?php
