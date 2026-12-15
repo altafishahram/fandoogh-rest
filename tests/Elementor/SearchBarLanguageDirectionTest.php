@@ -1,6 +1,6 @@
 <?php
 
-use PHPUnit\\Framework\\TestCase;
+use PHPUnit\Framework\TestCase;
 
 class SearchBarLanguageDirectionTest extends TestCase {
     public function test_search_placeholder_and_direction_are_language_aware() {
