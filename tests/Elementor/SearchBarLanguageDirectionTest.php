@@ -13,6 +13,9 @@ class SearchBarLanguageDirectionTest extends TestCase {
         $this->assertStringContainsString("'search_placeholder'=> 'Search dishes...'", $languageManager);
         $this->assertStringContainsString("'search_placeholder'=> '搜索菜品...'", $languageManager);
         $this->assertStringContainsString('margin-bottom: 0;', $searchStyles);
-        $this->assertStringContainsString('.rmm-live-search-bar[dir="ltr"] .rmm-search-icon', $searchStyles);
+        $this->assertStringContainsString('inset-inline-start: 14px', $searchStyles);
+        $this->assertStringContainsString('inset-inline-end: 12px', $searchStyles);
+        $this->assertStringContainsString('padding-inline-start: 42px', $searchStyles);
+        $this->assertStringContainsString('inset-inline-start: {{SIZE}}{{UNIT}};', $searchWidget);
     }
 }
