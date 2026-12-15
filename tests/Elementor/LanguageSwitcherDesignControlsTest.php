@@ -39,8 +39,11 @@ class LanguageSwitcherDesignControlsTest extends TestCase {
             'globe_icon_position',
             'flag_icon_position',
             'arrow_icon_position',
+            'globe_icon_size',
             'flag_icon_size',
             'arrow_icon_size',
+            'globe_icon_color',
+            'dark_globe_icon_color',
             'flag_icon_color',
             'dark_flag_icon_color',
             'arrow_icon_color',
@@ -57,6 +60,8 @@ class LanguageSwitcherDesignControlsTest extends TestCase {
 
         $this->assertStringContainsString('.rmm-lang-trigger-btn:focus-visible', $styles);
         $this->assertStringContainsString('flex-direction: row', $styles);
+        $this->assertStringContainsString("'{{WRAPPER}} .rmm-lang-icon-globe'", $widget);
+        $this->assertStringContainsString("'{{WRAPPER}} .rmm-lang-chevron'", $widget);
         $this->assertStringContainsString('.rmm-lang-dropdown-item:focus-visible', $styles);
         $this->assertStringContainsString('.rmm-lang-pill-item:focus-visible', $styles);
 
