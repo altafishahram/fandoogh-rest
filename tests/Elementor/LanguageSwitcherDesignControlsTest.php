@@ -36,11 +36,27 @@ class LanguageSwitcherDesignControlsTest extends TestCase {
             'pill_active_color',
             'pill_focus_ring',
             'pill_border',
+            'globe_icon_position',
+            'flag_icon_position',
+            'arrow_icon_position',
+            'flag_icon_size',
+            'arrow_icon_size',
+            'flag_icon_color',
+            'dark_flag_icon_color',
+            'arrow_icon_color',
+            'dark_arrow_icon_color',
+            'globe_icon_hover_color',
+            'dark_globe_icon_hover_color',
+            'flag_icon_hover_color',
+            'dark_flag_icon_hover_color',
+            'arrow_icon_hover_color',
+            'dark_arrow_icon_hover_color',
         ] as $control) {
             $this->assertStringContainsString("'" . $control . "'", $widget);
         }
 
         $this->assertStringContainsString('.rmm-lang-trigger-btn:focus-visible', $styles);
+        $this->assertStringContainsString('flex-direction: row', $styles);
         $this->assertStringContainsString('.rmm-lang-dropdown-item:focus-visible', $styles);
         $this->assertStringContainsString('.rmm-lang-pill-item:focus-visible', $styles);
 
