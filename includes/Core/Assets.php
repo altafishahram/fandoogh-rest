@@ -94,6 +94,7 @@ class Assets {
             'rest_nonce'      => wp_create_nonce('wp_rest'),
             'active_branch'   => $active_branch_id,
             'active_lang'     => $curr_lang,
+            'active_direction' => (class_exists('RMM\\I18n\\MultiLangManager') && \RMM\I18n\MultiLangManager::is_rtl()) ? 'rtl' : 'ltr',
             'default_theme'   => $default_theme,
             'operation_mode'     => $branch_mode,
             'is_view_only'       => ($branch_mode === 'view_only'),
