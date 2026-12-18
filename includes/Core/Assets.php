@@ -7,6 +7,25 @@ if (!defined('ABSPATH')) {
 
 class Assets {
 
+    /**
+     * Return a modification-time-based asset version so browsers and page caches fetch
+     * changed plugin assets even when the public plugin version is unchanged.
+     *
+     * @param string $relative_path Path relative to the plugin root.
+     * @return string
+     */
+    private static function get_asset_version($relative_path) {
+        $asset_path = RMM_PLUGIN_PATH . ltrim((string) $relative_path, '/');
+        if (is_file($asset_path)) {
+            $modified = filemtime($asset_path);
+            if ($modified) {
+                return (string) $modified;
+            }
+        }
+
+        return (string) RMM_VERSION;
+    }
+
     public function __construct() {
         add_action('wp_enqueue_scripts', [$this, 'register_frontend_assets']);
         add_action('admin_enqueue_scripts', [$this, 'register_admin_assets']);
@@ -19,7 +38,7 @@ class Assets {
             'rmm-admin-ui',
             RMM_PLUGIN_URL . 'assets/css/admin-ui.css',
             [],
-            RMM_VERSION
+            self::get_asset_version('assets/css/admin-ui.css')
         );
     }
 
@@ -29,21 +48,21 @@ class Assets {
             'rmm-frontend-menu-base',
             RMM_PLUGIN_URL . 'assets/css/frontend-menu-base.css',
             [],
-            RMM_VERSION
+            self::get_asset_version('assets/css/frontend-menu-base.css')
         );
 
         wp_register_style(
             'rmm-elementor-defaults',
             RMM_PLUGIN_URL . 'assets/css/elementor-defaults.css',
             ['rmm-frontend-menu-base'],
-            RMM_VERSION
+            self::get_asset_version('assets/css/elementor-defaults.css')
         );
 
         wp_register_style(
             'rmm-frontend-menu-widgets',
             RMM_PLUGIN_URL . 'assets/css/frontend-menu-widgets.css',
             ['rmm-elementor-defaults'],
-            RMM_VERSION
+            self::get_asset_version('assets/css/frontend-menu-widgets.css')
         );
 
         // Preserve the public handle and make it the final layer in the chain.
@@ -51,7 +70,7 @@ class Assets {
             'rmm-frontend-menu',
             RMM_PLUGIN_URL . 'assets/css/frontend-menu-modern.css',
             ['rmm-frontend-menu-widgets'],
-            RMM_VERSION
+            self::get_asset_version('assets/css/frontend-menu-modern.css')
         );
 
         // Register core frontend scripts
@@ -59,7 +78,7 @@ class Assets {
             'rmm-frontend-menu',
             RMM_PLUGIN_URL . 'assets/js/frontend-menu.js',
             ['jquery'],
-            RMM_VERSION,
+            self::get_asset_version('assets/js/frontend-menu.js'),
             true
         );
 
@@ -68,14 +87,14 @@ class Assets {
             'rmm-category-sheet',
             RMM_PLUGIN_URL . 'assets/css/category-sheet.css',
             ['rmm-frontend-menu'],
-            RMM_VERSION
+            self::get_asset_version('assets/css/category-sheet.css')
         );
 
         wp_register_script(
             'rmm-category-sheet',
             RMM_PLUGIN_URL . 'assets/js/category-sheet.js',
             ['jquery', 'rmm-frontend-menu'],
-            RMM_VERSION,
+            self::get_asset_version('assets/js/category-sheet.js'),
             true
         );
 
