@@ -841,6 +841,20 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         $this->end_controls_section();
     }
 
+    /**
+     * Render an Elementor icon and remove stray numeric text appended after SVG markup.
+     * Some custom SVG icon payloads contain a trailing standalone "1" which otherwise
+     * becomes visible beside the icon in the frontend.
+     */
+    private function get_clean_icon_markup($icon) {
+        $markup = \Elementor\Icons_Manager::render_icon($icon, ['aria-hidden' => 'true']);
+        if (!is_string($markup) || $markup === '') {
+            return '';
+        }
+
+        return preg_replace('/(<\/svg>)\s*1\s*$/', '$1', trim($markup));
+    }
+
     protected function render() {
         $settings = $this->get_settings_for_display();
         $target_selector = !empty($settings['target_selector']) ? trim($settings['target_selector']) : '.rmm-menu-widget-wrapper';
@@ -873,7 +887,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                         <span class="rmm-view-icon" aria-hidden="true">
                             <?php
                             if (!empty($grid_icon['value'])) {
-                                echo \Elementor\Icons_Manager::render_icon($grid_icon, ['aria-hidden' => 'true']);
+                                echo $this->get_clean_icon_markup($grid_icon);
                             }
                             ?>
                         </span>
@@ -886,7 +900,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                         <span class="rmm-view-icon" aria-hidden="true">
                             <?php
                             if (!empty($list_icon['value'])) {
-                                echo \Elementor\Icons_Manager::render_icon($list_icon, ['aria-hidden' => 'true']);
+                                echo $this->get_clean_icon_markup($list_icon);
                             }
                             ?>
                         </span>
