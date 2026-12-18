@@ -74,26 +74,33 @@ class FoodMenuWidgetMarkupTest extends TestCase {
         $this->assertStringContainsString('.rmm-theme-toggle-btn:not(.rmm-theme-toggle-widget-btn):focus-visible', $styles);
     }
 
-    public function test_body_mounted_food_menu_popups_use_global_elementor_style_selectors() {
-        $source = file_get_contents(dirname(__DIR__, 2) . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+    public function test_body_mounted_food_menu_popups_keep_the_originating_elementor_widget_scope() {
+        $root = dirname(__DIR__, 2);
+        $widget = file_get_contents($root . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+        $script = file_get_contents($root . '/assets/js/frontend-menu.js');
 
-        $this->assertNotFalse($source);
+        $this->assertNotFalse($widget);
+        $this->assertNotFalse($script);
 
-        $start = strpos($source, "'section_style_modal'");
-        $end = strpos($source, "'section_style_cat_headers'", $start);
+        $start = strpos($widget, "'section_style_modal'");
+        $end = strpos($widget, "'section_style_cat_headers'", $start);
         $this->assertNotFalse($start);
         $this->assertNotFalse($end);
 
-        $popupStyles = substr($source, $start, $end - $start);
+        $popupStyles = substr($widget, $start, $end - $start);
 
-        // Both overlays are appended directly to document.body by frontend-menu.js.
-        // Their Elementor selectors must therefore not be scoped below the widget wrapper.
-        $this->assertStringNotContainsString('{{WRAPPER}}', $popupStyles);
-        $this->assertStringContainsString('body.light-theme .rmm-modal-backdrop', $popupStyles);
-        $this->assertStringContainsString('body .rmm-modal-box', $popupStyles);
-        $this->assertStringContainsString('body .rmm-qty-btn', $popupStyles);
-        $this->assertStringContainsString('body.light-theme .rmm-catalog-drawer-backdrop', $popupStyles);
-        $this->assertStringContainsString('body .rmm-catalog-drawer-backdrop .rmm-catalog-item-card', $popupStyles);
+        // Elementor controls must remain scoped to the widget instance. The JS
+        // portal wrappers restore that same page/widget scope around body-level overlays.
+        $this->assertStringContainsString('body.light-theme {{WRAPPER}} .rmm-modal-backdrop', $popupStyles);
+        $this->assertStringContainsString('{{WRAPPER}} .rmm-modal-box', $popupStyles);
+        $this->assertStringContainsString('{{WRAPPER}} .rmm-qty-btn', $popupStyles);
+        $this->assertStringContainsString('body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop', $popupStyles);
+        $this->assertStringContainsString('{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card', $popupStyles);
+
+        $this->assertStringContainsString('applyModalElementorContext($m);', $script);
+        $this->assertStringContainsString('applyCatalogElementorContext($drawer);', $script);
+        $this->assertStringContainsString('rmm-modal-elementor-scope', $script);
+        $this->assertStringContainsString('rmm-catalog-drawer-scope', $script);
     }
 
 }
