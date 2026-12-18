@@ -8,7 +8,6 @@
 
 /* Light mode */
 :where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-card,
-:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-details,
 :where(body.light-theme) .rmm-menu-widget-wrapper .rmm-category-header {
     background-color: #ffffff;
 }
@@ -72,7 +71,6 @@
 
 /* Dark mode */
 :where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-card,
-:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-details,
 :where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-category-header {
     background-color: #131b2e;
 }
@@ -163,6 +161,12 @@
     color: #0f172a;
 }
 
+
+/* The view buttons only contain the configured icon and optional label.
+   Ignore any legacy/third-party auxiliary span (for example a static "1"). */
+.rmm-view-btn > span:not(.rmm-view-icon):not(.rmm-view-text) {
+    display: none;
+}
 
 /* Standalone ViewSwitcher widget defaults (shared with the Grid/List menu). */
 :where(body.light-theme) .rmm-view-switcher {
