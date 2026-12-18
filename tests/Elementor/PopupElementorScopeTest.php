@@ -18,7 +18,7 @@ class PopupElementorScopeTest extends TestCase {
         // The catalog drawer has its own existing Elementor portal scope.
         $this->assertStringContainsString('applyCatalogElementorContext($drawer);', $script);
         $this->assertStringContainsString('rmm-catalog-drawer-scope', $script);
-        $this->assertStringContainsString("applyElementorPortalContext($bar, 'rmm-catalog-floating-scope')", $script);
+        $this->assertStringContainsString('applyElementorPortalContext($bar, \'rmm-catalog-floating-scope\')', $script);
         $this->assertStringContainsString('rmm-modal-elementor-scope', $script);
         $this->assertStringContainsString('.elementor-element[data-widget_type^="rmm_"]', $script);
         $this->assertStringContainsString('function applyElementorPortalContext($portal, scopeClass)', $script);
