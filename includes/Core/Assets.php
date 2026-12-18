@@ -52,16 +52,9 @@ class Assets {
         );
 
         wp_register_style(
-            'rmm-elementor-defaults',
-            RMM_PLUGIN_URL . 'assets/css/elementor-defaults.css',
-            ['rmm-frontend-menu-base'],
-            self::get_asset_version('assets/css/elementor-defaults.css')
-        );
-
-        wp_register_style(
             'rmm-frontend-menu-widgets',
             RMM_PLUGIN_URL . 'assets/css/frontend-menu-widgets.css',
-            ['rmm-elementor-defaults'],
+            ['rmm-frontend-menu-base'],
             self::get_asset_version('assets/css/frontend-menu-widgets.css')
         );
 
