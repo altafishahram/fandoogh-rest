@@ -625,20 +625,22 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
 
         $this->add_responsive_control('card_image_hover_scale', [
             'label' => __('بزرگ‌نمایی تصویر هنگام هاور', 'fondogh-online-menu'),
-            'type' => \Elementor\Controls_Manager::SLIDER,
-            'size_units' => [''],
-            'range' => ['' => ['min' => 1, 'max' => 1.2, 'step' => 0.01]],
-            'default' => ['unit' => '', 'size' => 1.04],
-            'selectors' => ['{{WRAPPER}} .rmm-food-card:hover .rmm-card-img' => 'transform: scale({{SIZE}});'],
+            'type' => \Elementor\Controls_Manager::NUMBER,
+            'min' => 1,
+            'max' => 1.2,
+            'step' => 0.01,
+            'default' => 1.04,
+            'selectors' => ['{{WRAPPER}} .rmm-food-card:hover .rmm-card-img' => 'transform: scale({{VALUE}});'],
         ]);
 
         $this->add_responsive_control('card_image_transition_duration', [
             'label' => __('مدت انیمیشن تصویر (ثانیه)', 'fondogh-online-menu'),
-            'type' => \Elementor\Controls_Manager::SLIDER,
-            'size_units' => ['s'],
-            'range' => ['s' => ['min' => 0, 'max' => 2, 'step' => 0.1]],
-            'default' => ['unit' => 's', 'size' => 0.3],
-            'selectors' => ['{{WRAPPER}} .rmm-card-img' => 'transition-duration: {{SIZE}}{{UNIT}};'],
+            'type' => \Elementor\Controls_Manager::NUMBER,
+            'min' => 0,
+            'max' => 2,
+            'step' => 0.1,
+            'default' => 0.3,
+            'selectors' => ['{{WRAPPER}} .rmm-card-img' => 'transition-duration: {{VALUE}}s;'],
         ]);
 
         $this->end_controls_section();
