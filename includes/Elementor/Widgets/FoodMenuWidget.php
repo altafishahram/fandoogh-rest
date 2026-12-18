@@ -3073,11 +3073,41 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         );
 
 
+        // Catalog drawer footer background (day/night).
+        $this->add_control('catalog_drawer_footer_bg', [
+            'label' => __('پس‌زمینه فوتر پاپ‌آپ لیست (روز)', 'fondogh-online-menu'),
+            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-footer' => 'background-color: {{VALUE}};',
+            ],
+        ]);
+        $this->add_control('dark_catalog_drawer_footer_bg', [
+            'label' => __('پس‌زمینه فوتر پاپ‌آپ لیست (شب)', 'fondogh-online-menu'),
+            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-footer, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-footer' => 'background-color: {{VALUE}};',
+            ],
+        ]);
+
         // Floating catalog selection button (rendered in body by the frontend script).
         $this->add_control('catalog_floating_heading', [
             'label' => __('دکمه شناور لیست انتخاب‌ها', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::HEADING,
             'separator' => 'before',
+        ]);
+
+        $this->add_responsive_control('catalog_floating_width', [
+            'label' => __('عرض دکمه شناور (واکنش‌گرا)', 'fondogh-online-menu'),
+            'type' => \\Elementor\\Controls_Manager::SLIDER,
+            'size_units' => ['px', '%', 'vw'],
+            'range' => [
+                'px' => ['min' => 80, 'max' => 900],
+                '%' => ['min' => 10, 'max' => 100],
+                'vw' => ['min' => 10, 'max' => 100],
+            ],
+            'selectors' => [
+                '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn' => 'width: {{SIZE}}{{UNIT}}; max-width: 100%; box-sizing: border-box;',
+            ],
         ]);
 
         $this->add_control('catalog_floating_bg', [
