@@ -24,6 +24,7 @@ class PopupElementorScopeTest extends TestCase {
         $this->assertStringContainsString('function applyElementorPortalContext($portal, scopeClass)', $script);
         $this->assertStringContainsString('$(\'<div></div>\').addClass(pageClass)', $script);
         $this->assertStringContainsString('$page.children(widgetSelector)', $script);
+        $this->assertStringContainsString('$portal.parent()[0] !== $widget[0]', $script);
         $this->assertStringContainsString(".split(/\\s+/)", $script);
     }
 
