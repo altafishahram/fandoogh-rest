@@ -66,6 +66,15 @@ class Assets {
             self::get_asset_version('assets/css/frontend-menu-modern.css')
         );
 
+        // Theme fallbacks load after structural styles but remain lower-specificity
+        // than Elementor-generated widget selectors and user-authored CSS.
+        wp_register_style(
+            'rmm-tastymenu-grid-theme',
+            RMM_PLUGIN_URL . 'assets/css/tastymenu-grid-theme.css',
+            ['rmm-frontend-menu'],
+            self::get_asset_version('assets/css/tastymenu-grid-theme.css')
+        );
+
         // Register core frontend scripts
         wp_register_script(
             'rmm-frontend-menu',
@@ -120,6 +129,7 @@ class Assets {
         // Keep menu interactions and cart feedback available on every frontend
         // page where this plugin can render Elementor or shortcode content.
         wp_enqueue_style('rmm-frontend-menu');
+        wp_enqueue_style('rmm-tastymenu-grid-theme');
         wp_enqueue_script('rmm-frontend-menu');
     }
 

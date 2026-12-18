@@ -1,0 +1,204 @@
+/*
+ * TastyMenu Grid theme fallbacks.
+ *
+ * These are deliberately low-specificity, scoped defaults for the menu widget.
+ * Elementor's generated widget selectors and user custom CSS must remain able
+ * to override these values. This file contains no Design System tokens.
+ */
+
+/* Light mode */
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-card,
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-details,
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-category-header {
+    background-color: #ffffff;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-card {
+    color: #0f172a;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-title,
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-category-title {
+    color: #0f172a;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-desc,
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-category-desc {
+    color: #475569;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-ingredients,
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-meta-row {
+    color: #64748b;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-food-price,
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-regular-price {
+    color: #0284c7;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-old-price {
+    color: #94a3b8;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-sale-price {
+    color: #dc2626;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-badge {
+    background-color: #f59e0b;
+    color: #ffffff;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-out-badge {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-cat-count-badge {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-cat-divider-line {
+    background-color: #e2e8f0;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-cat-divider-ornament {
+    color: #94a3b8;
+}
+
+/* Dark mode */
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-card,
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-details,
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-category-header {
+    background-color: #131b2e;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-card {
+    color: #f8fafc;
+    border-color: #263449;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-title,
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-category-title {
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-desc,
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-category-desc {
+    color: #cbd5e1;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-ingredients,
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-meta-row {
+    color: #94a3b8;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-food-price,
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-regular-price {
+    color: #38bdf8;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-old-price {
+    color: #94a3b8;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-sale-price {
+    color: #f87171;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-badge {
+    background-color: #fbbf24;
+    color: #111827;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-out-badge {
+    background-color: #451a1a;
+    color: #fecaca;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-cat-count-badge {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-cat-divider-line {
+    background-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-cat-divider-ornament {
+    color: #94a3b8;
+}
+
+/* Keep image placeholders and interactive states legible in both modes. */
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-card-image-wrap {
+    background-color: #f1f5f9;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-card-image-wrap {
+    background-color: #1a233a;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-btn-order {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-btn-order {
+    background-color: #0ea5e9;
+    color: #0f172a;
+}
+
+:where(body.light-theme) .rmm-menu-widget-wrapper .rmm-btn-order:hover {
+    background-color: #0369a1;
+    color: #ffffff;
+}
+
+:where(body.dark-theme) .rmm-menu-widget-wrapper .rmm-btn-order:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+
+/* Standalone ViewSwitcher widget defaults (shared with the Grid/List menu). */
+:where(body.light-theme) .rmm-view-switcher {
+    background-color: #f1f5f9;
+}
+
+:where(body.light-theme) .rmm-view-btn {
+    background-color: transparent;
+    color: #475569;
+}
+
+:where(body.light-theme) .rmm-view-btn:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+:where(body.light-theme) .rmm-view-btn.is-active {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+:where(body.dark-theme) .rmm-view-switcher {
+    background-color: #1a233a;
+}
+
+:where(body.dark-theme) .rmm-view-btn {
+    background-color: transparent;
+    color: #cbd5e1;
+}
+
+:where(body.dark-theme) .rmm-view-btn:hover {
+    background-color: #263449;
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-view-btn.is-active {
+    background-color: #38bdf8;
+    color: #0f172a;
+}

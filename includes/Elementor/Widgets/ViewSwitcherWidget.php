@@ -733,21 +733,35 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control($mode . '_text_color', [
-            'label' => __('رنگ متن و آیکون', 'fondogh-online-menu'),
+            'label' => __('رنگ متن و آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                $selector => 'color: {{VALUE}};',
+                'body.light-theme ' . $selector => 'color: {{VALUE}};',
             ],
-        
+        ]);
+
+        $this->add_control('dark_' . $mode . '_text_color', [
+            'label' => __('رنگ متن و آیکون (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.dark-theme ' . $selector => 'color: {{VALUE}};',
+            ],
         ]);
 
         $this->add_control($mode . '_background', [
-            'label' => __('رنگ پس‌زمینه', 'fondogh-online-menu'),
+            'label' => __('رنگ پس‌زمینه (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                $selector => 'background-color: {{VALUE}};',
+                'body.light-theme ' . $selector => 'background-color: {{VALUE}};',
             ],
-        
+        ]);
+
+        $this->add_control('dark_' . $mode . '_background', [
+            'label' => __('رنگ پس‌زمینه (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.dark-theme ' . $selector => 'background-color: {{VALUE}};',
+            ],
         ]);
 
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
@@ -807,13 +821,21 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
         ]);
 
         $this->add_control($mode . '_icon_color', [
-            'label' => __('رنگ آیکون', 'fondogh-online-menu'),
+            'label' => __('رنگ آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                $icon_selector => 'color: {{VALUE}};',
-                $icon_selector . ' svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+                'body.light-theme ' . $icon_selector => 'color: {{VALUE}};',
+                'body.light-theme ' . $icon_selector . ' svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
             ],
-        
+        ]);
+
+        $this->add_control('dark_' . $mode . '_icon_color', [
+            'label' => __('رنگ آیکون (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.dark-theme ' . $icon_selector => 'color: {{VALUE}};',
+                'body.dark-theme ' . $icon_selector . ' svg' => 'color: {{VALUE}}; fill: {{VALUE}}; stroke: {{VALUE}};',
+            ],
         ]);
 
         $this->end_controls_section();
@@ -851,7 +873,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                         <span class="rmm-view-icon" aria-hidden="true">
                             <?php
                             if (!empty($grid_icon['value'])) {
-                                \Elementor\Icons_Manager::render_icon($grid_icon, ['aria-hidden' => 'true']);
+                                echo \Elementor\Icons_Manager::render_icon($grid_icon, ['aria-hidden' => 'true']);
                             }
                             ?>
                         </span>
@@ -864,7 +886,7 @@ class ViewSwitcherWidget extends \Elementor\Widget_Base {
                         <span class="rmm-view-icon" aria-hidden="true">
                             <?php
                             if (!empty($list_icon['value'])) {
-                                \Elementor\Icons_Manager::render_icon($list_icon, ['aria-hidden' => 'true']);
+                                echo \Elementor\Icons_Manager::render_icon($list_icon, ['aria-hidden' => 'true']);
                             }
                             ?>
                         </span>
