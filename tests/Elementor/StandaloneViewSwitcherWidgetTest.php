@@ -33,6 +33,15 @@ class StandaloneViewSwitcherWidgetTest extends TestCase {
         $this->assertStringContainsString('Widgets\\ViewSwitcherWidget', $integration);
     }
 
+    public function test_view_switcher_strips_stray_one_after_custom_svg_icons() {
+        $widget = file_get_contents(dirname(__DIR__, 2) . '/includes/Elementor/Widgets/ViewSwitcherWidget.php');
+
+        $this->assertNotFalse($widget);
+        $this->assertStringContainsString('get_clean_icon_markup($grid_icon)', $widget);
+        $this->assertStringContainsString('get_clean_icon_markup($list_icon)', $widget);
+        $this->assertStringContainsString("1\\s*$", $widget);
+    }
+
     public function test_view_switcher_targets_menu_containers_without_changing_order_logic() {
         $source = file_get_contents(dirname(__DIR__, 2) . '/assets/js/frontend-menu.js');
 

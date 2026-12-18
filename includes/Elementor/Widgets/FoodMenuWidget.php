@@ -136,6 +136,22 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+
+        $this->add_responsive_control('list_card_align_items', [
+            'label' => __('تراز عمودی اجزای کارت در حالت لیست', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SELECT,
+            'default' => 'center',
+            'options' => [
+                'stretch' => __('کشیده (Stretch)', 'fondogh-online-menu'),
+                'flex-start' => __('ابتدا (Start)', 'fondogh-online-menu'),
+                'center' => __('وسط (Center)', 'fondogh-online-menu'),
+                'flex-end' => __('انتها (End)', 'fondogh-online-menu'),
+            ],
+            'selectors' => [
+                '{{WRAPPER}} .rmm-menu-container.rmm-view-list .rmm-food-card' => 'align-items: {{VALUE}};',
+            ],
+        ]);
+
         // Responsive Columns for List Mode
         $this->add_responsive_control(
             'list_columns',
@@ -1585,6 +1601,40 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+
+        // Close button box dimensions and border.
+        $this->add_responsive_control('modal_close_width', [
+            'label' => __('عرض کادر دکمه بستن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em'],
+            'range' => ['px' => ['min' => 20, 'max' => 100]],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-close-btn' => 'width: {{SIZE}}{{UNIT}}; min-width: {{SIZE}}{{UNIT}};'],
+        ]);
+        $this->add_responsive_control('modal_close_height', [
+            'label' => __('ارتفاع کادر دکمه بستن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'em'],
+            'range' => ['px' => ['min' => 20, 'max' => 100]],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-close-btn' => 'height: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}};'],
+        ]);
+        $this->add_responsive_control('modal_close_padding', [
+            'label' => __('فاصله داخلی دکمه بستن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', 'em'],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-close-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
+        ]);
+        $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
+            'name' => 'modal_close_border',
+            'label' => __('حاشیه دکمه بستن', 'fondogh-online-menu'),
+            'selector' => '{{WRAPPER}} .rmm-modal-close-btn',
+        ]);
+        $this->add_responsive_control('modal_close_radius', [
+            'label' => __('گردی کادر دکمه بستن', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', '%'],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-close-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
+        ]);
+
         $this->add_control(
             'modal_chip_bg',
             [
@@ -1764,6 +1814,89 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
+
+        // Ingredients box: independent day/night surface and heading label.
+        $this->add_control('modal_ingredients_bg', [
+            'label' => __('پس‌زمینه کادر ترکیبات (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-modal-ingredients-box' => 'background-color: {{VALUE}};'],
+        ]);
+        $this->add_control('dark_modal_ingredients_bg', [
+            'label' => __('پس‌زمینه کادر ترکیبات (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-modal-ingredients-box, body.dark-theme {{WRAPPER}} .rmm-modal-ingredients-box' => 'background-color: {{VALUE}};'],
+        ]);
+        $this->add_control('modal_ingredients_label_color', [
+            'label' => __('رنگ عنوان ترکیبات (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-modal-ingredients-box h4' => 'color: {{VALUE}};'],
+        ]);
+        $this->add_control('dark_modal_ingredients_label_color', [
+            'label' => __('رنگ عنوان ترکیبات (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-modal-ingredients-box h4, body.dark-theme {{WRAPPER}} .rmm-modal-ingredients-box h4' => 'color: {{VALUE}};'],
+        ]);
+        $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), [
+            'name' => 'modal_ingredients_label_typography',
+            'label' => __('تایپوگرافی عنوان ترکیبات', 'fondogh-online-menu'),
+            'selector' => '{{WRAPPER}} .rmm-modal-ingredients-box h4',
+        ]);
+        $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
+            'name' => 'modal_ingredients_border',
+            'label' => __('حاشیه کادر ترکیبات', 'fondogh-online-menu'),
+            'selector' => '{{WRAPPER}} .rmm-modal-ingredients-box',
+        ]);
+        $this->add_responsive_control('modal_ingredients_radius', [
+            'label' => __('گردی کادر ترکیبات', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', '%'],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-ingredients-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
+        ]);
+
+        $this->end_controls_section();
+
+        // Dedicated styling for the modal food image and its frame.
+        $this->start_controls_section('section_style_modal_image', [
+            'label' => __('تصویر غذا در پاپ‌آپ', 'fondogh-online-menu'),
+            'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+        ]);
+        $this->add_control('modal_image_frame_bg', [
+            'label' => __('پس‌زمینه قاب تصویر (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-modal-hero-wrap' => 'background-color: {{VALUE}};'],
+        ]);
+        $this->add_control('dark_modal_image_frame_bg', [
+            'label' => __('پس‌زمینه قاب تصویر (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-modal-hero-wrap, body.dark-theme {{WRAPPER}} .rmm-modal-hero-wrap' => 'background-color: {{VALUE}};'],
+        ]);
+        $this->add_responsive_control('modal_image_height', [
+            'label' => __('ارتفاع تصویر', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'size_units' => ['px', 'vh'],
+            'range' => ['px' => ['min' => 80, 'max' => 700], 'vh' => ['min' => 10, 'max' => 90]],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-hero-wrap img' => 'height: {{SIZE}}{{UNIT}};'],
+        ]);
+        $this->add_control('modal_image_fit', [
+            'label' => __('نحوه قرارگیری تصویر', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SELECT,
+            'default' => 'cover',
+            'options' => ['cover' => __('پر کردن قاب (Cover)', 'fondogh-online-menu'), 'contain' => __('نمایش کامل تصویر (Contain)', 'fondogh-online-menu'), 'fill' => __('کشیدن تصویر (Fill)', 'fondogh-online-menu'), 'none' => __('بدون تغییر اندازه', 'fondogh-online-menu')],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-hero-wrap img' => 'object-fit: {{VALUE}};'],
+        ]);
+        $this->add_control('modal_image_position', [
+            'label' => __('موقعیت تصویر داخل قاب', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::SELECT,
+            'default' => 'center center',
+            'options' => ['center center' => __('وسط', 'fondogh-online-menu'), 'center top' => __('بالا', 'fondogh-online-menu'), 'center bottom' => __('پایین', 'fondogh-online-menu'), 'left center' => __('چپ', 'fondogh-online-menu'), 'right center' => __('راست', 'fondogh-online-menu')],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-hero-wrap img' => 'object-position: {{VALUE}};'],
+        ]);
+        $this->add_responsive_control('modal_image_radius', [
+            'label' => __('گردی گوشه‌های تصویر', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', '%'],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-hero-wrap, {{WRAPPER}} .rmm-modal-hero-wrap img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
+        ]);
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -1939,6 +2072,45 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
+
+
+        // Quantity container and label styling (not only the +/- buttons).
+        $this->add_control('modal_qty_container_bg', [
+            'label' => __('پس‌زمینه محفظه تعداد (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-modal-qty-container, body.light-theme {{WRAPPER}} .rmm-qty-controls' => 'background-color: {{VALUE}};'],
+        ]);
+        $this->add_control('dark_modal_qty_container_bg', [
+            'label' => __('پس‌زمینه محفظه تعداد (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-modal-qty-container, body.dark-theme {{WRAPPER}} .rmm-modal-qty-container, body:not(.light-theme) {{WRAPPER}} .rmm-qty-controls, body.dark-theme {{WRAPPER}} .rmm-qty-controls' => 'background-color: {{VALUE}};'],
+        ]);
+        $this->add_control('modal_qty_label_color', [
+            'label' => __('رنگ لیبل تعداد (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-modal-qty-label' => 'color: {{VALUE}};'],
+        ]);
+        $this->add_control('dark_modal_qty_label_color', [
+            'label' => __('رنگ لیبل تعداد (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-modal-qty-label, body.dark-theme {{WRAPPER}} .rmm-modal-qty-label' => 'color: {{VALUE}};'],
+        ]);
+        $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), [
+            'name' => 'modal_qty_label_typography',
+            'label' => __('تایپوگرافی لیبل تعداد', 'fondogh-online-menu'),
+            'selector' => '{{WRAPPER}} .rmm-modal-qty-label',
+        ]);
+        $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
+            'name' => 'modal_qty_container_border',
+            'label' => __('حاشیه محفظه تعداد', 'fondogh-online-menu'),
+            'selector' => '{{WRAPPER}} .rmm-modal-qty-container, {{WRAPPER}} .rmm-qty-controls',
+        ]);
+        $this->add_responsive_control('modal_qty_container_radius', [
+            'label' => __('گردی محفظه تعداد', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => ['px', '%'],
+            'selectors' => ['{{WRAPPER}} .rmm-modal-qty-container, {{WRAPPER}} .rmm-qty-controls' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
+        ]);
 
         // Quantity +/- Controls
         $this->add_control(
@@ -2901,11 +3073,41 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         );
 
 
+        // Catalog drawer footer background (day/night).
+        $this->add_control('catalog_drawer_footer_bg', [
+            'label' => __('پس‌زمینه فوتر پاپ‌آپ لیست (روز)', 'fondogh-online-menu'),
+            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-footer' => 'background-color: {{VALUE}};',
+            ],
+        ]);
+        $this->add_control('dark_catalog_drawer_footer_bg', [
+            'label' => __('پس‌زمینه فوتر پاپ‌آپ لیست (شب)', 'fondogh-online-menu'),
+            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-footer, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-footer' => 'background-color: {{VALUE}};',
+            ],
+        ]);
+
         // Floating catalog selection button (rendered in body by the frontend script).
         $this->add_control('catalog_floating_heading', [
             'label' => __('دکمه شناور لیست انتخاب‌ها', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::HEADING,
             'separator' => 'before',
+        ]);
+
+        $this->add_responsive_control('catalog_floating_width', [
+            'label' => __('عرض دکمه شناور (واکنش‌گرا)', 'fondogh-online-menu'),
+            'type' => \\Elementor\\Controls_Manager::SLIDER,
+            'size_units' => ['px', '%', 'vw'],
+            'range' => [
+                'px' => ['min' => 80, 'max' => 900],
+                '%' => ['min' => 10, 'max' => 100],
+                'vw' => ['min' => 10, 'max' => 100],
+            ],
+            'selectors' => [
+                '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn' => 'width: {{SIZE}}{{UNIT}}; max-width: 100%; box-sizing: border-box;',
+            ],
         ]);
 
         $this->add_control('catalog_floating_bg', [
