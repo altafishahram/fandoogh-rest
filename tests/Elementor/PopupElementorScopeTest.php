@@ -59,6 +59,9 @@ class PopupElementorScopeTest extends TestCase {
             'modal_image_fit',
             'modal_image_position',
             'list_card_align_items',
+            'catalog_drawer_footer_bg',
+            'dark_catalog_drawer_footer_bg',
+            'catalog_floating_width',
         ] as $control) {
             $this->assertStringContainsString("'" . $control . "'", $widget, 'Missing Elementor control: ' . $control);
         }
@@ -67,6 +70,9 @@ class PopupElementorScopeTest extends TestCase {
         $this->assertStringContainsString('.rmm-modal-ingredients-box', $widget);
         $this->assertStringContainsString('.rmm-modal-hero-wrap img', $widget);
         $this->assertStringContainsString('.rmm-menu-container.rmm-view-list .rmm-food-card', $widget);
+        $this->assertStringContainsString('.rmm-catalog-drawer-footer', $widget);
+        $this->assertStringContainsString('.rmm-floating-cart-btn.rmm-catalog-floating-btn', $widget);
+        $this->assertStringContainsString('max-width: 100%; box-sizing: border-box;', $widget);
     }
 
 }
