@@ -621,7 +621,7 @@ class CategoryBarWidget extends Widget_Base {
         $all_label    = class_exists('\RMM\I18n\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('all_categories', $active_lang) : __('همه منو', 'fondogh-online-menu');
 
         $categories = class_exists('\RMM\Menu\CategoryOrder')
-            ? \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => true])
+            ? \RMM\Menu\CategoryOrder::get_ordered_categories_for_active_branch(['hide_empty' => true])
             : get_terms([
                 'taxonomy'   => 'product_cat',
                 'hide_empty' => true,
