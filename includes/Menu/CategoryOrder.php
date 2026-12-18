@@ -84,7 +84,7 @@ class CategoryOrder {
      */
     public static function get_ordered_categories_for_active_branch(array $args = []) {
         $branch_id = class_exists('\\RMM\\Branches\\BranchContext')
-            ? absint(\\RMM\\Branches\\BranchContext::get_active_branch_id())
+            ? absint(\RMM\Branches\BranchContext::get_active_branch_id())
             : 0;
 
         if (!$branch_id || !taxonomy_exists('rmm_branch')) {
