@@ -162,3 +162,43 @@
     background-color: #38bdf8;
     color: #0f172a;
 }
+
+
+/* Standalone ViewSwitcher widget defaults (shared with the Grid/List menu). */
+:where(body.light-theme) .rmm-view-switcher {
+    background-color: #f1f5f9;
+}
+
+:where(body.light-theme) .rmm-view-btn {
+    background-color: transparent;
+    color: #475569;
+}
+
+:where(body.light-theme) .rmm-view-btn:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+:where(body.light-theme) .rmm-view-btn.is-active {
+    background-color: #0284c7;
+    color: #ffffff;
+}
+
+:where(body.dark-theme) .rmm-view-switcher {
+    background-color: #1a233a;
+}
+
+:where(body.dark-theme) .rmm-view-btn {
+    background-color: transparent;
+    color: #cbd5e1;
+}
+
+:where(body.dark-theme) .rmm-view-btn:hover {
+    background-color: #263449;
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-view-btn.is-active {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
