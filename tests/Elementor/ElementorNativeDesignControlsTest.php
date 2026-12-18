@@ -79,6 +79,23 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertStringContainsString('.rmm-view-btn.is-active', $theme_css);
     }
 
+    public function test_portaled_food_modal_and_catalog_drawer_have_dark_theme_defaults() {
+        $root = dirname(__DIR__, 2);
+        $theme_css = file_get_contents($root . '/assets/css/tastymenu-grid-theme.css');
+        $script = file_get_contents($root . '/assets/js/frontend-menu.js');
+
+        $this->assertNotFalse($theme_css);
+        $this->assertNotFalse($script);
+        $this->assertStringContainsString('function applyModalElementorContext', $script);
+        $this->assertStringContainsString('function applyCatalogElementorContext', $script);
+        $this->assertStringContainsString(':where(body.dark-theme) .rmm-modal-box', $theme_css);
+        $this->assertStringContainsString(':where(body.dark-theme) .rmm-modal-ingredients-box', $theme_css);
+        $this->assertStringContainsString(':where(body.dark-theme) .rmm-modal-btn-submit', $theme_css);
+        $this->assertStringContainsString(':where(body.dark-theme) .rmm-catalog-drawer', $theme_css);
+        $this->assertStringContainsString(':where(body.dark-theme) .rmm-catalog-item-card', $theme_css);
+        $this->assertStringContainsString(':where(body.dark-theme) .rmm-catalog-grand-total-row', $theme_css);
+    }
+
     public function test_every_registered_widget_exposes_elementor_style_controls_and_global_tokens() {
         $root = dirname(__DIR__, 2);
         $widgets = [
