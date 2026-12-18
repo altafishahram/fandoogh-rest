@@ -26,6 +26,10 @@ class StandaloneViewSwitcherWidgetTest extends TestCase {
         $this->assertStringContainsString('target_selector', $widget);
         $this->assertStringContainsString('section_style_switcher', $widget);
         $this->assertStringContainsString('section_style_buttons', $widget);
+        $this->assertStringContainsString('rmm-view-icon', $widget);
+        $this->assertStringContainsString('rmm-view-text', $widget);
+        $this->assertStringNotContainsString('rmm-view-count', $widget);
+        $this->assertStringContainsString('rmm-view-btn > span:not(.rmm-view-icon):not(.rmm-view-text)', file_get_contents(dirname(__DIR__, 2) . '/assets/css/tastymenu-grid-theme.css'));
         $this->assertStringContainsString('Widgets\\ViewSwitcherWidget', $integration);
     }
 
