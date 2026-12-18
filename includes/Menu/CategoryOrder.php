@@ -15,6 +15,9 @@ class CategoryOrder {
 
     const OPTION_KEY = 'rmm_category_order';
 
+    /** @var array<int, array<int>> Per-request branch category ID cache. */
+    private static $branch_category_ids_cache = [];
+
     /**
      * Get all product categories sorted by priority order
      *
@@ -128,6 +131,9 @@ class CategoryOrder {
         if (!$branch_id) {
             return [];
         }
+        if (array_key_exists($branch_id, self::$branch_category_ids_cache)) {
+            return self::$branch_category_ids_cache[$branch_id];
+        }
 
         $meta_assigned = $wpdb->prepare(
             "EXISTS (
@@ -205,8 +211,11 @@ class CategoryOrder {
         );
 
         $category_ids = $wpdb->get_col($sql);
+        self::$branch_category_ids_cache[$branch_id] = is_array($category_ids)
+            ? array_values(array_unique(array_map('intval', $category_ids)))
+            : [];
 
-        return is_array($category_ids) ? array_values(array_unique(array_map('intval', $category_ids))) : [];
+        return self::$branch_category_ids_cache[$branch_id];
     }
 
     /**
