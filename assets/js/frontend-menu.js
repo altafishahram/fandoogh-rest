@@ -1872,6 +1872,9 @@
                 );
                 $bar = $('#rmm-catalog-floating-bar');
             }
+            if ($bar.length) {
+                applyElementorPortalContext($bar, 'rmm-catalog-floating-scope');
+            }
             return $bar;
         }
 
