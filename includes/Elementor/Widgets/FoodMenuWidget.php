@@ -1855,7 +1855,22 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'modal_ingredients_border',
             'label' => __('حاشیه کادر ترکیبات', 'fondogh-online-menu'),
+            'exclude' => ['color'],
             'selector' => '{{WRAPPER}} .rmm-modal-ingredients-box',
+        ]);
+        $this->add_control('modal_ingredients_border_color', [
+            'label' => __('رنگ حاشیه کادر ترکیبات (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.light-theme {{WRAPPER}} .rmm-modal-ingredients-box' => 'border-color: {{VALUE}};',
+            ],
+        ]);
+        $this->add_control('dark_modal_ingredients_border_color', [
+            'label' => __('رنگ حاشیه کادر ترکیبات (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-modal-ingredients-box, body.dark-theme {{WRAPPER}} .rmm-modal-ingredients-box' => 'border-color: {{VALUE}};',
+            ],
         ]);
         $this->add_responsive_control('modal_ingredients_radius', [
             'label' => __('گردی کادر ترکیبات', 'fondogh-online-menu'),
