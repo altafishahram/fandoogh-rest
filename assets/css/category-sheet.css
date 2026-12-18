@@ -3,8 +3,7 @@
  *
  * Popup category grid used by the CategorySheetWidget.
  * Independent from the classic Category Bar (rmm-category-nav-wrapper).
- * Colors / sizes come from the design-system tokens (--rmm-ds-sheet-*),
- * so the Design System Studio controls this component too.
+ * Layout rules only. Visual properties are left to Elementor controls and site styles.
  */
 
 /* ─────────────────────────────────────────────────────────────────────────── Trigger ───────────────────────────────────────────────────────────────────────────── */
