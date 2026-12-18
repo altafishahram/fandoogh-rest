@@ -1830,7 +1830,12 @@
                     .appendTo($page);
             }
 
-            $widget.append($portal);
+            // Re-rendering the catalog list calls this helper repeatedly. Do not
+            // detach/reinsert an already correctly scoped popup: doing so can
+            // briefly reset its visible state and make the drawer flicker.
+            if ($portal.parent()[0] !== $widget[0]) {
+                $widget.append($portal);
+            }
         }
 
         function applyCatalogElementorContext($drawer) {
