@@ -1290,46 +1290,46 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $this->add_control('modern_add_button_bg', [
             'label' => __('رنگ پس‌زمینه دکمه (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'background-color: {{VALUE}};'],
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'background-color: {{VALUE}};'],
         ]);
 
         $this->add_control('dark_modern_add_button_bg', [
             'label' => __('رنگ پس‌زمینه دکمه (شب)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'background-color: {{VALUE}};'],
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call), body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'background-color: {{VALUE}};'],
         ]);
         $this->add_control('modern_add_button_icon_color', [
             'label' => __('رنگ آیکون (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'color: {{VALUE}};'],
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'color: {{VALUE}};'],
         ]);
 
         $this->add_control('dark_modern_add_button_icon_color', [
             'label' => __('رنگ آیکون (شب)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'color: {{VALUE}};'],
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call), body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'color: {{VALUE}};'],
         ]);
         $this->add_control('modern_add_button_hover_bg', [
             'label' => __('رنگ پس‌زمینه هنگام هاور (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover' => 'background-color: {{VALUE}};'],
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call):hover' => 'background-color: {{VALUE}};'],
         ]);
 
         $this->add_control('dark_modern_add_button_hover_bg', [
             'label' => __('رنگ پس‌زمینه هنگام هاور (شب)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover' => 'background-color: {{VALUE}};'],
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call):hover, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call):hover' => 'background-color: {{VALUE}};'],
         ]);
         $this->add_control('modern_add_button_hover_color', [
             'label' => __('رنگ آیکون هنگام هاور (روز)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover' => 'color: {{VALUE}};'],
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call):hover' => 'color: {{VALUE}};'],
         ]);
 
         $this->add_control('dark_modern_add_button_hover_color', [
             'label' => __('رنگ آیکون هنگام هاور (شب)', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
-            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:hover' => 'color: {{VALUE}};'],
+            'selectors' => ['body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call):hover, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call):hover' => 'color: {{VALUE}};'],
         ]);
         $this->add_responsive_control('modern_add_button_size', [
             'label' => __('ابعاد دکمه (عرض و ارتفاع)', 'fondogh-online-menu'),
@@ -1337,7 +1337,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'size_units' => ['px', 'em'],
             'range' => ['px' => ['min' => 24, 'max' => 100], 'em' => ['min' => 1, 'max' => 6]],
             'default' => ['unit' => 'px', 'size' => 44],
-            'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; min-width: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}}; padding: 0;'],
+            'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; min-width: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}}; padding: 0;'],
         ]);
         $this->add_responsive_control('modern_add_icon_size', [
             'label' => __('اندازه آیکون', 'fondogh-online-menu'),
@@ -1351,12 +1351,12 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'label' => __('گردی گوشه‌های دکمه', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::DIMENSIONS,
             'size_units' => ['px', '%'],
-            'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
+            'selectors' => ['{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};'],
         ]);
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'modern_add_button_border',
             'exclude' => ['color'],
-            'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order',
+            'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)',
         ]);
 
         $this->add_control(
@@ -1365,7 +1365,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-color: {{VALUE}};',
+                            'body.light-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -1376,13 +1376,13 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order, body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order' => 'border-color: {{VALUE}};',
+                            'body:not(.light-theme) {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call), body.dark-theme {{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
         $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), [
             'name' => 'modern_add_button_shadow',
-            'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order',
+            'selector' => '{{WRAPPER}} .rmm-menu-container .rmm-food-card.rmm-card-preset-modern .rmm-btn-order:not(.whatsapp):not(.call)',
         ]);
 
         $this->end_controls_section();
