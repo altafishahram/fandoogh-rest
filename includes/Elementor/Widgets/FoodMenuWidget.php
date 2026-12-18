@@ -2129,7 +2129,22 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'modal_qty_container_border',
             'label' => __('حاشیه محفظه تعداد', 'fondogh-online-menu'),
+            'exclude' => ['color'],
             'selector' => '{{WRAPPER}} .rmm-modal-qty-container, {{WRAPPER}} .rmm-qty-controls',
+        ]);
+        $this->add_control('modal_qty_container_border_color', [
+            'label' => __('رنگ حاشیه محفظه تعداد (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body.light-theme {{WRAPPER}} .rmm-modal-qty-container, body.light-theme {{WRAPPER}} .rmm-qty-controls' => 'border-color: {{VALUE}};',
+            ],
+        ]);
+        $this->add_control('dark_modal_qty_container_border_color', [
+            'label' => __('رنگ حاشیه محفظه تعداد (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => [
+                'body:not(.light-theme) {{WRAPPER}} .rmm-modal-qty-container, body.dark-theme {{WRAPPER}} .rmm-modal-qty-container, body:not(.light-theme) {{WRAPPER}} .rmm-qty-controls, body.dark-theme {{WRAPPER}} .rmm-qty-controls' => 'border-color: {{VALUE}};',
+            ],
         ]);
         $this->add_responsive_control('modal_qty_container_radius', [
             'label' => __('گردی محفظه تعداد', 'fondogh-online-menu'),
