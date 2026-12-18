@@ -69,7 +69,9 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertStringContainsString("'card_image_transition_duration'", $menu_widget);
         $this->assertStringContainsString("'out_of_stock_typography'", $menu_widget);
         $this->assertStringContainsString("'out_of_stock_padding'", $menu_widget);
-
+        $this->assertStringContainsString('.rmm-btn-order:not(.whatsapp):not(.call)', $menu_widget);
+        $this->assertSame(0, substr_count($menu_widget, '.rmm-card-preset-modern .rmm-btn-order\' =>'));
+        
         $view_switcher = file_get_contents($root . '/includes/Elementor/Widgets/ViewSwitcherWidget.php');
         $this->assertNotFalse($view_switcher);
         $this->assertSame(2, substr_count($view_switcher, 'echo \\Elementor\\Icons_Manager::render_icon('));
