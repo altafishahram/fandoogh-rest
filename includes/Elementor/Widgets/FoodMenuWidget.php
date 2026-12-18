@@ -1303,7 +1303,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پرده پس‌زمینه (Backdrop) (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1314,7 +1314,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پرده پس‌زمینه (Backdrop) (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-backdrop, body.dark-theme {{WRAPPER}} .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-backdrop, body.dark-theme .rmm-modal-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1326,7 +1326,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه پنجره پاپ‌آپ (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-box' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-box' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1337,7 +1337,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه پنجره پاپ‌آپ (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-box, body.dark-theme {{WRAPPER}} .rmm-modal-box' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-box, body.dark-theme .rmm-modal-box' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1349,7 +1349,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'modal_box_border',
                 'label'    => __('حاشیه کادر پاپ‌آپ (روز)', 'fondogh-online-menu'),
                 'exclude' => ['color'],
-                'selector' => '{{WRAPPER}} .rmm-modal-box',
+                'selector' => 'body .rmm-modal-box',
             ]
         );
 
@@ -1359,7 +1359,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body.light-theme {{WRAPPER}} .rmm-modal-box' => 'border-color: {{VALUE}};',
+                            'body.light-theme .rmm-modal-box' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -1370,7 +1370,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body:not(.light-theme) {{WRAPPER}} .rmm-modal-box, body.dark-theme {{WRAPPER}} .rmm-modal-box' => 'border-color: {{VALUE}};',
+                            'body:not(.light-theme) .rmm-modal-box, body.dark-theme .rmm-modal-box' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -1382,7 +1382,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-modal-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1394,7 +1394,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-modal-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1403,7 +1403,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'modal_box_shadow',
-                'selector' => '{{WRAPPER}} .rmm-modal-box',
+                'selector' => 'body .rmm-modal-box',
             ]
         );
 
@@ -1433,7 +1433,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه بستن (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-close-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-close-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1444,7 +1444,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه بستن (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close-btn, body.dark-theme {{WRAPPER}} .rmm-modal-close-btn' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-close-btn, body.dark-theme .rmm-modal-close-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1456,7 +1456,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون بستن (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-close-btn' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-close-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1467,7 +1467,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون بستن (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-close-btn, body.dark-theme {{WRAPPER}} .rmm-modal-close-btn' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-close-btn, body.dark-theme .rmm-modal-close-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1481,7 +1481,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 14, 'max' => 42]],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    'body .rmm-modal-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1492,7 +1492,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه برچسب‌ها و چیپ‌ها (کالری/زمان) (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-chip' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-chip' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1503,7 +1503,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه برچسب‌ها و چیپ‌ها (کالری/زمان) (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-chip, body.dark-theme {{WRAPPER}} .rmm-modal-chip' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-chip, body.dark-theme .rmm-modal-chip' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1515,7 +1515,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن و آیکون چیپ‌ها (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-chip' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-chip' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1526,7 +1526,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن و آیکون چیپ‌ها (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-chip, body.dark-theme {{WRAPPER}} .rmm-modal-chip' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-chip, body.dark-theme .rmm-modal-chip' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1537,7 +1537,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_chip_typography',
                 'label'    => __('تایپوگرافی چیپ‌ها', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-chip',
+                'selector' => 'body .rmm-modal-chip',
             
             ]
         );
@@ -1557,7 +1557,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان غذا (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-food-title' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-food-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1568,7 +1568,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان غذا (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-food-title, body.dark-theme {{WRAPPER}} .rmm-modal-food-title' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-food-title, body.dark-theme .rmm-modal-food-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1578,7 +1578,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name'     => 'modal_title_typography',
-                'selector' => '{{WRAPPER}} .rmm-modal-food-title',
+                'selector' => 'body .rmm-modal-food-title',
             
             ]
         );
@@ -1598,7 +1598,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ قیمت (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-food-price, body.light-theme {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount, body.light-theme {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount *, body.light-theme {{WRAPPER}} .rmm-modal-sale-price, body.light-theme {{WRAPPER}} .rmm-modal-regular-price' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-food-price, body.light-theme .rmm-modal-food-price .woocommerce-Price-amount, body.light-theme .rmm-modal-food-price .woocommerce-Price-amount *, body.light-theme .rmm-modal-sale-price, body.light-theme .rmm-modal-regular-price' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1609,7 +1609,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ قیمت (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-food-price, body.dark-theme {{WRAPPER}} .rmm-modal-food-price, body:not(.light-theme) {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount, body.dark-theme {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount, body:not(.light-theme) {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount *, body.dark-theme {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount *, body:not(.light-theme) {{WRAPPER}} .rmm-modal-sale-price, body.dark-theme {{WRAPPER}} .rmm-modal-sale-price, body:not(.light-theme) {{WRAPPER}} .rmm-modal-regular-price, body.dark-theme {{WRAPPER}} .rmm-modal-regular-price' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-food-price, body.dark-theme .rmm-modal-food-price, body:not(.light-theme) .rmm-modal-food-price .woocommerce-Price-amount, body.dark-theme .rmm-modal-food-price .woocommerce-Price-amount, body:not(.light-theme) .rmm-modal-food-price .woocommerce-Price-amount *, body.dark-theme .rmm-modal-food-price .woocommerce-Price-amount *, body:not(.light-theme) .rmm-modal-sale-price, body.dark-theme .rmm-modal-sale-price, body:not(.light-theme) .rmm-modal-regular-price, body.dark-theme .rmm-modal-regular-price' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1619,7 +1619,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name'     => 'modal_price_typography',
-                'selector' => '{{WRAPPER}} .rmm-modal-food-price, {{WRAPPER}} .rmm-modal-food-price .woocommerce-Price-amount',
+                'selector' => 'body .rmm-modal-food-price, body .rmm-modal-food-price .woocommerce-Price-amount',
             
             ]
         );
@@ -1639,7 +1639,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن توضیحات و ترکیبات (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-desc-text, body.light-theme {{WRAPPER}} .rmm-modal-ingredients-text' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-desc-text, body.light-theme .rmm-modal-ingredients-text' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1650,7 +1650,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن توضیحات و ترکیبات (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-desc-text, body.dark-theme {{WRAPPER}} .rmm-modal-desc-text, body:not(.light-theme) {{WRAPPER}} .rmm-modal-ingredients-text, body.dark-theme {{WRAPPER}} .rmm-modal-ingredients-text' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-desc-text, body.dark-theme .rmm-modal-desc-text, body:not(.light-theme) .rmm-modal-ingredients-text, body.dark-theme .rmm-modal-ingredients-text' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1660,7 +1660,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name'     => 'modal_desc_typography',
-                'selector' => '{{WRAPPER}} .rmm-modal-desc-text, {{WRAPPER}} .rmm-modal-ingredients-text',
+                'selector' => 'body .rmm-modal-desc-text, body .rmm-modal-ingredients-text',
             
             ]
         );
@@ -1691,7 +1691,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر بخش‌ها (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-section-box' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-section-box' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1702,7 +1702,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر بخش‌ها (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-section-box, body.dark-theme {{WRAPPER}} .rmm-modal-section-box' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-section-box, body.dark-theme .rmm-modal-section-box' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1714,7 +1714,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'modal_section_border',
                 'label'    => __('حاشیه کادر بخش‌ها (روز)', 'fondogh-online-menu'),
                 'exclude' => ['color'],
-                'selector' => '{{WRAPPER}} .rmm-modal-section-box',
+                'selector' => 'body .rmm-modal-section-box',
             ]
         );
 
@@ -1724,7 +1724,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body.light-theme {{WRAPPER}} .rmm-modal-section-box' => 'border-color: {{VALUE}};',
+                            'body.light-theme .rmm-modal-section-box' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -1735,7 +1735,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body:not(.light-theme) {{WRAPPER}} .rmm-modal-section-box, body.dark-theme {{WRAPPER}} .rmm-modal-section-box' => 'border-color: {{VALUE}};',
+                            'body:not(.light-theme) .rmm-modal-section-box, body.dark-theme .rmm-modal-section-box' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -1747,7 +1747,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-section-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-modal-section-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1758,7 +1758,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان بخش‌ها (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-section-title' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-section-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1769,7 +1769,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان بخش‌ها (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-section-title, body.dark-theme {{WRAPPER}} .rmm-modal-section-title' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-section-title, body.dark-theme .rmm-modal-section-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1780,7 +1780,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_section_title_typography',
                 'label'    => __('تایپوگرافی عنوان و گزینه‌های بخش', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-section-title, {{WRAPPER}} .rmm-modal-portion-item, {{WRAPPER}} .rmm-modal-addon-item',
+                'selector' => 'body .rmm-modal-section-title, body .rmm-modal-portion-item, body .rmm-modal-addon-item',
             
             ]
         );
@@ -1791,7 +1791,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه فیلد یادداشت آشپزخانه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-kitchen-note input' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-kitchen-note input' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1802,7 +1802,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه فیلد یادداشت آشپزخانه (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-kitchen-note input, body.dark-theme {{WRAPPER}} .rmm-modal-kitchen-note input' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-kitchen-note input, body.dark-theme .rmm-modal-kitchen-note input' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1814,7 +1814,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن یادداشت آشپزخانه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-kitchen-note input' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-kitchen-note input' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1825,7 +1825,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن یادداشت آشپزخانه (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-kitchen-note input, body.dark-theme {{WRAPPER}} .rmm-modal-kitchen-note input' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-kitchen-note input, body.dark-theme .rmm-modal-kitchen-note input' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1857,7 +1857,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر تعداد (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-qty-controls' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-qty-controls' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1868,7 +1868,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر تعداد (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-qty-controls, body.dark-theme {{WRAPPER}} .rmm-qty-controls' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-qty-controls, body.dark-theme .rmm-qty-controls' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1880,7 +1880,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه دکمه‌های + و − (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-qty-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-qty-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1891,7 +1891,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه دکمه‌های + و − (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-qty-btn, body.dark-theme {{WRAPPER}} .rmm-qty-btn' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-qty-btn, body.dark-theme .rmm-qty-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -1903,7 +1903,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون/متن دکمه‌های + و − (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-qty-btn' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-qty-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1914,7 +1914,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون/متن دکمه‌های + و − (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-qty-btn, body.dark-theme {{WRAPPER}} .rmm-qty-btn' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-qty-btn, body.dark-theme .rmm-qty-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1928,7 +1928,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 22, 'max' => 54]],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    'body .rmm-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1941,7 +1941,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 12, 'max' => 30]],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-qty-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    'body .rmm-qty-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1953,7 +1953,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-qty-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-qty-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1964,7 +1964,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عدد تعداد (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-qty-val' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1975,7 +1975,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عدد تعداد (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-qty-val, body.dark-theme {{WRAPPER}} .rmm-qty-val' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-qty-val, body.dark-theme .rmm-qty-val' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -1986,7 +1986,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_qty_val_typography',
                 'label'    => __('فونت و اندازه عدد تعداد', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-qty-val',
+                'selector' => 'body .rmm-qty-val',
             
             ]
         );
@@ -2016,7 +2016,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'modal_submit_typography',
                 'label'    => __('فونت و اندازه فونت دکمه', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-modal-btn-submit',
+                'selector' => 'body .rmm-modal-btn-submit',
             
             ]
         );
@@ -2027,7 +2027,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه دکمه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-btn-submit' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-btn-submit' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2038,7 +2038,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پس‌زمینه دکمه (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-btn-submit, body.dark-theme {{WRAPPER}} .rmm-modal-btn-submit' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-btn-submit, body.dark-theme .rmm-modal-btn-submit' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2050,7 +2050,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-btn-submit' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-btn-submit' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2061,7 +2061,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-btn-submit, body.dark-theme {{WRAPPER}} .rmm-modal-btn-submit' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-btn-submit, body.dark-theme .rmm-modal-btn-submit' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2073,7 +2073,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه در هاور (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-modal-btn-submit:hover' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-modal-btn-submit:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2084,7 +2084,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه در هاور (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-modal-btn-submit:hover, body.dark-theme {{WRAPPER}} .rmm-modal-btn-submit:hover' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-modal-btn-submit:hover, body.dark-theme .rmm-modal-btn-submit:hover' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2097,7 +2097,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-btn-submit' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-modal-btn-submit' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2109,7 +2109,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-modal-btn-submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-modal-btn-submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2132,7 +2132,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پرده پس‌زمینه (Backdrop) (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2143,7 +2143,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ پرده پس‌زمینه (Backdrop) (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop, body.dark-theme .rmm-catalog-drawer-backdrop' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2155,7 +2155,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر پاپ‌آپ (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2166,7 +2166,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر پاپ‌آپ (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-drawer, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2178,7 +2178,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_box_border',
                 'label'    => __('حاشیه کادر پاپ‌آپ (روز)', 'fondogh-online-menu'),
                 'exclude' => ['color'],
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
             ]
         );
 
@@ -2188,7 +2188,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
+                            'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -2199,7 +2199,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
+                            'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-drawer, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -2211,7 +2211,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-catalog-drawer' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2220,7 +2220,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'catalog_box_shadow',
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-drawer',
             ]
         );
 
@@ -2240,7 +2240,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان لیست (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2251,7 +2251,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان لیست (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2262,7 +2262,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_title_typography',
                 'label'    => __('فونت و اندازه عنوان', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-drawer-title',
             
             ]
         );
@@ -2273,7 +2273,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه آیکون بستن (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2284,7 +2284,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه آیکون بستن (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2296,7 +2296,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون بستن (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2307,7 +2307,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون بستن (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2321,7 +2321,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 14, 'max' => 40]],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-catalog-close-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -2342,7 +2342,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کارت آیتم (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2353,7 +2353,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کارت آیتم (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-item-card, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2365,7 +2365,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'name'     => 'catalog_item_border',
                 'label'    => __('حاشیه کارت آیتم (روز)', 'fondogh-online-menu'),
                 'exclude' => ['color'],
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-item-card',
             ]
         );
 
@@ -2375,7 +2375,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (روز)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
+                            'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -2386,7 +2386,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         'label' => __('رنگ حاشیه (شب)', 'fondogh-online-menu'),
                         'type' => \Elementor\Controls_Manager::COLOR,
                         'selectors' => [
-                            'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
+                            'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-item-card, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-color: {{VALUE}};',
                         ],
                     ]
                 );
@@ -2398,7 +2398,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-catalog-item-card' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2409,7 +2409,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان آیتم (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2420,7 +2420,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عنوان آیتم (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-item-title, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-title' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2431,7 +2431,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_item_title_typography',
                 'label'    => __('فونت و اندازه عنوان آیتم', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-title',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-item-title',
             
             ]
         );
@@ -2442,7 +2442,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ مبلغ آیتم (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2453,7 +2453,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ مبلغ آیتم (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-sub-val' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2475,7 +2475,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر تعداد (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2486,7 +2486,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر تعداد (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-item-qty' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2498,7 +2498,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه‌های + و − (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2509,7 +2509,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه دکمه‌های + و − (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2521,7 +2521,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون/متن دکمه‌های + و − (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2532,7 +2532,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ آیکون/متن دکمه‌های + و − (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2546,7 +2546,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 20, 'max' => 48]],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -2559,7 +2559,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'size_units' => ['px'],
                 'range'      => ['px' => ['min' => 12, 'max' => 28]],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'font-size: {{SIZE}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -2571,7 +2571,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-cat-qty-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2582,7 +2582,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عدد تعداد (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2593,7 +2593,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ عدد تعداد (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-cat-qty-num, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-cat-qty-num' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2604,7 +2604,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_qty_num_typography',
                 'label'    => __('فونت و اندازه عدد تعداد', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-cat-qty-num',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-cat-qty-num',
             
             ]
         );
@@ -2625,7 +2625,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر جمع کل (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2636,7 +2636,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('پس‌زمینه کادر جمع کل (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-grand-total-row' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2648,7 +2648,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ مبلغ جمع کل (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2659,7 +2659,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ مبلغ جمع کل (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2670,7 +2670,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_total_typography',
                 'label'    => __('فونت و اندازه جمع کل', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-label, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-grand-label, body .rmm-catalog-drawer-backdrop .rmm-catalog-grand-amount',
             
             ]
         );
@@ -2680,7 +2680,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             [
                 'name'     => 'catalog_btn_typography',
                 'label'    => __('فونت و اندازه فونت دکمه‌ها', 'fondogh-online-menu'),
-                'selector' => '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-clear-btn',
+                'selector' => 'body .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, body .rmm-catalog-drawer-backdrop .rmm-catalog-clear-btn',
             
             ]
         );
@@ -2691,7 +2691,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ دکمه واتساپ (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2702,7 +2702,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ دکمه واتساپ (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2714,7 +2714,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه واتساپ (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2725,7 +2725,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه واتساپ (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2737,7 +2737,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ دکمه ادامه مشاهده منو (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2748,7 +2748,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ دکمه ادامه مشاهده منو (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'background-color: {{VALUE}};',
                 ],
             
             ]
@@ -2760,7 +2760,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه ادامه (روز)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body.light-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
+                    'body.light-theme .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2771,7 +2771,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'label'     => __('رنگ متن دکمه ادامه (شب)', 'fondogh-online-menu'),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, body.dark-theme {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
+                    'body:not(.light-theme) .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn, body.dark-theme .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'color: {{VALUE}};',
                 ],
             
             ]
@@ -2784,7 +2784,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -2796,7 +2796,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em'],
                 'selectors'  => [
-                    '{{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, {{WRAPPER}} .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    'body .rmm-catalog-drawer-backdrop .rmm-catalog-wa-btn, body .rmm-catalog-drawer-backdrop .rmm-catalog-done-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );

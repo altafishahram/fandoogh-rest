@@ -73,4 +73,27 @@ class FoodMenuWidgetMarkupTest extends TestCase {
         $this->assertStringContainsString('.rmm-btn-order:focus-visible', $styles);
         $this->assertStringContainsString('.rmm-theme-toggle-btn:not(.rmm-theme-toggle-widget-btn):focus-visible', $styles);
     }
+
+    public function test_body_mounted_food_menu_popups_use_global_elementor_style_selectors() {
+        $source = file_get_contents(dirname(__DIR__, 2) . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+
+        $this->assertNotFalse($source);
+
+        $start = strpos($source, "'section_style_modal'");
+        $end = strpos($source, "'section_style_cat_headers'", $start);
+        $this->assertNotFalse($start);
+        $this->assertNotFalse($end);
+
+        $popupStyles = substr($source, $start, $end - $start);
+
+        // Both overlays are appended directly to document.body by frontend-menu.js.
+        // Their Elementor selectors must therefore not be scoped below the widget wrapper.
+        $this->assertStringNotContainsString('{{WRAPPER}}', $popupStyles);
+        $this->assertStringContainsString('body.light-theme .rmm-modal-backdrop', $popupStyles);
+        $this->assertStringContainsString('body .rmm-modal-box', $popupStyles);
+        $this->assertStringContainsString('body .rmm-qty-btn', $popupStyles);
+        $this->assertStringContainsString('body.light-theme .rmm-catalog-drawer-backdrop', $popupStyles);
+        $this->assertStringContainsString('body .rmm-catalog-drawer-backdrop .rmm-catalog-item-card', $popupStyles);
+    }
+
 }
