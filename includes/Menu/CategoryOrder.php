@@ -135,61 +135,9 @@ class CategoryOrder {
             return self::$branch_category_ids_cache[$branch_id];
         }
 
-        $meta_assigned = $wpdb->prepare(
-            "EXISTS (
-                SELECT 1
-                FROM {$wpdb->postmeta} rmm_cat_branch_pm_assigned
-                WHERE rmm_cat_branch_pm_assigned.post_id = {$wpdb->posts}.ID
-                  AND rmm_cat_branch_pm_assigned.meta_key = %s
-                  AND rmm_cat_branch_pm_assigned.meta_value NOT IN ('', 'a:0:{}', '0')
-            )",
-            '_rmm_branches'
-        );
-
-        $meta_matches = $wpdb->prepare(
-            "EXISTS (
-                SELECT 1
-                FROM {$wpdb->postmeta} rmm_cat_branch_pm_match
-                WHERE rmm_cat_branch_pm_match.post_id = {$wpdb->posts}.ID
-                  AND rmm_cat_branch_pm_match.meta_key = %s
-                  AND (
-                      rmm_cat_branch_pm_match.meta_value LIKE %s
-                      OR rmm_cat_branch_pm_match.meta_value LIKE %s
-                      OR rmm_cat_branch_pm_match.meta_value = %s
-                  )
-            )",
-            '_rmm_branches',
-            '%i:' . $branch_id . ';%',
-            '%s:' . strlen((string) $branch_id) . ':"' . $branch_id . '";%',
-            (string) $branch_id
-        );
-
-        $taxonomy_assigned = $wpdb->prepare(
-            "EXISTS (
-                SELECT 1
-                FROM {$wpdb->term_relationships} rmm_cat_branch_tr
-                INNER JOIN {$wpdb->term_taxonomy} rmm_cat_branch_tt
-                    ON rmm_cat_branch_tt.term_taxonomy_id = rmm_cat_branch_tr.term_taxonomy_id
-                WHERE rmm_cat_branch_tr.object_id = {$wpdb->posts}.ID
-                  AND rmm_cat_branch_tt.taxonomy = %s
-            )",
-            'rmm_branch'
-        );
-
-        $taxonomy_matches = $wpdb->prepare(
-            "EXISTS (
-                SELECT 1
-                FROM {$wpdb->term_relationships} rmm_cat_branch_tr_match
-                INNER JOIN {$wpdb->term_taxonomy} rmm_cat_branch_tt_match
-                    ON rmm_cat_branch_tt_match.term_taxonomy_id = rmm_cat_branch_tr_match.term_taxonomy_id
-                WHERE rmm_cat_branch_tr_match.object_id = {$wpdb->posts}.ID
-                  AND rmm_cat_branch_tt_match.taxonomy = %s
-                  AND rmm_cat_branch_tt_match.term_id = %d
-            )",
-            'rmm_branch',
-            $branch_id
-        );
-
+        // Keep all placeholders in one prepare() call. The serialized branch
+        // patterns contain percent signs (%i / %s), which would be mistaken
+        // for placeholders if already-prepared SQL fragments were nested.
         $sql = $wpdb->prepare(
             "SELECT DISTINCT rmm_cat_tt.term_id
              FROM {$wpdb->posts}
@@ -201,13 +149,55 @@ class CategoryOrder {
              WHERE {$wpdb->posts}.post_type = %s
                AND {$wpdb->posts}.post_status = %s
                AND (
-                   (NOT {$meta_assigned} AND NOT {$taxonomy_assigned})
-                   OR {$meta_matches}
-                   OR {$taxonomy_matches}
+                   (
+                       NOT EXISTS (
+                           SELECT 1
+                           FROM {$wpdb->postmeta} rmm_cat_branch_pm_assigned
+                           WHERE rmm_cat_branch_pm_assigned.post_id = {$wpdb->posts}.ID
+                             AND rmm_cat_branch_pm_assigned.meta_key = %s
+                             AND rmm_cat_branch_pm_assigned.meta_value NOT IN ('', 'a:0:{}', '0')
+                       )
+                       AND NOT EXISTS (
+                           SELECT 1
+                           FROM {$wpdb->term_relationships} rmm_cat_branch_tr
+                           INNER JOIN {$wpdb->term_taxonomy} rmm_cat_branch_tt
+                               ON rmm_cat_branch_tt.term_taxonomy_id = rmm_cat_branch_tr.term_taxonomy_id
+                           WHERE rmm_cat_branch_tr.object_id = {$wpdb->posts}.ID
+                             AND rmm_cat_branch_tt.taxonomy = %s
+                       )
+                   )
+                   OR EXISTS (
+                       SELECT 1
+                       FROM {$wpdb->postmeta} rmm_cat_branch_pm_match
+                       WHERE rmm_cat_branch_pm_match.post_id = {$wpdb->posts}.ID
+                         AND rmm_cat_branch_pm_match.meta_key = %s
+                         AND (
+                             rmm_cat_branch_pm_match.meta_value LIKE %s
+                             OR rmm_cat_branch_pm_match.meta_value LIKE %s
+                             OR rmm_cat_branch_pm_match.meta_value = %s
+                         )
+                   )
+                   OR EXISTS (
+                       SELECT 1
+                       FROM {$wpdb->term_relationships} rmm_cat_branch_tr_match
+                       INNER JOIN {$wpdb->term_taxonomy} rmm_cat_branch_tt_match
+                           ON rmm_cat_branch_tt_match.term_taxonomy_id = rmm_cat_branch_tr_match.term_taxonomy_id
+                       WHERE rmm_cat_branch_tr_match.object_id = {$wpdb->posts}.ID
+                         AND rmm_cat_branch_tt_match.taxonomy = %s
+                         AND rmm_cat_branch_tt_match.term_id = %d
+                   )
                )",
             'product_cat',
             'product',
-            'publish'
+            'publish',
+            '_rmm_branches',
+            'rmm_branch',
+            '_rmm_branches',
+            '%i:' . $branch_id . ';%',
+            '%s:' . strlen((string) $branch_id) . ':"' . $branch_id . '";%',
+            (string) $branch_id,
+            'rmm_branch',
+            $branch_id
         );
 
         $category_ids = $wpdb->get_col($sql);
