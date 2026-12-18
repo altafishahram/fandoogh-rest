@@ -113,7 +113,7 @@ class FoodMenuWidgetMarkupTest extends TestCase {
             '.rmm-modal-btn-submit',
         ] as $selector) {
             $this->assertStringContainsString($selector, $popupStyles);
-            $this->assertStringContainsString($selector, $script);
+            $this->assertStringContainsString('class="' . ltrim($selector, '.') , $script);
         }
     }
 
