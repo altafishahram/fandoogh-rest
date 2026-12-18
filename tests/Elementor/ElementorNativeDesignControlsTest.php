@@ -58,7 +58,7 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertStringContainsString('.rmm-card-badge', $theme_css);
         $this->assertStringNotContainsString('--rmm-ds-', $theme_css);
         $this->assertStringNotContainsString("'layout_style'", $menu_widget, 'The single-option, unused layout selector must not remain in the widget.');
-        $this->assertSame(2, substr_count($menu_widget, 'echo \\Elementor\\Icons_Manager::render_icon($settings[\'classic_add_icon\']'));
+        $this->assertSame(3, substr_count($menu_widget, 'echo \\Elementor\\Icons_Manager::render_icon($settings[\'classic_add_icon\']'));
         $this->assertStringContainsString("'badge_bg_color'", $menu_widget);
         $this->assertStringContainsString("'dark_badge_bg_color'", $menu_widget);
         $this->assertStringContainsString("'badge_text_color'", $menu_widget);
