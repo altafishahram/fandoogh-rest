@@ -1305,7 +1305,7 @@ class CategorySheetWidget extends Widget_Base {
         $secondary_lang = ($active_lang === 'fa') ? 'en' : 'fa';
 
         $categories = class_exists('\RMM\Menu\CategoryOrder')
-            ? \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => true])
+            ? \RMM\Menu\CategoryOrder::get_ordered_categories_for_active_branch(['hide_empty' => true])
             : get_terms([
                 'taxonomy'   => 'product_cat',
                 'hide_empty' => true,
