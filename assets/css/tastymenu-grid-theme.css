@@ -202,3 +202,215 @@
     background-color: #38bdf8;
     color: #0f172a;
 }
+
+
+/* Food details modal: the modal is portaled to body, outside the menu wrapper. */
+:where(body.light-theme) .rmm-modal-backdrop {
+    background-color: rgba(15, 23, 42, 0.58);
+}
+
+:where(body.dark-theme) .rmm-modal-backdrop {
+    background-color: rgba(2, 6, 23, 0.82);
+}
+
+:where(body.dark-theme) .rmm-modal-box {
+    background-color: #131b2e;
+    color: #f8fafc;
+    border-color: #334155;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.58);
+}
+
+:where(body.dark-theme) .rmm-modal-close-btn {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-modal-close-btn:hover {
+    background-color: #334155;
+    color: #f87171;
+}
+
+:where(body.dark-theme) .rmm-modal-hero-wrap {
+    background-color: #0f172a;
+}
+
+:where(body.dark-theme) .rmm-modal-food-title,
+:where(body.dark-theme) .rmm-modal-section-title,
+:where(body.dark-theme) .rmm-modal-qty-label {
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-modal-food-price,
+:where(body.dark-theme) .rmm-modal-addon-price {
+    color: #38bdf8;
+}
+
+:where(body.dark-theme) .rmm-modal-price-row {
+    border-bottom-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-modal-desc-text,
+:where(body.dark-theme) .rmm-modal-ingredients-text {
+    color: #cbd5e1;
+}
+
+:where(body.dark-theme) .rmm-modal-chip {
+    background-color: #1e293b;
+    color: #cbd5e1;
+}
+
+:where(body.dark-theme) .rmm-modal-chip.category {
+    background-color: #0c2d48;
+    color: #7dd3fc;
+}
+
+:where(body.dark-theme) .rmm-modal-ingredients-box,
+:where(body.dark-theme) .rmm-modal-section-box,
+:where(body.dark-theme) .rmm-modal-qty-container {
+    background-color: #1a233a;
+    border-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-modal-ingredients-box h4 {
+    color: #94a3b8;
+}
+
+:where(body.dark-theme) .rmm-modal-portion-item,
+:where(body.dark-theme) .rmm-modal-addon-item {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+:where(body.dark-theme) .rmm-modal-portion-item:hover,
+:where(body.dark-theme) .rmm-modal-addon-item:hover {
+    background-color: #263449;
+}
+
+:where(body.dark-theme) .rmm-modal-portion-item.is-selected,
+:where(body.dark-theme) .rmm-modal-addon-item.is-selected {
+    background-color: #0c2436;
+    border-color: #38bdf8;
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-modal-kitchen-note input {
+    background-color: #0f172a;
+    border-color: #475569;
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-modal-kitchen-note input::placeholder {
+    color: #94a3b8;
+}
+
+:where(body.dark-theme) .rmm-modal-btn-submit,
+:where(body.dark-theme) .rmm-modal-submit-btn {
+    background-color: #0ea5e9;
+    color: #0f172a;
+}
+
+:where(body.dark-theme) .rmm-modal-btn-submit:hover,
+:where(body.dark-theme) .rmm-modal-submit-btn:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+:where(body.dark-theme) .rmm-modal-loading-box {
+    color: #cbd5e1;
+}
+
+/* Catalog selection drawer: also portaled outside the menu widget wrapper. */
+:where(body.dark-theme) .rmm-catalog-drawer-backdrop {
+    background-color: rgba(2, 6, 23, 0.82);
+}
+
+:where(body.dark-theme) .rmm-catalog-drawer {
+    background-color: #131b2e;
+    color: #f8fafc;
+    border-color: #334155;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+}
+
+:where(body.dark-theme) .rmm-catalog-drawer-header {
+    border-bottom-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-catalog-drawer-count {
+    background-color: #0c2d48;
+    color: #7dd3fc;
+    border-color: #164e63;
+}
+
+:where(body.dark-theme) .rmm-catalog-empty {
+    color: #94a3b8;
+}
+
+:where(body.dark-theme) .rmm-catalog-empty p,
+:where(body.dark-theme) .rmm-catalog-item-title {
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-catalog-item-card {
+    background-color: #1a233a;
+    border-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-catalog-item-meta,
+:where(body.dark-theme) .rmm-catalog-item-unit-price,
+:where(body.dark-theme) .rmm-catalog-sub-label {
+    color: #94a3b8;
+}
+
+:where(body.dark-theme) .rmm-catalog-item-bottom {
+    border-top-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-catalog-item-qty {
+    background-color: #0f172a;
+    border-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-cat-qty-btn {
+    background-color: #263449;
+    color: #e2e8f0;
+}
+
+:where(body.dark-theme) .rmm-cat-qty-btn:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
+
+:where(body.dark-theme) .rmm-cat-qty-num {
+    color: #f8fafc;
+}
+
+:where(body.dark-theme) .rmm-catalog-sub-val,
+:where(body.dark-theme) .rmm-catalog-grand-amount {
+    color: #38bdf8;
+}
+
+:where(body.dark-theme) .rmm-catalog-drawer-footer {
+    background-color: #0f172a;
+    border-top-color: #334155;
+}
+
+:where(body.dark-theme) .rmm-catalog-summary-row {
+    color: #cbd5e1;
+}
+
+:where(body.dark-theme) .rmm-catalog-grand-total-row {
+    background-color: #0c2436;
+    border-color: #164e63;
+}
+
+:where(body.dark-theme) .rmm-catalog-done-btn {
+    background-color: #0ea5e9;
+    color: #0f172a;
+}
+
+:where(body.dark-theme) .rmm-catalog-done-btn:hover {
+    background-color: #38bdf8;
+    color: #0f172a;
+}
