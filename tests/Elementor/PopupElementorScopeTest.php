@@ -39,4 +39,34 @@ class PopupElementorScopeTest extends TestCase {
         $this->assertStringContainsString('rmm-catsheet-overlay', $categorySheet);
         $this->assertStringContainsString('data-catsheet-root', $categorySheet);
     }
+
+    public function test_food_menu_widget_exposes_missing_modal_and_list_style_controls() {
+        $root = dirname(__DIR__, 2);
+        $widget = file_get_contents($root . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+
+        $this->assertNotFalse($widget);
+
+        foreach ([
+            'modal_close_dimensions',
+            'modal_close_border',
+            'modal_qty_container_bg',
+            'modal_qty_label_color',
+            'modal_qty_label_typography',
+            'modal_ingredients_bg',
+            'dark_modal_ingredients_bg',
+            'modal_ingredients_label_color',
+            'modal_image_frame_bg',
+            'modal_image_fit',
+            'modal_image_position',
+            'list_card_align_items',
+        ] as $control) {
+            $this->assertStringContainsString("'" . $control . "'", $widget, 'Missing Elementor control: ' . $control);
+        }
+
+        $this->assertStringContainsString('.rmm-modal-qty-container', $widget);
+        $this->assertStringContainsString('.rmm-modal-ingredients-box', $widget);
+        $this->assertStringContainsString('.rmm-modal-hero-wrap img', $widget);
+        $this->assertStringContainsString('.rmm-menu-container.rmm-view-list .rmm-food-card', $widget);
+    }
+
 }
