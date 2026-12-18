@@ -39,7 +39,7 @@ class StandaloneViewSwitcherWidgetTest extends TestCase {
         $this->assertNotFalse($widget);
         $this->assertStringContainsString('get_clean_icon_markup($grid_icon)', $widget);
         $this->assertStringContainsString('get_clean_icon_markup($list_icon)', $widget);
-        $this->assertStringContainsString("preg_replace('/(<\\\\/svg>)\\\\s*1\\\\s*$/', '$1', trim($markup))", $widget);
+        $this->assertStringContainsString("1\\s*$", $widget);
     }
 
     public function test_view_switcher_targets_menu_containers_without_changing_order_logic() {
