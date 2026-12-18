@@ -2904,102 +2904,102 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         // Floating catalog selection button (rendered in body by the frontend script).
         $this->add_control('catalog_floating_heading', [
             'label' => __('دکمه شناور لیست انتخاب‌ها', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::HEADING,
+            'type' => \Elementor\Controls_Manager::HEADING,
             'separator' => 'before',
         ]);
 
         $this->add_control('catalog_floating_bg', [
             'label' => __('پس‌زمینه دکمه شناور (روز)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn' => 'background-color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_bg', [
             'label' => __('پس‌زمینه دکمه شناور (شب)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn' => 'background-color: {{VALUE}};',
             ],
         ]);
         $this->add_control('catalog_floating_color', [
             'label' => __('رنگ متن دکمه شناور (روز)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn, body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-label, body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-right' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_color', [
             'label' => __('رنگ متن دکمه شناور (شب)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn, body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-label, body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-right, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-label, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-right' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('catalog_floating_badge_bg', [
             'label' => __('پس‌زمینه شمارنده (روز)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-badge-count' => 'background-color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_badge_bg', [
             'label' => __('پس‌زمینه شمارنده (شب)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-badge-count, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-badge-count' => 'background-color: {{VALUE}};',
             ],
         ]);
         $this->add_control('catalog_floating_badge_color', [
             'label' => __('رنگ عدد شمارنده (روز)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-badge-count' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_badge_color', [
             'label' => __('رنگ عدد شمارنده (شب)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-badge-count, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-badge-count' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('catalog_floating_total_color', [
             'label' => __('رنگ مبلغ/جمع کل (روز)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-total' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_total_color', [
             'label' => __('رنگ مبلغ/جمع کل (شب)', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 'body:not(.light-theme) {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-total, body.dark-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-total' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('catalog_floating_hover_bg', [
             'label' => __('پس‌زمینه هنگام هاور', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover' => 'background-color: {{VALUE}};',
             ],
         ]);
         $this->add_control('catalog_floating_hover_color', [
             'label' => __('رنگ متن هنگام هاور', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::COLOR,
+            'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
                 '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover, {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover .rmm-cart-label, {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover .rmm-cart-right' => 'color: {{VALUE}};',
             ],
         ]);
-        $this->add_group_control(\\Elementor\\Group_Control_Border::get_type(), [
+        $this->add_group_control(\Elementor\Group_Control_Border::get_type(), [
             'name' => 'catalog_floating_border',
             'label' => __('حاشیه دکمه شناور', 'fondogh-online-menu'),
             'selector' => '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn',
         ]);
         $this->add_responsive_control('catalog_floating_radius', [
             'label' => __('گردی لبه دکمه شناور', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::DIMENSIONS,
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
             'size_units' => ['px', '%'],
             'selectors' => [
                 '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -3007,13 +3007,13 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
         ]);
         $this->add_responsive_control('catalog_floating_padding', [
             'label' => __('فاصله داخلی دکمه شناور', 'fondogh-online-menu'),
-            'type' => \\Elementor\\Controls_Manager::DIMENSIONS,
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
             'size_units' => ['px', 'em'],
             'selectors' => [
                 '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
             ],
         ]);
-        $this->add_group_control(\\Elementor\\Group_Control_Typography::get_type(), [
+        $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), [
             'name' => 'catalog_floating_typography',
             'label' => __('تایپوگرافی متن دکمه شناور', 'fondogh-online-menu'),
             'selector' => '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn .rmm-cart-label',
