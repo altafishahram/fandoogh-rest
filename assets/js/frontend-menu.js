@@ -1772,7 +1772,7 @@
             var $pageWrapper = $widgetWrapper.closest('.elementor');
             if (!$widgetWrapper.length || !$pageWrapper.length) return null;
 
-            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\\s+/).filter(function (className) {
+            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\s+/).filter(function (className) {
                 return /^elementor-element-[a-z0-9_-]+$/i.test(className);
             });
             var pageClasses = String($pageWrapper.attr('class') || '').split(/\s+/);
