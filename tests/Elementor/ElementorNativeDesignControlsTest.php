@@ -14,7 +14,28 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertStringNotContainsString('DesignSystem\\\\DesignSystem', $plugin);
         $this->assertStringNotContainsString('DesignSystem\\\\SettingsPage', $assets);
         $this->assertStringContainsString('ElementorSettings::get_default_theme()', $assets);
-        $this->assertStringContainsString('assets/css/elementor-defaults.css', $assets);
+        $this->assertStringNotContainsString('assets/css/elementor-defaults.css', $assets, 'Legacy visual defaults must not be enqueued.');
+    }
+
+
+    public function test_frontend_styles_do_not_define_or_consume_legacy_design_tokens() {
+        $root = dirname(__DIR__, 2);
+        $assets = file_get_contents($root . '/includes/Core/Assets.php');
+        $styles = [
+            'frontend-menu-base.css',
+            'frontend-menu-widgets.css',
+            'frontend-menu-modern.css',
+            'category-sheet.css',
+        ];
+
+        $this->assertNotFalse($assets);
+        $this->assertStringNotContainsString('rmm-elementor-defaults', $assets);
+
+        foreach ($styles as $style) {
+            $css = file_get_contents($root . '/assets/css/' . $style);
+            $this->assertNotFalse($css, $style . ' is missing.');
+            $this->assertStringNotContainsString('--rmm-ds-', $css, $style . ' still consumes legacy design tokens.');
+        }
     }
 
     public function test_every_registered_widget_exposes_elementor_style_controls_and_global_tokens() {
