@@ -101,6 +101,20 @@ class FoodMenuWidgetMarkupTest extends TestCase {
         $this->assertStringContainsString('applyCatalogElementorContext($drawer);', $script);
         $this->assertStringContainsString('rmm-modal-elementor-scope', $script);
         $this->assertStringContainsString('rmm-catalog-drawer-scope', $script);
+
+        // Confirm that the controls target the classes emitted by the live
+        // JavaScript-generated food-details modal.
+        foreach ([
+            '.rmm-modal-food-title',
+            '.rmm-modal-food-price',
+            '.rmm-modal-desc-text',
+            '.rmm-qty-controls',
+            '.rmm-qty-btn',
+            '.rmm-modal-btn-submit',
+        ] as $selector) {
+            $this->assertStringContainsString($selector, $popupStyles);
+            $this->assertStringContainsString($selector, $script);
+        }
     }
 
 }
