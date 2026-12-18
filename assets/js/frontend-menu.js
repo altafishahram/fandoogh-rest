@@ -1772,7 +1772,7 @@
             var $pageWrapper = $widgetWrapper.closest('.elementor');
             if (!$widgetWrapper.length || !$pageWrapper.length) return null;
 
-            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\\s+/).filter(function (className) {
+            var widgetClasses = String($widgetWrapper.attr('class') || '').split(/\s+/).filter(function (className) {
                 return /^elementor-element-[a-z0-9_-]+$/i.test(className);
             });
             var pageClasses = String($pageWrapper.attr('class') || '').split(/\s+/);
@@ -1794,59 +1794,51 @@
             if (context) activeCatalogElementorContext = context;
         }
 
-        function applyCatalogElementorContext($drawer) {
-            if (!$drawer || !$drawer.length) return;
+        function applyElementorPortalContext($portal, scopeClass) {
+            if (!$portal || !$portal.length) return;
 
             if (!activeCatalogElementorContext) {
                 rememberCatalogElementorContext($('.rmm-menu-widget-wrapper').first());
             }
             if (!activeCatalogElementorContext) return;
 
-            var $scope = $drawer.parent('.rmm-catalog-drawer-scope');
+            var pageClass = activeCatalogElementorContext.pageClass;
+            var widgetClasses = activeCatalogElementorContext.widgetClasses;
+            var widgetSelector = '.' + widgetClasses.join('.');
+            var $scope = $portal.closest('.' + scopeClass);
+
             if (!$scope.length) {
-                $drawer.wrap('<div class="rmm-catalog-drawer-scope"></div>');
-                $scope = $drawer.parent('.rmm-catalog-drawer-scope');
+                $portal.wrap('<div class="' + scopeClass + '"></div>');
+                $scope = $portal.parent('.' + scopeClass);
             }
 
-            $scope.attr(
-                'class',
-                'rmm-catalog-drawer-scope ' +
-                    activeCatalogElementorContext.pageClass +
-                    ' elementor-element ' +
-                    activeCatalogElementorContext.widgetClasses.join(' ')
-            );
+            // Elementor emits selectors in the form:
+            // .elementor-<page> .elementor-element-<widget> .popup-element
+            // Keep page and widget classes on separate ancestor elements. Putting
+            // both classes on one wrapper cannot satisfy Elementor's descendant
+            // selector and causes every per-widget popup control to miss.
+            var $page = $scope.children('.' + pageClass).first();
+            if (!$page.length) {
+                $page = $('<div></div>').addClass(pageClass).appendTo($scope);
+            }
+
+            var $widget = $page.children(widgetSelector).first();
+            if (!$widget.length) {
+                $widget = $('<div></div>')
+                    .addClass('elementor-element')
+                    .addClass(widgetClasses.join(' '))
+                    .appendTo($page);
+            }
+
+            $widget.append($portal);
         }
 
-        /**
-         * Keep Elementor's generated widget selectors active for the global
-         * food-details modal after it is moved outside the menu widget.
-         *
-         * The scope wrapper intentionally carries the original page and widget
-         * classes. This preserves responsive, light/dark and per-widget styles
-         * without copying styles, changing CSS specificity, or affecting other
-         * Elementor widgets on the page.
-         */
+        function applyCatalogElementorContext($drawer) {
+            applyElementorPortalContext($drawer, 'rmm-catalog-drawer-scope');
+        }
+
         function applyModalElementorContext($modal) {
-            if (!$modal || !$modal.length) return;
-
-            if (!activeCatalogElementorContext) {
-                rememberCatalogElementorContext($('.rmm-menu-widget-wrapper').first());
-            }
-            if (!activeCatalogElementorContext) return;
-
-            var $scope = $modal.parent('.rmm-modal-elementor-scope');
-            if (!$scope.length) {
-                $modal.wrap('<div class="rmm-modal-elementor-scope"></div>');
-                $scope = $modal.parent('.rmm-modal-elementor-scope');
-            }
-
-            $scope.attr(
-                'class',
-                'rmm-modal-elementor-scope ' +
-                    activeCatalogElementorContext.pageClass +
-                    ' elementor-element ' +
-                    activeCatalogElementorContext.widgetClasses.join(' ')
-            );
+            applyElementorPortalContext($modal, 'rmm-modal-elementor-scope');
         }
 
         function getCurrencyLabel() {
