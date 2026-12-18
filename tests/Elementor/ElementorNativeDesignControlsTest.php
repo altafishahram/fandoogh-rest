@@ -38,6 +38,33 @@ class ElementorNativeDesignControlsTest extends TestCase {
         }
     }
 
+    public function test_tastymenu_grid_has_scoped_light_and_dark_fallbacks_and_loads_them_after_layout_styles() {
+        $root = dirname(__DIR__, 2);
+        $assets = file_get_contents($root . '/includes/Core/Assets.php');
+        $theme_css = file_get_contents($root . '/assets/css/tastymenu-grid-theme.css');
+        $menu_widget = file_get_contents($root . '/includes/Elementor/Widgets/FoodMenuWidget.php');
+
+        $this->assertNotFalse($assets);
+        $this->assertNotFalse($theme_css);
+        $this->assertNotFalse($menu_widget);
+        $this->assertStringContainsString('rmm-tastymenu-grid-theme', $assets);
+        $this->assertStringContainsString("['rmm-frontend-menu']", $assets);
+        $this->assertStringContainsString("wp_enqueue_style('rmm-tastymenu-grid-theme')", $assets);
+        $this->assertStringContainsString(':where(body.light-theme)', $theme_css);
+        $this->assertStringContainsString(':where(body.dark-theme)', $theme_css);
+        $this->assertStringContainsString('.rmm-food-card', $theme_css);
+        $this->assertStringContainsString('.rmm-food-title', $theme_css);
+        $this->assertStringContainsString('.rmm-food-price', $theme_css);
+        $this->assertStringContainsString('.rmm-card-badge', $theme_css);
+        $this->assertStringNotContainsString('--rmm-ds-', $theme_css);
+        $this->assertStringNotContainsString("'layout_style'", $menu_widget, 'The single-option, unused layout selector must not remain in the widget.');
+        $this->assertSame(3, substr_count($menu_widget, 'echo \\Elementor\\Icons_Manager::render_icon($settings[\'classic_add_icon\']'));
+        $this->assertStringContainsString("'badge_bg_color'", $menu_widget);
+        $this->assertStringContainsString("'dark_badge_bg_color'", $menu_widget);
+        $this->assertStringContainsString("'badge_text_color'", $menu_widget);
+        $this->assertStringContainsString("'dark_badge_text_color'", $menu_widget);
+    }
+
     public function test_every_registered_widget_exposes_elementor_style_controls_and_global_tokens() {
         $root = dirname(__DIR__, 2);
         $widgets = [
