@@ -73,18 +73,6 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'layout_style',
-            [
-                'label'   => __('سبک نمایش منو', 'fondogh-online-menu'),
-                'type'    => \Elementor\Controls_Manager::SELECT,
-                'default' => 'modern_grid',
-                'options' => [
-                    'modern_grid' => __('شبکه مدرن (Modern Grid)', 'fondogh-online-menu'),
-                ],
-            ]
-        );
-
         // ==================== CARD VISUAL PRESET ==================== //
         $this->add_control(
             'card_visual_preset',
@@ -930,6 +918,42 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+
+        $this->add_control('badge_bg_color', [
+            'label' => __('رنگ پس‌زمینه نشان (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-card-badge' => 'background-color: {{VALUE}};'],
+        ]);
+
+        $this->add_control('dark_badge_bg_color', [
+            'label' => __('رنگ پس‌زمینه نشان (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.dark-theme {{WRAPPER}} .rmm-card-badge' => 'background-color: {{VALUE}};'],
+        ]);
+
+        $this->add_control('badge_text_color', [
+            'label' => __('رنگ متن نشان (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-card-badge' => 'color: {{VALUE}};'],
+        ]);
+
+        $this->add_control('dark_badge_text_color', [
+            'label' => __('رنگ متن نشان (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.dark-theme {{WRAPPER}} .rmm-card-badge' => 'color: {{VALUE}};'],
+        ]);
+
+        $this->add_control('badge_icon_color', [
+            'label' => __('رنگ آیکون نشان (روز)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.light-theme {{WRAPPER}} .rmm-badge-icon-symbol' => 'color: {{VALUE}};'],
+        ]);
+
+        $this->add_control('dark_badge_icon_color', [
+            'label' => __('رنگ آیکون نشان (شب)', 'fondogh-online-menu'),
+            'type' => \Elementor\Controls_Manager::COLOR,
+            'selectors' => ['body.dark-theme {{WRAPPER}} .rmm-badge-icon-symbol' => 'color: {{VALUE}};'],
+        ]);
 
         $this->end_controls_section();
 
@@ -3695,7 +3719,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                             <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
                                 <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : ''; ?></span>
                             <?php else : ?>
-                                <?php if (!empty($settings['classic_add_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html(class_exists('\\RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('add_to_list', $context_data['active_lang']) : __('افزودن به لیست', 'fondogh-online-menu')); ?>
+                                <?php if (!empty($settings['classic_add_icon']['value'])) { echo \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html(class_exists('\\RMM\\I18n\\MultiLangManager') ? \RMM\I18n\MultiLangManager::get_ui_string('add_to_list', $context_data['active_lang']) : __('افزودن به لیست', 'fondogh-online-menu')); ?>
                             <?php endif; ?>
                         </button>
                         <?php if ($action_btn === 'whatsapp' && $whatsapp) : ?>
@@ -3713,7 +3737,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
                                     <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : ''; ?></span>
                                 <?php else : ?>
-                                    <?php if (!empty($settings['classic_add_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($context_data['str_options']); ?>
+                                    <?php if (!empty($settings['classic_add_icon']['value'])) { echo \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($context_data['str_options']); ?>
                                 <?php endif; ?>
                             </button>
                         <?php else : ?>
@@ -3721,7 +3745,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                                 <?php if (($settings['card_visual_preset'] ?? 'classic') === 'modern') : ?>
                                     <span class="rmm-modern-add-icon" aria-hidden="true"><?php echo !empty($settings['modern_add_icon']['value']) ? \Elementor\Icons_Manager::render_icon($settings['modern_add_icon'], ['aria-hidden' => 'true']) : ''; ?></span>
                                 <?php else : ?>
-                                    <?php if (!empty($settings['classic_add_icon']['value'])) { \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($context_data['str_add']); ?>
+                                    <?php if (!empty($settings['classic_add_icon']['value'])) { echo \Elementor\Icons_Manager::render_icon($settings['classic_add_icon'], ['aria-hidden' => 'true']); } ?> <?php echo esc_html($context_data['str_add']); ?>
                                 <?php endif; ?>
                             </button>
                         <?php endif; ?>
