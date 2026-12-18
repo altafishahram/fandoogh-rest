@@ -276,12 +276,14 @@ update_post_meta($branch_b_prod_id, '_rmm_branches', [$branch_b_id]);
 $branch_a_category = wp_insert_term('CI Branch A Category', 'product_cat');
 $branch_b_category = wp_insert_term('CI Branch B Category', 'product_cat');
 $shared_category = wp_insert_term('CI Shared Category', 'product_cat');
-if (is_wp_error($branch_a_category) || is_wp_error($branch_b_category) || is_wp_error($shared_category)) {
+$empty_category = wp_insert_term('CI Empty Category', 'product_cat');
+if (is_wp_error($branch_a_category) || is_wp_error($branch_b_category) || is_wp_error($shared_category) || is_wp_error($empty_category)) {
     WP_CLI::error('Could not create CI branch category visibility terms.');
 }
 $branch_a_category_id = (int) $branch_a_category['term_id'];
 $branch_b_category_id = (int) $branch_b_category['term_id'];
 $shared_category_id = (int) $shared_category['term_id'];
+$empty_category_id = (int) $empty_category['term_id'];
 
 wp_set_object_terms($branch_a_prod_id, [$branch_a_category_id], 'product_cat', false);
 wp_set_object_terms($branch_b_prod_id, [$branch_b_category_id], 'product_cat', false);
@@ -295,7 +297,8 @@ $branch_a_category_ids = array_map(static function ($category) {
 }, $branch_a_categories);
 if (!in_array($branch_a_category_id, $branch_a_category_ids, true) ||
     in_array($branch_b_category_id, $branch_a_category_ids, true) ||
-    !in_array($shared_category_id, $branch_a_category_ids, true)) {
+    !in_array($shared_category_id, $branch_a_category_ids, true) ||
+    in_array($empty_category_id, $branch_a_category_ids, true)) {
     WP_CLI::error('Branch A category widget results included an empty/other-branch category or omitted a shared category.');
 }
 
@@ -307,7 +310,8 @@ $branch_b_category_ids = array_map(static function ($category) {
 }, $branch_b_categories);
 if (!in_array($branch_b_category_id, $branch_b_category_ids, true) ||
     in_array($branch_a_category_id, $branch_b_category_ids, true) ||
-    !in_array($shared_category_id, $branch_b_category_ids, true)) {
+    !in_array($shared_category_id, $branch_b_category_ids, true) ||
+    in_array($empty_category_id, $branch_b_category_ids, true)) {
     WP_CLI::error('Branch B category widget results included an empty/other-branch category or omitted a shared category.');
 }
 
@@ -498,6 +502,7 @@ wp_delete_term($branch_b_id, \RMM\Branches\BranchTaxonomy::TAXONOMY);
 wp_delete_term($branch_a_category_id, 'product_cat');
 wp_delete_term($branch_b_category_id, 'product_cat');
 wp_delete_term($shared_category_id, 'product_cat');
+wp_delete_term($empty_category_id, 'product_cat');
 
 // Media upload and attachment ID validation integration test (real GD + WordPress Media Library)
 wp_set_current_user(1);
