@@ -76,7 +76,7 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertNotFalse($view_switcher);
         $this->assertStringContainsString('get_clean_icon_markup($grid_icon)', $view_switcher);
         $this->assertStringContainsString('get_clean_icon_markup($list_icon)', $view_switcher);
-        $this->assertSame(2, substr_count($view_switcher, 'get_clean_icon_markup('));
+        $this->assertSame(2, substr_count($view_switcher, 'echo $this->get_clean_icon_markup('));
         $this->assertStringContainsString("'dark_' . \$mode . '_text_color'", $view_switcher);
         $this->assertStringContainsString("'dark_' . \$mode . '_background'", $view_switcher);
         $this->assertStringContainsString("'dark_' . \$mode . '_icon_color'", $view_switcher);
