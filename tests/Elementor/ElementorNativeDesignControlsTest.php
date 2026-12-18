@@ -74,7 +74,9 @@ class ElementorNativeDesignControlsTest extends TestCase {
         
         $view_switcher = file_get_contents($root . '/includes/Elementor/Widgets/ViewSwitcherWidget.php');
         $this->assertNotFalse($view_switcher);
-        $this->assertSame(2, substr_count($view_switcher, 'echo \\Elementor\\Icons_Manager::render_icon('));
+        $this->assertStringContainsString('get_clean_icon_markup($grid_icon)', $view_switcher);
+        $this->assertStringContainsString('get_clean_icon_markup($list_icon)', $view_switcher);
+        $this->assertSame(2, substr_count($view_switcher, 'echo $this->get_clean_icon_markup('));
         $this->assertStringContainsString("'dark_' . \$mode . '_text_color'", $view_switcher);
         $this->assertStringContainsString("'dark_' . \$mode . '_background'", $view_switcher);
         $this->assertStringContainsString("'dark_' . \$mode . '_icon_color'", $view_switcher);
