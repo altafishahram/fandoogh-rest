@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 class Assets {
 
     /**
-     * Return a content-based asset version so browsers and page caches fetch
+     * Return a modification-time-based asset version so browsers and page caches fetch
      * changed plugin assets even when the public plugin version is unchanged.
      *
      * @param string $relative_path Path relative to the plugin root.
