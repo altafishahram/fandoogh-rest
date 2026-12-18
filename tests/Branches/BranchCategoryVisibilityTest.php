@@ -1,6 +1,6 @@
 <?php
 
-use PHPUnit\\Framework\\TestCase;
+use PHPUnit\Framework\TestCase;
 
 class BranchCategoryVisibilityTest extends TestCase {
 
@@ -27,7 +27,7 @@ class BranchCategoryVisibilityTest extends TestCase {
         $this->assertStringContainsString("'product_cat'", $source);
         $this->assertStringContainsString("'product'", $source);
         $this->assertStringContainsString("'publish'", $source);
-        $this->assertStringContainsString("$args['hide_empty'] = false;", $source);
+        $this->assertStringContainsString('$args[\'hide_empty\'] = false;', $source);
     }
 
     public function test_frontend_assets_use_file_modification_time_for_cache_busting() {
