@@ -21,8 +21,8 @@ class PopupElementorScopeTest extends TestCase {
         $this->assertStringContainsString('rmm-modal-elementor-scope', $script);
         $this->assertStringContainsString('.elementor-element[data-widget_type^="rmm_"]', $script);
         $this->assertStringContainsString('function applyElementorPortalContext($portal, $scopeClass)', $script);
-        $this->assertStringContainsString("$('<div></div>').addClass(pageClass)", $script);
-        $this->assertStringContainsString("$page.children(widgetSelector)", $script);
+        $this->assertStringContainsString('$(\'<div></div>\').addClass(pageClass)', $script);
+        $this->assertStringContainsString('$page.children(widgetSelector)', $script);
         $this->assertStringContainsString(".split(/\\s+/)", $script);
     }
 
