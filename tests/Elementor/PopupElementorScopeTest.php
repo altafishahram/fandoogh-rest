@@ -48,7 +48,9 @@ class PopupElementorScopeTest extends TestCase {
         $this->assertNotFalse($widget);
 
         foreach ([
-            'modal_close_dimensions',
+            'modal_close_width',
+            'modal_close_height',
+            'modal_close_padding',
             'modal_close_border',
             'modal_qty_container_bg',
             'modal_qty_label_color',
