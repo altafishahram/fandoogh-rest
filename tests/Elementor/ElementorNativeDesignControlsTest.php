@@ -63,6 +63,20 @@ class ElementorNativeDesignControlsTest extends TestCase {
         $this->assertStringContainsString("'dark_badge_bg_color'", $menu_widget);
         $this->assertStringContainsString("'badge_text_color'", $menu_widget);
         $this->assertStringContainsString("'dark_badge_text_color'", $menu_widget);
+        $this->assertStringContainsString("'card_hover_box_shadow'", $menu_widget);
+        $this->assertStringContainsString("'card_hover_lift'", $menu_widget);
+        $this->assertStringContainsString("'card_image_hover_scale'", $menu_widget);
+        $this->assertStringContainsString("'card_image_transition_duration'", $menu_widget);
+        $this->assertStringContainsString("'out_of_stock_typography'", $menu_widget);
+        $this->assertStringContainsString("'out_of_stock_padding'", $menu_widget);
+
+        $view_switcher = file_get_contents($root . '/includes/Elementor/Widgets/ViewSwitcherWidget.php');
+        $this->assertNotFalse($view_switcher);
+        $this->assertSame(2, substr_count($view_switcher, 'echo \\Elementor\\Icons_Manager::render_icon('));
+        $this->assertStringContainsString("'dark_' . $mode . '_text_color'", $view_switcher);
+        $this->assertStringContainsString("'dark_' . $mode . '_background'", $view_switcher);
+        $this->assertStringContainsString("'dark_' . $mode . '_icon_color'", $view_switcher);
+        $this->assertStringContainsString('.rmm-view-btn.is-active', $theme_css);
     }
 
     public function test_every_registered_widget_exposes_elementor_style_controls_and_global_tokens() {
