@@ -2982,7 +2982,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'label' => __('پس‌زمینه هنگام هاور', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover' => 'background-color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover' => 'background-color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_hover_bg', [
@@ -2996,7 +2996,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
             'label' => __('رنگ متن هنگام هاور', 'fondogh-online-menu'),
             'type' => \Elementor\Controls_Manager::COLOR,
             'selectors' => [
-                '{{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover, {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover .rmm-cart-label, {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover .rmm-cart-right' => 'color: {{VALUE}};',
+                'body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover, body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover .rmm-cart-label, body.light-theme {{WRAPPER}} .rmm-floating-cart-btn.rmm-catalog-floating-btn:hover .rmm-cart-right' => 'color: {{VALUE}};',
             ],
         ]);
         $this->add_control('dark_catalog_floating_hover_color', [
