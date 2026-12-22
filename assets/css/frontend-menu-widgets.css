@@ -71,6 +71,18 @@
     font-weight: 800;
 }
 
+.rmm-entrance-title .rmm-entrance-copy-en,
+.rmm-entrance-title .rmm-entrance-copy-zh,
+.rmm-entrance-remember-copy .rmm-entrance-copy-en,
+.rmm-entrance-remember-copy .rmm-entrance-copy-zh {
+    display: block;
+}
+
+.rmm-entrance-title .rmm-entrance-copy-zh,
+.rmm-entrance-remember-copy .rmm-entrance-copy-zh {
+    margin-top: 3px;
+}
+
 .rmm-entrance-subtitle {
     margin: 0 0 20px;
     font-size: 13px;
