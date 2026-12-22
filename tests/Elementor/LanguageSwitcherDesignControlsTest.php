@@ -76,4 +76,18 @@ class LanguageSwitcherDesignControlsTest extends TestCase {
             $this->assertStringContainsString('.' . $selector, $styles);
         }
     }
+    public function test_entrance_language_popup_uses_english_and_chinese_copy_and_hides_arabic_only_there() {
+        $root = dirname(__DIR__, 2);
+        $manager = file_get_contents($root . '/includes/I18n/MultiLangManager.php');
+        $this->assertNotFalse($manager);
+
+        $this->assertStringContainsString("array_diff_key(self::get_enabled_languages(), ['ar' => true])", $manager);
+        $this->assertStringContainsString('Choose your language', $manager);
+        $this->assertStringContainsString('请选择语言', $manager);
+        $this->assertStringContainsString('Remember my choice', $manager);
+        $this->assertStringContainsString('记住我的选择', $manager);
+        $this->assertStringNotContainsString('Select your preferred language / اختر لغتك المفضلة', $manager);
+        $this->assertStringNotContainsString('Remember choice)', $manager);
+    }
+
 }
