@@ -923,7 +923,7 @@ class MultiLangManager {
             return;
         }
 
-        $enabled_languages = self::get_enabled_languages();
+        $enabled_languages = array_diff_key(self::get_enabled_languages(), ['ar' => true]);
         if (count($enabled_languages) < 2) {
             return;
         }
@@ -935,8 +935,10 @@ class MultiLangManager {
                 <button type="button" class="rmm-entrance-close" id="rmm-entrance-close-btn" aria-label="Close">&times;</button>
                 <div class="rmm-entrance-header">
                     <div class="rmm-entrance-icon">🍽️</div>
-                    <h3 class="rmm-entrance-title"><?php _e('زبان خود را انتخاب کنید', 'fondogh-online-menu'); ?></h3>
-                    <p class="rmm-entrance-subtitle">Select your preferred language / اختر لغتك المفضلة</p>
+                    <h3 class="rmm-entrance-title">
+                        <span class="rmm-entrance-copy-en" lang="en">Choose your language</span>
+                        <span class="rmm-entrance-copy-zh" lang="zh">请选择语言</span>
+                    </h3>
                 </div>
 
                 <div class="rmm-entrance-grid">
@@ -954,7 +956,10 @@ class MultiLangManager {
                 <div class="rmm-entrance-footer">
                     <label class="rmm-remember-checkbox">
                         <input type="checkbox" id="rmm-entrance-remember">
-                        <span><?php _e('به خاطر سپردن انتخاب من (Remember choice)', 'fondogh-online-menu'); ?></span>
+                        <span class="rmm-entrance-remember-copy">
+                            <span class="rmm-entrance-copy-en" lang="en">Remember my choice</span>
+                            <span class="rmm-entrance-copy-zh" lang="zh">记住我的选择</span>
+                        </span>
                     </label>
                 </div>
             </div>
