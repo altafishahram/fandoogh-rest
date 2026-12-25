@@ -697,7 +697,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             </div>
                         </div>
 
-                        <?php if ($can_manage_categories) : ?>
+                        <?php if ($can_manage_categories) { ?>
                         <!-- Inline Category Inspector (Desktop) / Bottom Sheet (Mobile) -->
                         <div id="rmm-category-editor-wrap" class="rmm-categories-editor-wrap">
                             <div class="rmm-categories-editor-panel" role="region" aria-labelledby="rmm-cat-edit-modal-title">
@@ -796,7 +796,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                 </form>
                             </div>
                         </div>
-                        <?php endif; ?>
+                        <?php } ?>
                     </div>
                 </section>
                 <?php endif; ?>
