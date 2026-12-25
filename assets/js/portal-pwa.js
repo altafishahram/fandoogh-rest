@@ -291,9 +291,8 @@
     // 4. Unified Tab Navigation (Desktop Sidebar + Mobile Bottom Nav + Mobile Drawer)
     function switchTab(tab) {
         if (!tab) return;
-        if (tab === 'categories' || tab === 'food-order') {
-            if (!config.can_manage_categories) return;
-        }
+        if (tab === 'categories' && !config.can_manage_category_order) return;
+        if (tab === 'food-order' && !config.can_manage_categories) return;
         var target = document.getElementById('tab-' + tab);
         if (!target) return;
 
@@ -310,9 +309,9 @@
             fetchProducts();
         } else if (tab === 'orders') {
             fetchOrders();
-        } else if (tab === 'categories' && config.can_manage_categories) {
+        } else if (tab === 'categories' && config.can_manage_category_order) {
             renderCategoryList();
-            syncDefaultCategoryInspector();
+            if (config.can_manage_categories) syncDefaultCategoryInspector();
             fetchCategories();
         } else if (tab === 'food-order' && config.can_manage_categories) {
             fetchCategories().then(function (categories) {
@@ -1958,13 +1957,13 @@
             var isConfirmingDelete = (state.pendingDeleteCatId == cat.id);
 
             var actionsHtml = '<span class="rmm-cat-item-count">' + escapeHtml(cat.count || 0) + ' غذا</span>';
-            if (isConfirmingDelete) {
+            if (config.can_manage_categories && isConfirmingDelete) {
                 actionsHtml += '<span class="rmm-cat-inline-confirm">' +
                     '<span class="rmm-cat-confirm-label">حذف شود؟</span>' +
                     '<button type="button" class="rmm-btn-cat-action confirm-yes rmm-confirm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">بله</button>' +
                     '<button type="button" class="rmm-btn-cat-action rmm-cancel-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">لغو</button>' +
                     '</span>';
-            } else {
+            } else if (config.can_manage_categories) {
                 actionsHtml += '<button type="button" class="rmm-btn-cat-action edit rmm-edit-cat-btn" data-id="' + escapeHtml(cat.id) + '">✏️ ویرایش</button>' +
                     '<button type="button" class="rmm-btn-cat-action delete rmm-delete-cat-btn" data-id="' + escapeHtml(cat.id) + '">🗑️ حذف</button>';
             }
@@ -1990,7 +1989,7 @@
     }
 
     function saveCategoryOrder(isManualClick, customMsg) {
-        if (!state.categories || !state.categories.length) return;
+        if (!config.can_manage_category_order || !state.categories || !state.categories.length) return;
         var catIds = state.categories.map(function (c) { return c.id; });
         var requestedBranchId = state.branchId;
 
