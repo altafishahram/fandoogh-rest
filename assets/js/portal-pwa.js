@@ -2036,7 +2036,10 @@
             idEl.value = cat.id;
             nameEl.value = cat.name;
             descEl.value = cat.description || '';
-            if (orderEl) orderEl.value = cat.priority || cat.order || '';
+            if (orderEl) {
+                orderEl.value = cat.priority || cat.order || '';
+                orderEl.dataset.initialOrder = String(orderEl.value);
+            }
             catThumbIdInput.value = cat.thumbnail_id || 0;
 
             if (cat.thumbnail_url) {
@@ -2064,7 +2067,10 @@
             idEl.value = 0;
             nameEl.value = '';
             descEl.value = '';
-            if (orderEl) orderEl.value = (state.categories ? state.categories.length + 1 : 1);
+            if (orderEl) {
+                orderEl.value = (state.categories ? state.categories.length + 1 : 1);
+                orderEl.dataset.initialOrder = String(orderEl.value);
+            }
             catThumbIdInput.value = 0;
             catPreviewImg.src = '';
             catDropzoneEmpty.style.display = 'flex';
@@ -2336,6 +2342,10 @@
             var thumbId = parseInt(catThumbIdInput.value, 10) || 0;
             var orderInputEl = document.getElementById('rmm-cat-form-order');
             var catOrderVal = orderInputEl ? parseInt(orderInputEl.value, 10) : 0;
+            var initialOrderVal = orderInputEl && orderInputEl.dataset.initialOrder !== undefined
+                ? parseInt(orderInputEl.dataset.initialOrder, 10)
+                : catOrderVal;
+            var categoryOrderChanged = id === 0 || catOrderVal !== initialOrderVal;
 
             var translations = {};
             document.querySelectorAll('.rmm-cat-trans-name').forEach(function (inp) {
@@ -2359,7 +2369,8 @@
                 thumbnail_id: thumbId,
                 translations: translations,
                 branch_id: state.branchId,
-                order: catOrderVal
+                order: catOrderVal,
+                order_changed: categoryOrderChanged
             }).then(function (res) {
                 if (res && res.success) {
                     if (res.category && res.category.id) {
