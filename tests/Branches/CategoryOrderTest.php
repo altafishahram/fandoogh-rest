@@ -56,6 +56,11 @@ class CategoryOrderTest extends TestCase {
         $GLOBALS['rmm_test_options'] = [];
     }
 
+    protected function tearDown(): void {
+        $GLOBALS['rmm_test_taxonomies'] = [];
+        $GLOBALS['rmm_test_terms'] = [];
+    }
+
     public function test_branch_order_is_saved_without_changing_global_order_or_shared_term_meta() {
         CategoryOrder::save_category_order([1, 2, 3]);
         CategoryOrder::save_category_order([3, 1, 2], 101);
