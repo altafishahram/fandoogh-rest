@@ -855,7 +855,7 @@ class RestApiController {
     public function get_categories_data($branch_id = 0) {
         $branch_id = absint($branch_id);
         $terms = class_exists('\\RMM\\Menu\\CategoryOrder')
-            ? \\RMM\\Menu\\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id)
+            ? \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id)
             : get_terms([
                 'taxonomy'   => 'product_cat',
                 'hide_empty' => false,
@@ -973,11 +973,11 @@ class RestApiController {
 
         $category_ids = $request->get_param('category_ids');
         if (!is_array($category_ids)) {
-            return new \\WP_Error('rmm_invalid_data', __('اطلاعات دسته‌بندی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
+            return new \WP_Error('rmm_invalid_data', __('اطلاعات دسته‌بندی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
         }
 
         if (class_exists('\\RMM\\Menu\\CategoryOrder')) {
-            \\RMM\\Menu\\CategoryOrder::save_category_order($category_ids, $branch_id);
+            \RMM\Menu\CategoryOrder::save_category_order($category_ids, $branch_id);
         }
 
         return rest_ensure_response([
@@ -1035,9 +1035,9 @@ class RestApiController {
 
         // Category content is shared, but its display priority belongs to the selected branch.
         if (class_exists('\\RMM\\Menu\\CategoryOrder')) {
-            $branch_order = \\RMM\\Menu\\CategoryOrder::get_saved_order($branch_id);
+            $branch_order = \RMM\Menu\CategoryOrder::get_saved_order($branch_id);
             if (empty($branch_order)) {
-                $ordered_terms = \\RMM\\Menu\\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
+                $ordered_terms = \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
                 $branch_order = array_map(static function ($term) {
                     return absint($term->term_id);
                 }, $ordered_terms);
@@ -1053,7 +1053,7 @@ class RestApiController {
             $target_position = min($target_position, count($branch_order));
             array_splice($branch_order, $target_position, 0, [$cat_id]);
 
-            \\RMM\\Menu\\CategoryOrder::save_category_order($branch_order, $branch_id);
+            \RMM\Menu\CategoryOrder::save_category_order($branch_order, $branch_id);
         }
 
         // Multilingual translations
