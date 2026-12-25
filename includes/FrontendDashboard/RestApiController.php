@@ -1017,6 +1017,7 @@ class RestApiController {
         }
 
         $cat_id      = absint($request->get_param('id'));
+        $is_new_category = ($cat_id === 0);
         $name        = sanitize_text_field($request->get_param('name'));
         $description = sanitize_textarea_field($request->get_param('description'));
         $thumb_id    = absint($request->get_param('thumbnail_id'));
@@ -1073,6 +1074,22 @@ class RestApiController {
             array_splice($branch_order, $target_position, 0, [$cat_id]);
 
             \RMM\Menu\CategoryOrder::save_category_order($branch_order, $branch_id);
+        } elseif ($branch_id > 0 && $is_new_category) {
+            // New shared categories without a custom branch priority join the end of the global fallback order.
+            $all_categories = get_terms([
+                'taxonomy'   => 'product_cat',
+                'hide_empty' => false,
+            ]);
+            $max_global_order = 0;
+            if (!empty($all_categories) && !is_wp_error($all_categories)) {
+                foreach ($all_categories as $existing_category) {
+                    $max_global_order = max(
+                        $max_global_order,
+                        absint(get_term_meta($existing_category->term_id, 'order', true))
+                    );
+                }
+            }
+            update_term_meta($cat_id, 'order', $max_global_order + 1);
         } elseif ($branch_id === 0 && $order !== null && $order !== '') {
             // Preserve legacy/global numeric priority when older clients omit branch_id.
             update_term_meta($cat_id, 'order', absint($order));
