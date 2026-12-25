@@ -37,6 +37,11 @@ if (!defined('RMM_PLUGIN_BASENAME')) {
     define('RMM_PLUGIN_BASENAME', plugin_basename(__FILE__));
 }
 
+add_filter('woocommerce_placeholder_img_src', function ($image_url) {
+    $placeholder_path = RMM_PLUGIN_PATH . 'rmm-image-placeholder.webp';
+    return file_exists($placeholder_path) ? RMM_PLUGIN_URL . 'rmm-image-placeholder.webp' : $image_url;
+});
+
 // Require Autoloader with fallback
 $autoloader_file = RMM_PLUGIN_PATH . 'includes/Autoloader.php';
 if (file_exists($autoloader_file)) {
