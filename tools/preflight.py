@@ -28,6 +28,7 @@ REQUIRED_ENTRIES = (
     f"{SLUG}/fondogh-online-menu.php",
     f"{SLUG}/uninstall.php",
     f"{SLUG}/readme.txt",
+    f"{SLUG}/rmm-image-placeholder.webp",
     f"{SLUG}/includes/Plugin.php",
     f"{SLUG}/includes/Autoloader.php",
     f"{SLUG}/includes/Core/GitHubUpdater.php",

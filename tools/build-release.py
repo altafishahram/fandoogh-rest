@@ -24,6 +24,7 @@ ROOT_FILES = (
     "fondogh-online-menu.php",
     "uninstall.php",
     "readme.txt",
+    "rmm-image-placeholder.webp",
 )
 
 # پوشه‌هایی که کامل و بدون استثنا در بسته قرار می‌گیرند.
