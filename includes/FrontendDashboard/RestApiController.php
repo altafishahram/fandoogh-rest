@@ -1022,6 +1022,7 @@ class RestApiController {
         $thumb_id    = absint($request->get_param('thumbnail_id'));
         $translations= $request->get_param('translations');
         $order       = $request->get_param('order');
+        $order_changed = in_array($request->get_param('order_changed'), [true, 1, '1'], true);
 
         if (empty($name)) {
             return new \WP_Error('rmm_invalid_name', __('نام دسته‌بندی الزامی است.', 'fondogh-online-menu'), ['status' => 400]);
@@ -1054,7 +1055,7 @@ class RestApiController {
         update_term_meta($cat_id, 'thumbnail_id', $clean_thumb_id);
 
         // Category content is shared, but its display priority belongs to the selected branch.
-        if ($branch_id > 0 && class_exists('\\RMM\\Menu\\CategoryOrder')) {
+        if ($branch_id > 0 && $order_changed && class_exists('\\RMM\\Menu\\CategoryOrder')) {
             $ordered_terms = \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
             $branch_order = array_map(static function ($term) {
                 return absint($term->term_id);
