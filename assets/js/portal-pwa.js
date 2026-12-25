@@ -98,7 +98,7 @@
     };
 
     // Invalidate stale responses whenever the active branch changes.
-    var branchRequestVersions = { orders: 0, products: 0, stats: 0, details: 0 };
+    var branchRequestVersions = { orders: 0, products: 0, stats: 0, details: 0, categories: 0 };
     var ordersRequestsInFlight = {};
 
     // DOM Elements
@@ -380,6 +380,9 @@
             branchRequestVersions.products++;
             branchRequestVersions.stats++;
             branchRequestVersions.details++;
+            branchRequestVersions.categories++;
+            state.activeCategory = 'all';
+            fetchCategories();
             showToast('در حال جابجایی به شعبه جدید...', 'info');
             refreshDashboardData();
         });
@@ -1191,7 +1194,10 @@
 
     function fetchCategories() {
         if (!config.can_view_catalog) return Promise.resolve([]);
-        return apiRequest('categories', 'GET').then(function (res) {
+        var requestedBranchId = state.branchId;
+        var requestVersion = ++branchRequestVersions.categories;
+        return apiRequest('categories', 'GET', { branch_id: requestedBranchId }).then(function (res) {
+            if (requestVersion !== branchRequestVersions.categories || requestedBranchId !== state.branchId) return [];
             if (res && res.success && res.categories) {
                 state.categories = res.categories;
 
@@ -1986,10 +1992,15 @@
     function saveCategoryOrder(isManualClick, customMsg) {
         if (!state.categories || !state.categories.length) return;
         var catIds = state.categories.map(function (c) { return c.id; });
+        var requestedBranchId = state.branchId;
 
         if (saveCatOrderBtn) saveCatOrderBtn.disabled = true;
 
-        apiRequest('reorder-categories', 'POST', { category_ids: catIds }).then(function (res) {
+        apiRequest('reorder-categories', 'POST', {
+            branch_id: requestedBranchId,
+            category_ids: catIds
+        }).then(function (res) {
+            if (requestedBranchId !== state.branchId) return;
             if (res && res.success) {
                 showToast(customMsg || res.message || 'ترتیب اولویت دسته‌بندی‌ها با موفقیت ذخیره شد.', 'success');
                 if (res.categories && res.categories.length) {
@@ -1998,7 +2009,7 @@
                     renderCategoryList();
                 }
             } else {
-                showToast('خطا در ذخیره‌سازی اولویت دسته‌بندی‌ها!', 'error');
+                showToast((res && res.message) ? res.message : 'خطا در ذخیره‌سازی اولویت دسته‌بندی‌ها!', 'error');
             }
         }).finally(function () {
             if (saveCatOrderBtn) saveCatOrderBtn.disabled = false;
@@ -2347,6 +2358,7 @@
                 description: desc,
                 thumbnail_id: thumbId,
                 translations: translations,
+                branch_id: state.branchId,
                 order: catOrderVal
             }).then(function (res) {
                 if (res && res.success) {
