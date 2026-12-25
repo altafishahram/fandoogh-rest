@@ -1072,6 +1072,9 @@ class RestApiController {
 
         $term = get_term($cat_id, 'product_cat');
         $thumb_url = $thumb_id ? (wp_get_attachment_image_url($thumb_id, 'medium') ?: wp_get_attachment_url($thumb_id)) : '';
+        $category_priority = class_exists('\\RMM\\Menu\\CategoryOrder')
+            ? \RMM\Menu\CategoryOrder::get_category_priority($cat_id, $branch_id)
+            : absint(get_term_meta($cat_id, 'order', true));
 
         return rest_ensure_response([
             'success'  => true,
@@ -1084,7 +1087,8 @@ class RestApiController {
                 'thumbnail_id'  => $thumb_id,
                 'thumbnail_url' => $thumb_url,
                 'translations'  => get_term_meta($cat_id, '_rmm_translations', true) ?: (object)[],
-                'order'         => get_term_meta($cat_id, 'order', true),
+                'priority'      => $category_priority,
+                'order'         => $category_priority,
             ],
             'message'  => __('دسته‌بندی با موفقیت ذخیره شد.', 'fondogh-online-menu'),
         ]);
