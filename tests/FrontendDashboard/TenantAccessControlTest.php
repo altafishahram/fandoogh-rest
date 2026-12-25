@@ -521,7 +521,6 @@ class TenantAccessControlTest extends TestCase {
         $controller->register_routes();
 
         foreach ([
-            'rmm/v1/portal/reorder-categories',
             'rmm/v1/portal/save-category',
             'rmm/v1/portal/delete-category',
         ] as $route) {
@@ -820,6 +819,23 @@ class TenantAccessControlTest extends TestCase {
         $this->assertStringContainsString("current_user_can('manage_woocommerce')", $taxonomySource);
     }
 
+    public function test_category_reorder_permission_allows_branch_managers_but_not_kitchen_staff() {
+        $controller = new RestApiController();
+        $controller->register_routes();
+        $route = $GLOBALS['rmm_test_rest_routes']['rmm/v1/portal/reorder-categories'];
+        $callback = $route['permission_callback'];
+        $validRequest = new WP_REST_Request([], ['X-WP-Nonce' => 'valid-rest-nonce']);
+
+        $this->setCurrentUser(11, ['restaurant_manager'], ['manage_restaurant_menu'], [10]);
+        $this->assertTrue(call_user_func($callback, $validRequest));
+
+        $this->setCurrentUser(12, ['kitchen_staff'], ['view_kitchen_orders'], [10]);
+        $this->assertFalse(call_user_func($callback, $validRequest));
+
+        $this->setCurrentUser(13, ['shop_manager'], ['manage_woocommerce'], [10, 20]);
+        $this->assertTrue(call_user_func($callback, $validRequest));
+    }
+
     public function test_portal_ui_gates_global_category_controls_away_from_branch_managers() {
         $root = dirname(__DIR__, 2);
         $portalApp = file_get_contents($root . '/includes/FrontendDashboard/Views/portal-app.php');
@@ -830,7 +846,8 @@ class TenantAccessControlTest extends TestCase {
 
         $this->assertStringContainsString('$can_manage_categories = $is_auth && AuthController::can_manage_categories($user);', $portalApp);
         $this->assertStringContainsString('can_manage_categories:', $portalApp);
-        $this->assertStringContainsString('if (!config.can_manage_categories)', $portalJs);
+        $this->assertStringContainsString("if (tab === 'categories' && !config.can_manage_category_order) return;", $portalJs);
+        $this->assertStringContainsString('can_manage_category_order:', $portalApp);
         $this->assertStringContainsString('p.can_edit !== false', $portalJs);
     }
 }
