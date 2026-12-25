@@ -1,6 +1,6 @@
 <?php
 
-namespace RMM\\Menu {
+namespace RMM\Menu {
     function wp_parse_args($args, $defaults = []) {
         return array_merge($defaults, is_array($args) ? $args : []);
     }
@@ -29,8 +29,8 @@ namespace RMM\\Menu {
 }
 
 namespace {
-    use PHPUnit\\Framework\\TestCase;
-    use RMM\\Menu\\CategoryOrder;
+    use PHPUnit\Framework\TestCase;
+    use RMM\Menu\CategoryOrder;
 
     require_once dirname(__DIR__, 2) . '/includes/Menu/CategoryOrder.php';
 
@@ -64,9 +64,9 @@ namespace {
 
             $this->assertSame([1, 2, 3], CategoryOrder::get_saved_order());
             $this->assertSame([3, 1, 2], CategoryOrder::get_saved_order(101));
-            $this->assertSame(1, CategoryOrder::get_term_meta_for_test(1, 'order'));
-            $this->assertSame(2, CategoryOrder::get_term_meta_for_test(2, 'order'));
-            $this->assertSame(3, CategoryOrder::get_term_meta_for_test(3, 'order'));
+            $this->assertSame(1, \RMM\Menu\get_term_meta(1, 'order'));
+            $this->assertSame(2, \RMM\Menu\get_term_meta(2, 'order'));
+            $this->assertSame(3, \RMM\Menu\get_term_meta(3, 'order'));
         }
 
         public function test_branch_without_custom_order_inherits_global_order() {
