@@ -257,6 +257,26 @@ class RestApiController {
     }
 
     /**
+     * Resolve the branch context used by category ordering endpoints.
+     *
+     * Global managers may omit branch_id to retain the legacy global order.
+     * Branch-scoped users must explicitly submit a branch they can access.
+     *
+     * @param \WP_REST_Request $request
+     * @return int|\WP_Error
+     */
+    private function resolve_category_order_branch(\WP_REST_Request $request) {
+        $branch_id = absint($request->get_param('branch_id'));
+        if (!$branch_id) {
+            return AuthController::is_global_manager()
+                ? 0
+                : new \WP_Error('rmm_branch_required', __('برای مدیریت ترتیب دسته‌بندی باید شعبه انتخاب‌شده مشخص باشد.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        return $this->resolve_request_branch($request);
+    }
+
+    /**
      * Add the branch metadata filter supported by the active WooCommerce order store.
      *
      * Legacy post-based storage uses meta_key/meta_value. HPOS supports meta_query
@@ -838,13 +858,9 @@ class RestApiController {
      * Get list of product categories (ordered by priority)
      */
     public function get_categories(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_category_order_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         return rest_ensure_response([
@@ -970,13 +986,9 @@ class RestApiController {
      * Reorder Product Categories (Save Priority List)
      */
     public function reorder_categories(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_category_order_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $category_ids = $request->get_param('category_ids');
@@ -999,13 +1011,9 @@ class RestApiController {
      * Save Product Category (Create or Edit)
      */
     public function save_category(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_category_order_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $cat_id      = absint($request->get_param('id'));
