@@ -385,13 +385,9 @@ class RestApiController {
      * Dashboard Stats
      */
     public function get_stats(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $today_start = date('Y-m-d 00:00:00');
@@ -447,13 +443,9 @@ class RestApiController {
      * Food Products list for fast inventory management
      */
     public function get_products(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $branch_inventory = \RMM\Branches\InventoryRepository::get_branch_inventory($branch_id);
@@ -565,13 +557,9 @@ class RestApiController {
             return new \WP_Error('rmm_invalid_stock_status', __('وضعیت موجودی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
         }
 
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $product_guard = $this->assert_product_branch_inventory_access($product_id, $branch_id);
@@ -629,13 +617,9 @@ class RestApiController {
             }
         }
 
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $product_guard = $this->assert_product_branch_inventory_access($product_id, $branch_id);
@@ -664,13 +648,9 @@ class RestApiController {
      * Live Orders for KDS
      */
     public function get_live_orders(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
         $query_args = [
@@ -792,13 +772,9 @@ class RestApiController {
      * Toggle branch open status
      */
     public function toggle_branch_open_status(\WP_REST_Request $request) {
-        // Older portal clients may omit branch_id; preserve the legacy global-order behavior for them.
-        $branch_id = absint($request->get_param('branch_id'));
-        if ($branch_id) {
-            $branch_id = $this->resolve_request_branch($request);
-            if (is_wp_error($branch_id)) {
-                return $branch_id;
-            }
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
         $is_open = sanitize_text_field($request->get_param('is_open')); // '1' or '0'
 
