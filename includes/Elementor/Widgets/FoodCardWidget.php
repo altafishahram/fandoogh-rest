@@ -853,9 +853,7 @@ class FoodCardWidget extends Widget_Base {
                     <?php if (!empty($image_url)) : ?>
                         <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($title); ?>" class="rmm-food-img" loading="lazy">
                     <?php else : ?>
-                        <div class="rmm-food-placeholder-img rmm-card-style-01">
-                            <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
-                        </div>
+                        <div class="rmm-food-placeholder-img rmm-card-style-01" role="img" aria-label="<?php echo esc_attr($title); ?>" style="background-image:url('<?php echo esc_url(RMM_PLUGIN_URL . 'rmm-image-placeholder.webp'); ?>');background-size:cover;background-position:center;"></div>
                     <?php endif; ?>
 
                     <?php if ($settings['show_badges'] === 'yes') : ?>
