@@ -550,7 +550,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'section_style_added_toast',
             [
                 'label' => __('استایل پیام افزودن غذا به لیست', 'fondogh-online-menu'),
-                'tab'   => \\Elementor\\Controls_Manager::TAB_STYLE,
+                'tab'   => \Elementor\\Controls_Manager::TAB_STYLE,
             ]
         );
 
@@ -558,7 +558,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_bg_color',
             [
                 'label' => __('رنگ پس‌زمینه پیام (روز)', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'type' => \Elementor\\Controls_Manager::COLOR,
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'background-color: {{VALUE}};',
                 ],
@@ -569,7 +569,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_dark_bg_color',
             [
                 'label' => __('رنگ پس‌زمینه پیام (شب)', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'type' => \Elementor\\Controls_Manager::COLOR,
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-added-toast, body.dark-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'background-color: {{VALUE}};',
                 ],
@@ -580,7 +580,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_text_color',
             [
                 'label' => __('رنگ متن پیام (روز)', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'type' => \Elementor\\Controls_Manager::COLOR,
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'color: {{VALUE}};',
                 ],
@@ -591,7 +591,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_dark_text_color',
             [
                 'label' => __('رنگ متن پیام (شب)', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'type' => \Elementor\\Controls_Manager::COLOR,
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-added-toast, body.dark-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'color: {{VALUE}};',
                 ],
@@ -599,7 +599,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \\Elementor\\Group_Control_Typography::get_type(),
+            \Elementor\\Group_Control_Typography::get_type(),
             [
                 'name' => 'toast_typography',
                 'label' => __('تایپوگرافی پیام', 'fondogh-online-menu'),
@@ -611,7 +611,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_padding',
             [
                 'label' => __('فاصله داخلی پیام', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::DIMENSIONS,
+                'type' => \Elementor\\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-added-toast' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -623,7 +623,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_border_radius',
             [
                 'label' => __('گردی گوشه‌های پیام', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::DIMENSIONS,
+                'type' => \Elementor\\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
                     '{{WRAPPER}} .rmm-catalog-added-toast' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -632,7 +632,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \\Elementor\\Group_Control_Border::get_type(),
+            \Elementor\\Group_Control_Border::get_type(),
             [
                 'name' => 'toast_border',
                 'label' => __('حاشیه پیام', 'fondogh-online-menu'),
@@ -644,7 +644,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_border_color',
             [
                 'label' => __('رنگ حاشیه پیام (روز)', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'type' => \Elementor\\Controls_Manager::COLOR,
                 'selectors' => [
                     'body.light-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'border-color: {{VALUE}};',
                 ],
@@ -655,7 +655,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_dark_border_color',
             [
                 'label' => __('رنگ حاشیه پیام (شب)', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'type' => \Elementor\\Controls_Manager::COLOR,
                 'selectors' => [
                     'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-added-toast, body.dark-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'border-color: {{VALUE}};',
                 ],
@@ -663,7 +663,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         );
 
         $this->add_group_control(
-            \\Elementor\\Group_Control_Box_Shadow::get_type(),
+            \Elementor\\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'toast_box_shadow',
                 'label' => __('سایه پیام', 'fondogh-online-menu'),
@@ -675,7 +675,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_max_width',
             [
                 'label' => __('حداکثر عرض پیام', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::SLIDER,
+                'type' => \Elementor\\Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'vw'],
                 'range' => [
                     'px' => ['min' => 160, 'max' => 900],
@@ -692,7 +692,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_top_offset',
             [
                 'label' => __('فاصله پیام از بالای صفحه', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::SLIDER,
+                'type' => \Elementor\\Controls_Manager::SLIDER,
                 'size_units' => ['px', 'vh'],
                 'range' => [
                     'px' => ['min' => 0, 'max' => 160],
@@ -708,7 +708,7 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             'toast_text_align',
             [
                 'label' => __('چینش متن پیام', 'fondogh-online-menu'),
-                'type' => \\Elementor\\Controls_Manager::CHOOSE,
+                'type' => \Elementor\\Controls_Manager::CHOOSE,
                 'options' => [
                     'right' => ['title' => __('راست', 'fondogh-online-menu'), 'icon' => 'eicon-text-align-right'],
                     'center' => ['title' => __('وسط', 'fondogh-online-menu'), 'icon' => 'eicon-text-align-center'],
