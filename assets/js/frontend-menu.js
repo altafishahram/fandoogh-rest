@@ -2066,6 +2066,33 @@
             $listEl.html(html);
         }
 
+        var catalogToastTimer = null;
+
+        function showCatalogAddedToast(item) {
+            var $toast = $('#rmm-catalog-added-toast');
+            if (!$toast.length) {
+                $toast = $('<div>', {
+                    id: 'rmm-catalog-added-toast',
+                    class: 'rmm-catalog-added-toast',
+                    role: 'status',
+                    'aria-live': 'polite'
+                }).appendTo('body');
+            }
+
+            var foodName = (item && item.title) ? String(item.title) : t('default_food_name', 'غذا');
+            $toast.text(foodName + ' ' + t('added_to_list', 'به لیست اضافه شد'));
+            $toast.removeClass('is-visible');
+            void ($toast[0] && $toast[0].offsetWidth);
+            $toast.addClass('is-visible');
+
+            if (catalogToastTimer) {
+                clearTimeout(catalogToastTimer);
+            }
+            catalogToastTimer = setTimeout(function () {
+                $toast.removeClass('is-visible');
+            }, 2500);
+        }
+
         function addToCatalogList(item, $triggerBtn) {
             if (!item || !item.id) return;
             rememberCatalogElementorContext($triggerBtn);
@@ -2097,6 +2124,7 @@
             saveCatalogList(catalogList);
             renderCatalogFloatingBar();
             syncCatalogCardButtons();
+            showCatalogAddedToast(item);
 
             var $barBtn = $('#rmm-catalog-floating-bar .rmm-floating-cart-btn');
             $barBtn.removeClass('rmm-pulse-pop');
