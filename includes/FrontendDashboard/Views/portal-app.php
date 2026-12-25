@@ -438,8 +438,10 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             <?php if ($can_manage_category_order) : ?>
                                 <button id="rmm-manage-categories-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button" data-tab="categories">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-                                    <span><?php _e('مدیریت دسته‌ها', 'fondogh-online-menu'); ?></span>
+                                    <span><?php _e('اولویت‌بندی دسته‌ها', 'fondogh-online-menu'); ?></span>
                                 </button>
+                            <?php endif; ?>
+                            <?php if ($can_manage_categories) : ?>
                                 <button id="rmm-manage-food-priority-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button" data-tab="food-order">
                                     <span aria-hidden="true">↕</span>
                                     <span><?php _e('اولویت نمایش غذاها', 'fondogh-online-menu'); ?></span>
