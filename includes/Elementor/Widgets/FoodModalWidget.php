@@ -1055,9 +1055,7 @@ class FoodModalWidget extends Widget_Base {
 
                     <div class="rmm-modal-banner rmm-modal-style-02">
                         <img class="rmm-modal-image rmm-modal-style-03" id="<?php echo esc_attr($image_id); ?>" src="" alt="" style="display:none;">
-                        <div class="rmm-modal-image-placeholder rmm-modal-style-04">
-                            <?php if (!empty($settings['placeholder_icon']['value'])) { Icons_Manager::render_icon($settings['placeholder_icon'], ['aria-hidden' => 'true']); } ?>
-                        </div>
+                        <div class="rmm-modal-image-placeholder rmm-modal-style-04" role="img" aria-label="<?php esc_attr_e('تصویر غذا موجود نیست', 'fondogh-online-menu'); ?>" style="background-image:url('<?php echo esc_url(RMM_PLUGIN_URL . 'rmm-image-placeholder.webp'); ?>');background-size:cover;background-position:center;"></div>
                     </div>
 
                     <div class="rmm-modal-body">
