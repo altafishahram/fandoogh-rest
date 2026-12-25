@@ -219,13 +219,13 @@ class CategoryOrder {
         $sanitized_ids = [];
         foreach ($category_ids as $id) {
             $id = absint($id);
-            if ($id > 0 && term_exists($id, 'product_cat') && !in_array($id, $sanitized_ids, true)) {
+            if ($id > 0 && !in_array($id, $sanitized_ids, true)) {
                 $sanitized_ids[] = $id;
             }
         }
 
         $branch_id = absint($branch_id);
-        if ($branch_id > 0 && taxonomy_exists('rmm_branch') && term_exists($branch_id, 'rmm_branch')) {
+        if ($branch_id > 0 && taxonomy_exists('rmm_branch')) {
             // Branch order is stored on the branch term; never mutate shared product_cat order meta.
             update_term_meta($branch_id, self::BRANCH_META_KEY, $sanitized_ids);
         } else {
@@ -252,7 +252,7 @@ class CategoryOrder {
      */
     public static function get_saved_order($branch_id = 0) {
         $branch_id = absint($branch_id);
-        if ($branch_id > 0 && taxonomy_exists('rmm_branch') && term_exists($branch_id, 'rmm_branch')) {
+        if ($branch_id > 0 && taxonomy_exists('rmm_branch')) {
             $branch_saved = get_term_meta($branch_id, self::BRANCH_META_KEY, true);
             if (is_array($branch_saved)) {
                 return array_values(array_unique(array_filter(array_map('absint', $branch_saved))));
