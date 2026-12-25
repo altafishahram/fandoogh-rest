@@ -489,7 +489,6 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             <div class="rmm-pagination-buttons" id="rmm-pagination-buttons"></div>
                             <div class="rmm-pagination-info" id="rmm-pagination-info"></div>
                         </div>
-                        <?php endif; ?>
                     </div>
                 </section>
                 <?php endif; ?>
