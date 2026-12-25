@@ -10,21 +10,7 @@ if (!function_exists('wp_parse_args')) {
 }
 if (!function_exists('taxonomy_exists')) {
     function taxonomy_exists($taxonomy) {
-        return $taxonomy === 'rmm_branch' || $taxonomy === 'product_cat';
-    }
-}
-if (!function_exists('term_exists')) {
-    function term_exists($term, $taxonomy = '') {
-        $term_id = is_object($term) ? absint($term->term_id ?? 0) : absint($term);
-        if ($taxonomy === 'rmm_branch') {
-            return in_array($term_id, $GLOBALS['rmm_test_branch_ids'] ?? [], true) ? $term_id : 0;
-        }
-        foreach (($GLOBALS['rmm_test_terms'] ?? []) as $item) {
-            if (absint($item->term_id ?? 0) === $term_id) {
-                return $term_id;
-            }
-        }
-        return 0;
+        return !empty($GLOBALS['rmm_test_taxonomies'][$taxonomy]);
     }
 }
 if (!function_exists('get_term_meta')) {
@@ -61,6 +47,7 @@ class CategoryOrderTest extends TestCase {
             (object) ['term_id' => 3, 'name' => 'Charlie'],
         ];
         $GLOBALS['rmm_test_branch_ids'] = [101, 102];
+        $GLOBALS['rmm_test_taxonomies'] = ['rmm_branch' => true, 'product_cat' => true];
         $GLOBALS['rmm_test_term_meta'] = [
             1 => ['order' => 1],
             2 => ['order' => 2],
