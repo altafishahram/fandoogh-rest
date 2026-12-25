@@ -4129,18 +4129,6 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
                         <?php endif; ?>
                     </div>
 
-                    <?php if ($settings['show_badges'] === 'yes' && $badge) : ?>
-                        <span class="rmm-card-badge <?php echo esc_attr($badge['class']); ?>">
-                            <?php if (!empty($badge['image'])) : ?>
-                                <img src="<?php echo esc_url($badge['image']); ?>" class="rmm-badge-icon-img" alt="<?php echo esc_attr($badge['label']); ?>">
-                            <?php elseif (!empty($badge['icon'])) : ?>
-                                <span class="rmm-badge-icon-symbol"><?php echo esc_html($badge['icon']); ?></span>
-                            <?php endif; ?>
-                            <?php if (!empty($badge['label'])) : ?>
-                                <span class="rmm-badge-text-val"><?php echo esc_html($badge['label']); ?></span>
-                            <?php endif; ?>
-                        </span>
-                    <?php endif; ?>
                 </div>
 
                 <?php if (!empty($food_desc)) : ?>
