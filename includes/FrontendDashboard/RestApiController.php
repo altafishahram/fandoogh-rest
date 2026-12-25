@@ -1073,7 +1073,7 @@ class RestApiController {
             array_splice($branch_order, $target_position, 0, [$cat_id]);
 
             \RMM\Menu\CategoryOrder::save_category_order($branch_order, $branch_id);
-        } elseif ($order !== null && $order !== '') {
+        } elseif ($branch_id === 0 && $order !== null && $order !== '') {
             // Preserve legacy/global numeric priority when older clients omit branch_id.
             update_term_meta($cat_id, 'order', absint($order));
         }
