@@ -254,7 +254,7 @@ class CategoryOrder {
         $branch_id = absint($branch_id);
         if ($branch_id > 0 && taxonomy_exists('rmm_branch')) {
             $branch_saved = get_term_meta($branch_id, self::BRANCH_META_KEY, true);
-            if (is_array($branch_saved)) {
+            if (is_array($branch_saved) && !empty($branch_saved)) {
                 return array_values(array_unique(array_filter(array_map('absint', $branch_saved))));
             }
         }
