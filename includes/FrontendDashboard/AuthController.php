@@ -246,6 +246,26 @@ class AuthController {
     }
 
     /**
+     * Check if user can reorder categories within branches assigned to them.
+     * This does not grant permission to edit or delete shared category records.
+     */
+    public static function can_manage_category_order($user = null) {
+        if (!$user) {
+            $user = wp_get_current_user();
+        }
+        if (!$user || !$user->exists()) {
+            return false;
+        }
+
+        if (self::is_global_manager($user->ID)) {
+            return true;
+        }
+
+        return in_array('restaurant_manager', (array) $user->roles, true)
+            && self::can_manage_menu($user);
+    }
+
+    /**
      * Check if user can update branch inventory & pricing
      */
     public static function can_manage_inventory($user = null) {

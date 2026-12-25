@@ -13,6 +13,7 @@ $slug         = \RMM\Core\Settings::get('dashboard_slug', 'restaurant-portal');
 $can_view_catalog      = $is_auth && AuthController::can_view_catalog($user);
 $can_manage_menu       = $is_auth && AuthController::can_manage_menu($user);
 $can_manage_categories = $is_auth && AuthController::can_manage_categories($user);
+$can_manage_category_order = $is_auth && AuthController::can_manage_category_order($user);
 $can_manage_branches   = $is_auth && AuthController::can_manage_branches($user);
 $default_tab         = $can_view_catalog ? 'menu' : 'orders';
 
@@ -193,7 +194,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         <span class="rmm-side-label"><?php _e('میزها و QR', 'fondogh-online-menu'); ?></span>
                     </button>
 
-                    <?php if ($can_manage_categories) : ?>
+                    <?php if ($can_manage_category_order) : ?>
                         <button type="button" class="rmm-side-btn" id="rmm-sidebar-cats-btn" data-tab="categories">
                             <span class="rmm-side-icon">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
@@ -247,7 +248,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         <button type="button" class="rmm-drawer-item" data-tab="qrcode">
                             <span>📱</span> <span><?php _e('میزها و QR Code', 'fondogh-online-menu'); ?></span>
                         </button>
-                        <?php if ($can_manage_categories) : ?>
+                        <?php if ($can_manage_category_order) : ?>
                             <button type="button" class="rmm-drawer-item" id="rmm-drawer-cats-btn" data-tab="categories">
                                 <span>🗂️</span> <span><?php _e('مدیریت و اولویت دسته‌بندی‌ها', 'fondogh-online-menu'); ?></span>
                             </button>
@@ -434,11 +435,13 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                 <button type="button" id="rmm-clear-search-btn" class="rmm-clear-search-btn" style="display:none;" title="<?php _e('پاک کردن جستجو', 'fondogh-online-menu'); ?>">&times;</button>
                             </div>
 
-                            <?php if ($can_manage_categories) : ?>
+                            <?php if ($can_manage_category_order) : ?>
                                 <button id="rmm-manage-categories-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button" data-tab="categories">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
-                                    <span><?php _e('مدیریت دسته‌ها', 'fondogh-online-menu'); ?></span>
+                                    <span><?php _e('اولویت‌بندی دسته‌ها', 'fondogh-online-menu'); ?></span>
                                 </button>
+                            <?php endif; ?>
+                            <?php if ($can_manage_categories) : ?>
                                 <button id="rmm-manage-food-priority-btn" class="rmm-btn-secondary rmm-btn-manage-cats" type="button" data-tab="food-order">
                                     <span aria-hidden="true">↕</span>
                                     <span><?php _e('اولویت نمایش غذاها', 'fondogh-online-menu'); ?></span>
@@ -608,7 +611,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                 </section>
                 <?php endif; ?>
 
-                <?php if ($can_manage_categories) : ?>
+                <?php if ($can_manage_category_order) : ?>
                 <?php if ($can_manage_categories) : ?>
                 <!-- TAB: CATEGORY-SCOPED FOOD PRIORITY -->
                 <section id="tab-food-order" class="rmm-tab-content">
@@ -658,17 +661,19 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                     <div class="rmm-section-header">
                         <div>
                             <h2><?php _e('مدیریت و اولویت‌بندی دسته‌بندی‌ها', 'fondogh-online-menu'); ?></h2>
-                            <p><?php _e('تعیین ترتیب نمایش دسته‌ها در منوی مشتری، افزودن دسته‌بندی و ویرایش تصویر و ترجمه‌ها', 'fondogh-online-menu'); ?></p>
+                            <p><?php _e('تعیین ترتیب نمایش دسته‌بندی‌ها در منوی این شعبه', 'fondogh-online-menu'); ?></p>
                         </div>
                         <div class="rmm-cat-tab-actions">
                             <button type="button" class="rmm-btn-secondary" id="rmm-save-cat-order-btn">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
                                 <span><?php _e('ذخیره ترتیب اولویت‌ها', 'fondogh-online-menu'); ?></span>
                             </button>
+                            <?php if ($can_manage_categories) : ?>
                             <button type="button" class="rmm-btn-primary" id="rmm-create-new-cat-btn">
                                 <span class="btn-icon">+</span>
                                 <span><?php _e('افزودن دسته‌بندی جدید', 'fondogh-online-menu'); ?></span>
                             </button>
+                            <?php endif; ?>
                         </div>
                     </div>
 
@@ -693,6 +698,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                             </div>
                         </div>
 
+                        <?php if ($can_manage_categories) { ?>
                         <!-- Inline Category Inspector (Desktop) / Bottom Sheet (Mobile) -->
                         <div id="rmm-category-editor-wrap" class="rmm-categories-editor-wrap">
                             <div class="rmm-categories-editor-panel" role="region" aria-labelledby="rmm-cat-edit-modal-title">
@@ -791,6 +797,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                 </form>
                             </div>
                         </div>
+                        <?php } ?>
                     </div>
                 </section>
                 <?php endif; ?>
@@ -816,7 +823,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                         </span>
                         <span class="tab-label-text"><?php _e('میزها', 'fondogh-online-menu'); ?></span>
                     </button>
-                    <?php if ($can_manage_categories) : ?>
+                    <?php if ($can_manage_category_order) : ?>
                         <button type="button" class="rmm-tab-btn" id="rmm-mobile-cats-btn" data-tab="categories" aria-label="<?php esc_attr_e('دسته‌ها', 'fondogh-online-menu'); ?>">
                             <span class="tab-icon-wrap">
                                 <svg class="rmm-nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
@@ -1268,6 +1275,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
             can_view_catalog: <?php echo $can_view_catalog ? 'true' : 'false'; ?>,
             can_manage_menu: <?php echo $can_manage_menu ? 'true' : 'false'; ?>,
             can_manage_categories: <?php echo $can_manage_categories ? 'true' : 'false'; ?>,
+            can_manage_category_order: <?php echo $can_manage_category_order ? 'true' : 'false'; ?>,
             default_tab: '<?php echo esc_js($default_tab); ?>',
             enable_sound: <?php echo (\RMM\Core\Settings::get('enable_sound_alert', 'yes') === 'yes') ? 'true' : 'false'; ?>,
             receipt_template_url: '<?php echo esc_url(RMM_PLUGIN_URL . 'includes/FrontendDashboard/Views/thermal-receipt.php'); ?>',

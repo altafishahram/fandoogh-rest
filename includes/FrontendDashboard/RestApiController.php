@@ -97,7 +97,7 @@ class RestApiController {
         register_rest_route(self::NAMESPACE, '/portal/reorder-categories', [
             'methods'             => 'POST',
             'callback'            => [$this, 'reorder_categories'],
-            'permission_callback' => [$this, 'can_manage_categories'],
+            'permission_callback' => [$this, 'can_manage_category_order'],
         ]);
 
         // Save Category (Create or Edit - Global managers only)
@@ -210,6 +210,10 @@ class RestApiController {
 
     public function can_manage_categories($request = null) {
         return $this->has_valid_portal_nonce($request) && AuthController::can_manage_categories();
+    }
+
+    public function can_manage_category_order($request = null) {
+        return $this->has_valid_portal_nonce($request) && AuthController::can_manage_category_order();
     }
 
     public function can_manage_inventory($request = null) {

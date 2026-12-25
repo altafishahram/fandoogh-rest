@@ -92,6 +92,19 @@ class AuthControllerTest extends TestCase {
         $this->assertFalse(AuthController::is_global_manager(404));
     }
 
+    public function test_branch_managers_can_reorder_categories_but_not_manage_shared_category_records() {
+        $admin = $this->addUser(30, ['administrator'], ['manage_options']);
+        $branchManager = $this->addUser(31, ['restaurant_manager'], ['manage_restaurant_menu']);
+        $kitchen = $this->addUser(32, ['kitchen_staff'], ['view_kitchen_orders']);
+        $customer = $this->addUser(33, ['customer'], ['read']);
+
+        $this->assertTrue(AuthController::can_manage_category_order($admin));
+        $this->assertTrue(AuthController::can_manage_category_order($branchManager));
+        $this->assertFalse(AuthController::can_manage_categories($branchManager));
+        $this->assertFalse(AuthController::can_manage_category_order($kitchen));
+        $this->assertFalse(AuthController::can_manage_category_order($customer));
+    }
+
     public function test_only_global_managers_can_manage_shared_categories() {
         $admin = $this->addUser(20, ['administrator'], ['manage_options']);
         $shopManager = $this->addUser(21, ['shop_manager'], ['manage_woocommerce']);
