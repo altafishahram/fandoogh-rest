@@ -93,7 +93,7 @@ class RestApiController {
             'permission_callback' => [$this, 'can_manage_categories'],
         ]);
 
-        // Reorder Categories (Prioritization - Global managers only)
+        // Reorder categories for the selected branch (global fallback remains available to global managers).
         register_rest_route(self::NAMESPACE, '/portal/reorder-categories', [
             'methods'             => 'POST',
             'callback'            => [$this, 'reorder_categories'],
