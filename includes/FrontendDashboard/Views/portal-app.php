@@ -660,7 +660,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                     <div class="rmm-section-header">
                         <div>
                             <h2><?php _e('مدیریت و اولویت‌بندی دسته‌بندی‌ها', 'fondogh-online-menu'); ?></h2>
-                            <p><?php _e('تعیین ترتیب نمایش دسته‌ها در منوی مشتری، افزودن دسته‌بندی و ویرایش تصویر و ترجمه‌ها', 'fondogh-online-menu'); ?></p>
+                            <p><?php _e('تعیین ترتیب نمایش دسته‌بندی‌ها در منوی این شعبه', 'fondogh-online-menu'); ?></p>
                         </div>
                         <div class="rmm-cat-tab-actions">
                             <button type="button" class="rmm-btn-secondary" id="rmm-save-cat-order-btn">
@@ -796,6 +796,7 @@ $avatar_url  = $is_auth ? get_avatar_url($user->ID, ['size' => 72]) : '';
                                 </form>
                             </div>
                         </div>
+                        <?php endif; ?>
                     </div>
                 </section>
                 <?php endif; ?>
