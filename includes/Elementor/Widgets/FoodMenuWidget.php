@@ -3915,7 +3915,7 @@ class FoodMenuWidget extends \Elementor\Widget_Base {
 
         $show_category_headers = ($settings['show_category_headers'] ?? 'yes') === 'yes';
         $ordered_categories = class_exists('\RMM\Menu\CategoryOrder')
-            ? \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => true])
+            ? \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => true], $active_branch_id)
             : get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true]);
         ?>
         <div class="<?php echo esc_attr($wrapper_class); ?>">

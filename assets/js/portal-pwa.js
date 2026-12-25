@@ -98,7 +98,7 @@
     };
 
     // Invalidate stale responses whenever the active branch changes.
-    var branchRequestVersions = { orders: 0, products: 0, stats: 0, details: 0 };
+    var branchRequestVersions = { orders: 0, products: 0, stats: 0, details: 0, categories: 0 };
     var ordersRequestsInFlight = {};
 
     // DOM Elements
@@ -380,6 +380,9 @@
             branchRequestVersions.products++;
             branchRequestVersions.stats++;
             branchRequestVersions.details++;
+            branchRequestVersions.categories++;
+            state.activeCategory = 'all';
+            fetchCategories();
             showToast('در حال جابجایی به شعبه جدید...', 'info');
             refreshDashboardData();
         });
@@ -1191,7 +1194,10 @@
 
     function fetchCategories() {
         if (!config.can_view_catalog) return Promise.resolve([]);
-        return apiRequest('categories', 'GET').then(function (res) {
+        var requestedBranchId = state.branchId;
+        var requestVersion = ++branchRequestVersions.categories;
+        return apiRequest('categories', 'GET', { branch_id: requestedBranchId }).then(function (res) {
+            if (requestVersion !== branchRequestVersions.categories || requestedBranchId !== state.branchId) return [];
             if (res && res.success && res.categories) {
                 state.categories = res.categories;
 
@@ -1986,10 +1992,15 @@
     function saveCategoryOrder(isManualClick, customMsg) {
         if (!state.categories || !state.categories.length) return;
         var catIds = state.categories.map(function (c) { return c.id; });
+        var requestedBranchId = state.branchId;
 
         if (saveCatOrderBtn) saveCatOrderBtn.disabled = true;
 
-        apiRequest('reorder-categories', 'POST', { category_ids: catIds }).then(function (res) {
+        apiRequest('reorder-categories', 'POST', {
+            branch_id: requestedBranchId,
+            category_ids: catIds
+        }).then(function (res) {
+            if (requestedBranchId !== state.branchId) return;
             if (res && res.success) {
                 showToast(customMsg || res.message || 'ترتیب اولویت دسته‌بندی‌ها با موفقیت ذخیره شد.', 'success');
                 if (res.categories && res.categories.length) {
@@ -1998,7 +2009,7 @@
                     renderCategoryList();
                 }
             } else {
-                showToast('خطا در ذخیره‌سازی اولویت دسته‌بندی‌ها!', 'error');
+                showToast((res && res.message) ? res.message : 'خطا در ذخیره‌سازی اولویت دسته‌بندی‌ها!', 'error');
             }
         }).finally(function () {
             if (saveCatOrderBtn) saveCatOrderBtn.disabled = false;
@@ -2025,7 +2036,10 @@
             idEl.value = cat.id;
             nameEl.value = cat.name;
             descEl.value = cat.description || '';
-            if (orderEl) orderEl.value = cat.priority || cat.order || '';
+            if (orderEl) {
+                orderEl.value = cat.priority || cat.order || '';
+                orderEl.dataset.initialOrder = String(orderEl.value);
+            }
             catThumbIdInput.value = cat.thumbnail_id || 0;
 
             if (cat.thumbnail_url) {
@@ -2053,7 +2067,10 @@
             idEl.value = 0;
             nameEl.value = '';
             descEl.value = '';
-            if (orderEl) orderEl.value = (state.categories ? state.categories.length + 1 : 1);
+            if (orderEl) {
+                orderEl.value = (state.categories ? state.categories.length + 1 : 1);
+                orderEl.dataset.initialOrder = String(orderEl.value);
+            }
             catThumbIdInput.value = 0;
             catPreviewImg.src = '';
             catDropzoneEmpty.style.display = 'flex';
@@ -2325,6 +2342,10 @@
             var thumbId = parseInt(catThumbIdInput.value, 10) || 0;
             var orderInputEl = document.getElementById('rmm-cat-form-order');
             var catOrderVal = orderInputEl ? parseInt(orderInputEl.value, 10) : 0;
+            var initialOrderVal = orderInputEl && orderInputEl.dataset.initialOrder !== undefined
+                ? parseInt(orderInputEl.dataset.initialOrder, 10)
+                : catOrderVal;
+            var categoryOrderChanged = !isNaN(catOrderVal) && catOrderVal > 0 && catOrderVal !== initialOrderVal;
 
             var translations = {};
             document.querySelectorAll('.rmm-cat-trans-name').forEach(function (inp) {
@@ -2347,7 +2368,9 @@
                 description: desc,
                 thumbnail_id: thumbId,
                 translations: translations,
-                order: catOrderVal
+                branch_id: state.branchId,
+                order: catOrderVal,
+                order_changed: categoryOrderChanged
             }).then(function (res) {
                 if (res && res.success) {
                     if (res.category && res.category.id) {
