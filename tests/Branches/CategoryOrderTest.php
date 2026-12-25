@@ -1,7 +1,7 @@
 <?php
 
-use PHPUnit\\Framework\\TestCase;
-use RMM\\Menu\\CategoryOrder;
+use PHPUnit\Framework\TestCase;
+use RMM\Menu\CategoryOrder;
 
 if (!function_exists('wp_parse_args')) {
     function wp_parse_args($args, $defaults = []) {
