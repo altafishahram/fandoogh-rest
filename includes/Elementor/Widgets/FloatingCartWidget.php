@@ -545,8 +545,6 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_section();
-    }
-
 
         $this->start_controls_section(
             'section_style_added_toast',
