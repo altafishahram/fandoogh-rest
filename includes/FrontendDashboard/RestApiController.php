@@ -1093,7 +1093,7 @@ class RestApiController {
 
         $term = get_term($cat_id, 'product_cat');
         $thumb_url = $thumb_id ? (wp_get_attachment_image_url($thumb_id, 'medium') ?: wp_get_attachment_url($thumb_id)) : '';
-        $category_priority = ($branch_id > 0 && class_exists('\\\\RMM\\\\Menu\\\\CategoryOrder'))
+        $category_priority = ($branch_id > 0 && class_exists('\\RMM\\Menu\\CategoryOrder'))
             ? \RMM\Menu\CategoryOrder::get_category_priority($cat_id, $branch_id)
             : absint(get_term_meta($cat_id, 'order', true));
 
