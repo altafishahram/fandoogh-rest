@@ -434,7 +434,8 @@ class ModifiersEngine {
         $global_ver = (int) get_option('rmm_modal_global_ver', 1);
         $prod_ver   = (int) get_post_meta($product_id, '_rmm_modal_ver', true) ?: 1;
 
-        $cache_key = "rmm_m_{$global_ver}_{$prod_ver}_{$product_id}_{$active_branch}_{$active_lang}";
+        // Bump the modal cache schema so previously cached WooCommerce placeholders are not reused.
+        $cache_key = "rmm_m_v2_{$global_ver}_{$prod_ver}_{$product_id}_{$active_branch}_{$active_lang}";
         $cached_data = get_transient($cache_key);
         if ($cached_data && is_array($cached_data)) {
             wp_send_json_success($cached_data);
@@ -513,7 +514,9 @@ class ModifiersEngine {
         }
 
         if (empty($images)) {
-            $images[] = wc_placeholder_img_src();
+            $placeholder_path = RMM_PLUGIN_PATH . 'rmm-image-placeholder.webp';
+            $placeholder_url  = RMM_PLUGIN_URL . 'rmm-image-placeholder.webp';
+            $images[] = file_exists($placeholder_path) ? $placeholder_url : wc_placeholder_img_src();
         }
 
         $badge = class_exists('RMM\\Menu\\FoodMeta') ? \RMM\Menu\FoodMeta::get_badge_info($product_id, $active_lang) : null;
