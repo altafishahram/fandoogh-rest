@@ -640,6 +640,28 @@ class FloatingCartWidget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'toast_border_color',
+            [
+                'label' => __('رنگ حاشیه پیام (روز)', 'fondogh-online-menu'),
+                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body.light-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'toast_dark_border_color',
+            [
+                'label' => __('رنگ حاشیه پیام (شب)', 'fondogh-online-menu'),
+                'type' => \\Elementor\\Controls_Manager::COLOR,
+                'selectors' => [
+                    'body:not(.light-theme) {{WRAPPER}} .rmm-catalog-added-toast, body.dark-theme {{WRAPPER}} .rmm-catalog-added-toast' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             \\Elementor\\Group_Control_Box_Shadow::get_type(),
             [
