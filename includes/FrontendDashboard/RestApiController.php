@@ -1047,13 +1047,11 @@ class RestApiController {
 
         // Category content is shared, but its display priority belongs to the selected branch.
         if (class_exists('\\RMM\\Menu\\CategoryOrder')) {
-            $branch_order = \RMM\Menu\CategoryOrder::get_saved_order($branch_id);
-            if (empty($branch_order)) {
-                $ordered_terms = \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
-                $branch_order = array_map(static function ($term) {
-                    return absint($term->term_id);
-                }, $ordered_terms);
-            }
+            $ordered_terms = \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
+            $branch_order = array_map(static function ($term) {
+                return absint($term->term_id);
+            }, $ordered_terms);
+            $current_position = array_search($cat_id, $branch_order, true);
 
             $branch_order = array_values(array_filter(array_map('absint', $branch_order), static function ($id) use ($cat_id) {
                 return $id > 0 && $id !== $cat_id && term_exists($id, 'product_cat');
@@ -1061,7 +1059,7 @@ class RestApiController {
 
             $target_position = ($order !== null && $order !== '')
                 ? max(0, absint($order) - 1)
-                : count($branch_order);
+                : (($current_position !== false) ? $current_position : count($branch_order));
             $target_position = min($target_position, count($branch_order));
             array_splice($branch_order, $target_position, 0, [$cat_id]);
 
