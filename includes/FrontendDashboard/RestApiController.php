@@ -1046,7 +1046,7 @@ class RestApiController {
         update_term_meta($cat_id, 'thumbnail_id', $clean_thumb_id);
 
         // Category content is shared, but its display priority belongs to the selected branch.
-        if (class_exists('\\RMM\\Menu\\CategoryOrder')) {
+        if ($branch_id > 0 && class_exists('\\RMM\\Menu\\CategoryOrder')) {
             $ordered_terms = \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
             $branch_order = array_map(static function ($term) {
                 return absint($term->term_id);
@@ -1064,6 +1064,9 @@ class RestApiController {
             array_splice($branch_order, $target_position, 0, [$cat_id]);
 
             \RMM\Menu\CategoryOrder::save_category_order($branch_order, $branch_id);
+        } elseif ($order !== null && $order !== '') {
+            // Preserve legacy/global numeric priority when older clients omit branch_id.
+            update_term_meta($cat_id, 'order', absint($order));
         }
 
         // Multilingual translations
