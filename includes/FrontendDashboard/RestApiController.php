@@ -837,19 +837,25 @@ class RestApiController {
     /**
      * Get list of product categories (ordered by priority)
      */
-    public function get_categories() {
+    public function get_categories(\WP_REST_Request $request) {
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
+        }
+
         return rest_ensure_response([
             'success'    => true,
-            'categories' => $this->get_categories_data(),
+            'categories' => $this->get_categories_data($branch_id),
         ]);
     }
 
     /**
      * Helper to retrieve all categories structured and sorted by priority
      */
-    public function get_categories_data() {
-        $terms = class_exists('\RMM\Menu\CategoryOrder')
-            ? \RMM\Menu\CategoryOrder::get_ordered_categories(['hide_empty' => false])
+    public function get_categories_data($branch_id = 0) {
+        $branch_id = absint($branch_id);
+        $terms = class_exists('\\RMM\\Menu\\CategoryOrder')
+            ? \\RMM\\Menu\\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id)
             : get_terms([
                 'taxonomy'   => 'product_cat',
                 'hide_empty' => false,
@@ -864,7 +870,7 @@ class RestApiController {
                 $thumb_id = absint(get_term_meta($t->term_id, 'thumbnail_id', true));
                 $thumb_url = $thumb_id ? (wp_get_attachment_image_url($thumb_id, 'medium') ?: wp_get_attachment_url($thumb_id)) : '';
                 $translations = get_term_meta($t->term_id, '_rmm_translations', true) ?: (object)[];
-                $order_meta = get_term_meta($t->term_id, 'order', true);
+                $current_priority = $priority++;
 
                 $data[] = [
                     'id'            => $t->term_id,
@@ -875,8 +881,8 @@ class RestApiController {
                     'thumbnail_id'  => $thumb_id,
                     'thumbnail_url' => $thumb_url,
                     'translations'  => $translations,
-                    'priority'      => $priority++,
-                    'order'         => ($order_meta !== '') ? intval($order_meta) : ($priority - 1),
+                    'priority'      => $current_priority,
+                    'order'         => $current_priority,
                 ];
             }
         }
@@ -960,19 +966,24 @@ class RestApiController {
      * Reorder Product Categories (Save Priority List)
      */
     public function reorder_categories(\WP_REST_Request $request) {
-        $category_ids = $request->get_param('category_ids');
-        if (!is_array($category_ids)) {
-            return new \WP_Error('rmm_invalid_data', __('اطلاعات دسته‌بندی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
         }
 
-        if (class_exists('\RMM\Menu\CategoryOrder')) {
-            \RMM\Menu\CategoryOrder::save_category_order($category_ids);
+        $category_ids = $request->get_param('category_ids');
+        if (!is_array($category_ids)) {
+            return new \\WP_Error('rmm_invalid_data', __('اطلاعات دسته‌بندی نامعتبر است.', 'fondogh-online-menu'), ['status' => 400]);
+        }
+
+        if (class_exists('\\RMM\\Menu\\CategoryOrder')) {
+            \\RMM\\Menu\\CategoryOrder::save_category_order($category_ids, $branch_id);
         }
 
         return rest_ensure_response([
             'success'    => true,
-            'message'    => __('ترتیب اولویت دسته‌بندی‌ها با موفقیت ذخیره شد.', 'fondogh-online-menu'),
-            'categories' => $this->get_categories_data(),
+            'message'    => __('ترتیب اولویت دسته‌بندی‌های این شعبه با موفقیت ذخیره شد.', 'fondogh-online-menu'),
+            'categories' => $this->get_categories_data($branch_id),
         ]);
     }
 
@@ -980,6 +991,11 @@ class RestApiController {
      * Save Product Category (Create or Edit)
      */
     public function save_category(\WP_REST_Request $request) {
+        $branch_id = $this->resolve_request_branch($request);
+        if (is_wp_error($branch_id)) {
+            return $branch_id;
+        }
+
         $cat_id      = absint($request->get_param('id'));
         $name        = sanitize_text_field($request->get_param('name'));
         $description = sanitize_textarea_field($request->get_param('description'));
@@ -1017,9 +1033,27 @@ class RestApiController {
         // Save thumbnail
         update_term_meta($cat_id, 'thumbnail_id', $clean_thumb_id);
 
-        // Save order if passed
-        if ($order !== null && $order !== '') {
-            update_term_meta($cat_id, 'order', absint($order));
+        // Category content is shared, but its display priority belongs to the selected branch.
+        if (class_exists('\\RMM\\Menu\\CategoryOrder')) {
+            $branch_order = \\RMM\\Menu\\CategoryOrder::get_saved_order($branch_id);
+            if (empty($branch_order)) {
+                $ordered_terms = \\RMM\\Menu\\CategoryOrder::get_ordered_categories(['hide_empty' => false], $branch_id);
+                $branch_order = array_map(static function ($term) {
+                    return absint($term->term_id);
+                }, $ordered_terms);
+            }
+
+            $branch_order = array_values(array_filter(array_map('absint', $branch_order), static function ($id) use ($cat_id) {
+                return $id > 0 && $id !== $cat_id && term_exists($id, 'product_cat');
+            }));
+
+            $target_position = ($order !== null && $order !== '')
+                ? max(0, absint($order) - 1)
+                : count($branch_order);
+            $target_position = min($target_position, count($branch_order));
+            array_splice($branch_order, $target_position, 0, [$cat_id]);
+
+            \\RMM\\Menu\\CategoryOrder::save_category_order($branch_order, $branch_id);
         }
 
         // Multilingual translations
