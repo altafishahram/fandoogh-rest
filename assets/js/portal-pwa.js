@@ -2345,7 +2345,7 @@
             var initialOrderVal = orderInputEl && orderInputEl.dataset.initialOrder !== undefined
                 ? parseInt(orderInputEl.dataset.initialOrder, 10)
                 : catOrderVal;
-            var categoryOrderChanged = id === 0 || catOrderVal !== initialOrderVal;
+            var categoryOrderChanged = !isNaN(catOrderVal) && catOrderVal > 0 && catOrderVal !== initialOrderVal;
 
             var translations = {};
             document.querySelectorAll('.rmm-cat-trans-name').forEach(function (inp) {
