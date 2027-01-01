@@ -934,7 +934,6 @@ class MultiLangManager {
             <div class="rmm-entrance-card">
                 <button type="button" class="rmm-entrance-close" id="rmm-entrance-close-btn" aria-label="Close">&times;</button>
                 <div class="rmm-entrance-header">
-                    <div class="rmm-entrance-icon">🍽️</div>
                     <h3 class="rmm-entrance-title">
                         <span class="rmm-entrance-copy-en" lang="en">Choose your language</span>
                         <span class="rmm-entrance-copy-zh" lang="zh">请选择语言</span>
